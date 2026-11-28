@@ -582,7 +582,11 @@
   },
   "listedBy": {
     "title": "Đăng bởi",
+    "agentTitle": "Licensed Agent",
     "licensedAgent": "Licensed Agent",
+    "brokerageLabel": "Công ty môi giới",
+    "phoneLabel": "Điện thoại",
+    "emailLabel": "Email",
     "brokerFee": "Phí môi giới người thuê trả: {amount}",
     "noFee": "Người thuê không trả phí môi giới",
     "fairHousing": "Thông báo Nhà ở Công bằng",

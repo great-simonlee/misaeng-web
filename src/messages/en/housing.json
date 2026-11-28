@@ -106,7 +106,7 @@
   },
   "amenityFee": {
     "unknown": "Not known yet",
-    "free": "Free",
+    "free": "None",
     "mandatoryPersonMonthly": "Required · ${amount}/mo per person",
     "mandatoryPersonYearly": "Required · ${amount}/yr per person",
     "mandatoryUnitMonthly": "Required · ${amount}/mo per unit",
@@ -582,7 +582,11 @@
   },
   "listedBy": {
     "title": "Listed by",
+    "agentTitle": "Licensed Agent",
     "licensedAgent": "Licensed Agent",
+    "brokerageLabel": "Brokerage",
+    "phoneLabel": "Phone",
+    "emailLabel": "Email",
     "brokerFee": "Broker fee paid by tenant: {amount}",
     "noFee": "No broker fee for the tenant",
     "fairHousing": "Fair Housing Notice",

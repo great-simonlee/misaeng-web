@@ -105,7 +105,7 @@
   },
   "amenityFee": {
     "unknown": "아직 모름",
-    "free": "무료",
+    "free": "없음",
     "mandatoryPersonMonthly": "필수 · 인당 ${amount}/월",
     "mandatoryPersonYearly": "필수 · 인당 ${amount}/년",
     "mandatoryUnitMonthly": "필수 · 유닛당 ${amount}/월",
@@ -570,7 +570,11 @@
   },
   "listedBy": {
     "title": "중개 정보",
+    "agentTitle": "라이센스 에이전트",
     "licensedAgent": "라이센스 에이전트",
+    "brokerageLabel": "브로커리지",
+    "phoneLabel": "전화",
+    "emailLabel": "이메일",
     "brokerFee": "세입자 중개 수수료 {amount}",
     "noFee": "세입자 중개 수수료 없음",
     "fairHousing": "공정주택 안내 (Fair Housing Notice)",
