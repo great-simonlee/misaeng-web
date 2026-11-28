@@ -1,8 +1,18 @@
 'use client'
 
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
-
-import { BottomSheet, PullToRefresh, RangeSlider, Skeleton } from '@components'
+import {
+  useCallback,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+} from 'react'
+import {
+  BottomSheet,
+  PullToRefresh,
+  RangeSlider,
+  Skeleton,
+} from '@components'
 import {
   getHousingPriceBounds,
   getHousingPricePresetId,
@@ -36,15 +46,29 @@ import type {
 import { HousingPostCard } from '@widgets/nyc/HousingPostCard'
 import { HousingPostCardSkeletonGrid } from '@widgets/nyc/HousingPostCardSkeleton'
 import { BoardPageShell } from '@widgets/nyc/BoardPageShell'
-import { CommunityBoardRail, RailChip, RailChipGroup, RailFilterCard } from '@widgets/nyc/CommunityBoardRail'
+import {
+  CommunityBoardRail,
+  RailChip,
+  RailChipGroup,
+  RailFilterCard,
+} from '@widgets/nyc/CommunityBoardRail'
 import { HousingSegmentTabs } from '@widgets/nyc/HousingSegmentTabs'
 import { EmptyState } from '@widgets/nyc/EmptyState'
 import { PagedListFooter } from '@widgets/nyc/PagedListFooter'
 import { byBrand, MISAENG_DESIGN } from '@lib/brand/design'
+import {
+  QuickChip,
+  SheetChip,
+  FiltersIcon,
+  ChevronIcon,
+} from './housing-list/parts'
 
 type UnitTypeFilter = 'all' | HousingUnitType
+
 type RoomTypeFilter = 'all' | HousingRoomType
+
 type NeighborhoodFilter = 'all' | string
+
 type ListingKindFilter = 'all' | HousingListingKind
 
 /** Listings per page (owner 11-23 infinite scroll) */
@@ -896,93 +920,5 @@ export function HousingListScreen() {
       </BottomSheet>
     </BoardPageShell>
     </PullToRefresh>
-  )
-}
-
-function QuickChip({
-  label,
-  active,
-  onClick,
-}: {
-  label: string
-  active: boolean
-  onClick: () => void
-}) {
-  return (
-    <button
-      type='button'
-      role='option'
-      aria-selected={active}
-      onClick={onClick}
-      className={cn(
-        'inline-flex h-9 shrink-0 items-center rounded-full border px-3 text-[12px] font-medium leading-none touch-manipulation transition sm:px-3.5 sm:text-[13px]',
-        active
-          ? 'border-[var(--foreground)] bg-white text-[var(--foreground)]'
-          : 'border-[#dddddd] bg-white text-[var(--foreground)] hover:border-[#b0b0b0]',
-      )}
-    >
-      {label}
-    </button>
-  )
-}
-
-function SheetChip({
-  label,
-  active,
-  onClick,
-}: {
-  label: string
-  active: boolean
-  onClick: () => void
-}) {
-  return (
-    <button
-      type='button'
-      onClick={onClick}
-      className={cn(
-        'inline-flex max-w-full items-center rounded-full border px-3 py-2 text-left text-[12px] font-medium leading-snug touch-manipulation transition',
-        active
-          ? 'border-[var(--foreground)] bg-white text-[var(--foreground)]'
-          : 'border-black/[0.08] bg-white text-[var(--foreground)] hover:border-black/15',
-      )}
-    >
-      {label}
-    </button>
-  )
-}
-
-function FiltersIcon({ className }: { className?: string }) {
-  return (
-    <svg
-      viewBox='0 0 24 24'
-      fill='none'
-      stroke='currentColor'
-      strokeWidth='1.8'
-      className={className}
-      aria-hidden
-    >
-      <path
-        strokeLinecap='round'
-        d='M4 7h10M18 7h2M4 12h2M10 12h10M4 17h8M16 17h4'
-      />
-      <circle cx='16' cy='7' r='2' />
-      <circle cx='8' cy='12' r='2' />
-      <circle cx='14' cy='17' r='2' />
-    </svg>
-  )
-}
-
-function ChevronIcon({ className }: { className?: string }) {
-  return (
-    <svg
-      viewBox='0 0 24 24'
-      fill='none'
-      stroke='currentColor'
-      strokeWidth='2.2'
-      className={className}
-      aria-hidden
-    >
-      <path strokeLinecap='round' strokeLinejoin='round' d='M9 5l7 7-7 7' />
-    </svg>
   )
 }
