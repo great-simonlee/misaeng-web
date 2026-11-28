@@ -22,7 +22,7 @@ export async function POST(request: Request) {
   const state = await getPremiumState(user)
   if (!state.customerId) return NextResponse.json({ error: 'No web subscription.' }, { status: 404 })
 
-  const body = (await request.json().catch(() => ({}))) as { city?: string; locale?: string; returnTo?: string }
+  const body = ((await request.json().catch(() => null)) || {}) as { city?: string; locale?: string; returnTo?: string }
   const locale = isLocale(body.locale) ? body.locale : BRAND_CONFIG.serviceDefaultLocale
   const session = await stripe.billingPortal.sessions.create({
     customer: state.customerId,

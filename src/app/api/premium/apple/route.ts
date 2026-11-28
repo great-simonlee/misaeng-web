@@ -24,7 +24,7 @@ export async function POST(request: Request) {
   const user = await resolveAuthenticatedUser().catch(() => null)
   if (!user) return NextResponse.json({ error: 'Login required.' }, { status: 401 })
 
-  const body = (await request.json().catch(() => ({}))) as { signedTransaction?: string }
+  const body = ((await request.json().catch(() => null)) || {}) as { signedTransaction?: string }
   const tx = decodeJws<{ transactionId?: string; originalTransactionId?: string }>(body.signedTransaction)
   const id = tx?.originalTransactionId || tx?.transactionId
   if (!id) return NextResponse.json({ error: 'Invalid transaction.' }, { status: 400 })

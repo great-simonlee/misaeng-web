@@ -147,7 +147,7 @@ export function CommunityDetailScreen({
         }
         return { ...current, viewCount: current.viewCount + 1 }
       })
-    })
+    }).catch(() => {})
   }, [postId])
 
   const refreshPost = useCallback(async () => {

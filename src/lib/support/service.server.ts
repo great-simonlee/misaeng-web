@@ -56,7 +56,9 @@ export async function userInboxKey(uid: string): Promise<string> {
   })
   if (created?.[0]?.inbox_key) return created[0].inbox_key
   const again = await supportRest<{ inbox_key: string }[]>(`support_user_state?uid=${eq(uid)}&select=inbox_key`)
-  return again[0].inbox_key
+  const key = again?.[0]?.inbox_key
+  if (!key) throw new Error('support inbox key missing')
+  return key
 }
 
 async function userInboxKeyIfAny(uid: string): Promise<string | null> {

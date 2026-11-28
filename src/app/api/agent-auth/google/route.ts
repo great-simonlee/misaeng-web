@@ -72,7 +72,7 @@ export async function POST(request: Request) {
       )
     }
 
-    const body = (await request.json()) as GoogleAuthBody
+    const body = ((await request.json().catch(() => null)) || {}) as GoogleAuthBody
     const idToken =
       body.idToken ?? body.googleIdToken ?? body.token ?? body.credential
 

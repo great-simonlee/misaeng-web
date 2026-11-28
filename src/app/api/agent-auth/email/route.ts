@@ -44,7 +44,7 @@ export async function POST(request: Request) {
       )
     }
 
-    const body = (await request.json()) as EmailAuthBody
+    const body = ((await request.json().catch(() => null)) || {}) as EmailAuthBody
     const mode = body.mode || 'login'
     const email = body.email?.trim()
     const password = body.password?.trim()

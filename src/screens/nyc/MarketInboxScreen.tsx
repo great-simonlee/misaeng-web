@@ -1,7 +1,7 @@
 'use client'
 
 import { useSearchParams } from 'next/navigation'
-import { useCallback, useEffect, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 
 import { LoadingState } from '@components'
 import { useCityPath } from '@hooks/useCity'
@@ -27,12 +27,17 @@ export function MarketInboxScreen() {
   const [threads, setThreads] = useState<MarketThread[] | null>(null)
   const [selected, setSelected] = useState<string | null>(params.get('thread'))
 
+  // Only the newest request may fill the list (a slow "all" answer must not replace "selling")
+  const loadSeq = useRef(0)
   const load = useCallback(async () => {
+    const seq = ++loadSeq.current
+    let next: MarketThread[]
     try {
-      setThreads(await listMarketThreads(box, postFilter ?? undefined))
+      next = await listMarketThreads(box, postFilter ?? undefined)
     } catch {
-      setThreads([])
+      next = []
     }
+    if (seq === loadSeq.current) setThreads(next)
   }, [box, postFilter])
 
   useEffect(() => {

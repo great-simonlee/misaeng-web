@@ -14,7 +14,7 @@ export const dynamic = 'force-dynamic'
 export async function GET(request: Request) {
   const params = new URL(request.url).searchParams
   const locale = params.get('locale') === 'en' ? 'en' : params.get('locale') === 'ko' ? 'ko' : await getRequestLocale(request)
-  const limit = Number(params.get('limit')) || 20
+  const limit = Math.trunc(Number(params.get('limit'))) || 20
   try {
     const page = await listPublishedVisaNews(limit, params.get('cursor'), locale)
     return NextResponse.json(page, { headers: { 'Cache-Control': 'public, s-maxage=300, stale-while-revalidate=600' } })

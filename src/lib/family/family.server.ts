@@ -489,7 +489,7 @@ export async function notifyAppleManualCancel(parentUid: string, childNickname: 
       threadId: 'family',
     }),
   })
-  void sendAppleCancelMail(parentUid, childNickname, fresh[0].current_period_end)
+  void sendAppleCancelMail(parentUid, childNickname, fresh[0].current_period_end).catch((error) => console.error('[family] apple cancel mail', error))
   return fresh.length
 }
 
@@ -520,7 +520,7 @@ export async function unlinkFamily(user: AuthUser, otherUid: string): Promise<{ 
     // The side that unlinked knows; mail the other side (and the parent always when a renewal changed).
     if (uid !== user.uid || (role === 'parent' && (stopped === 'stripe' || stopped === 'google'))) {
       // Apple: the parent gets the separate "cancel in iPhone Settings" mail above
-      void sendUnlinkedMail(uid, name, role, role === 'parent' && stopped === 'apple_manual' ? null : stopped)
+      void sendUnlinkedMail(uid, name, role, role === 'parent' && stopped === 'apple_manual' ? null : stopped).catch((error) => console.error('[family] unlinked mail', error))
     }
   }
   return { ok: true, renewalStopped: stopped }

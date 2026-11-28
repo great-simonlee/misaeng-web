@@ -41,7 +41,7 @@ export async function POST(request: Request) {
   }
   if (!authorized(request)) return NextResponse.json({ error: 'Unauthorized.' }, { status: 401 })
 
-  const body = (await request.json().catch(() => ({}))) as PushBody
+  const body = ((await request.json().catch(() => null)) || {}) as PushBody
   let event: Rtdn = {}
   try {
     event = JSON.parse(Buffer.from(body.message?.data ?? '', 'base64').toString('utf8')) as Rtdn

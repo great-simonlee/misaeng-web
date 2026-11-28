@@ -20,7 +20,7 @@ export async function POST(request: Request) {
   if (!isAppleIapConfigured()) {
     return NextResponse.json({ error: 'App Store purchases are not configured.' }, { status: 503 })
   }
-  const body = (await request.json().catch(() => ({}))) as { signedPayload?: string }
+  const body = ((await request.json().catch(() => null)) || {}) as { signedPayload?: string }
   const payload = decodeJws<{ notificationType?: string; data?: { signedTransactionInfo?: string } }>(
     body.signedPayload,
   )

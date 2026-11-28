@@ -25,7 +25,9 @@ function readList<T>(key: string, guard: (v: unknown) => v is T): T[] {
 
 function writeList(key: string, items: unknown[]) {
   if (typeof window === 'undefined') return
-  window.localStorage.setItem(key, JSON.stringify(items))
+  try {
+    window.localStorage.setItem(key, JSON.stringify(items))
+  } catch {}
 }
 
 function isRecommend(value: unknown): value is CommunityRecommend {
@@ -189,12 +191,18 @@ export function getLocalViewExtra(postId: string): number {
 
 export function hasRecordedViewThisSession(postId: string): boolean {
   if (typeof window === 'undefined') return true
-  return window.sessionStorage.getItem(`${VIEWED_SESSION_PREFIX}${postId}`) === '1'
+  try {
+    return window.sessionStorage.getItem(`${VIEWED_SESSION_PREFIX}${postId}`) === '1'
+  } catch {
+    return false
+  }
 }
 
 export function markViewedThisSession(postId: string) {
   if (typeof window === 'undefined') return
-  window.sessionStorage.setItem(`${VIEWED_SESSION_PREFIX}${postId}`, '1')
+  try {
+    window.sessionStorage.setItem(`${VIEWED_SESSION_PREFIX}${postId}`, '1')
+  } catch {}
 }
 
 export function recordLocalView(postId: string): number {
@@ -203,6 +211,8 @@ export function recordLocalView(postId: string): number {
   markViewedThisSession(postId)
   const extras = readViewExtras()
   extras[postId] = getLocalViewExtra(postId) + 1
-  window.localStorage.setItem(VIEW_EXTRA_KEY, JSON.stringify(extras))
+  try {
+    window.localStorage.setItem(VIEW_EXTRA_KEY, JSON.stringify(extras))
+  } catch {}
   return extras[postId]
 }

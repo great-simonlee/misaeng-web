@@ -26,7 +26,7 @@ export async function POST(request: Request) {
   try {
     const uid = await signedInUid()
     if (!uid) return loginRequired()
-    const body = (await request.json()) as ListingInput
+    const body = ((await request.json().catch(() => null)) || {}) as ListingInput
     return NextResponse.json({ listing: await createListing(uid, body) })
   } catch (error) {
     return errorResponse(error, 'post listing')

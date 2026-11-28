@@ -33,7 +33,9 @@ export function persistReferralCode(code: string) {
   if (typeof window === 'undefined') return
   const next = normalizeReferralCode(code)
   if (!isValidReferralCode(next)) return
-  window.localStorage.setItem(REFERRAL_STORAGE_KEY, next)
+  try {
+    window.localStorage.setItem(REFERRAL_STORAGE_KEY, next)
+  } catch {}
 }
 
 export function readPersistedReferralCode(): string | null {
@@ -50,7 +52,9 @@ export function readPersistedReferralCode(): string | null {
 
 export function clearPersistedReferralCode() {
   if (typeof window === 'undefined') return
-  window.localStorage.removeItem(REFERRAL_STORAGE_KEY)
+  try {
+    window.localStorage.removeItem(REFERRAL_STORAGE_KEY)
+  } catch {}
 }
 
 export function captureReferralFromLocation() {

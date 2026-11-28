@@ -21,6 +21,12 @@ import {
 
 import { MaskingEditor } from './MaskingEditor'
 
+/** crypto.randomUUID is missing on Safari < 15.4 and non-secure origins; these ids are only list keys. */
+const newPickId = () =>
+  typeof crypto !== 'undefined' && 'randomUUID' in crypto
+    ? crypto.randomUUID()
+    : `${Date.now().toString(36)}-${Math.random().toString(36).slice(2)}`
+
 type Step = 'notice' | 'kind' | 'files' | 'mask' | 'uploading' | 'done'
 
 type PickedItem =
@@ -100,7 +106,7 @@ export function ReviewVerificationFlow({
       }
       const isPdf = file.type === 'application/pdf' || /\.pdf$/i.test(file.name)
       if (isPdf) {
-        next.push({ id: crypto.randomUUID(), type: 'pdf', file, name: file.name, confirmed: false })
+        next.push({ id: newPickId(), type: 'pdf', file, name: file.name, confirmed: false })
         continue
       }
       if (!/^image\//.test(file.type) && !/\.(jpe?g|png|heic|heif)$/i.test(file.name)) {
@@ -109,7 +115,7 @@ export function ReviewVerificationFlow({
       }
       try {
         const image = await loadImageFile(file)
-        next.push({ id: crypto.randomUUID(), type: 'image', image, boxes: [], masked: false, thumb: '' })
+        next.push({ id: newPickId(), type: 'image', image, boxes: [], masked: false, thumb: '' })
       } catch {
         toastError(t('pick.readFailed'))
       }

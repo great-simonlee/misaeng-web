@@ -59,7 +59,7 @@ export async function POST(request: Request) {
   const user = await resolveAuthenticatedUser().catch(() => null)
   if (!user) return NextResponse.json({ error: 'Login required.' }, { status: 401 })
 
-  const body = (await request.json().catch(() => ({}))) as { plan?: string; city?: string; locale?: string; forUid?: string }
+  const body = ((await request.json().catch(() => null)) || {}) as { plan?: string; city?: string; locale?: string; forUid?: string }
   const plan = (PAID_PLANS as string[]).includes(body.plan ?? '') ? (body.plan as PaidPlan) : null
   if (!plan) return NextResponse.json({ error: 'Unknown plan.' }, { status: 400 })
   const forUid = typeof body.forUid === 'string' ? body.forUid.trim() : ''

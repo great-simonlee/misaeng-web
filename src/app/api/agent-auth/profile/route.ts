@@ -59,7 +59,7 @@ export async function PATCH(request: Request) {
   const suspended = await accountSuspendedResponse(user.uid, t)
   if (suspended) return suspended
 
-  const body = (await request.json()) as ProfilePatchBody
+  const body = ((await request.json().catch(() => null)) || {}) as ProfilePatchBody
   const patch: Record<string, unknown> = { email: user.email }
 
   let previousNickname: string | null = null

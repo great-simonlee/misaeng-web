@@ -60,6 +60,10 @@ async function ensureGoogleIdentityInitialized(clientId: string) {
       })
       gisInitializedClientId = clientId
     })
+    // A failed initialize should not stick until a full reload
+    gisInitPromise.catch(() => {
+      gisInitPromise = null
+    })
   }
 
   await gisInitPromise
@@ -110,13 +114,17 @@ function loadGoogleIdentityScript() {
     script.async = true
     script.defer = true
     script.onload = () => resolve()
-    script.onerror = () =>
+    script.onerror = () => {
+      // Drop the failed tag and the cached promise so the next attempt loads it again
+      script.remove()
+      gisScriptPromise = null
       reject(
         new GoogleSignInError(
           'Failed to load the Google sign-in script.',
           'scriptLoadFailed',
         ),
       )
+    }
     document.head.appendChild(script)
   })
 

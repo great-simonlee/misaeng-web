@@ -115,7 +115,8 @@ function persist() {
 function restore() {
   const saved = safe(() => JSON.parse(localStorage.getItem(STORE_KEY) || '[]') as QueuedEvent[], [])
   const cutoff = Date.now() - MAX_AGE_MS
-  queue = [...saved.filter((e) => Date.parse(e.ts) > cutoff), ...queue].slice(-MAX_QUEUE)
+  const valid = Array.isArray(saved) ? saved.filter((e) => e && typeof e.ts === 'string' && Date.parse(e.ts) > cutoff) : []
+  queue = [...valid, ...queue].slice(-MAX_QUEUE)
 }
 
 function schedule() {

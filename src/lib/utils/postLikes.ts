@@ -94,7 +94,9 @@ function readEntries(): PostLikeEntry[] {
 
 function writeEntries(entries: PostLikeEntry[]) {
   if (typeof window === 'undefined') return
-  window.localStorage.setItem(STORAGE_KEY, JSON.stringify(entries))
+  try {
+    window.localStorage.setItem(STORAGE_KEY, JSON.stringify(entries))
+  } catch {}
   window.dispatchEvent(new Event(CHANGE_EVENT))
 }
 

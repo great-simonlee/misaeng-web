@@ -117,7 +117,7 @@ export async function POST(request: Request) {
       )
     }
 
-    const body = (await request.json()) as WorkEmailBody
+    const body = ((await request.json().catch(() => null)) || {}) as WorkEmailBody
     const action = body.action || 'send'
     const email = normalizeWorkEmail(body.email || '')
     const companyName = normalizeCompanyName(body.companyName || '')

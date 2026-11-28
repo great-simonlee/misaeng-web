@@ -19,7 +19,7 @@ export async function GET(request: Request) {
 /** POST {uid? | email?, reason?} */
 export async function POST(request: Request) {
   if (!isInternalAuthorized(request)) return UNAUTHORIZED_INTERNAL()
-  const body = (await request.json().catch(() => ({}))) as { uid?: string; email?: string; reason?: string }
+  const body = ((await request.json().catch(() => null)) || {}) as { uid?: string; email?: string; reason?: string }
   try {
     const uid = await addExcluded(body, internalActor(request))
     if (!uid) return NextResponse.json({ error: 'No Misaeng account found for that uid or email.' }, { status: 404 })

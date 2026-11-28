@@ -30,7 +30,7 @@ export async function POST(request: Request) {
     const contentType = request.headers.get('content-type') || ''
 
     if (contentType.includes('application/json')) {
-      const body = (await request.json()) as { photoURL?: string }
+      const body = ((await request.json().catch(() => null)) || {}) as { photoURL?: string }
       const photoURL = body.photoURL?.trim()
       if (!photoURL) {
         return NextResponse.json(

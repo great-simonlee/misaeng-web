@@ -20,7 +20,7 @@ export async function POST(request: Request) {
   const user = await resolveAuthenticatedUser().catch(() => null)
   if (!user) return NextResponse.json({ error: 'Login required.' }, { status: 401 })
 
-  const body = (await request.json().catch(() => ({}))) as { purchaseToken?: string }
+  const body = ((await request.json().catch(() => null)) || {}) as { purchaseToken?: string }
   const token = typeof body.purchaseToken === 'string' ? body.purchaseToken.trim() : ''
   if (!token || token.length > 1000) return NextResponse.json({ error: 'Invalid purchase.' }, { status: 400 })
 

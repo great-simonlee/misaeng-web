@@ -17,7 +17,9 @@ function readAll(): CommunityComment[] {
 
 function writeAll(comments: CommunityComment[]) {
   if (typeof window === 'undefined') return
-  window.localStorage.setItem(STORAGE_KEY, JSON.stringify(comments))
+  try {
+    window.localStorage.setItem(STORAGE_KEY, JSON.stringify(comments))
+  } catch {}
 }
 
 function isCommentLike(value: unknown): value is CommunityComment {

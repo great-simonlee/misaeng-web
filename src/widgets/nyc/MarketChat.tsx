@@ -69,17 +69,28 @@ export function MarketChat({
 
   useEffect(() => setInquiryId(initialId ?? null), [initialId])
 
+  // The thread on screen: a slow answer for a thread the user already left must not replace it
+  const currentIdRef = useRef<string | null>(inquiryId)
+  useEffect(() => {
+    currentIdRef.current = inquiryId
+  }, [inquiryId])
+
   const load = useCallback(async (id: string) => {
+    let data: Awaited<ReturnType<typeof openMarketThread>> | null = null
     try {
-      const data = await openMarketThread(id)
+      data = await openMarketThread(id)
+    } catch {
+      data = null
+    }
+    if (currentIdRef.current !== id) return
+    if (data) {
       setThread(data.thread)
       setMessages(data.messages)
       setFailed(false)
-    } catch {
+    } else {
       setFailed(true)
-    } finally {
-      setLoading(false)
     }
+    setLoading(false)
   }, [])
 
   // Open + poll while the tab is visible

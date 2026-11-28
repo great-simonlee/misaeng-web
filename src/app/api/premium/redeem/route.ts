@@ -15,7 +15,7 @@ export const dynamic = 'force-dynamic'
 export async function POST(request: Request) {
   const user = await resolveAuthenticatedUser().catch(() => null)
   if (!user) return NextResponse.json({ error: 'LOGIN_REQUIRED' }, { status: 401 })
-  const body = (await request.json().catch(() => ({}))) as { code?: unknown }
+  const body = ((await request.json().catch(() => null)) || {}) as { code?: unknown }
 
   // Staff preview accounts count as Premium only by email; let them test codes like members. (The database function
   // checks again inside its transaction — this is only the fast path.)

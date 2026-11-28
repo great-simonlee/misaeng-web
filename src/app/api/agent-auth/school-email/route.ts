@@ -231,7 +231,7 @@ export async function POST(request: Request) {
     const suspended = await accountSuspendedResponse(user.uid, t)
     if (suspended) return suspended
 
-    const body = (await request.json()) as SchoolEmailBody
+    const body = ((await request.json().catch(() => null)) || {}) as SchoolEmailBody
     const action = body.action || 'send'
     const email = body.email?.trim().toLowerCase()
 
