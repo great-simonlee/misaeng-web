@@ -93,6 +93,7 @@ export function misaengDisclosure(listing: HousingListing, brokerage: BrokerageS
     licenseLabel: agentName ? erp?.licenseLabel || licenseTypeLabel(licenseType) : null,
     phone: erp?.phone || brokerage.officePhone || null,
     email: erp?.email || listing.contactEmail || brokerage.officeEmail || null,
+    photoUrl: null,
     responsibleBroker: brokerage.responsibleBroker || null,
     officeAddress: brokerage.officeAddress || null,
     source: 'misaeng',

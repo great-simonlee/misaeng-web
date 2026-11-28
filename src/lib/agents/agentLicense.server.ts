@@ -27,6 +27,10 @@ import { BRAND_CONFIG } from '@lib/brand'
  * (misaeng_settings 'brokerage' → Fact Real Estate): the application, the approval and staff edits store that name,
  * and the listing disclosure (listings.server.ts) shows it whatever the row says.
  *
+ * Profile photo (owner 11-28): profile_photo_path (supabase/agent_profile_photo.sql) is a PUBLIC photo in the listing
+ * bucket (agents/<uid>/profile-<ms>.jpg) that the agent sets themselves and that the listing disclosure shows. It is
+ * not one of the three private verification photos. Before that SQL has run the photo just reads as absent.
+ *
  * Status: none → pending → approved | rejected; an approved license past expires_on reads as "expired" (badge hidden,
  * the member applies again). Only `approved` and not expired counts as a Licensed Agent.
  */
@@ -82,6 +86,8 @@ type Row = {
   photo_path: string | null
   id_photo_path: string | null
   selfie_path: string | null
+  /** supabase/agent_profile_photo.sql; missing before it runs. Public bucket path. */
+  profile_photo_path?: string | null
   status: 'pending' | 'approved' | 'rejected'
   expires_on: string | null
   reject_reason: string | null
@@ -109,8 +115,33 @@ async function hasSplitColumns() {
   return splitColumns.ok
 }
 
+/** Has supabase/agent_profile_photo.sql run (profile_photo_path exists)? Same caching as hasSplitColumns. */
+let photoColumn: { ok: boolean; at: number } | null = null
+export async function hasProfilePhotoColumn() {
+  if (photoColumn && (photoColumn.ok || Date.now() - photoColumn.at < 60_000)) return photoColumn.ok
+  const { error } = await db().from(TABLE).select('profile_photo_path').limit(1)
+  const missing = Boolean(error && (error.code === '42703' || error.code === 'PGRST204' || /column|schema cache/i.test(error.message ?? '')))
+  if (error && !missing) return false
+  photoColumn = { ok: !error, at: Date.now() }
+  return photoColumn.ok
+}
+
 async function columns() {
-  return (await hasSplitColumns()) ? `${BASE_COLUMNS}, ${SPLIT_COLUMNS}` : BASE_COLUMNS
+  const base = (await hasSplitColumns()) ? `${BASE_COLUMNS}, ${SPLIT_COLUMNS}` : BASE_COLUMNS
+  return (await hasProfilePhotoColumn()) ? `${base}, profile_photo_path` : base
+}
+
+/**
+ * The public listing-photo bucket (listings.server.ts AGENT_LISTINGS_BUCKET; repeated here so the two files don't
+ * import each other) holds the agents' profile photos under agents/<uid>/.
+ */
+const PROFILE_PHOTO_BUCKET = 'misaeng-agent-listings'
+const PROFILE_PHOTO_MAX_BYTES = 3 * 1024 * 1024
+
+export function agentProfilePhotoUrl(path: string | null | undefined) {
+  if (!path) return null
+  const base = process.env.NEXT_PUBLIC_SUPABASE_URL?.trim().replace(/\/+$/, '')
+  return base ? `${base}/storage/v1/object/public/${PROFILE_PHOTO_BUCKET}/${path}` : null
 }
 
 /** Table not there yet (SQL not run): read as "never applied". */
@@ -147,6 +178,8 @@ function toMember(row: Row | null) {
     /** Always null: the staff's reject reason stays internal (members are told to email info@misaeng.com). Kept for older builds. */
     rejectReason: null,
     appliedAt: row?.created_at ?? null,
+    /** The agent's public profile photo (listing disclosure), or null. */
+    profilePhotoUrl: agentProfilePhotoUrl(row?.profile_photo_path),
   }
 }
 
@@ -189,18 +222,32 @@ export async function activeLicense(uid: string) {
 export async function licensedOwners(uids: string[]) {
   const out = new Map<
     string,
-    { brokerage: string; holderName: string; licenseType: string | null; phone: string | null; email: string | null; inHouse: boolean }
+    {
+      brokerage: string
+      holderName: string
+      licenseType: string | null
+      phone: string | null
+      email: string | null
+      inHouse: boolean
+      photoUrl: string | null
+    }
   >()
   if (uids.length === 0) return out
   const split = await hasSplitColumns()
+  const photo = await hasProfilePhotoColumn()
   const { data, error } = await db()
     .from(TABLE)
-    .select(`user_id, brokerage, holder_name, license_type, contact, expires_on${split ? `, ${SPLIT_COLUMNS}` : ''}`)
+    .select(
+      `user_id, brokerage, holder_name, license_type, contact, expires_on${split ? `, ${SPLIT_COLUMNS}` : ''}${photo ? ', profile_photo_path' : ''}`,
+    )
     .in('user_id', [...new Set(uids)].slice(0, 200))
     .eq('status', 'approved')
     .gte('expires_on', todayNY())
     .returns<
-      (Pick<Row, 'user_id' | 'brokerage' | 'holder_name' | 'license_type' | 'contact' | 'contact_email' | 'contact_phone'> & {
+      (Pick<
+        Row,
+        'user_id' | 'brokerage' | 'holder_name' | 'license_type' | 'contact' | 'contact_email' | 'contact_phone' | 'profile_photo_path'
+      > & {
         expires_on: string
       })[]
     >()
@@ -213,6 +260,7 @@ export async function licensedOwners(uids: string[]) {
       licenseType: row.license_type,
       ...contactOf(row),
       inHouse: inHouse.has(row.user_id),
+      photoUrl: agentProfilePhotoUrl(row.profile_photo_path),
     })
   }
   return out
@@ -386,7 +434,8 @@ export async function applyAgentLicense(
     selfie: await readJpeg(photos.selfie, 'Take a selfie.'),
   }
 
-  const current = statusOf(await latestRow(uid))
+  const previous = await latestRow(uid)
+  const current = statusOf(previous)
   if (current === 'pending') throw new AgentLicenseError('Your application is already in review.', 'ALREADY_PENDING', 409)
   if (current === 'approved') throw new AgentLicenseError('You are already a verified Licensed Agent.', 'ALREADY_APPROVED', 409)
 
@@ -425,6 +474,8 @@ export async function applyAgentLicense(
       selfie_path: paths.selfie,
       consent_at: new Date().toISOString(),
       consent_version: PHOTO_CONSENT_VERSION,
+      // The public profile photo carries over to a new application (renewal after expiry, a new try after a reject).
+      ...(previous?.profile_photo_path ? { profile_photo_path: previous.profile_photo_path } : {}),
     } as never)
     .select(await columns())
     .single<Row>()
@@ -461,6 +512,80 @@ function alertNewAgentApplication(
     threadId: 'agent-verification',
     data: { type: 'agent_license', uid },
   }).catch((error) => console.error('[agent application alert]', error))
+}
+
+// MARK: - Profile photo (public, shown on the agent's listings)
+
+/**
+ * The approved agent sets their profile photo (JPEG the app shrank to ≤1024 px): stored in the public listing bucket
+ * at agents/<uid>/profile-<ms>.jpg, then the previous file is removed (best effort). Only an approved, unexpired
+ * agent (403 NOT_AGENT); 503 SETUP_REQUIRED before supabase/agent_profile_photo.sql has run.
+ */
+export async function setAgentProfilePhoto(uid: string, file: File | null) {
+  if (!file) throw new AgentLicenseError('Choose a photo.', 'PHOTO_REQUIRED')
+  if (file.size > PROFILE_PHOTO_MAX_BYTES) throw new AgentLicenseError('Photo is too large (max 3 MB).', 'FILE_TOO_LARGE', 413)
+  const bytes = await readJpeg(file, 'Choose a photo.')
+  const license = await activeLicense(uid)
+  if (!license) throw new AgentLicenseError('Only verified Licensed Agents can set a profile photo.', 'NOT_AGENT', 403)
+  if (!(await hasProfilePhotoColumn())) {
+    throw new AgentLicenseError('Profile photos are not set up yet.', 'SETUP_REQUIRED', 503)
+  }
+
+  const path = `agents/${safeFolder(uid)}/profile-${Date.now()}.jpg`
+  const { error: uploadError } = await db()
+    .storage.from(PROFILE_PHOTO_BUCKET)
+    .upload(path, bytes, { contentType: 'image/jpeg', cacheControl: '31536000', upsert: false })
+  if (uploadError) throw new AgentLicenseError(`Upload failed: ${uploadError.message}`, 'UPLOAD_FAILED', 500)
+
+  const { error } = await db()
+    .from(TABLE)
+    .update({ profile_photo_path: path, updated_at: new Date().toISOString() } as never)
+    .eq('id', license.id)
+  if (error) {
+    await db().storage.from(PROFILE_PHOTO_BUCKET).remove([path])
+    throw new AgentLicenseError(error.message, 'SAVE_FAILED', 500)
+  }
+  await removeOldProfilePhotos(uid, path)
+  return { profilePhotoUrl: agentProfilePhotoUrl(path) }
+}
+
+/** Removes the photo from every license row of the member (and the files). Never fails when there is none. */
+export async function clearAgentProfilePhoto(uid: string) {
+  if (!(await hasProfilePhotoColumn())) return { profilePhotoUrl: null }
+  const { error } = await db()
+    .from(TABLE)
+    .update({ profile_photo_path: null, updated_at: new Date().toISOString() } as never)
+    .eq('user_id', uid)
+    .not('profile_photo_path', 'is', null)
+  if (missingTable(error)) return { profilePhotoUrl: null }
+  if (error) throw new AgentLicenseError(error.message, 'SAVE_FAILED', 500)
+  await removeOldProfilePhotos(uid, null)
+  return { profilePhotoUrl: null }
+}
+
+/**
+ * Best effort: deletes the member's profile files except `keep`, and points older license rows (kept from earlier
+ * applications) at the new photo, so no row refers to a deleted file.
+ */
+async function removeOldProfilePhotos(uid: string, keep: string | null) {
+  try {
+    const folder = `agents/${safeFolder(uid)}`
+    if (keep) {
+      await db()
+        .from(TABLE)
+        .update({ profile_photo_path: keep } as never)
+        .eq('user_id', uid)
+        .not('profile_photo_path', 'is', null)
+        .neq('profile_photo_path', keep)
+    }
+    const { data } = await db().storage.from(PROFILE_PHOTO_BUCKET).list(folder, { limit: 100 })
+    const stale = (data ?? [])
+      .map((item) => `${folder}/${item.name}`)
+      .filter((path) => path !== keep && /\/profile-\d+\.jpg$/.test(path))
+    if (stale.length) await db().storage.from(PROFILE_PHOTO_BUCKET).remove(stale)
+  } catch (error) {
+    console.error('Misaeng agent profile photo cleanup error:', error)
+  }
 }
 
 // MARK: - Staff (ERP)

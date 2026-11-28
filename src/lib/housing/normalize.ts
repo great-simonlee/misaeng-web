@@ -341,6 +341,8 @@ function normalizeListedBy(value: unknown): HousingListedBy | null {
     licenseLabel: text('licenseLabel'),
     phone: text('phone'),
     email: text('email'),
+    // Agent listings only (their public profile photo); Misaeng's own listings never carry one.
+    photoUrl: raw.source === 'agent' && /^https:\/\//.test(text('photoUrl') ?? '') ? text('photoUrl') : null,
     responsibleBroker: text('responsibleBroker'),
     officeAddress: text('officeAddress'),
     source: raw.source === 'agent' ? 'agent' : 'misaeng',

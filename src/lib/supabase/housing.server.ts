@@ -78,12 +78,13 @@ async function fetchListingJson(bucket: string, objectPath: string) {
 /** Storage object list page size (its maximum) */
 const STORAGE_LIST_PAGE = 1000
 /**
- * Every open listing, read once per 30 s per server: listings are written by the ERP (not here), so a short
- * cache keeps new ones showing up quickly without reading every listing file on each request.
+ * Every listing file (open and closed), read once per 30 s per server: listings are written by the ERP (not here), so
+ * a short cache keeps new ones showing up quickly without reading every listing file on each request. The housing
+ * feed uses the open ones; the agents' building lookup (src/lib/agents/buildingLookup.server.ts) uses all of them.
  */
 const housingCache = new TtlCache<HousingListing[]>(30_000, 1)
 
-async function loadOpenHousingListings(): Promise<HousingListing[]> {
+async function loadAllHousingListings(): Promise<HousingListing[]> {
   const bucket = await resolveBucket()
   // 1000개씩 끝까지 넘겨 읽는다 (예전엔 1000개 넘는 매물이 목록에서 빠졌다)
   const names: string[] = []
@@ -111,15 +112,21 @@ async function loadOpenHousingListings(): Promise<HousingListing[]> {
     )
   ).filter((listing): listing is HousingListing => Boolean(listing))
 
-  return listings.filter((listing) => listing.status === 'open').sort((a, b) => b.createdAt - a.createdAt)
+  return listings.sort((a, b) => b.createdAt - a.createdAt)
+}
+
+/** Every stored listing, open and closed (newest first). [] when storage is not set up or the read fails. */
+export async function listAllStoredHousingListings(): Promise<HousingListing[]> {
+  if (!isHousingStorageConfigured()) return []
+  return housingCache.get('all', loadAllHousingListings).catch(() => [] as HousingListing[])
 }
 
 export async function listStoredHousingListings(
   city?: CityId,
 ): Promise<HousingListing[]> {
   if (!isHousingStorageConfigured()) return []
-  const listings = await housingCache.get('open', loadOpenHousingListings).catch(() => [] as HousingListing[])
-  return listings.filter((listing) => (city ? housingListingMatchesCity(listing, city) : true))
+  const listings = await listAllStoredHousingListings()
+  return listings.filter((listing) => listing.status === 'open' && (city ? housingListingMatchesCity(listing, city) : true))
 }
 
 export async function getStoredHousingListing(

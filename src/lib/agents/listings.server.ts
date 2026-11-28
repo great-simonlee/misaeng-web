@@ -136,7 +136,7 @@ export type ListingInput = {
 }
 
 /** Building info as stored (misaeng_listings.building) — the staff listing (HousingProperty) shape. */
-type ListingBuilding = Pick<HousingProperty, 'amenities' | 'appliances'> & {
+export type ListingBuilding = Pick<HousingProperty, 'amenities' | 'appliances'> & {
   includedUtility: string[]
   partWall: string[]
   amenityFee: { type: 'optional' | 'mandatory'; amount: number | null; period: 'monthly' | 'yearly'; per: 'person' | 'unit' } | null
@@ -153,6 +153,8 @@ type ListingDetails = {
 }
 
 type ListingRow = {
+  /** agent_listing_unit.sql */
+  unit_number?: string | null
   /** agent_listing_unit.sql */
   promotion?: { leaseTerm: number; freeMonth: number; rentCredit: number } | null
   id: string
@@ -194,7 +196,13 @@ async function hasDetailColumns() {
 
 async function listingColumns() {
   const base = (await hasDetailColumns()) ? `${LISTING_COLUMNS}, ${DETAIL_COLUMNS}` : LISTING_COLUMNS
-  return (await hasUnitColumn()) ? `${base}, promotion` : base
+  return (await hasUnitColumn()) ? `${base}, unit_number, promotion` : base
+}
+
+/** The board / my listings: the base columns plus the private street + unit (toPublic shows them to the owner only). */
+async function boardColumns() {
+  const street = (await hasDetailColumns()) ? `${LISTING_COLUMNS}, street_address` : LISTING_COLUMNS
+  return (await hasUnitColumn()) ? `${street}, unit_number` : street
 }
 
 const isWhole = (n: unknown, min: number, max: number): n is number => Number.isInteger(n) && (n as number) >= min && (n as number) <= max
@@ -229,8 +237,11 @@ function multiple(value: unknown, min: number) {
   return String(n)
 }
 
-/** Building info from the app in the staff listing shape; null when nothing was set. */
-function cleanBuilding(value: unknown): ListingBuilding | null {
+/**
+ * Building info from the app in the staff listing shape; null when nothing was set. An amenity fee of amount 0
+ * ({ type: 'optional', amount: 0, period: 'monthly', per: 'unit' }) is the composer's "어메니티 비용 없음" and is kept.
+ */
+export function cleanBuilding(value: unknown): ListingBuilding | null {
   if (!value || typeof value !== 'object') return null
   const raw = value as Record<string, unknown>
   const fee = raw.amenityFee && typeof raw.amenityFee === 'object' ? (raw.amenityFee as Record<string, unknown>) : null
@@ -556,6 +567,9 @@ function toPublic(row: ListingRow, viewer?: string | null) {
     /** Expired (mine): days left to repost with the photos. */
     repostDaysLeft:
       mine && row.status === 'expired' ? Math.max(0, REPOST_DAYS - Math.floor((now - expires) / DAY)) : null,
+    /** Owner only (내 리스팅): the private building street line and unit; null for everyone else or when not set. */
+    streetAddress: mine ? row.street_address ?? null : null,
+    unitNumber: mine ? row.unit_number ?? null : null,
   }
 }
 
@@ -581,6 +595,8 @@ export type ListingDisclosure = {
   licenseLabel: string | null
   phone: string | null
   email: string | null
+  /** The agent's public profile photo (agent listings, when set); null for Misaeng's own (ERP) listings. */
+  photoUrl: string | null
   /** Misaeng's own (ERP) listings: the responsible broker and office of the brokerage. */
   responsibleBroker?: string | null
   officeAddress?: string | null
@@ -635,6 +651,7 @@ async function withBroker<T extends ReturnType<typeof toPublic>>(
             // Both (owner 11-26: business phone + email required; older rows may have one).
             phone: agent.phone,
             email: agent.email,
+            photoUrl: agent.photoUrl ?? null,
             source: 'agent' as const,
           }
         : null,
@@ -647,9 +664,10 @@ async function withBroker<T extends ReturnType<typeof toPublic>>(
 /** The board: live listings, newest first, plus the viewer's own expired one (for the repost bar). */
 export async function listListings(viewer: string | null, limit = 50) {
   await promotePremium()
+  const columns = await boardColumns()
   const { data, error } = await db()
     .from('misaeng_listings')
-    .select(LISTING_COLUMNS)
+    .select(columns)
     .eq('status', 'live')
     .gt('expires_at', new Date().toISOString())
     .order('posted_at', { ascending: false })
@@ -665,7 +683,7 @@ export async function listListings(viewer: string | null, limit = 50) {
   if (viewer) {
     const { data: expired } = await db()
       .from('misaeng_listings')
-      .select(LISTING_COLUMNS)
+      .select(columns)
       .eq('owner_id', viewer)
       .eq('status', 'expired')
       .order('expires_at', { ascending: false })
@@ -675,7 +693,7 @@ export async function listListings(viewer: string | null, limit = 50) {
     // My brokered listings in every state I can still act on (renew, Premium, reservation, rented).
     const { data: mine } = await db()
       .from('misaeng_listings')
-      .select(LISTING_COLUMNS)
+      .select(columns)
       .eq('owner_id', viewer)
       .eq('brokered', true)
       .in('status', ['live', 'expired'])

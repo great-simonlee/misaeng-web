@@ -245,6 +245,8 @@ export type HousingListedBy = {
   licenseLabel: string | null
   phone: string | null
   email: string | null
+  /** 에이전트 프로필 사진 (공개, 에이전트 매물만). Misaeng 자체(ERP) 매물은 null */
+  photoUrl: string | null
   responsibleBroker?: string | null
   officeAddress?: string | null
   source: 'agent' | 'misaeng'
