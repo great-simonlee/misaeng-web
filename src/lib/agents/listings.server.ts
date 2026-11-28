@@ -121,7 +121,7 @@ export type ListingInput = {
   baths?: number | null
   /** Dollars the tenant pays the agent; 0 / null = no fee (NYC FARE Act: never the landlord's agent fee). */
   brokerFee?: number | null
-  /** Brokered, not in-house: { plan: 'regular', days: 7|14|28 } or { plan: 'premium', reserve? } — never a price. */
+  /** Brokered: { plan: 'regular', days: 7|14|28 } or { plan: 'premium', days?: 7|14|28, reserve? } — never a price. */
   listingPlan?: unknown
   /** Each room with its own monthly price (owner 11-27): [{ type, price }], types from listingOptions.json roomTypes. */
   rooms?: unknown
@@ -521,14 +521,16 @@ export async function createListing(uid: string, input: ListingInput) {
 
 /**
  * Brokered: the chosen plan is paid now (Premium with every spot taken → a paid reservation; the listing shows as a
- * regular 28-day listing meanwhile). A failed payment soft-deletes the listing.
+ * regular listing for its days meanwhile). A failed payment soft-deletes the listing.
  */
 async function payForNewListing(uid: string, id: string, choice: ReturnType<typeof parsePlan>) {
   try {
     if (choice?.plan === 'regular') await purchase(uid, id, 'regular', choice.days)
-    // Boost spots full: shown as a regular 28-day listing now, Boost starts when a spot frees.
-    else if (choice?.plan === 'premium' && choice.reserve) await purchase(uid, id, 'reserve', 0, true)
-    else await purchase(uid, id, 'premium')
+    // Boost spots full: shown as a regular listing for its days now, Boost starts when a spot frees.
+    // days: the exposure days with Boost (owner 11-28); none (apps ≤ 1.0.10 (11)) → premium.totalDays.
+    else if (choice?.plan === 'premium' && choice.reserve) await purchase(uid, id, 'reserve', choice.days ?? null, true)
+    else if (choice?.plan === 'premium') await purchase(uid, id, 'premium', choice.days ?? null)
+    else throw new CreditsError('Choose how long to show this listing (7, 14 or 28 days, or Premium).', 'PLAN_REQUIRED')
   } catch (error) {
     await db().from('misaeng_listings').update({ status: 'deleted', deleted_at: new Date().toISOString() } as never).eq('id', id)
     if (error instanceof CreditsError) throw new ListingError(error.message, error.code, error.status)
@@ -560,6 +562,8 @@ function toPublic(row: ListingRow, viewer?: string | null) {
     rooms: row.rooms ?? null,
     coverUrl: publicFileUrl(row.cover_thumb),
     status: row.status,
+    /** The id for /api/housing/[id] (detail; its owner gets it in every state but deleted): `agent-<id>`. */
+    housingId: agentHousingId(row.id),
     postedAt: row.posted_at,
     mine,
     /** Live: whole days left (at least 1). */
@@ -834,7 +838,7 @@ function toHousingListing(
       : []
   const building = row.building ?? null
   return {
-    id: `agent-${row.id}`,
+    id: agentHousingId(row.id),
     city: (row.city as HousingListing['city']) ?? 'nyc',
     property: {
       address: '',
@@ -933,19 +937,43 @@ export async function agentHousingListings(city?: string | null): Promise<Housin
   }
 }
 
-/** One agent listing for /api/housing/[id] (`agent-<uuid>`), live only. */
-export async function agentHousingListing(id: string): Promise<HousingListing | null> {
+/** The Housing id of an agent listing (feed, /api/housing/[id], reports): `agent-<misaeng_listings uuid>`. */
+export const agentHousingId = (listingId: string) => `agent-${listingId}`
+
+/** Where an agent listing stands, for its owner's detail view (agentListing.status). */
+export type AgentListingState = 'live' | 'expired' | 'rented' | 'removed'
+
+/**
+ * One agent listing for /api/housing/[id] (`agent-<uuid>`). Everyone: live and still shown (expires_at in the future)
+ * only. Its owner (owner 11-28: tapping a card in 내 리스팅 / 만료된 리스팅): also expired / rented / removed ones —
+ * the same JSON plus agentListing.status + mine, and status 'closed' while it isn't shown. Deleted / archived: nobody.
+ */
+export async function agentHousingListing(id: string, viewer: string | null = null): Promise<HousingListing | null> {
   const uuid = id.replace(/^agent-/, '')
   if (!/^[0-9a-f-]{36}$/i.test(uuid)) return null
-  const listing = await getListing(uuid, null).catch(() => null)
-  if (!listing || listing.status !== 'live') return null
+  const listing = await getListing(uuid, viewer).catch(() => null)
+  if (!listing) return null
   const { data: row } = await db().from('misaeng_listings').select(await listingColumns()).eq('id', uuid).maybeSingle<ListingRow>()
   if (!row) return null
-  return toHousingListing(row, { photos: listing.photos.map((photo) => photo.url), floorPlan: listing.floorPlanUrl }, {
+  const mine = Boolean(viewer && row.owner_id === viewer)
+  const shown = row.status === 'live' && new Date(row.expires_at).getTime() > Date.now()
+  if (!shown && !mine) return null
+  let state: AgentListingState = shown ? 'live' : row.status === 'removed' ? 'removed' : 'expired'
+  if (row.status === 'removed') {
+    const { data: why } = await db().from('misaeng_listings').select('removed_reason').eq('id', uuid).maybeSingle<{ removed_reason: string | null }>()
+    if (why?.removed_reason === 'rented') state = 'rented'
+  }
+  const out = toHousingListing(row, { photos: listing.photos.map((photo) => photo.url), floorPlan: listing.floorPlanUrl }, {
     brokerFee: listing.brokerFee ?? 0,
     listedBy: listing.listedBy ?? null,
     premium: Boolean(listing.premium),
   })
+  if (!mine) return out
+  return {
+    ...out,
+    status: shown ? 'open' : 'closed',
+    agentListing: { ...out.agentListing!, status: state, mine: true },
+  }
 }
 
 const REPORT_REASONS = ['scam', 'wrong_info', 'unavailable', 'discrimination', 'fee', 'other'] as const

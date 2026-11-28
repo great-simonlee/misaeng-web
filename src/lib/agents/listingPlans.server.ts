@@ -2,7 +2,20 @@ import { CreditsError, db, isMissingTable, rpc, setupRequired, SQL_ERRORS } from
 import { isInHouse } from './inHouse.server'
 import { discounted, listingDiscount } from './promotions.server'
 
+import { DEFAULT_LISTING_PRICES, extendPrice, newPremiumCharge, premiumPrice, upgradePrice, type ListingPrices } from './listingPrices'
+
 export { CreditsError } from './creditsCore.server'
+export {
+  DEFAULT_LISTING_PRICES,
+  extendPrice,
+  newPremiumCharge,
+  parsePlan,
+  premiumDaysFor,
+  premiumPrice,
+  upgradePrice,
+  type ListingPrices,
+  type PlanChoice,
+} from './listingPrices'
 
 /**
  * Misaeng credits + paid brokered listings (owner 11-25 final). SQL: supabase/agent_accounts.sql
@@ -12,47 +25,22 @@ export { CreditsError } from './creditsCore.server'
  *             Lots: paid (each tied to its purchase, never expire) and staff (in-house accounts only, monthly, $0;
  *             inHouse.server.ts). Staff credits are spent first. A refund after use can leave a debt (balance below 0).
  *   Regular   7 / 14 / 28 days = 20 / 40 / 70 credits (owner 11-26: fit the 100 / 220 / 460 / 960 packs exactly)
- *   Premium   "Boost": the 28-day regular price + 150 credits for 7 days at the top of Housing (new = 220), shown 28 days
- *             from the Boost start; +7 days once for 150.
+ *   Premium   "Exposure days + Boost" (owner 11-28): a new listing picks 7 / 14 / 28 days and may add Boost (boostPrice,
+ *             premium.days days at the top of Housing): regular[days] + boostPrice, shown `days` from now. Premium
+ *             without days (apps ≤ 1.0.10 (11)) = 28 days. +7 days of Boost once for boostPrice. Rules: listingPrices.ts.
  *   Upgrade   Boost on a listing that is already up (owner 11-26) costs only the Boost price (150) and keeps the
  *             listing's own end date (its regular days are not charged again or restarted). If fewer days are left than
  *             the Boost window, the end date moves to the Boost's end at no extra charge, so a Boost is never cut short.
  *             A reservation on a live listing holds only the Boost price too. Bundle mode: the old rule (full price,
  *             restarts totalDays). SQL: supabase/agent_boost_upgrade.sql.
  *   Slots     3 Boosts at a time (NYC); in-house listings hold at most 1 of them. Full → reservation paid up front; a
- *             new listing shows as a regular 28-day listing while it waits; cancelling gives the held part back.
+ *             new listing shows as a regular listing for its days while it waits; cancelling gives the held part back.
  *   Discounts automatic listing discounts (promotions.server.ts) lower the credits a plan costs.
  *
  * Prices, durations and the slot count live in ONE config: misaeng_settings 'listing_prices' (the Super Admin edits it
  * in the ERP), falling back to DEFAULT_LISTING_PRICES. Every endpoint reads getListingPrices(); the app reads them from
  * the API and sends a plan, never a price. Premium can be a bundle (bundlePrice) or the Boost add-on (default).
  */
-
-export type ListingPrices = {
-  /** Regular listing: days → credits. */
-  regular: Record<string, number>
-  premium: {
-    mode: 'bundle' | 'boost'
-    /** bundle: one price for `days` of Premium + shown `totalDays` in all. */
-    bundlePrice: number
-    /** boost: credits per `days` of Premium on top of the regular price for `totalDays`. */
-    boostPrice: number
-    days: number
-    totalDays: number
-    /** bundle: price of one extension (+`days`); boost: the extension costs boostPrice. */
-    extendPrice: number
-    maxExtensions: number
-  }
-  slots: number
-}
-
-// v3 (owner 11-27, ~1.6× v2, rounded to tens): 7일 30 · 14일 60 · 28일 110 · Premium 350 (= 110 + Boost 240) · 연장 240.
-// The live value is misaeng_settings.listing_prices (supabase/agent_listing_prices_v3.sql); this is only the fallback.
-export const DEFAULT_LISTING_PRICES: ListingPrices = {
-  regular: { '7': 30, '14': 60, '28': 110 },
-  premium: { mode: 'boost', bundlePrice: 350, boostPrice: 240, days: 7, totalDays: 28, extendPrice: 240, maxExtensions: 1 },
-  slots: 3,
-}
 
 let cached: { at: number; value: ListingPrices } | null = null
 
@@ -63,19 +51,6 @@ export async function getListingPrices(): Promise<ListingPrices> {
   const value = validatePrices(data?.value) ? data!.value : DEFAULT_LISTING_PRICES
   cached = { at: Date.now(), value }
   return value
-}
-
-export function premiumPrice(p: ListingPrices) {
-  return p.premium.mode === 'boost' ? (p.regular[String(p.premium.totalDays)] ?? 0) + p.premium.boostPrice : p.premium.bundlePrice
-}
-
-/** Boost on a listing that is already up: the Boost part only (boost mode); bundle mode → the full Premium price. */
-export function upgradePrice(p: ListingPrices) {
-  return p.premium.mode === 'boost' ? p.premium.boostPrice : p.premium.bundlePrice
-}
-
-export function extendPrice(p: ListingPrices) {
-  return p.premium.mode === 'boost' ? p.premium.boostPrice : p.premium.extendPrice
 }
 
 const isWhole = (n: unknown, min: number, max: number) => Number.isInteger(n) && (n as number) >= min && (n as number) <= max
@@ -269,18 +244,27 @@ export async function planOptions(uid: string, topUp: { ios: boolean; android: b
     /** Everything the app shows comes from here (one config), after the member's listing discount. */
     prices: {
       regular: Object.fromEntries(Object.entries(p.regular).map(([days, price]) => [days, off(price)])),
-      premium: off(premiumPrice(p)),
+      /** Old apps: a new Premium listing without days (= regular[premiumTotalDays] + boostPrice). */
+      premium: premiumPrice(p, off),
       /** Boost on a listing that is already up (keeps its end date). */
-      upgrade: off(upgradePrice(p)),
-      extend: off(extendPrice(p)),
+      upgrade: upgradePrice(p, off),
+      extend: extendPrice(p, off),
       premiumMode: p.premium.mode,
       boost: off(p.premium.boostPrice),
       maxExtensions: p.premium.maxExtensions,
     },
     /** Prices before the discount (null when there is none). */
-    listPrices: discount ? { regular: p.regular, premium: premiumPrice(p), upgrade: upgradePrice(p), extend: extendPrice(p) } : null,
+    listPrices: discount
+      ? { regular: p.regular, premium: premiumPrice(p), upgrade: upgradePrice(p), extend: extendPrice(p), boostPrice: p.premium.boostPrice }
+      : null,
     discount: discount ? { percent: discount.percent, title: discount.title } : null,
     inHouse,
+    /**
+     * Owner 11-28 "exposure days + Boost": Boost always costs boostPrice for boostDays at the top. A new listing with
+     * Boost = prices.regular[days] + boostPrice (send { plan: 'premium', days }); Boost on a live listing = boostPrice.
+     */
+    boostPrice: off(p.premium.boostPrice),
+    boostDays: p.premium.days,
     premiumDays: p.premium.days,
     premiumTotalDays: p.premium.totalDays,
     premium,
@@ -291,21 +275,16 @@ export async function planOptions(uid: string, topUp: { ios: boolean; android: b
 
 // MARK: - Purchases
 
-export type PlanChoice = { plan: 'regular'; days: number } | { plan: 'premium'; reserve?: boolean }
-
-export function parsePlan(input: unknown): PlanChoice | null {
-  const value = (input ?? {}) as { plan?: unknown; days?: unknown; reserve?: unknown }
-  if (value.plan === 'regular' && Number.isInteger(Number(value.days))) return { plan: 'regular', days: Number(value.days) }
-  if (value.plan === 'premium') return { plan: 'premium', reserve: value.reserve === true }
-  return null
-}
-
-/** One action on my brokered listing; price from the one config (getListingPrices). */
+/**
+ * One action on my brokered listing; price from the one config (getListingPrices).
+ * premium / reserve take `days` (owner 11-28: the listing's exposure days when it is not up yet — regular[days] + Boost);
+ * none (old apps) → premium.totalDays. On a listing that is already up only the Boost price is charged and days are unused.
+ */
 export async function purchase(
   uid: string,
   listingId: string,
   action: 'regular' | 'premium' | 'extend' | 'reserve',
-  days = 0,
+  days: number | null = null,
   /** reserve: the listing isn't up yet (new / expired) — its regular days are charged now, the Boost part is held. */
   notLive = false,
 ) {
@@ -314,33 +293,36 @@ export async function purchase(
   await isInHouse(uid).catch(() => false)
   const discount = await listingDiscount(uid).catch(() => null)
   const off = (n: number) => discounted(n, discount)
-  const regularTotal = off(p.regular[String(p.premium.totalDays)] ?? 0)
-  const reserveNow = action === 'reserve' && notLive && p.premium.mode === 'boost' ? regularTotal : 0
-  const listPrice =
-    action === 'regular'
-      ? p.regular[String(days)]
-      : action === 'premium' || action === 'reserve'
-        ? premiumPrice(p)
-        : extendPrice(p)
-  if (action === 'regular' && listPrice === undefined) throw new CreditsError(SQL_ERRORS.INVALID_PLAN[0], 'INVALID_PLAN')
-  const full = off(listPrice ?? 0)
-  const price = action === 'reserve' ? full - reserveNow : full
   if (action === 'extend' && p.premium.maxExtensions < 1) throw new CreditsError('Premium can’t be extended right now.', 'NO_EXTENSION', 409)
+  const isPremium = action === 'premium' || action === 'reserve'
+  const charge = isPremium ? newPremiumCharge(p, days, off) : null
+  if (isPremium && !charge) throw new CreditsError(SQL_ERRORS.INVALID_PLAN[0], 'INVALID_PLAN')
+  const regularList = action === 'regular' ? p.regular[String(days)] : undefined
+  if (action === 'regular' && regularList === undefined) throw new CreditsError(SQL_ERRORS.INVALID_PLAN[0], 'INVALID_PLAN')
+  // reserve on a listing that isn't up: its days are charged now (it shows as a regular listing), the Boost is held.
+  const reserveNow = action === 'reserve' && notLive && p.premium.mode === 'boost' ? charge!.regularPart : 0
+  const price =
+    action === 'regular'
+      ? off(regularList!)
+      : action === 'extend'
+        ? extendPrice(p, off)
+        : charge!.total - reserveNow
   // Boost on a listing that is already up: the SQL charges (or holds) only this and keeps the listing's end date.
   // Null in bundle mode (old rule: full price, restarts totalDays). The SQL decides "already up" under its row lock.
-  const upgrade = (action === 'premium' || action === 'reserve') && p.premium.mode === 'boost' ? off(p.premium.boostPrice) : null
+  const upgrade = isPremium && p.premium.mode === 'boost' ? upgradePrice(p, off) : null
   type Result = { ok: boolean; reservation?: string | null; charged?: number }
   const args = {
     p_user: uid,
     p_listing: listingId,
     p_action: action,
-    p_days: days,
-    p_price: price ?? 0,
+    p_days: action === 'regular' ? days ?? 0 : 0,
+    p_price: price,
     p_now_price: reserveNow,
     p_regular_days: Object.keys(p.regular).map(Number),
     p_slots: p.slots,
     p_premium_days: p.premium.days,
-    p_total_days: p.premium.totalDays,
+    // A new Premium (not up yet) is shown this many days from now (the SQL uses p_total_days only for that).
+    p_total_days: charge?.shownDays ?? p.premium.totalDays,
     p_promotion: discount?.id ?? null,
   }
   let result: Result
@@ -355,9 +337,20 @@ export async function purchase(
       result = await rpc<Result>('misaeng_listing_purchase', args)
     }
   }
+  // A reservation for a new listing with other than the default days: when its Boost starts it keeps the listing's own
+  // end date (at least through the Boost) instead of restarting totalDays — the days were chosen and paid already.
+  // The default (old apps, 28) keeps today's rule. Only possible after agent_boost_upgrade.sql (boost_only column).
+  if (action === 'reserve' && reserveNow > 0 && result?.reservation && charge!.days !== p.premium.totalDays) {
+    const { error } = await db()
+      .from('misaeng_premium_reservations')
+      .update({ boost_only: true } as never)
+      .eq('id', result.reservation)
+      .eq('status', 'waiting')
+    if (error) console.error('Misaeng reservation boost_only error:', error.message)
+  }
   if (action !== 'reserve') await promotePremium()
   /** price: what was taken (or held) now. */
-  return { ...result, price: typeof result?.charged === 'number' ? result.charged : price }
+  return { ...result, price: typeof result?.charged === 'number' ? result.charged : price + reserveNow }
 }
 
 export async function cancelReservation(uid: string, listingId: string) {

@@ -234,7 +234,15 @@ export interface HousingListing extends TranslationFields {
   /** 세입자가 내는 비용 (NYC FARE Act). brokerFee 0 = 중개 수수료 없음 */
   tenantFees?: { brokerFee: number } | null
   /** 에이전트 매물 (src/lib/agents/listings.server.ts): misaeng_listings id, Premium, 만료 */
-  agentListing?: { id: string; premium: boolean; expiresAt: string; period: string } | null
+  agentListing?: {
+    id: string
+    premium: boolean
+    expiresAt: string
+    period: string
+    /** 본인 매물 상세에만 (GET /api/housing/agent-<id> 를 소유자가 열 때): live | expired | rented | removed */
+    status?: 'live' | 'expired' | 'rented' | 'removed'
+    mine?: boolean
+  } | null
 }
 
 export type HousingListedBy = {
