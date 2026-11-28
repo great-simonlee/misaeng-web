@@ -9,6 +9,21 @@ import { getBrokerageSettings } from './brokerage.server'
 import { creditsEnabled } from './creditsCore.server'
 import { CreditsError, parsePlan, planFacts, promotePremium, purchase, type PlanFacts } from './listingPlans.server'
 import { LISTING_VOCAB, locateListing, zipInfo } from './listingLocation.server'
+import {
+  editChanges,
+  editPayload,
+  isEditableStatus,
+  LOCKED_FIELDS,
+  lockedLocationChanges,
+  moveInAllowed,
+  newYorkToday,
+  planEditFiles,
+  storedKind,
+  streetKey,
+  unitKey,
+  type EditPayload,
+  type EditSource,
+} from './listingEdit'
 
 /**
  * Listings posted by Misaeng's verified Licensed Agents (owner 2026-11-26; ported from Ellieo's brokered listings).
@@ -289,10 +304,7 @@ function cleanStreet(value: unknown) {
 
 /** "apt 12a" → "12A". Letters, digits and "-" only, at most 12. */
 function cleanUnit(value: unknown) {
-  const unit = String(value ?? '')
-    .toUpperCase()
-    .replace(/^\s*(APT\.?|APARTMENT|UNIT|SUITE|STE\.?|#)\s*/, '')
-    .replace(/[^A-Z0-9-]/g, '')
+  const unit = unitKey(value)
   if (!unit) return null
   if (unit.length > 12) throw new ListingError('The unit number is too long.', 'INVALID')
   return unit
@@ -311,22 +323,6 @@ function cleanPromotion(value: ListingInput['promotion']) {
   if (!Number.isInteger(credit) || credit < 0 || credit > 20000) throw new ListingError('Credit must be $0–20,000.', 'INVALID')
   if (free === 0 && credit === 0) return null
   return { leaseTerm: lease, freeMonth: free, rentCredit: credit }
-}
-
-const STREET_WORDS: Record<string, string> = {
-  STREET: 'ST', AVENUE: 'AVE', AV: 'AVE', ROAD: 'RD', BOULEVARD: 'BLVD', PLACE: 'PL', DRIVE: 'DR', LANE: 'LN',
-  COURT: 'CT', TERRACE: 'TER', PARKWAY: 'PKWY', EAST: 'E', WEST: 'W', NORTH: 'N', SOUTH: 'S',
-}
-
-/** "43-10 Crescent Street" and "43-10 crescent st." → "43-10 CRESCENT ST" (for the duplicate check). */
-function streetKey(street: string) {
-  return street
-    .toUpperCase()
-    .replace(/[.,]/g, ' ')
-    .split(/\s+/)
-    .filter(Boolean)
-    .map((word) => STREET_WORDS[word] ?? word.replace(/^(\d+)(ST|ND|RD|TH)$/, '$1'))
-    .join(' ')
 }
 
 let unitColumn: { ok: boolean; at: number } | null = null
@@ -353,39 +349,30 @@ async function duplicateLive(zip: string, street: string, unit: string | null) {
   )
 }
 
-/** yyyy-mm-dd that is a real date and not in the past (New York day). */
-function moveInOK(value: string) {
-  if (!/^\d{4}-\d{2}-\d{2}$/.test(value) || Number.isNaN(Date.parse(`${value}T12:00:00Z`))) return false
-  const today = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/New_York' }).format(new Date())
-  return value >= today
-}
-
-function validate(input: ListingInput) {
+/**
+ * Create and edit. Edit (`edit` set): the location is the saved one and is not checked again (it can't change, and a
+ * ZIP list or address rule added later must not lock an agent out of editing); a move-in date left as saved is kept
+ * even when it is now in the past.
+ */
+function validate(input: ListingInput, edit?: { savedMoveIn: string | null }) {
   const fail = (message: string, code = 'INVALID') => {
     throw new ListingError(message, code)
   }
   if (!(KINDS as readonly string[]).includes(input.kind)) fail('Pick a listing type.')
-  if (!/^\d{5}$/.test(input.zip ?? '')) fail('Enter a 5-digit ZIP code.')
-  // New York (and the NJ towns next to it): the ZIP must be one the composer offers; area and neighborhood follow it.
-  const zip = (input.city ?? 'nyc') === 'nyc' ? zipInfo(input.zip) : null
-  if ((input.city ?? 'nyc') === 'nyc' && !zip) fail('Pick a ZIP code from the list.')
-  if (zip && input.neighborhood && !zip.neighborhoods.includes(input.neighborhood.trim())) fail('Pick a neighborhood from the list.')
-  if (!zip && (!input.area?.trim() || input.area.length > 60)) fail('Pick an area.')
-  if ((input.neighborhood?.length ?? 0) > 60) fail('Neighborhood is too long.')
+  if (!edit) validateLocation(input, fail)
   if (!Number.isInteger(input.rent) || input.rent < 1 || input.rent > LISTING_RULES.rentMax) {
     fail(`Rent must be between $1 and $${LISTING_RULES.rentMax.toLocaleString('en-US')}.`)
   }
   if (input.period && !(PERIODS as readonly string[]).includes(input.period)) fail('Pick daily, weekly or monthly.')
   if (!input.moveIn) fail('Pick a move-in date.', 'MOVE_IN_REQUIRED')
-  if (input.moveIn && !moveInOK(input.moveIn)) fail('Move-in date is not valid.')
-  if (zip && !String(input.streetAddress ?? '').trim()) fail('Enter the building address (number and street).', 'ADDRESS_REQUIRED')
+  if (input.moveIn && !moveInAllowed(input.moveIn, edit?.savedMoveIn ?? null, newYorkToday())) fail('Move-in date is not valid.')
   if (input.youtubeId && !/^[A-Za-z0-9_-]{11}$/.test(input.youtubeId)) fail('YouTube link is not valid.')
+  if (input.detailsHtml != null && typeof input.detailsHtml !== 'string') fail('Details are not valid.')
   if ((input.detailsHtml?.length ?? 0) > LISTING_RULES.detailsMax) fail('Details are too long.')
-  const count = input.photos?.length ?? 0
+  const count = Array.isArray(input.photos) ? input.photos.length : 0
   if (count < LISTING_RULES.photosMin || count > LISTING_RULES.photosMax) {
     fail(`Add ${LISTING_RULES.photosMin}–${LISTING_RULES.photosMax} photos.`, 'PHOTO_COUNT')
   }
-  if (input.city != null && !['nyc', 'boston', 'dc'].includes(input.city)) fail('Pick a city.')
   if (input.beds != null && (!Number.isInteger(input.beds) || input.beds < 0 || input.beds > 3)) fail('Bedrooms must be 0–3.')
   // Whole numbers, at most 3 bedrooms / 3 bathrooms (owner 11-27)
   if (input.baths != null && (!Number.isInteger(input.baths) || input.baths < 0 || input.baths > 3)) {
@@ -394,6 +381,18 @@ function validate(input: ListingInput) {
   if (input.brokerFee != null && (!Number.isInteger(input.brokerFee) || input.brokerFee < 0 || input.brokerFee > 100_000)) {
     fail('Broker fee must be between $0 and $100,000.')
   }
+}
+
+function validateLocation(input: ListingInput, fail: (message: string, code?: string) => void) {
+  if (!/^\d{5}$/.test(input.zip ?? '')) fail('Enter a 5-digit ZIP code.')
+  // New York (and the NJ towns next to it): the ZIP must be one the composer offers; area and neighborhood follow it.
+  const zip = (input.city ?? 'nyc') === 'nyc' ? zipInfo(input.zip) : null
+  if ((input.city ?? 'nyc') === 'nyc' && !zip) fail('Pick a ZIP code from the list.')
+  if (zip && input.neighborhood && !zip.neighborhoods.includes(input.neighborhood.trim())) fail('Pick a neighborhood from the list.')
+  if (!zip && (!input.area?.trim() || input.area.length > 60)) fail('Pick an area.')
+  if ((input.neighborhood?.length ?? 0) > 60) fail('Neighborhood is too long.')
+  if (zip && !String(input.streetAddress ?? '').trim()) fail('Enter the building address (number and street).', 'ADDRESS_REQUIRED')
+  if (input.city != null && !['nyc', 'boston', 'dc'].includes(input.city)) fail('Pick a city.')
 }
 
 /** Only <b>, <u> and <br> survive (what the app's editor makes); everything else becomes plain text. */
@@ -408,15 +407,8 @@ export function cleanDetailsHtml(html: string | null | undefined) {
 export async function createListing(uid: string, input: ListingInput) {
   validate(input)
   // A whole unit with 0 bedrooms is a studio; a room listing is exactly one room, priced by the rent.
-  const kind = input.kind === 'apartment' && input.beds === 0 ? 'studio' : input.kind
-  const cleaned = cleanRooms(input.rooms)
-  const rooms = ROOM_KINDS.has(kind)
-    ? cleaned?.length
-      ? [{ type: cleaned[0].type, price: input.rent }]
-      : null
-    : kind === 'studio'
-      ? null
-      : cleaned
+  const kind = storedKind(input.kind, input.beds)
+  const rooms = roomsFor(kind, input)
   const building = cleanBuilding(input.building)
   const street = cleanStreet(input.streetAddress)
   const unit = cleanUnit(input.unitNumber)
@@ -536,6 +528,13 @@ async function payForNewListing(uid: string, id: string, choice: ReturnType<type
     if (error instanceof CreditsError) throw new ListingError(error.message, error.code, error.status)
     throw error
   }
+}
+
+/** A room listing is exactly one room, priced by the rent; a studio has none; a whole unit lists its rooms. */
+function roomsFor(kind: string, input: ListingInput) {
+  const cleaned = cleanRooms(input.rooms)
+  if (ROOM_KINDS.has(kind)) return cleaned?.length ? [{ type: cleaned[0].type, price: input.rent }] : null
+  return kind === 'studio' ? null : cleaned
 }
 
 const DAY = 86_400_000
@@ -757,6 +756,197 @@ export async function deleteListing(id: string, uid: string) {
     .select('id')
   if (error) throw new ListingError(error.message, 'SAVE_FAILED', 500)
   if (!data?.length) throw new ListingError('Listing not found.', 'NOT_FOUND', 404)
+}
+
+// MARK: - Edit (owner 11-28; rules in listingEdit.ts)
+
+let editColumn: { ok: boolean; at: number } | null = null
+/** agent_listing_edit.sql (misaeng_listings.updated_at) has run (checked again every minute until it has). */
+async function hasEditColumn() {
+  if (editColumn && (editColumn.ok || Date.now() - editColumn.at < 60_000)) return editColumn.ok
+  const { error } = await db().from('misaeng_listings').select('updated_at').limit(1)
+  editColumn = { ok: !error, at: Date.now() }
+  return editColumn.ok
+}
+
+const EDITS_KEY = 'agent_listing_edits:'
+
+type EditRow = ListingRow & { broker_fee: number | null; removed_reason: string | null }
+type ListingFile = { path: string; role: string; position: number | null }
+
+/** The owner's own listing with what edit needs; null when it isn't theirs or is gone (deleted / archived). */
+async function ownListingForEdit(id: string, uid: string) {
+  const columns = `${await listingColumns()}, broker_fee, removed_reason`
+  const { data: row } = await db().from('misaeng_listings').select(columns).eq('id', id).maybeSingle<EditRow>()
+  if (!row || row.owner_id !== uid || row.status === 'deleted' || row.status === 'archived') return null
+  const { data: files } = await db()
+    .from('misaeng_files')
+    .select('path, role, position')
+    .eq('listing_id', id)
+    .order('position', { ascending: true })
+    .returns<ListingFile[]>()
+  return { row, files: files ?? [] }
+}
+
+function editableRow(row: EditRow) {
+  return isEditableStatus(row.status)
+}
+
+function toEditSource(row: EditRow): EditSource {
+  return { ...row, rooms: row.rooms ?? null, building: row.building ?? null, promotion: row.promotion ?? null }
+}
+
+/** GET /api/agents/listings/{id} for its owner: the listing as the create body (see editPayload). Others: null. */
+export async function listingEditFor(id: string, viewer: string | null): Promise<EditPayload | null> {
+  if (!viewer) return null
+  const own = await ownListingForEdit(id, viewer)
+  if (!own) return null
+  return editPayload(toEditSource(own.row), own.files, publicFileUrl, editableRow(own.row))
+}
+
+/**
+ * PATCH /api/agents/listings/{id}: the owner edits a live or expired listing. Body = the create body minus listingPlan
+ * (ignored); location fields may be sent back unchanged but never changed (LOCATION_LOCKED). No credits, no date,
+ * plan or Boost change. Removed photos are deleted after the update (best effort; on failure they're left for the
+ * purge job). The location can't change, so there is no duplicate-unit check (the listing would only match itself).
+ */
+export async function editListing(id: string, uid: string, body: ListingInput) {
+  const own = await ownListingForEdit(id, uid)
+  if (!own) throw new ListingError('Listing not found.', 'NOT_FOUND', 404)
+  const { row, files } = own
+  if (!editableRow(row)) {
+    throw new ListingError('This listing can no longer be edited (removed or rented).', 'NOT_EDITABLE', 409)
+  }
+  const license = await activeLicense(uid)
+  if (!license) throw new ListingError('Listings are for verified Licensed Agents.', 'AGENT_REQUIRED', 403)
+
+  const saved = {
+    city: row.city,
+    zip: row.zip,
+    area: row.area,
+    neighborhood: row.neighborhood,
+    streetAddress: row.street_address ?? null,
+    unitNumber: row.unit_number ?? null,
+  }
+  const locked = lockedLocationChanges(body as Partial<Record<(typeof LOCKED_FIELDS)[number], unknown>>, saved)
+  if (locked.length) {
+    throw new ListingError(
+      `The address can't be changed on a posted listing (${locked.join(', ')}). Post a new listing for another home.`,
+      'LOCATION_LOCKED',
+    )
+  }
+  // The saved location stands in for whatever was sent (validated at create; never re-checked).
+  const input: ListingInput = { ...body, ...saved, neighborhood: saved.neighborhood, streetAddress: saved.streetAddress }
+  const savedMoveIn = row.move_in ? String(row.move_in).slice(0, 10) : null
+  validate(input, { savedMoveIn })
+
+  const plan = planEditFiles(input, files, LISTING_RULES)
+  if (!plan.ok) throw new ListingError(plan.message, plan.code)
+  if (plan.fresh.length) {
+    // New photos must be this user's own, unposted uploads (as on create).
+    const { data: fresh, error: freshError } = await db()
+      .from('misaeng_files')
+      .select('path')
+      .in('path', plan.fresh)
+      .eq('owner_id', uid)
+      .is('listing_id', null)
+    if (freshError) throw new ListingError(freshError.message, 'SAVE_FAILED', 500)
+    if ((fresh?.length ?? 0) !== plan.fresh.length) {
+      throw new ListingError('Some photos expired or were not uploaded. Add them again.', 'PHOTO_MISSING')
+    }
+  }
+
+  const kind = storedKind(input.kind, input.beds)
+  const next = {
+    kind,
+    beds: input.beds ?? null,
+    baths: input.baths ?? null,
+    rent: input.rent,
+    period: input.period ?? 'monthly',
+    move_in: input.moveIn || null,
+    youtube_id: input.youtubeId || null,
+    details_html: cleanDetailsHtml(input.detailsHtml),
+    cover_thumb: input.photos[0].thumb,
+    broker_fee: input.brokerFee || 0,
+  }
+  const details = await hasDetailColumns()
+  const withUnit = await hasUnitColumn()
+  const extra = {
+    ...(details ? { rooms: roomsFor(kind, input), building: cleanBuilding(input.building) } : {}),
+    ...(withUnit ? { promotion: cleanPromotion(input.promotion) } : {}),
+  }
+  const now = new Date().toISOString()
+  const { data: updated, error } = await db()
+    .from('misaeng_listings')
+    .update({ ...next, ...extra, ...((await hasEditColumn()) ? { updated_at: now } : {}) } as never)
+    .eq('id', id)
+    .eq('owner_id', uid)
+    .in('status', ['live', 'expired'])
+    .select('id')
+  if (error) throw new ListingError(error.message, 'SAVE_FAILED', 500)
+  if (!updated?.length) throw new ListingError('This listing can no longer be edited (removed or rented).', 'NOT_EDITABLE', 409)
+
+  // Claim the new files and put every kept one in its new place (photo + its thumb share a position).
+  for (const file of plan.claim) {
+    const { error: claimError } = await db()
+      .from('misaeng_files')
+      .update({ listing_id: id, purge_after: null, position: file.position } as never)
+      .eq('path', file.path)
+      .eq('owner_id', uid)
+    if (claimError) throw new ListingError(claimError.message, 'SAVE_FAILED', 500)
+  }
+  if (plan.removed.length) await dropFiles(plan.removed)
+
+  // Audit (best effort, like agent_license_edits): newest first, last 50 edits per listing.
+  const before = {
+    kind: row.kind, beds: row.beds, baths: row.baths == null ? null : Number(row.baths), rent: row.rent, period: row.period,
+    move_in: savedMoveIn, youtube_id: row.youtube_id, details_html: row.details_html, cover_thumb: row.cover_thumb,
+    broker_fee: row.broker_fee ?? 0, ...(details ? { rooms: row.rooms ?? null, building: row.building ?? null } : {}),
+    ...(withUnit ? { promotion: row.promotion ?? null } : {}),
+  }
+  const changes = editChanges(before, { ...next, ...extra })
+  const order = (list: ListingFile[]) => list.filter((file) => file.role !== 'thumb').map((file) => file.path)
+  const orderBefore = order(files)
+  const orderAfter = [...input.photos.map((photo) => photo.path), ...(input.floorPlan ? [input.floorPlan] : [])]
+  if (plan.fresh.length || plan.removed.length || orderBefore.join('|') !== orderAfter.join('|')) {
+    changes.photos = {
+      from: { photos: files.filter((file) => file.role === 'photo').length },
+      to: { photos: input.photos.length, added: plan.fresh.length, removed: plan.removed.length },
+    }
+  }
+  if (Object.keys(changes).length) await logListingEdit(id, uid, now, changes)
+}
+
+/** Files an edit dropped: storage + rows now; if that fails, detached and due for the purge job instead. */
+async function dropFiles(paths: string[]) {
+  try {
+    const { error: removeError } = await db().storage.from(AGENT_LISTINGS_BUCKET).remove(paths)
+    if (removeError) throw removeError
+    const { error: rowError } = await db().from('misaeng_files').delete().in('path', paths)
+    if (rowError) throw rowError
+  } catch (error) {
+    console.error('Misaeng listing edit file cleanup error:', error)
+    await db()
+      .from('misaeng_files')
+      .update({ listing_id: null, position: null, purge_after: new Date().toISOString() } as never)
+      .in('path', paths)
+  }
+}
+
+async function logListingEdit(id: string, uid: string, at: string, changes: Record<string, unknown>) {
+  try {
+    const { data } = await db().from('misaeng_settings').select('value').eq('key', EDITS_KEY + id).maybeSingle<{ value: { history?: unknown[] } | null }>()
+    const history = Array.isArray(data?.value?.history) ? data.value.history : []
+    const { error } = await db()
+      .from('misaeng_settings')
+      .upsert(
+        { key: EDITS_KEY + id, value: { history: [{ at, by: uid, changes }, ...history].slice(0, 50) }, updated_at: at, updated_by: uid.slice(0, 200) } as never,
+        { onConflict: 'key' },
+      )
+    if (error) console.error('Misaeng listing edit log error:', error.message)
+  } catch (error) {
+    console.error('Misaeng listing edit log error:', error)
+  }
 }
 
 /**
