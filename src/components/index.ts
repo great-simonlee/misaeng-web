@@ -20,7 +20,7 @@ export {
 } from './BottomSheetSelect'
 export { RangeSlider } from './RangeSlider'
 export { MarqueeRow } from './MarqueeRow'
-export { TipTapEditor } from './editor/TipTapEditor'
+export { TipTapEditor } from './editor/LazyTipTapEditor'
 export { PullToRefresh } from './PullToRefresh'
 export { ImageUploadButton, ImagePreview, PhotoUploadZone } from './ImageUploadButton'
 export { PhotoLightbox, type PhotoLightboxItem } from './PhotoLightbox'

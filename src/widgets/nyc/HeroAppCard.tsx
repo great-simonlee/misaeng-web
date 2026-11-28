@@ -2,7 +2,6 @@
 
 import Image from 'next/image'
 import { useEffect, useState } from 'react'
-import QRCode from 'qrcode'
 
 import { BRAND_CONFIG } from '@lib/brand'
 import { useT } from '@lib/i18n/client'
@@ -19,7 +18,8 @@ export function HeroAppCard() {
 
   useEffect(() => {
     let alive = true
-    QRCode.toDataURL(`${window.location.origin}/app`, { margin: 1, width: 280, color: { dark: '#0f172a', light: '#ffffff' } })
+    import('qrcode')
+      .then(({ default: QRCode }) => QRCode.toDataURL(`${window.location.origin}/app`, { margin: 1, width: 280, color: { dark: '#0f172a', light: '#ffffff' } }))
       .then((url) => alive && setQr(url))
       .catch(() => null)
     return () => {

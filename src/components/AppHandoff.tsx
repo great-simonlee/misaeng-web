@@ -1,7 +1,6 @@
 'use client'
 
 import { useEffect, useState, useSyncExternalStore, type ReactNode } from 'react'
-import QRCode from 'qrcode'
 
 import { BRAND_CONFIG } from '@lib/brand'
 import { cn } from '@lib'
@@ -58,7 +57,9 @@ export function AppHandoffSheet({
   useEffect(() => {
     if (!open || phone) return
     let alive = true
-    QRCode.toDataURL(window.location.href, { margin: 1, width: 360, color: { dark: '#0f172a', light: '#ffffff' } })
+    // qrcode loads on demand (the header renders this sheet on every page)
+    import('qrcode')
+      .then(({ default: QRCode }) => QRCode.toDataURL(window.location.href, { margin: 1, width: 360, color: { dark: '#0f172a', light: '#ffffff' } }))
       .then((url) => alive && setQr(url))
       .catch(() => alive && setQr(null))
     return () => {
