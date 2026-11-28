@@ -579,5 +579,23 @@
     "noFee": "세입자 중개 수수료 없음",
     "fairHousing": "공정주택 안내 (Fair Housing Notice)",
     "disclosure": "NY 주택 차별 금지 안내서"
+  },
+  "report": {
+    "button": "매물 신고",
+    "title": "신고 사유",
+    "submit": "신고하기",
+    "noteLabel": "추가 설명 (선택)",
+    "notePlaceholder": "확인에 도움이 되는 내용을 적어 주세요",
+    "sent": "신고했어요. 직원이 확인할게요.",
+    "already": "이미 신고한 매물이에요. 직원이 확인할게요.",
+    "failed": "신고하지 못했어요. 다시 시도해 주세요.",
+    "reasons": {
+      "scam": "사기 의심",
+      "wrong_info": "정보가 틀려요",
+      "unavailable": "이미 나간 매물",
+      "discrimination": "차별적 내용",
+      "fee": "수수료 표시 문제",
+      "other": "기타"
+    }
   }
 }

@@ -591,5 +591,23 @@
     "noFee": "Người thuê không trả phí môi giới",
     "fairHousing": "Thông báo Nhà ở Công bằng",
     "disclosure": "Thông báo chống phân biệt đối xử về nhà ở của NY"
+  },
+  "report": {
+    "button": "Báo cáo tin đăng",
+    "title": "Lý do báo cáo",
+    "submit": "Báo cáo",
+    "noteLabel": "Chi tiết thêm (không bắt buộc)",
+    "notePlaceholder": "Thông tin giúp nhân viên kiểm tra",
+    "sent": "Đã báo cáo. Nhân viên sẽ xem xét.",
+    "already": "Bạn đã báo cáo tin này rồi. Nhân viên sẽ xem xét.",
+    "failed": "Không gửi được báo cáo. Vui lòng thử lại.",
+    "reasons": {
+      "scam": "Nghi lừa đảo",
+      "wrong_info": "Thông tin sai",
+      "unavailable": "Đã cho thuê",
+      "discrimination": "Nội dung phân biệt đối xử",
+      "fee": "Hiển thị phí không đúng",
+      "other": "Khác"
+    }
   }
 }

@@ -6,6 +6,8 @@ import { MISAENG_DESIGN } from '@lib/brand/design'
 import { useT } from '@lib/i18n/client'
 import type { HousingListedBy as ListedBy, HousingListing } from '@/types/nyc'
 
+import { HousingReportListing } from './HousingReportListing'
+
 /** NY DOS Fair Housing Notice + Housing & Anti-Discrimination Disclosure (brokers must show them; ERP can change). */
 export const FAIR_HOUSING_NOTICE_URL = 'https://dos.ny.gov/system/files/documents/2024/03/fair-housing-notice.pdf'
 export const HOUSING_DISCLOSURE_URL =
@@ -123,6 +125,11 @@ function LicensedAgentCard({ listing, by, className }: { listing: HousingListing
             {t('listedBy.disclosure')}
           </a>
         </p>
+        {by.source === 'agent' && listing.agentListing?.id ? (
+          <div className='mt-2 border-t border-black/[0.05] pt-2'>
+            <HousingReportListing agentListingId={listing.agentListing.id} />
+          </div>
+        ) : null}
       </div>
     </section>
   )

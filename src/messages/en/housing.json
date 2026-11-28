@@ -591,5 +591,23 @@
     "noFee": "No broker fee for the tenant",
     "fairHousing": "Fair Housing Notice",
     "disclosure": "NY Housing & Anti-Discrimination Disclosure"
+  },
+  "report": {
+    "button": "Report listing",
+    "title": "Why are you reporting it?",
+    "submit": "Report",
+    "noteLabel": "More details (optional)",
+    "notePlaceholder": "Anything that helps staff check it",
+    "sent": "Reported. Staff will review it.",
+    "already": "You already reported this listing. Staff will review it.",
+    "failed": "Couldn't send the report. Try again.",
+    "reasons": {
+      "scam": "Possible scam",
+      "wrong_info": "Wrong information",
+      "unavailable": "Already rented",
+      "discrimination": "Discriminatory content",
+      "fee": "Fee not shown correctly",
+      "other": "Other"
+    }
   }
 }
