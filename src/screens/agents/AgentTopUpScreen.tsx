@@ -128,6 +128,8 @@ export function AgentTopUpScreen(props: {
     setToken(t || stored)
     if (params.get('canceled')) setMessage({ tone: 'info', text: text.canceled })
     const session = params.get('session')
+    let cancelled = false
+    let timer: ReturnType<typeof setTimeout> | undefined
     if (params.get('paid') && session) {
       setMessage({ tone: 'ok', text: text.paid })
       let tries = 0
@@ -136,10 +138,15 @@ export function AgentTopUpScreen(props: {
         const q = new URLSearchParams({ id: session, ...(t || stored ? { t: (t || stored)! } : {}) })
         const res = await fetch(`/api/credits/session?${q}`).catch(() => null)
         const data = (await res?.json().catch(() => null)) as { done?: boolean; credits?: number; receipt?: string } | null
+        if (cancelled) return
         if (data?.done) setMessage({ tone: 'ok', text: text.added(data.credits ?? 0), receipt: data.receipt })
-        else if (tries < 10) setTimeout(poll, 2000)
+        else if (tries < 10) timer = setTimeout(poll, 2000)
       }
       void poll()
+    }
+    return () => {
+      cancelled = true
+      if (timer) clearTimeout(timer)
     }
   }, [text])
 

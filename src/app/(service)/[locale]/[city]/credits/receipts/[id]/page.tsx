@@ -2,7 +2,7 @@ import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 
 import { BRAND } from '@lib/brand'
-import { checkReceiptKey, getCreditsConfig, getPurchase, isRefundable } from '@lib/agents/credits.server'
+import { DEFAULT_CREDITS_CONFIG, checkReceiptKey, getCreditsConfig, getPurchase, isRefundable } from '@lib/agents/credits.server'
 import { AgentReceiptActions } from '@screens/agents/AgentReceiptActions'
 import { creditsEnabled } from '@lib/agents/creditsCore.server'
 
@@ -31,7 +31,10 @@ export default async function MisaengReceiptPage({ params, searchParams }: Props
   if (!checkReceiptKey(id, k)) notFound()
   const purchase = await getPurchase(id)
   if (!purchase) notFound()
-  const [config, refundable] = await Promise.all([getCreditsConfig(), isRefundable(id)])
+  const [config, refundable] = await Promise.all([
+    getCreditsConfig().catch(() => DEFAULT_CREDITS_CONFIG),
+    isRefundable(id).catch(() => false),
+  ])
   const usd = (cents: number) => `$${(cents / 100).toFixed(2)}`
   const date = new Date(purchase.created_at).toLocaleString('en-US', { dateStyle: 'long', timeStyle: 'short', timeZone: 'America/New_York' })
   return (
@@ -81,7 +84,7 @@ export default async function MisaengReceiptPage({ params, searchParams }: Props
               </tr>
             ) : null}
             <tr>
-              <td className='py-2 font-bold'>Total ({purchase.currency.toUpperCase()})</td>
+              <td className='py-2 font-bold'>Total ({(purchase.currency || 'usd').toUpperCase()})</td>
               <td className='py-2 text-right font-bold'>{usd(purchase.amount_cents + purchase.tax_cents)}</td>
             </tr>
           </tbody>

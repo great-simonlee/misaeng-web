@@ -199,7 +199,7 @@ async function listingColumns() {
 
 const isWhole = (n: unknown, min: number, max: number): n is number => Number.isInteger(n) && (n as number) >= min && (n as number) <= max
 
-/** Rooms from the app: known types, whole dollars, at most 10. Throws on anything else. */
+/** Rooms from the app: known types, whole dollars, at most 4. Throws on anything else. */
 function cleanRooms(value: unknown): { type: HousingRoomType; price: number }[] | null {
   if (value == null) return null
   // Owner 11-27: up to 4 rooms per listing
