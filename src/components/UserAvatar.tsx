@@ -75,6 +75,8 @@ export function UserAvatar({
         <img
           src={resolvedPhoto!}
           alt={alt}
+          loading='lazy'
+          decoding='async'
           className='h-full w-full object-cover'
           referrerPolicy='no-referrer'
           onError={() => setFailedSrc(resolvedPhoto)}

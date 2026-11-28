@@ -110,7 +110,7 @@ export function MarketInboxScreen() {
                     <span className='size-12 shrink-0 overflow-hidden rounded-xl bg-[#f1f2f4]'>
                       {thread.listing?.photo ? (
                         // eslint-disable-next-line @next/next/no-img-element -- listing photo
-                        <img src={thread.listing.photo} alt='' className='size-full object-cover' />
+                        <img src={thread.listing.photo} alt='' loading='lazy' className='size-full object-cover' />
                       ) : null}
                     </span>
                     <span className='min-w-0 flex-1'>

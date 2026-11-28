@@ -176,7 +176,7 @@ export function MarketDetailContent({
                     className={cn('aspect-[4/3] w-20 shrink-0 overflow-hidden rounded-xl ring-2 transition', i === index ? 'ring-[var(--brand)]' : 'ring-transparent opacity-70 hover:opacity-100')}
                   >
                     {/* eslint-disable-next-line @next/next/no-img-element -- thumbnail */}
-                    <img src={url} alt='' className='size-full object-cover' />
+                    <img src={url} alt='' loading='lazy' className='size-full object-cover' />
                   </button>
                 ))}
               </div>
