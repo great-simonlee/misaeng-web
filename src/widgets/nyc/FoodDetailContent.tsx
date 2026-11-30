@@ -69,6 +69,7 @@ export function FoodDetailContent({
   const slides = buildFoodDetailCarouselSlides(post, t)
   const bodyHtml = post.contentHtml || `<p>${post.description}</p>`
   const menuItems = post.menuItems ?? []
+  const photosLayout = post.foodLayout === 'photos'
   const [lightbox, setLightbox] = useState<LightboxState | null>(null)
 
   const menuLightboxItems = useMemo<PhotoLightboxItem[]>(
@@ -116,7 +117,7 @@ export function FoodDetailContent({
     setLightbox({
       items: menuLightboxItems,
       index,
-      eyebrow: t('detail.menu'),
+      eyebrow: photosLayout ? t('detail.foodPhotos') : t('detail.menu'),
     })
   }
 
@@ -208,6 +209,77 @@ export function FoodDetailContent({
           </div>
         )}
 
+        {photosLayout ? (
+          <>
+            {/* 새 형식 (foodLayout: 'photos'): 음식 사진 → 후기 → 가게 내부·분위기 → 위치 */}
+        {menuLightboxItems.length > 0 ? (
+          <section className='mt-8'>
+            <SectionLabel>{t('detail.foodPhotos')}</SectionLabel>
+            <div className='mt-4 grid grid-cols-3 gap-2 sm:gap-2.5'>
+              {menuLightboxItems.map((item, index) => (
+                <button
+                  key={item.id}
+                  type='button'
+                  onClick={() => openMenuLightbox(index)}
+                  className='aspect-square overflow-hidden rounded-xl bg-[#e8eaee] touch-manipulation transition hover:opacity-90'
+                  aria-label={t('detail.viewMenuPhoto')}
+                >
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src={item.imageUrl}
+                    alt=''
+                    className='h-full w-full object-cover'
+                  />
+                </button>
+              ))}
+            </div>
+          </section>
+        ) : null}
+
+        <section className='mt-8'>
+          <SectionLabel>{t('detail.review')}</SectionLabel>
+          <CommunityRichBody
+            html={bodyHtml}
+            className='mt-4 text-[15px] leading-[1.75] text-[var(--foreground)]'
+          />
+        </section>
+
+        {galleryLightboxItems.length > 0 ? (
+          <section className='mt-8'>
+            <SectionLabel>{t('detail.interiorAndVibe')}</SectionLabel>
+            <div className='mt-4 grid grid-cols-3 gap-2 sm:gap-2.5'>
+              {galleryLightboxItems.map((item, index) => (
+                <button
+                  key={item.id}
+                  type='button'
+                  onClick={() => openGalleryLightbox(index)}
+                  className='aspect-square overflow-hidden rounded-xl bg-[#e8eaee] touch-manipulation transition hover:opacity-90'
+                  aria-label={t('detail.viewVibePhoto')}
+                >
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src={item.imageUrl}
+                    alt=''
+                    className='h-full w-full object-cover'
+                  />
+                </button>
+              ))}
+            </div>
+          </section>
+        ) : null}
+
+        {placePoint ? (
+          <section className='mt-8'>
+            <SectionLabel>{t('detail.location')}</SectionLabel>
+            <div className='mt-4'>
+              <FoodPlaceMap place={placePoint} />
+            </div>
+          </section>
+        ) : null}
+
+          </>
+        ) : (
+          <>
         {placePoint ? (
           <section className='mt-8'>
             <SectionLabel>{t('detail.location')}</SectionLabel>
@@ -312,6 +384,8 @@ export function FoodDetailContent({
             className='mt-4 text-[15px] leading-[1.75] text-[var(--foreground)]'
           />
         </section>
+          </>
+        )}
       </div>
 
       <div className='mt-8'>

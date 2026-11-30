@@ -16,7 +16,9 @@ import { clearWriteDraft, loadWriteDraft, saveWriteDraft } from '@lib/community/
 import {
   COMMUNITY_BODY_MAX,
   FOOD_GALLERY_MAX,
+  FOOD_INTERIOR_MAX,
   FOOD_MENU_MAX,
+  FOOD_PHOTOS_MAX,
   FOOD_MENU_NAME_MAX,
   FOOD_MENU_CAPTION_MAX,
   FOOD_PARTY_MAX,
@@ -106,6 +108,12 @@ export function useCommunityBoardWriteForm({
   menuDraftsRef.current = menuDrafts
   galleryDraftsRef.current = galleryDrafts
 
+  // 맛집 새 형식 (음식 사진 묶음 + 분위기 사진 + 후기 하나): 새 글은 항상, 수정은 그 글의 형식대로
+  const [editPhotosLayout, setEditPhotosLayout] = useState(false)
+  const photosLayout = isFood && (isEdit ? editPhotosLayout : true)
+  const menuMax = photosLayout ? FOOD_PHOTOS_MAX : FOOD_MENU_MAX
+  const galleryMax = photosLayout ? FOOD_INTERIOR_MAX : FOOD_GALLERY_MAX
+
   const [draftHydrated, setDraftHydrated] = useState(!isFood || isEdit)
   const [draftSavedAt, setDraftSavedAt] = useState<number | null>(null)
 
@@ -133,8 +141,8 @@ export function useCommunityBoardWriteForm({
     setDraftHydrated(true)
   }, [city, isEdit, isFood, user?.uid])
 
-  const galleryRemaining = FOOD_GALLERY_MAX - galleryDrafts.length
-  const menuRemaining = FOOD_MENU_MAX - menuDrafts.length
+  const galleryRemaining = galleryMax - galleryDrafts.length
+  const menuRemaining = menuMax - menuDrafts.length
   const canAddGallery = galleryRemaining > 0 && !galleryUploading
   const canAddMenu = menuRemaining > 0 && !menuUploading
 
@@ -167,6 +175,7 @@ export function useCommunityBoardWriteForm({
         setContentHtml(post.contentHtml)
         setLocation(post.location)
         setDetail(post.detail)
+        setEditPhotosLayout(post.foodLayout === 'photos')
         setFoodCategory(post.foodCategory)
         setFoodCuisine(normalizeFoodCuisine(post.detail))
         setPartySize(
@@ -290,9 +299,13 @@ export function useCommunityBoardWriteForm({
       return
     }
 
-    const remaining = FOOD_MENU_MAX - menuDraftsRef.current.length
+    const remaining = menuMax - menuDraftsRef.current.length
     if (remaining <= 0) {
-      toastError(t('write.food.menuMaxReached', { max: FOOD_MENU_MAX }))
+      toastError(
+        t(photosLayout ? 'write.food.photosMaxReached' : 'write.food.menuMaxReached', {
+          max: menuMax,
+        }),
+      )
       resetMenuFileInput()
       return
     }
@@ -305,8 +318,8 @@ export function useCommunityBoardWriteForm({
     }
     if (files.length > remaining) {
       toastError(
-        t('write.food.menuMaxPartial', {
-          max: FOOD_MENU_MAX,
+        t(photosLayout ? 'write.food.photosMaxPartial' : 'write.food.menuMaxPartial', {
+          max: menuMax,
           count: selected.length,
         }),
       )
@@ -327,12 +340,13 @@ export function useCommunityBoardWriteForm({
           name: '',
           caption: '',
         }
-        if (!didSetFocus) {
+        // 새 형식은 이름·한 줄 평 입력이 없어 포커스 이동 안 함
+        if (!didSetFocus && !photosLayout) {
           pendingFocusKeyRef.current = draft.key
           didSetFocus = true
         }
         setMenuDrafts((prev) => {
-          if (prev.length >= FOOD_MENU_MAX) return prev
+          if (prev.length >= menuMax) return prev
           return [...prev, draft]
         })
         successCount += 1
@@ -350,7 +364,7 @@ export function useCommunityBoardWriteForm({
               success: successCount,
               failed: failCount,
             })
-          : t('write.food.menuUploadFailed'),
+          : t(photosLayout ? 'write.food.photosUploadFailed' : 'write.food.menuUploadFailed'),
       )
     }
 
@@ -369,9 +383,9 @@ export function useCommunityBoardWriteForm({
       return
     }
 
-    const remaining = FOOD_GALLERY_MAX - galleryDraftsRef.current.length
+    const remaining = galleryMax - galleryDraftsRef.current.length
     if (remaining <= 0) {
-      toastError(t('write.food.galleryMaxReached', { max: FOOD_GALLERY_MAX }))
+      toastError(t('write.food.galleryMaxReached', { max: galleryMax }))
       resetGalleryFileInput()
       return
     }
@@ -385,7 +399,7 @@ export function useCommunityBoardWriteForm({
     if (files.length > remaining) {
       toastError(
         t('write.food.galleryMaxPartial', {
-          max: FOOD_GALLERY_MAX,
+          max: galleryMax,
           count: selected.length,
         }),
       )
@@ -404,7 +418,7 @@ export function useCommunityBoardWriteForm({
           imageUrl: url,
         }
         setGalleryDrafts((prev) => {
-          if (prev.length >= FOOD_GALLERY_MAX) return prev
+          if (prev.length >= galleryMax) return prev
           return [...prev, draft]
         })
         successCount += 1
@@ -537,7 +551,7 @@ export function useCommunityBoardWriteForm({
         return
       }
 
-      const incompleteMenu = menuDrafts.find((item) => {
+      const incompleteMenu = !photosLayout && menuDrafts.find((item) => {
         const hasImage = Boolean(item.imageUrl.trim())
         const hasName = Boolean(item.name.trim())
         const hasCaption = Boolean(item.caption.trim())
@@ -548,23 +562,33 @@ export function useCommunityBoardWriteForm({
         return
       }
 
-      menuItems = menuDrafts
-        .filter(
-          (item) =>
-            item.imageUrl.trim() &&
-            item.name.trim() &&
-            item.caption.trim(),
-        )
-        .map((item, index) => ({
-          id: `menu_${index + 1}`,
-          imageUrl: item.imageUrl.trim(),
-          name: item.name.trim().slice(0, FOOD_MENU_NAME_MAX),
-          caption: item.caption.trim().slice(0, FOOD_MENU_CAPTION_MAX),
-        }))
+      menuItems = photosLayout
+        ? menuDrafts
+            .filter((item) => item.imageUrl.trim())
+            .slice(0, FOOD_PHOTOS_MAX)
+            .map((item, index) => ({
+              id: `menu_${index + 1}`,
+              imageUrl: item.imageUrl.trim(),
+              name: '',
+              caption: '',
+            }))
+        : menuDrafts
+            .filter(
+              (item) =>
+                item.imageUrl.trim() &&
+                item.name.trim() &&
+                item.caption.trim(),
+            )
+            .map((item, index) => ({
+              id: `menu_${index + 1}`,
+              imageUrl: item.imageUrl.trim(),
+              name: item.name.trim().slice(0, FOOD_MENU_NAME_MAX),
+              caption: item.caption.trim().slice(0, FOOD_MENU_CAPTION_MAX),
+            }))
 
       galleryPhotos = galleryDrafts
         .filter((item) => item.imageUrl.trim())
-        .slice(0, FOOD_GALLERY_MAX)
+        .slice(0, galleryMax)
         .map((item, index) => ({
           id: `gallery_${index + 1}`,
           imageUrl: item.imageUrl.trim(),
@@ -610,6 +634,7 @@ export function useCommunityBoardWriteForm({
             categoryId: boardId,
             city,
             ...payload,
+            ...(isFood && photosLayout ? { foodLayout: 'photos' as const } : {}),
             authorNickname: anonymousBoard
               ? null
               : profile?.nickname?.trim() || null,
@@ -689,6 +714,9 @@ export function useCommunityBoardWriteForm({
     loadingEdit,
     setLoadingEdit,
     isFood,
+    photosLayout,
+    menuMax,
+    galleryMax,
     postTitle,
     setPostTitle,
     contentHtml,

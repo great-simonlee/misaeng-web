@@ -42,6 +42,8 @@ import {
 } from '@lib/community/roommate'
 import {
   COMMUNITY_BODY_MAX,
+  FOOD_INTERIOR_MAX,
+  FOOD_PHOTOS_MAX,
   isFoodCategoryId,
   normalizeFoodCategories,
   normalizeFoodGalleryPhotos,
@@ -298,11 +300,15 @@ export async function PATCH(request: Request, context: RouteContext) {
   const isRoommate = existing.categoryId === 'roommate'
   const isMarket = existing.categoryId === 'marketplace'
   const menuItems = isFood
-    ? normalizeFoodMenuItems(body.menuItems ?? existing.menuItems)
+    ? normalizeFoodMenuItems(body.menuItems ?? existing.menuItems).slice(0, FOOD_PHOTOS_MAX)
     : []
+  // foodLayout은 body에서 받지 않는다 — ...existing으로 기존 값 유지
   const galleryPhotos =
     isFood || isRoommate || isMarket
-      ? normalizeFoodGalleryPhotos(body.galleryPhotos ?? existing.galleryPhotos).slice(0, isMarket ? MARKET_PHOTO_MAX : undefined)
+      ? normalizeFoodGalleryPhotos(body.galleryPhotos ?? existing.galleryPhotos).slice(
+          0,
+          isMarket ? MARKET_PHOTO_MAX : isFood ? FOOD_INTERIOR_MAX : undefined,
+        )
       : []
   // 중고거래: 위치는 ZIP 코드만. 예전 글의 동네 이름은 위치를 바꾸지 않으면 그대로 둔다
   const marketZip = isMarket && body.location !== undefined ? normalizeMarketZip(body.location) : null

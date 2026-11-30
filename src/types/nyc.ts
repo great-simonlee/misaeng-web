@@ -413,6 +413,8 @@ export interface CommunityPost extends TranslationFields {
   foodCategory: FoodCategoryId | null
   /** 맛집: 카테고리 1~2개 (첫 번째 = foodCategory). 1.0.7 이전 글에는 없음 */
   foodCategories?: FoodCategoryId[]
+  /** 맛집: 'photos' = 새 형식 (음식 사진 묶음 + 분위기 사진 + 후기 하나). 없으면 예전 메뉴 형식. 수정해도 바뀌지 않음 */
+  foodLayout?: 'photos'
   /** 맛집: 메뉴 사진 + 이름 + 한 줄 평 */
   menuItems: FoodMenuItem[]
   /** 맛집: 가게 내부·분위기 등 추가 사진 */

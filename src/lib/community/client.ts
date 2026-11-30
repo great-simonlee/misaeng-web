@@ -233,6 +233,8 @@ export async function createCommunityPostRequest(input: {
   waitMinutes?: number | null
   foodCategory?: CommunityPost['foodCategory']
   foodCategories?: CommunityPost['foodCategories']
+  /** 맛집 새 형식 (새 글에서만 보냄) */
+  foodLayout?: CommunityPost['foodLayout']
   menuItems?: CommunityPost['menuItems']
   galleryPhotos?: CommunityPost['galleryPhotos']
   placeId?: string | null

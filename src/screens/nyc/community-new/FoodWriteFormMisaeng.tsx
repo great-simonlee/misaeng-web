@@ -36,6 +36,7 @@ import { FoodCategoryIcon } from '@widgets/nyc/FoodCategoryBadge'
 import { PlaceSearchField } from '@widgets/nyc/PlaceSearchField'
 import { RestaurantNameField } from '@widgets/nyc/RestaurantNameField'
 import type { CommunityBoardWriteForm } from './useCommunityBoardWriteForm'
+import { FoodPhotosLayoutSections } from './FoodPhotosLayoutSections'
 import type { CommunityNewScreenProps } from './types'
 import {
   inputClass,
@@ -62,6 +63,7 @@ export function FoodWriteFormMisaeng({
     href,
     boardText,
     isEdit,
+    photosLayout,
     submitting,
     postTitle,
     setPostTitle,
@@ -375,6 +377,13 @@ export function FoodWriteFormMisaeng({
           </div>
         </section>
 
+        {photosLayout ? (
+          <FoodPhotosLayoutSections
+            form={form}
+            reviewPlaceholder={boardText('descriptionPlaceholder')}
+          />
+        ) : (
+        <>
         <section className='mt-8'>
           <div className='flex items-end justify-between gap-3'>
             <div>
@@ -783,6 +792,8 @@ export function FoodWriteFormMisaeng({
             />
           </div>
         </section>
+        </>
+        )}
 
             </div>
           }

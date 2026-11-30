@@ -196,6 +196,7 @@ function normalizeCommunityPost(raw: unknown): CommunityPost | null {
     waitMinutes: normalizeWaitMinutes(data.waitMinutes),
     foodCategory: normalizeFoodCategory(data.foodCategory),
     foodCategories: normalizeFoodCategories(data.foodCategories, data.foodCategory),
+    ...(data.foodLayout === 'photos' ? { foodLayout: 'photos' as const } : {}),
     menuItems: normalizeFoodMenuItems(data.menuItems),
     galleryPhotos: normalizeFoodGalleryPhotos(data.galleryPhotos),
     placeId:

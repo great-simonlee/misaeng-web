@@ -85,9 +85,12 @@ import {
 import { anonBadgeKindFor, isHeldPost } from '@lib/community/heldPosts'
 import {
   COMMUNITY_BODY_MAX,
+  FOOD_INTERIOR_MAX,
+  FOOD_PHOTOS_MAX,
   isFoodCategoryId,
   normalizeFoodCategories,
   normalizeFoodGalleryPhotos,
+  normalizeFoodLayout,
   normalizeFoodMenuItems,
   normalizePartySize,
   normalizeTipIncluded,
@@ -287,6 +290,8 @@ type CreateBody = {
   waitMinutes?: number | null
   foodCategory?: FoodCategoryId | null
   foodCategories?: FoodCategoryId[] | null
+  /** 맛집 새 형식: 'photos'만 받는다 (새 글에서만) */
+  foodLayout?: unknown
   menuItems?: FoodMenuItem[] | null
   galleryPhotos?: FoodGalleryPhoto[] | null
   placeId?: string | null
@@ -427,10 +432,15 @@ export async function POST(request: Request) {
   // 질문·자유 보드: 기본은 익명, 글쓴이가 고르면 닉네임·프로필·인증 배지를 보인다
   const showNickname = isAnonymousBoard(categoryId) && body?.showNickname === true
   const isAnonymous = isAnonymousBoard(categoryId) && !showNickname
-  const menuItems = isFood ? normalizeFoodMenuItems(body?.menuItems) : []
+  const foodLayout = isFood ? normalizeFoodLayout(body?.foodLayout) : undefined
+  // 서버 상한: 새 형식 12/8 (예전 앱·웹은 8/4로 스스로 제한)
+  const menuItems = isFood ? normalizeFoodMenuItems(body?.menuItems).slice(0, FOOD_PHOTOS_MAX) : []
   const galleryPhotos =
     isFood || isRoommate || isMarket
-      ? normalizeFoodGalleryPhotos(body?.galleryPhotos).slice(0, isMarket ? MARKET_PHOTO_MAX : undefined)
+      ? normalizeFoodGalleryPhotos(body?.galleryPhotos).slice(
+          0,
+          isMarket ? MARKET_PHOTO_MAX : isFood ? FOOD_INTERIOR_MAX : undefined,
+        )
       : []
   // 중고거래: 위치는 ZIP 코드만 (정확한 주소는 받지 않는다)
   const marketZip = isMarket ? normalizeMarketZip(body?.location) : null
@@ -771,6 +781,7 @@ export async function POST(request: Request) {
     waitMinutes: isFood ? waitMinutes : null,
     foodCategory: isFood ? body!.foodCategory! : null,
     foodCategories: isFood ? normalizeFoodCategories(body?.foodCategories, body?.foodCategory) : [],
+    ...(foodLayout ? { foodLayout } : {}),
     menuItems,
     galleryPhotos,
     placeId: isFood ? placeId : null,

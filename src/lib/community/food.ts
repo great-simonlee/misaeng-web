@@ -230,6 +230,13 @@ export const FOOD_WAIT_MIN = 0
 export const FOOD_WAIT_MAX = 300
 export const FOOD_GALLERY_MAX = 4
 export const FOOD_MENU_MAX = 8
+/** 새 맛집 글 형식 (foodLayout: 'photos'): 음식 사진 묶음 + 내부·분위기 사진 묶음 + 후기 하나 */
+export const FOOD_PHOTOS_MAX = 12
+export const FOOD_INTERIOR_MAX = 8
+export type FoodLayout = 'photos'
+export function normalizeFoodLayout(raw: unknown): FoodLayout | undefined {
+  return raw === 'photos' ? 'photos' : undefined
+}
 export const FOOD_MENU_NAME_MAX = 40
 export const FOOD_MENU_CAPTION_MAX = 120
 

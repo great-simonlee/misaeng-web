@@ -28,6 +28,7 @@ import { PlaceSearchField } from '@widgets/nyc/PlaceSearchField'
 import { RestaurantNameField } from '@widgets/nyc/RestaurantNameField'
 import { WriteDraftActions } from '@widgets/nyc/WriteDraftActions'
 import type { CommunityBoardWriteForm } from './useCommunityBoardWriteForm'
+import { FoodPhotosLayoutSections } from './FoodPhotosLayoutSections'
 import type { CommunityNewScreenProps } from './types'
 import {
   inputClass,
@@ -52,6 +53,7 @@ export function FoodWriteFormClassic({
     href,
     boardText,
     isEdit,
+    photosLayout,
     submitting,
     postTitle,
     setPostTitle,
@@ -317,6 +319,13 @@ export function FoodWriteFormClassic({
           </div>
         </section>
 
+        {photosLayout ? (
+          <FoodPhotosLayoutSections
+            form={form}
+            reviewPlaceholder={boardText('descriptionPlaceholder')}
+          />
+        ) : (
+        <>
         <section className='mt-8'>
           <div className='flex items-end justify-between gap-3'>
             <div>
@@ -725,6 +734,8 @@ export function FoodWriteFormClassic({
             />
           </div>
         </section>
+        </>
+        )}
 
         <div className='mt-8'>
           {isEdit ? (
