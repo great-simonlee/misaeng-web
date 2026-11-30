@@ -66,6 +66,25 @@ export async function searchAddresses(
   return searchNominatim(q)
 }
 
+/**
+ * 맛집 글쓰기용 — 상호(식당·카페 등)와 주소를 함께 검색한다.
+ * 상호 결과는 isEstablishment=true + 이름이 상호명 (글쓰기에서 식당 이름을 자동으로 채움).
+ * Google 키가 없으면 Nominatim으로 대체 (상호 판별 없음 → 모두 false).
+ */
+export async function searchFoodPlaces(
+  query: string,
+  options: PlaceSearchOptions = {},
+): Promise<PlaceSearchResult[]> {
+  const q = query.trim()
+  if (q.length < 2) return []
+
+  const key = getGoogleMapsApiKey()
+  if (key) {
+    return searchGoogleFood(q, key, options)
+  }
+  return (await searchNominatim(q)).map((item) => ({ ...item, isEstablishment: false }))
+}
+
 export async function getPlaceDetails(
   placeId: string,
   options: Pick<PlaceSearchOptions, 'sessionToken'> = {},
@@ -121,6 +140,67 @@ async function searchGooglePlaces(
 
   // Text Search를 우선 (상호명 매칭이 더 강하고 좌표 포함)
   return mergePlaceResults(textResults, autocompleteResults).slice(0, 10)
+}
+
+/** 맛집: Text Search(상호 우선) + 자동완성(상호·주소 모두) */
+async function searchGoogleFood(
+  query: string,
+  key: string,
+  { sessionToken = null, settled = true }: PlaceSearchOptions,
+): Promise<PlaceSearchResult[]> {
+  const contextualQuery = withNycContext(query)
+
+  const [textResults, autocompleteResults] = await Promise.all([
+    settled
+      ? // 'text' 캐시와 키를 나눈다 — 예전 캐시 값에는 isEstablishment가 없다
+        cachedSearch('foodtext', contextualQuery, () => searchGoogleText(contextualQuery, key)).catch(
+          () => [] as PlaceSearchResult[],
+        )
+      : Promise.resolve([] as PlaceSearchResult[]),
+    searchGoogleAutocomplete(query, key, null, sessionToken).catch(
+      () => [] as PlaceSearchResult[],
+    ),
+  ])
+
+  return mergePlaceResults(textResults, autocompleteResults).slice(0, 10)
+}
+
+/** 주소로 취급하는 Google 타입 (상호가 아님) */
+const ADDRESS_TYPES = new Set([
+  'street_address',
+  'route',
+  'premise',
+  'subpremise',
+  'intersection',
+  'postal_code',
+  'locality',
+  'sublocality',
+  'sublocality_level_1',
+  'neighborhood',
+  'political',
+  'administrative_area_level_1',
+  'administrative_area_level_2',
+  'country',
+  'geocode',
+  'plus_code',
+])
+
+/** 대표 업종에서 빼는 일반 타입 */
+const GENERIC_TYPES = new Set(['establishment', 'point_of_interest', 'store', 'food'])
+
+/** Google types → 상호 여부 + 대표 업종 */
+function establishmentInfo(types: string[] | undefined): {
+  isEstablishment: boolean
+  category: string | null
+} {
+  const list = (types || []).filter(Boolean)
+  // Google은 모든 상호에 'establishment'를 붙인다 (주소·지역 결과에는 없음)
+  const isEstablishment = list.includes('establishment')
+  if (!isEstablishment) return { isEstablishment: false, category: null }
+  const category =
+    list.find((type) => !GENERIC_TYPES.has(type) && !ADDRESS_TYPES.has(type)) ||
+    (list.includes('food') ? 'food' : null)
+  return { isEstablishment: true, category }
 }
 
 /** 주소 전용: Autocomplete(address) + Geocoding으로 좌표까지 확보 */
@@ -182,7 +262,7 @@ async function searchGoogleGeocode(
   }
 
   return (data.results || [])
-    .map((item) => {
+    .map((item): PlaceSearchResult | null => {
       const placeId = String(item.place_id || '').trim()
       const address = String(item.formatted_address || '').trim()
       if (!placeId || !address) return null
@@ -204,6 +284,7 @@ async function searchGoogleGeocode(
         address,
         latitude: Number.isFinite(lat) ? lat : null,
         longitude: Number.isFinite(lng) ? lng : null,
+        isEstablishment: false,
       } satisfies PlaceSearchResult
     })
     .filter((item): item is PlaceSearchResult => Boolean(item))
@@ -211,7 +292,7 @@ async function searchGoogleGeocode(
 
 /** 같은 검색어의 Text Search·Geocoding 결과는 캐시에서 */
 async function cachedSearch(
-  kind: 'text' | 'geocode',
+  kind: 'text' | 'foodtext' | 'geocode',
   query: string,
   run: () => Promise<PlaceSearchResult[]>,
 ): Promise<PlaceSearchResult[]> {
@@ -263,6 +344,7 @@ async function searchGoogleText(
       place_id?: string
       name?: string
       formatted_address?: string
+      types?: string[]
       geometry?: { location?: { lat?: number; lng?: number } }
     }>
   }
@@ -271,7 +353,7 @@ async function searchGoogleText(
   }
 
   return (data.results || [])
-    .map((item) => {
+    .map((item): PlaceSearchResult | null => {
       const placeId = String(item.place_id || '').trim()
       if (!placeId) return null
       const lat = Number(item.geometry?.location?.lat)
@@ -282,6 +364,7 @@ async function searchGoogleText(
         address: String(item.formatted_address || '').trim(),
         latitude: Number.isFinite(lat) ? lat : null,
         longitude: Number.isFinite(lng) ? lng : null,
+        ...establishmentInfo(item.types),
       } satisfies PlaceSearchResult
     })
     .filter((item): item is PlaceSearchResult => Boolean(item))
@@ -317,6 +400,7 @@ async function searchGoogleAutocomplete(
     predictions?: Array<{
       place_id: string
       description: string
+      types?: string[]
       structured_formatting?: {
         main_text?: string
         secondary_text?: string
@@ -333,6 +417,7 @@ async function searchGoogleAutocomplete(
       item.structured_formatting?.secondary_text || item.description,
     latitude: null,
     longitude: null,
+    ...establishmentInfo(item.types),
   }))
 }
 
@@ -347,7 +432,7 @@ async function detailsGooglePlace(
   url.searchParams.set('place_id', placeId)
   url.searchParams.set('key', key)
   url.searchParams.set('language', 'ko')
-  url.searchParams.set('fields', 'place_id,name,formatted_address,geometry')
+  url.searchParams.set('fields', 'place_id,name,formatted_address,geometry,types')
   // 자동완성 세션을 끝내는 상세 조회 — 세션 안의 자동완성 요청이 한 번으로 과금된다
   if (sessionToken) url.searchParams.set('sessiontoken', sessionToken)
   recordUsage(USAGE_METRICS.placesDetails)
@@ -361,6 +446,7 @@ async function detailsGooglePlace(
       place_id?: string
       name?: string
       formatted_address?: string
+      types?: string[]
       geometry?: { location?: { lat?: number; lng?: number } }
     }
   }
@@ -378,6 +464,7 @@ async function detailsGooglePlace(
     address: result.formatted_address || '',
     latitude: lat,
     longitude: lng,
+    ...establishmentInfo(result.types),
   }
 }
 

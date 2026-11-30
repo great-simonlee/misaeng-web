@@ -103,7 +103,10 @@
     "searching": "검색 중…",
     "noResults": "검색 결과가 없어요. 영어 주소나 거리명을 더 자세히 넣어 보세요.",
     "addressHint": "주소를 선택하면 위치가 저장돼요.",
-    "placeHint": "목록에서 장소를 선택해야 글을 올릴 수 있어요."
+    "placeHint": "목록에서 장소를 선택해야 글을 올릴 수 있어요.",
+    "foodPlaceholder": "식당 이름이나 주소로 검색 (예: Joe's Pizza)",
+    "foodHint": "식당을 고르면 이름이 자동으로 채워져요. 주소로 골라도 돼요.",
+    "foodPick": "식당·주소 검색하기"
   },
   "restaurantName": {
     "placeholder": "음식점 이름",

@@ -85,6 +85,8 @@ export function useCommunityBoardWriteForm({
   const [selectedPlace, setSelectedPlace] = useState<PlaceSearchResult | null>(
     null,
   )
+  /** 장소 선택으로 자동 입력한 식당 이름 — 사용자가 고치지 않았으면 다른 식당을 고를 때 다시 바꾼다 */
+  const autoNameRef = useRef<string | null>(null)
   const [foodCategory, setFoodCategory] = useState<FoodCategoryId | null>(null)
   const [foodCuisine, setFoodCuisine] = useState<FoodCuisineId | null>(null)
   const [partySize, setPartySize] = useState('2')
@@ -690,6 +692,21 @@ export function useCommunityBoardWriteForm({
     }
   }
 
+  /**
+   * 맛집 장소 선택 — 상호를 고르면 식당 이름이 비어 있거나 직전 자동 입력값 그대로일 때만 상호명으로 채운다.
+   * 주소를 고르거나 사용자가 이름을 직접 고친 경우에는 이름을 건드리지 않는다.
+   */
+  function pickFoodPlace(place: PlaceSearchResult | null) {
+    setSelectedPlace(place)
+    const name = place?.isEstablishment ? place.name.trim() : ''
+    if (!name) return
+    const current = postTitle.trim()
+    if (!current || current === autoNameRef.current) {
+      setPostTitle(name)
+      autoNameRef.current = name
+    }
+  }
+
   return {
     t,
     tFood,
@@ -727,6 +744,7 @@ export function useCommunityBoardWriteForm({
     setDetail,
     selectedPlace,
     setSelectedPlace,
+    pickFoodPlace,
     foodCategory,
     setFoodCategory,
     foodCuisine,

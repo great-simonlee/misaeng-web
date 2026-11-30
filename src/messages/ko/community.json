@@ -440,6 +440,7 @@
       },
       "whereTitle": "어디서 먹었어요?",
       "whereDescription": "정확한 주소를 선택하면 위치가 저장돼요",
+      "whereDescriptionFood": "식당 이름이나 주소로 찾아 선택하세요",
       "nameLabel": "음식점 이름",
       "categoryTitle": "카테고리",
       "cuisineTitle": "어떤 음식인가요?",

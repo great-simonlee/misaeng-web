@@ -232,7 +232,8 @@ export const FOOD_GALLERY_MAX = 4
 export const FOOD_MENU_MAX = 8
 /** 새 맛집 글 형식 (foodLayout: 'photos'): 음식 사진 묶음 + 내부·분위기 사진 묶음 + 후기 하나 */
 export const FOOD_PHOTOS_MAX = 12
-export const FOOD_INTERIOR_MAX = 8
+/** 내부·분위기 사진 상한 (11-29: 8 → 6, 작성 화면 3열 2줄) */
+export const FOOD_INTERIOR_MAX = 6
 export type FoodLayout = 'photos'
 export function normalizeFoodLayout(raw: unknown): FoodLayout | undefined {
   return raw === 'photos' ? 'photos' : undefined

@@ -448,6 +448,7 @@
       },
       "whereTitle": "Where did you eat?",
       "whereDescription": "Pick the exact address so we can save the location.",
+      "whereDescriptionFood": "Find the restaurant by name or address.",
       "nameLabel": "Restaurant name",
       "categoryTitle": "Category",
       "cuisineTitle": "What kind of food?",

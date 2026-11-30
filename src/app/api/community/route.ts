@@ -433,7 +433,7 @@ export async function POST(request: Request) {
   const showNickname = isAnonymousBoard(categoryId) && body?.showNickname === true
   const isAnonymous = isAnonymousBoard(categoryId) && !showNickname
   const foodLayout = isFood ? normalizeFoodLayout(body?.foodLayout) : undefined
-  // 서버 상한: 새 형식 12/8 (예전 앱·웹은 8/4로 스스로 제한)
+  // 서버 상한: 새 형식 12/6 (예전 앱·웹은 8/4로 스스로 제한)
   const menuItems = isFood ? normalizeFoodMenuItems(body?.menuItems).slice(0, FOOD_PHOTOS_MAX) : []
   const galleryPhotos =
     isFood || isRoommate || isMarket

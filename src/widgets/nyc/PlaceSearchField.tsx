@@ -12,8 +12,11 @@ type PlaceSearchFieldProps = {
   value: PlaceSearchResult | null
   onChange: (place: PlaceSearchResult | null) => void
   className?: string
-  /** address: 주소·좌표만 / place: 상호·장소 통합 검색 */
-  mode?: 'address' | 'place'
+  /**
+   * address: 주소·좌표만 / place: 상호·장소 통합 검색
+   * food: 맛집 글쓰기 — 상호+주소, 결과에 isEstablishment (상호면 이름 자동 입력에 사용)
+   */
+  mode?: 'address' | 'place' | 'food'
 }
 
 export function PlaceSearchField({
@@ -196,7 +199,12 @@ export function PlaceSearchField({
       if (data.place.latitude == null || data.place.longitude == null) {
         throw new Error(t('placeSearch.errors.noCoordinates'))
       }
-      onChange(data.place)
+      // 상호 여부·업종은 검색 결과에서 이어받는다 (예전 상세 캐시에는 없을 수 있음)
+      onChange({
+        ...data.place,
+        isEstablishment: Boolean(item.isEstablishment || data.place.isEstablishment),
+        category: data.place.category ?? item.category ?? null,
+      })
     } catch (err) {
       setError(
         err instanceof Error ? err.message : t('placeSearch.errors.detailsFailed'),
@@ -236,19 +244,30 @@ export function PlaceSearchField({
                   aria-selected={false}
                   onMouseDown={(e) => e.preventDefault()}
                   onClick={() => void selectResult(item)}
-                  className='flex w-full flex-col px-3.5 py-2.5 text-left touch-manipulation transition hover:bg-[#f8f9fb] active:bg-[#f3f4f6]'
+                  className='flex w-full items-center gap-3 px-3.5 py-2.5 text-left touch-manipulation transition hover:bg-[#f8f9fb] active:bg-[#f3f4f6]'
                 >
-                  <span className='truncate text-[14px] font-medium text-[var(--foreground)]'>
-                    {mode === 'address'
-                      ? item.address || item.name
-                      : item.name}
-                  </span>
-                  <span className='mt-0.5 truncate text-[12px] text-[var(--muted)]'>
-                    {mode === 'address'
-                      ? item.name !== item.address
-                        ? item.name
-                        : t('placeSearch.pickExactAddress')
-                      : item.address}
+                  {mode === 'food' ? (
+                    <span className='flex size-8 shrink-0 items-center justify-center rounded-full bg-[#f3f4f6] text-[var(--muted-foreground)]'>
+                      {item.isEstablishment ? (
+                        <StoreIcon className='size-4' />
+                      ) : (
+                        <PinIcon className='size-4' />
+                      )}
+                    </span>
+                  ) : null}
+                  <span className='flex min-w-0 flex-1 flex-col'>
+                    <span className='truncate text-[14px] font-medium text-[var(--foreground)]'>
+                      {mode === 'address'
+                        ? item.address || item.name
+                        : item.name}
+                    </span>
+                    <span className='mt-0.5 truncate text-[12px] text-[var(--muted)]'>
+                      {mode === 'address'
+                        ? item.name !== item.address
+                          ? item.name
+                          : t('placeSearch.pickExactAddress')
+                        : item.address}
+                    </span>
                   </span>
                 </button>
               </li>
@@ -322,7 +341,9 @@ export function PlaceSearchField({
               placeholder={
                 mode === 'address'
                   ? t('placeSearch.addressPlaceholder')
-                  : t('placeSearch.placePlaceholder')
+                  : mode === 'food'
+                    ? t('placeSearch.foodPlaceholder')
+                    : t('placeSearch.placePlaceholder')
               }
               className='h-11 w-full rounded-xl border-0 bg-white py-2.5 pl-10 pr-3.5 text-[15px] outline-none ring-1 ring-black/[0.08] transition placeholder:text-[var(--muted)] focus:ring-black/20'
               autoComplete='off'
@@ -352,7 +373,9 @@ export function PlaceSearchField({
           <p className='mt-2 text-[12px] text-[var(--muted)]'>
             {mode === 'address'
               ? t('placeSearch.addressHint')
-              : t('placeSearch.placeHint')}
+              : mode === 'food'
+                ? t('placeSearch.foodHint')
+                : t('placeSearch.placeHint')}
           </p>
         </>
       )}
@@ -375,6 +398,43 @@ function SearchIcon({ className }: { className?: string }) {
     >
       <circle cx='11' cy='11' r='7' />
       <path strokeLinecap='round' d='m20 20-3.5-3.5' />
+    </svg>
+  )
+}
+
+function StoreIcon({ className }: { className?: string }) {
+  return (
+    <svg
+      viewBox='0 0 24 24'
+      fill='none'
+      stroke='currentColor'
+      strokeWidth='2'
+      strokeLinecap='round'
+      strokeLinejoin='round'
+      className={className}
+      aria-hidden
+    >
+      <path d='M3 2v7c0 1.1.9 2 2 2h2a2 2 0 0 0 2-2V2' />
+      <path d='M7 2v20' />
+      <path d='M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7' />
+    </svg>
+  )
+}
+
+function PinIcon({ className }: { className?: string }) {
+  return (
+    <svg
+      viewBox='0 0 24 24'
+      fill='none'
+      stroke='currentColor'
+      strokeWidth='2'
+      strokeLinecap='round'
+      strokeLinejoin='round'
+      className={className}
+      aria-hidden
+    >
+      <path d='M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z' />
+      <circle cx='12' cy='10' r='3' />
     </svg>
   )
 }

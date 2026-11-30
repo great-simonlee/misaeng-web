@@ -109,7 +109,10 @@
     "searching": "Đang tìm…",
     "noResults": "Không có kết quả. Hãy thử nhập địa chỉ chi tiết hơn hoặc tên đường bằng tiếng Anh.",
     "addressHint": "Chọn một địa chỉ để lưu vị trí.",
-    "placeHint": "Chọn một địa điểm trong danh sách để đăng bài."
+    "placeHint": "Chọn một địa điểm trong danh sách để đăng bài.",
+    "foodPlaceholder": "Tìm nhà hàng hoặc địa chỉ (VD: Joe's Pizza)",
+    "foodHint": "Chọn nhà hàng để tự động điền tên. Bạn cũng có thể chọn theo địa chỉ.",
+    "foodPick": "Tìm nhà hàng hoặc địa chỉ"
   },
   "restaurantName": {
     "placeholder": "Tên nhà hàng",

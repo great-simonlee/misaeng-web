@@ -109,7 +109,10 @@
     "searching": "Searching…",
     "noResults": "No results. Try a more detailed address or street name in English.",
     "addressHint": "Pick an address to save the location.",
-    "placeHint": "Pick a place from the list to post."
+    "placeHint": "Pick a place from the list to post.",
+    "foodPlaceholder": "Search a restaurant or address (e.g. Joe's Pizza)",
+    "foodHint": "Pick the restaurant and its name fills in for you. An address works too.",
+    "foodPick": "Search restaurant or address"
   },
   "restaurantName": {
     "placeholder": "Restaurant name",

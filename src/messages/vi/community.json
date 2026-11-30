@@ -445,6 +445,7 @@
       },
       "whereTitle": "Bạn đã ăn ở đâu?",
       "whereDescription": "Chọn địa chỉ chính xác để chúng tôi lưu vị trí.",
+      "whereDescriptionFood": "Tìm nhà hàng theo tên hoặc địa chỉ.",
       "nameLabel": "Tên nhà hàng",
       "categoryTitle": "Danh mục",
       "cuisineTitle": "Loại món gì?",

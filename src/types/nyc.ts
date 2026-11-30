@@ -588,6 +588,13 @@ export interface PlaceSearchResult {
   address: string
   latitude: number | null
   longitude: number | null
+  /**
+   * Google이 상호(가게·식당 등)로 분류한 결과 — 맛집 글쓰기에서 상호명 자동 입력에 쓴다.
+   * 주소·지오코드·OSM 결과는 false. 예전 캐시 값에는 없을 수 있다.
+   */
+  isEstablishment?: boolean
+  /** 상호 결과의 대표 업종 (Google types 중 첫 구체 타입, 예: restaurant, cafe) */
+  category?: string | null
 }
 
 /** 댓글/대댓글 — parentId가 있으면 대댓글(1단만 허용) */

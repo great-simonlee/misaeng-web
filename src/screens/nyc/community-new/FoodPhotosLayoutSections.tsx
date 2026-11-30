@@ -2,6 +2,7 @@
 
 import type { RefObject } from 'react'
 import { TipTapEditor } from '@components'
+import { cn } from '@lib'
 import { COMMUNITY_BODY_MAX } from '@lib/community/food'
 import { IMAGE_LIBRARY_ACCEPT } from '@lib/constants/imageUpload'
 import type { CommunityBoardWriteForm } from './useCommunityBoardWriteForm'
@@ -81,6 +82,7 @@ export function FoodPhotosLayoutSections({
         onFiles={(files) => void handleGalleryFilesSelected(files)}
         onPick={openGalleryPicker}
         onRemove={removeGalleryRow}
+        threeColumns
         deleteLabel={t('detail.delete')}
         uploadingLabel={t('write.food.uploading')}
       />
@@ -126,6 +128,7 @@ function PhotoGridSection({
   onMakeCover,
   deleteLabel,
   uploadingLabel,
+  threeColumns = false,
 }: {
   title: string
   description: string
@@ -145,6 +148,8 @@ function PhotoGridSection({
   onMakeCover?: (index: number) => void
   deleteLabel: string
   uploadingLabel: string
+  /** 항상 3열 (내부·분위기 사진 — 최대 6장이라 3×2로 딱 맞는다) */
+  threeColumns?: boolean
 }) {
   const empty = items.length === 0 && pendingCount === 0
   return (
@@ -188,7 +193,9 @@ function PhotoGridSection({
           </span>
         </button>
       ) : (
-        <div className='mt-3 grid grid-cols-3 gap-2 sm:grid-cols-4'>
+        <div
+          className={cn('mt-3 grid grid-cols-3 gap-2', !threeColumns && 'sm:grid-cols-4')}
+        >
           {items.map((item, index) => {
             const isCover = Boolean(coverLabel) && index === 0
             return (

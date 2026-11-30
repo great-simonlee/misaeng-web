@@ -60,7 +60,7 @@ export function FoodWriteFormClassic({
     contentHtml,
     setContentHtml,
     selectedPlace,
-    setSelectedPlace,
+    pickFoodPlace,
     foodCategory,
     setFoodCategory,
     foodCuisine,
@@ -127,14 +127,12 @@ export function FoodWriteFormClassic({
             {t('write.food.whereTitle')}
           </h2>
           <p className='mt-1 text-[13px] text-[var(--muted)]'>
-            {t('write.food.whereDescription')}
+            {t('write.food.whereDescriptionFood')}
           </p>
           <PlaceSearchField
-            mode='address'
+            mode='food'
             value={selectedPlace}
-            onChange={(place) => {
-              setSelectedPlace(place)
-            }}
+            onChange={pickFoodPlace}
             className='mt-3'
           />
         </section>

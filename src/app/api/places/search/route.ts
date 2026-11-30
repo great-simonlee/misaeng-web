@@ -1,6 +1,6 @@
 import { NextResponse } from 'next/server'
 
-import { searchAddresses, searchPlaces } from '@lib/community/places.server'
+import { searchAddresses, searchFoodPlaces, searchPlaces } from '@lib/community/places.server'
 import { apiErrorMessage } from '@lib/i18n/apiError'
 import { getRequestT } from '@lib/i18n/server'
 
@@ -22,8 +22,13 @@ export async function GET(request: Request) {
     if (q.length < 2) {
       return NextResponse.json({ results: [] })
     }
+    // mode: place(기본, 상호·장소) / address(주소만) / food(맛집 — 상호+주소, isEstablishment 표시)
     const found =
-      mode === 'address' ? await searchAddresses(q, options) : await searchPlaces(q, options)
+      mode === 'address'
+        ? await searchAddresses(q, options)
+        : mode === 'food'
+          ? await searchFoodPlaces(q, options)
+          : await searchPlaces(q, options)
     const fallbackName = t(
       mode === 'address' ? 'places.addressFallbackName' : 'places.placeFallbackName',
     )
