@@ -169,15 +169,7 @@ export function SchoolEmailVerifyModal({
 
     setBusy(true)
     try {
-      await sendSchoolRegistrationRequest(
-        {
-          schoolName,
-          emailDomain,
-          requesterEmail: user.email,
-          requesterName: user.displayName,
-        },
-        tRoot,
-      )
+      await sendSchoolRegistrationRequest({ schoolName, emailDomain })
       onRegistered()
     } catch (err) {
       onError(getErrorMessage(err, t('verification.school.errors.registrationFailed')))
