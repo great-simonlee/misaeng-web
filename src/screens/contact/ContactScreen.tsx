@@ -1,9 +1,10 @@
 'use client'
 
-import { useState, useEffect } from 'react'
-import { send } from '@emailjs/browser'
+import { useState, useEffect, useRef } from 'react'
+import Script from 'next/script'
 
-const EMAILJS_SERVICE_ID = process.env.NEXT_PUBLIC_EMAILJS_SERVICE_ID || 'service_2q2yz67'
+/** Cloudflare Turnstile 사이트 키. 없으면 위젯 없이 보낸다 (서버도 TURNSTILE_SECRET_KEY가 없으면 검사하지 않음) */
+const TURNSTILE_SITE_KEY = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY || ''
 
 /** 전송 성공 후 같은 사용자가 연속 전송할 수 없는 대기 시간(초) */
 const COOLDOWN_SECONDS = 60
@@ -14,17 +15,13 @@ const TOAST_DURATION_SECONDS = 5
 /** 메시지 필드 최대 글자 수 (이메일 가독성·스팸 완화용) */
 const MESSAGE_MAX_LENGTH = 2000
 
-/** 관리자에게 보내는 문의 메일 템플릿. .env.local에 없으면 아래 기본값 사용 */
-const getAdminTemplateId = () =>
-  process.env.NEXT_PUBLIC_EMAILJS_TEMPLATE_ID_ADMIN || 'template_i09sdw'
-
-/** 문의 보낸 사람에게 확인 이메일을 보낼 때 사용. .env.local에 NEXT_PUBLIC_EMAILJS_TEMPLATE_ID_CONFIRMATION 설정 시에만 전송됨. */
-const getConfirmationTemplateId = () => process.env.NEXT_PUBLIC_EMAILJS_TEMPLATE_ID_CONFIRMATION || ''
+type TurnstileApi = { reset: (widget?: HTMLElement) => void }
 
 export function ContactScreen() {
   const [status, setStatus] = useState<'idle' | 'sending' | 'success' | 'error'>('idle')
   const [cooldownRemaining, setCooldownRemaining] = useState(0)
   const [messageText, setMessageText] = useState('')
+  const turnstileRef = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
     if (cooldownRemaining <= 0) return
@@ -51,30 +48,23 @@ export function ContactScreen() {
     const form = e.currentTarget
     const formData = new FormData(form)
 
-    const publicKey = process.env.NEXT_PUBLIC_EMAILJS_PUBLIC_KEY
-    if (!publicKey) {
-      console.error('NEXT_PUBLIC_EMAILJS_PUBLIC_KEY is missing in .env.local')
-      setStatus('error')
-      return
-    }
-
     const name = (formData.get('name') as string) || ''
     const email = (formData.get('email') as string) || ''
     const message = (formData.get('message') as string) || ''
-    const templateParams = { name, email, message }
-    const sendOptions = { publicKey }
+    const website = (formData.get('website') as string) || ''
+    const turnstileToken = (formData.get('cf-turnstile-response') as string) || ''
 
     setStatus('sending')
     try {
-      const confirmationTemplateId = getConfirmationTemplateId()
-
-      if (confirmationTemplateId) {
-        await Promise.all([
-          send(EMAILJS_SERVICE_ID, getAdminTemplateId(), templateParams, sendOptions),
-          send(EMAILJS_SERVICE_ID, confirmationTemplateId, templateParams, sendOptions),
-        ])
-      } else {
-        await send(EMAILJS_SERVICE_ID, getAdminTemplateId(), templateParams, sendOptions)
+      // 메일은 서버(/api/contact)만 보낸다. 브라우저에서 EmailJS를 직접 부르면 봇이 공개 키로 우회할 수 있다.
+      const res = await fetch('/api/contact', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ name, email, message, website, turnstileToken }),
+      })
+      if (!res.ok) {
+        const data = (await res.json().catch(() => null)) as { error?: string } | null
+        throw new Error(data?.error || `HTTP ${res.status}`)
       }
 
       setStatus('success')
@@ -82,9 +72,11 @@ export function ContactScreen() {
       setMessageText('')
       form.reset()
     } catch (err) {
-      const detail = err && typeof err === 'object' && 'status' in err ? `${(err as { status: number }).status} ${(err as { text?: string }).text ?? ''}` : String(err)
-      console.error('EmailJS error:', detail, err)
+      console.error('Contact form error:', err)
       setStatus('error')
+    } finally {
+      const turnstile = (window as unknown as { turnstile?: TurnstileApi }).turnstile
+      if (turnstile && turnstileRef.current) turnstile.reset(turnstileRef.current)
     }
   }
 
@@ -176,6 +168,17 @@ export function ContactScreen() {
                     {messageText.length} / {MESSAGE_MAX_LENGTH}
                   </p>
                 </div>
+                {/* 허니팟: 사람에게는 안 보이고 봇만 채운다 */}
+                <div className="absolute -left-[9999px] h-px w-px overflow-hidden" aria-hidden>
+                  <label htmlFor="contact-website">Website</label>
+                  <input id="contact-website" name="website" type="text" tabIndex={-1} autoComplete="off" />
+                </div>
+                {TURNSTILE_SITE_KEY && (
+                  <>
+                    <Script src="https://challenges.cloudflare.com/turnstile/v0/api.js" strategy="afterInteractive" />
+                    <div ref={turnstileRef} className="cf-turnstile" data-sitekey={TURNSTILE_SITE_KEY} data-theme="dark" />
+                  </>
+                )}
                 {!(status === 'success' && cooldownRemaining > 0) && (
                   <button
                     type="submit"
@@ -201,7 +204,7 @@ export function ContactScreen() {
                     Your message was sent successfully.
                   </p>
                   <p className="mt-2 text-sm text-white/90">
-                    We&apos;ve sent a confirmation email. We&apos;ll reply within 24–48 hours.
+                    We&apos;ll reply within 24–48 hours.
                   </p>
                   {cooldownRemaining > 0 && (
                     <p className="mt-2 text-xs text-white/60">
