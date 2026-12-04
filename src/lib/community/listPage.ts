@@ -97,8 +97,8 @@ export type ListFilters = {
   /** 면접·취업: 회사 이름 일부 또는 회사 분류 */
   employer?: string
   employerCategory?: string
-  /** newest (기본) | oldest — 보내면 서버가 웹 목록과 같은 순서로 정렬한다 */
-  sort?: 'newest' | 'oldest'
+  /** newest (기본) | oldest — 보내면 서버가 웹 목록과 같은 순서로 정렬한다. recommend | views: 추천·조회 많은 순 (앱 면접 후기) */
+  sort?: 'newest' | 'oldest' | 'recommend' | 'views'
 }
 
 export function readListFilters(params: URLSearchParams): ListFilters {
@@ -117,7 +117,7 @@ export function readListFilters(params: URLSearchParams): ListFilters {
     postCity: get('postCity'),
     employer: get('employer')?.slice(0, 80),
     employerCategory: get('employerCategory'),
-    sort: get('sort') === 'oldest' ? 'oldest' : get('sort') === 'newest' ? 'newest' : undefined,
+    sort: (['newest', 'oldest', 'recommend', 'views'] as const).find((sort) => sort === get('sort')),
   }
 }
 
@@ -150,6 +150,11 @@ export function sortForList<T extends CommunityPost>(posts: T[], board: string |
   if (!sort) return posts
   const updated = board === 'status' || board === 'job-review'
   const time = (post: T) => (updated ? post.updatedAt || post.createdAt : post.createdAt)
+  if (sort === 'recommend' || sort === 'views') {
+    // 같은 수면 최신 글이 먼저
+    const count = (post: T) => (sort === 'recommend' ? post.recommendCount : post.viewCount) || 0
+    return [...posts].sort((a, b) => count(b) - count(a) || time(b) - time(a))
+  }
   return [...posts].sort((a, b) => (sort === 'oldest' ? time(a) - time(b) : time(b) - time(a)))
 }
 

@@ -108,6 +108,7 @@ import {
 import {
   isCommunityStorageConfigured,
   enrichCommunityListPosts,
+  enrichStoredCommunityPostCounts,
   listStoredCommunityPosts,
   listStoredCommunityPostsByAuthor,
   listStoredCommunityPostsRaw,
@@ -891,7 +892,12 @@ async function communityListPage(input: {
     getViewerReportedKeys(user?.uid),
   ])
   // 학교 필터·학교별 개수는 작성자 프로필(authorSchoolId)이 있어야 해서 비자 게시판만 먼저 보강한다
-  const stored = status ? await enrichCommunityListPosts(raw, board) : raw
+  const stored = status
+    ? await enrichCommunityListPosts(raw, board)
+    : // 추천순은 자르기 전에 모든 글의 추천 수가 있어야 한다 (60초 캐시)
+      filters.sort === 'recommend'
+      ? await Promise.all(raw.map(enrichStoredCommunityPostCounts))
+      : raw
   const visible = withoutModeratedPosts(withoutBlockedAuthors(stored, blocked), reported)
   const boosts = board === 'roommate' ? await loadRoommateBoosts() : null
   const ordered =
