@@ -103,6 +103,12 @@ export function getStatusEmployerLabel(value: string): string | undefined {
   return STATUS_EMPLOYER_OPTIONS.find((option) => option.value === value)?.label
 }
 
+/** One of the fixed category labels ("한국계 IT·소프트웨어 회사"), not "그 외" text — 면접 후기 회사 카테고리 */
+export function isStatusEmployerCategoryLabel(label: string): boolean {
+  const value = parseStatusEmployerLocation(label).optionValue
+  return Boolean(value) && !isStatusEmployerOther(value)
+}
+
 /** 저장된 location 문자열을 셀렉트 값 + 그 외 텍스트로 복원 */
 export function parseStatusEmployerLocation(location: string): {
   optionValue: string

@@ -58,7 +58,7 @@ import { JobReviewOutcomePicker } from '@widgets/nyc/JobReviewOutcomePicker'
 import { ContactSourcePicker } from '@widgets/nyc/ContactSourcePicker'
 import { isContactSourceComplete } from '@lib/community/contactSources'
 import type { JobReviewOutcomeId } from '@lib/community/jobReview'
-import { StatusEmployerSelect } from '@widgets/nyc/StatusEmployerSelect'
+import { isJobReviewCompanyCategory, JobReviewCompanyFields } from '@widgets/nyc/JobReviewCompanyFields'
 import { WriteDraftActions } from '@widgets/nyc/WriteDraftActions'
 import { AutosaveNotice } from '@widgets/nyc/AutosaveNotice'
 import {
@@ -337,6 +337,10 @@ export function JobReviewGuestWriteScreen() {
       toastError(t('jobReview.write.errors.companyRequired'))
       return
     }
+    if (!isJobReviewCompanyCategory(industry)) {
+      toastError(t('jobReview.write.errors.companyCategoryRequired'))
+      return
+    }
     if (!postTitle.trim()) {
       toastError(t('guest.errors.titleRequired'))
       return
@@ -569,14 +573,18 @@ export function JobReviewGuestWriteScreen() {
                     placeholder={tCommunity(communityBoardKey(BOARD_ID, 'titlePlaceholder'))}
                   />
                 </Field>
-                <StatusEmployerSelect
+                <JobReviewCompanyFields
                   className='mt-4'
-                  value={location}
-                  onChange={(next) => {
+                  location={location}
+                  industry={industry}
+                  onLocationChange={(next) => {
                     setLocation(next)
                     requestSave()
                   }}
-                  label={tCommunity(communityBoardKey(BOARD_ID, 'locationLabel'))}
+                  onIndustryChange={(next) => {
+                    setIndustry(next)
+                    requestSave()
+                  }}
                 />
               </CreateSection>
 
@@ -708,6 +716,8 @@ export function JobReviewGuestWriteScreen() {
                     <WriteSubmitCard
                       missing={[
                         !jobReviewType ? t('jobReview.write.typeSection') : null,
+                        !location.trim() ? t('jobReview.write.company.nameLabel') : null,
+                        !isJobReviewCompanyCategory(industry) ? t('jobReview.write.company.categoryLabel') : null,
                         !postTitle.trim() ? t('write.titleLabel') : null,
                         !jobReviewOutcome ? t('jobReview.write.outcomeSection') : null,
                         !sourceComplete ? t('jobReview.write.sourceSection') : null,

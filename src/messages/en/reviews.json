@@ -438,7 +438,8 @@
         "stageReviewRequired": "Fill in “How did it go?” for every timeline step. Tap an empty step to add it",
         "outcomeRequired": "Please choose the final result",
         "sourceRequired": "Please choose how we reached you",
-        "companyRequired": "Please enter the company name"
+        "companyRequired": "Please enter the company name",
+        "companyCategoryRequired": "Please choose the company category"
       },
       "updated": "Your progress is updated. It's now at the top of the list",
       "created": "Your review is posted. You can keep adding progress later",
@@ -461,7 +462,13 @@
       "createFootnote": "You can keep adding and editing progress after you post.",
       "createIntro": "Pick a type and log your progress by date. You can keep adding after you post.",
       "updateEyebrow": "Progress update",
-      "updateTitle": "Add a new progress entry"
+      "updateTitle": "Add a new progress entry",
+      "company": {
+        "nameLabel": "Company name",
+        "namePlaceholder": "e.g. PwC",
+        "categoryLabel": "Company category",
+        "categoryPlaceholder": "Choose a category"
+      }
     }
   },
   "detail": {

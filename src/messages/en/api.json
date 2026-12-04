@@ -235,7 +235,8 @@
       "jobReviewSourceRequired": "Please choose how we reached you.",
       "jobReviewOutcomeRequired": "Please choose the final result.",
       "cityRequired": "Please check the city.",
-      "jobReviewCompanyRequired": "Please enter the company name."
+      "jobReviewCompanyRequired": "Please enter the company name.",
+      "jobReviewCompanyCategoryRequired": "Please choose the company category."
     },
     "roommate": {
       "required": {

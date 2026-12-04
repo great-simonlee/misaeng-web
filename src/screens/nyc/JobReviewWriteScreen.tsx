@@ -49,7 +49,7 @@ import { JobReviewWriteOrientationModal, useJobReviewWriteOrientation } from '@w
 import { AccountSuspendedNotice } from '@widgets/nyc/AccountSuspendedNotice'
 import { AutosaveNotice } from '@widgets/nyc/AutosaveNotice'
 import { SchoolVerificationRequired } from '@widgets/nyc/SchoolVerificationRequired'
-import { StatusEmployerSelect } from '@widgets/nyc/StatusEmployerSelect'
+import { isJobReviewCompanyCategory, JobReviewCompanyFields, splitJobReviewCompany } from '@widgets/nyc/JobReviewCompanyFields'
 import { WriteDraftActions } from '@widgets/nyc/WriteDraftActions'
 import { CommunityWritingGuidelines } from '@widgets/nyc/CommunityWritingGuidelines'
 import {
@@ -233,8 +233,8 @@ export function JobReviewWriteScreen({
             : post.jobReviewTips?.trim()
               ? `<p>${escapeHtml(post.jobReviewTips.trim())}</p>`
               : '',
-          location: post.location,
-          industry: post.jobReviewIndustry?.trim() || '',
+          // An older review may hold a category label in location: it moves to the category field
+          ...splitJobReviewCompany(post.location || '', post.jobReviewIndustry?.trim() || ''),
           jobReviewType: post.jobReviewType,
           timeline: loadedTimeline,
         }
@@ -298,6 +298,10 @@ export function JobReviewWriteScreen({
     // A review without the company shows no name in the lists (owner 12-04)
     if (!location.trim()) {
       toastError(t('jobReview.write.errors.companyRequired'))
+      return
+    }
+    if (!isJobReviewCompanyCategory(industry)) {
+      toastError(t('jobReview.write.errors.companyCategoryRequired'))
       return
     }
 
@@ -483,13 +487,17 @@ export function JobReviewWriteScreen({
                         placeholder={tCommunity(communityBoardKey(boardId, 'titlePlaceholder'))}
                       />
                     </Field>
-                    <StatusEmployerSelect
-                      value={location}
-                      onChange={(next) => {
+                    <JobReviewCompanyFields
+                      location={location}
+                      industry={industry}
+                      onLocationChange={(next) => {
                         setLocation(next)
                         requestSave()
                       }}
-                      label={tCommunity(communityBoardKey(boardId, 'locationLabel'))}
+                      onIndustryChange={(next) => {
+                        setIndustry(next)
+                        requestSave()
+                      }}
                     />
                     <div>
                       <p className='text-[13px] font-medium text-[var(--foreground)]'>
@@ -579,14 +587,18 @@ export function JobReviewWriteScreen({
                     placeholder={tCommunity(communityBoardKey(boardId, 'titlePlaceholder'))}
                   />
                 </Field>
-                <StatusEmployerSelect
+                <JobReviewCompanyFields
                   className='mt-4'
-                  value={location}
-                  onChange={(next) => {
+                  location={location}
+                  industry={industry}
+                  onLocationChange={(next) => {
                     setLocation(next)
                     requestSave()
                   }}
-                  label={tCommunity(communityBoardKey(boardId, 'locationLabel'))}
+                  onIndustryChange={(next) => {
+                    setIndustry(next)
+                    requestSave()
+                  }}
                 />
               </CreateSection>
 
@@ -653,11 +665,15 @@ export function JobReviewWriteScreen({
     // 물건 올리기 layout (owner 11-23): step cards left, submit + footnote + guide right; no generic rail
     const missing = isEdit
       ? [
+          !location.trim() ? t('jobReview.write.company.nameLabel') : null,
+          !isJobReviewCompanyCategory(industry) ? t('jobReview.write.company.categoryLabel') : null,
           !jobReviewOutcome ? t('jobReview.write.outcomeSection') : null,
           !sourceComplete ? t('jobReview.write.sourceSection') : null,
         ].filter((item): item is string => Boolean(item))
       : [
           !jobReviewType ? t('jobReview.write.typeSection') : null,
+          !location.trim() ? t('jobReview.write.company.nameLabel') : null,
+          !isJobReviewCompanyCategory(industry) ? t('jobReview.write.company.categoryLabel') : null,
           !postTitle.trim() ? t('write.titleLabel') : null,
           !jobReviewOutcome ? t('jobReview.write.outcomeSection') : null,
           !sourceComplete ? t('jobReview.write.sourceSection') : null,

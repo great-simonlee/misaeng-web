@@ -105,6 +105,7 @@ import {
   normalizeMarketPrice,
   normalizeMarketZip,
 } from '@lib/community/marketplace'
+import { isStatusEmployerCategoryLabel } from '@lib/constants/statusEmployer'
 import {
   isCommunityStorageConfigured,
   enrichCommunityListPosts,
@@ -687,6 +688,10 @@ export async function POST(request: Request) {
     // The company (stored as location): without it the review has no name in the lists (owner 12-04)
     if (!String(body?.location || '').trim()) {
       return NextResponse.json({ error: t('community.write.jobReviewCompanyRequired') }, { status: 400 })
+    }
+    // 회사 카테고리: required from clients that send it (web, app); very old app builds don't have the field
+    if (body && 'jobReviewIndustry' in body && !isStatusEmployerCategoryLabel(jobReviewIndustry || '')) {
+      return NextResponse.json({ error: t('community.write.jobReviewCompanyCategoryRequired') }, { status: 400 })
     }
   }
 

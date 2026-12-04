@@ -235,7 +235,8 @@
       "jobReviewSourceRequired": "어떤 경로로 연락받으셨는지 선택해 주세요.",
       "jobReviewOutcomeRequired": "최종 결과를 선택해 주세요.",
       "cityRequired": "도시를 확인해 주세요.",
-      "jobReviewCompanyRequired": "회사 이름을 입력해 주세요."
+      "jobReviewCompanyRequired": "회사 이름을 입력해 주세요.",
+      "jobReviewCompanyCategoryRequired": "회사 카테고리를 선택해 주세요."
     },
     "roommate": {
       "required": {

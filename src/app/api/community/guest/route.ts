@@ -1,3 +1,4 @@
+import { isStatusEmployerCategoryLabel } from '@lib/constants/statusEmployer'
 import { after, NextResponse } from 'next/server'
 import { notifyJobReviewCreated } from '@lib/erp/notifyJobReview'
 import { BRAND_CONFIG } from '@lib/brand'
@@ -226,6 +227,9 @@ export async function POST(request: Request) {
   }
   if (!String(body.location || '').trim()) {
     return bad(t('community.write.jobReviewCompanyRequired'))
+  }
+  if ('jobReviewIndustry' in body && !isStatusEmployerCategoryLabel(String(body.jobReviewIndustry || '').trim())) {
+    return bad(t('community.write.jobReviewCompanyCategoryRequired'))
   }
   const companyResult = await resolveReviewCompanyId(body.companyId)
   if (!companyResult.ok) {

@@ -1,3 +1,4 @@
+import { isStatusEmployerCategoryLabel } from '@lib/constants/statusEmployer'
 import { after, NextResponse } from 'next/server'
 import { finalizePost, localizePost } from '@lib/translations/localize.server'
 
@@ -596,6 +597,13 @@ export async function PATCH(request: Request, context: RouteContext) {
     }
     if (!jobReviewOutcome) {
       return NextResponse.json({ error: t('community.write.jobReviewOutcomeRequired') }, { status: 400 })
+    }
+    // Company name + category when the edit sends them (partial updates leave them alone)
+    if ('location' in body && !String(body.location || '').trim()) {
+      return NextResponse.json({ error: t('community.write.jobReviewCompanyRequired') }, { status: 400 })
+    }
+    if ('jobReviewIndustry' in body && !isStatusEmployerCategoryLabel(String(body.jobReviewIndustry || '').trim())) {
+      return NextResponse.json({ error: t('community.write.jobReviewCompanyCategoryRequired') }, { status: 400 })
     }
   }
 
