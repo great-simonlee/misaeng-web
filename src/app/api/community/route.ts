@@ -684,6 +684,10 @@ export async function POST(request: Request) {
     if (!jobReviewOutcome) {
       return NextResponse.json({ error: t('community.write.jobReviewOutcomeRequired') }, { status: 400 })
     }
+    // The company (stored as location): without it the review has no name in the lists (owner 12-04)
+    if (!String(body?.location || '').trim()) {
+      return NextResponse.json({ error: t('community.write.jobReviewCompanyRequired') }, { status: 400 })
+    }
   }
 
   if (asksContactSource && !jobReviewSource) {

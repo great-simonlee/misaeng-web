@@ -437,7 +437,8 @@
         "timelineRequired": "Add at least 1 progress entry (date + details), then tap \"Add this entry\"",
         "stageReviewRequired": "Fill in “How did it go?” for every timeline step. Tap an empty step to add it",
         "outcomeRequired": "Please choose the final result",
-        "sourceRequired": "Please choose how we reached you"
+        "sourceRequired": "Please choose how we reached you",
+        "companyRequired": "Please enter the company name"
       },
       "updated": "Your progress is updated. It's now at the top of the list",
       "created": "Your review is posted. You can keep adding progress later",

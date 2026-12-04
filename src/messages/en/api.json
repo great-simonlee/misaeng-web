@@ -234,7 +234,8 @@
       "jobReviewTipsRequired": "Add “Things to watch out for.” It helps the next applicants a lot.",
       "jobReviewSourceRequired": "Please choose how we reached you.",
       "jobReviewOutcomeRequired": "Please choose the final result.",
-      "cityRequired": "Please check the city."
+      "cityRequired": "Please check the city.",
+      "jobReviewCompanyRequired": "Please enter the company name."
     },
     "roommate": {
       "required": {

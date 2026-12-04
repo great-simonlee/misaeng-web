@@ -437,7 +437,8 @@
         "timelineRequired": "Thêm ít nhất 1 mục tiến trình (ngày + chi tiết), rồi nhấn \"Thêm mục này\"",
         "stageReviewRequired": "Hãy điền “Diễn ra thế nào?” cho từng bước trong tiến trình. Chạm vào bước còn trống để bổ sung",
         "outcomeRequired": "Vui lòng chọn kết quả cuối cùng",
-        "sourceRequired": "Vui lòng chọn bạn được liên hệ qua đâu"
+        "sourceRequired": "Vui lòng chọn bạn được liên hệ qua đâu",
+        "companyRequired": "Vui lòng nhập tên công ty"
       },
       "updated": "Đã cập nhật tiến trình. Bài viết của bạn đang ở đầu danh sách",
       "created": "Đã đăng review. Bạn có thể tiếp tục thêm tiến trình sau",

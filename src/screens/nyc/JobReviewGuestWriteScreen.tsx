@@ -332,6 +332,11 @@ export function JobReviewGuestWriteScreen() {
       toastError(t('jobReview.write.errors.typeRequired'))
       return
     }
+    // A review without the company shows no name in the lists (owner 12-04)
+    if (!location.trim()) {
+      toastError(t('jobReview.write.errors.companyRequired'))
+      return
+    }
     if (!postTitle.trim()) {
       toastError(t('guest.errors.titleRequired'))
       return

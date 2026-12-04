@@ -224,6 +224,9 @@ export async function POST(request: Request) {
   if (!jobReviewOutcome) {
     return bad(t('community.write.jobReviewOutcomeRequired'))
   }
+  if (!String(body.location || '').trim()) {
+    return bad(t('community.write.jobReviewCompanyRequired'))
+  }
   const companyResult = await resolveReviewCompanyId(body.companyId)
   if (!companyResult.ok) {
     return NextResponse.json({ error: t(companyResult.errorKey) }, { status: 400 })
