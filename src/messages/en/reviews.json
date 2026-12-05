@@ -261,7 +261,17 @@
         "label": "Which interview round",
         "shortLabel": "Interview",
         "hint": "1st Recruiter, 2nd Tech, Panel, HM, etc.",
-        "guide": "Interview notes: besides the round, share what you were asked and how you answered. Specific questions and answers you remember really help the next person."
+        "guide": "Interview notes: besides the round, share what you were asked and how you answered. Specific questions and answers you remember really help the next person.",
+        "rounds": {
+          "first": "1st round",
+          "second": "2nd round",
+          "third": "3rd round",
+          "fourth": "4th round",
+          "final": "Final",
+          "superday": "Superday",
+          "onsite": "Onsite"
+        },
+        "roundQuestion": "Which round was it?"
       },
       "outcome": {
         "label": "How it went",

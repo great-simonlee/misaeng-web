@@ -261,7 +261,17 @@
         "label": "Vòng phỏng vấn nào",
         "shortLabel": "Phỏng vấn",
         "hint": "Vòng 1 Recruiter, vòng 2 Tech, Panel, HM, v.v.",
-        "guide": "Ghi chú phỏng vấn: ngoài vòng phỏng vấn, hãy chia sẻ bạn được hỏi gì và đã trả lời thế nào. Những câu hỏi và câu trả lời cụ thể bạn nhớ được sẽ giúp ích rất nhiều cho người sau."
+        "guide": "Ghi chú phỏng vấn: ngoài vòng phỏng vấn, hãy chia sẻ bạn được hỏi gì và đã trả lời thế nào. Những câu hỏi và câu trả lời cụ thể bạn nhớ được sẽ giúp ích rất nhiều cho người sau.",
+        "rounds": {
+          "first": "Vòng 1",
+          "second": "Vòng 2",
+          "third": "Vòng 3",
+          "fourth": "Vòng 4",
+          "final": "Vòng cuối",
+          "superday": "Superday",
+          "onsite": "Onsite"
+        },
+        "roundQuestion": "Đây là vòng phỏng vấn thứ mấy?"
       },
       "outcome": {
         "label": "Kết quả thế nào",

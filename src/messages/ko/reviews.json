@@ -260,7 +260,17 @@
         "label": "몇 차 인터뷰인지",
         "shortLabel": "인터뷰",
         "hint": "1차 Recruiter, 2차 Tech, Panel, HM 등",
-        "guide": "인터뷰 후기: 몇 차였는지와 함께, 어떤 질문을 받았고 어떻게 대답했는지도 적어 주세요. 기억나는 질문·답변을 구체적으로 남기면 다음 사람에게 도움이 돼요."
+        "guide": "인터뷰 후기: 몇 차였는지와 함께, 어떤 질문을 받았고 어떻게 대답했는지도 적어 주세요. 기억나는 질문·답변을 구체적으로 남기면 다음 사람에게 도움이 돼요.",
+        "rounds": {
+          "first": "1차",
+          "second": "2차",
+          "third": "3차",
+          "fourth": "4차",
+          "final": "최종",
+          "superday": "Superday",
+          "onsite": "Onsite"
+        },
+        "roundQuestion": "몇 번째 인터뷰였나요?"
       },
       "outcome": {
         "label": "결과는 어땠는지",

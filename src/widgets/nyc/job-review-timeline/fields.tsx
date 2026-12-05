@@ -347,6 +347,7 @@ export function TimelineField({
           </button>
         ) : null}
       </div>
+      {field.key === 'interviewRound' ? <InterviewRoundChips value={value} onChange={onChange} /> : null}
       <textarea
         value={value}
         onChange={(e) =>
@@ -363,3 +364,50 @@ export function TimelineField({
 
 export const dateInputClass =
   'h-10 w-full rounded-lg bg-white px-2.5 text-[13px] font-semibold outline-none ring-1 ring-black/[0.08] transition focus:ring-[var(--brand)]/35 sm:text-[14px]'
+
+const INTERVIEW_ROUNDS = ['first', 'second', 'third', 'fourth', 'final', 'superday', 'onsite'] as const
+
+/**
+ * 몇 번째 인터뷰였나요? — the same choices as the app (1차 … 4차, 최종, Superday, Onsite). The pick leads the field
+ * ("2차 · 화상으로 40분…"), so the review shows "2차 인터뷰"; picking again swaps it, tapping the picked one clears it.
+ */
+function InterviewRoundChips({ value, onChange }: { value: string; onChange: (value: string) => void }) {
+  const t = useT('reviews')
+  const labels = INTERVIEW_ROUNDS.map((id) => t(`jobReview.fields.interviewRound.rounds.${id}`))
+  const trimmed = value.trim()
+  const current = labels.find((label) => trimmed === label || trimmed.startsWith(`${label} · `)) ?? null
+  const rest = current ? trimmed.slice(current.length).replace(/^ · /, '') : trimmed
+
+  function pick(label: string) {
+    const next = label === current ? rest : rest ? `${label} · ${rest}` : label
+    onChange(next.slice(0, JOB_REVIEW_FIELD_MAX))
+  }
+
+  return (
+    <div className='mt-2'>
+      <p className='text-[11px] font-semibold text-[var(--foreground)]'>
+        {t('jobReview.fields.interviewRound.roundQuestion')}
+      </p>
+      <div className='mt-1.5 flex flex-wrap gap-1.5'>
+        {labels.map((label) => {
+          const on = label === current
+          return (
+            <button
+              key={label}
+              type='button'
+              onClick={() => pick(label)}
+              className={cn(
+                'h-8 rounded-full px-3 text-[12px] font-semibold ring-1 transition touch-manipulation',
+                on
+                  ? 'bg-[var(--brand)]/[0.08] text-[var(--brand)] ring-[var(--brand)]/60'
+                  : 'bg-white text-[var(--muted-foreground)] ring-black/[0.08] hover:ring-black/20',
+              )}
+            >
+              {label}
+            </button>
+          )
+        })}
+      </div>
+    </div>
+  )
+}
