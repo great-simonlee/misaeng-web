@@ -71,6 +71,7 @@ export type CompanyReview = {
     commentCount: number
     recommendCount: number
     authorNickname: string | null
+    authorSchoolId?: string | null
     authorSchoolName: string | null
   }
   body: Record<string, unknown> | null

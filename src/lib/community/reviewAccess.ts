@@ -62,6 +62,7 @@ export function splitReviewForViewer(post: CommunityPost, viewer: ReviewViewer) 
     commentCount: post.commentCount,
     recommendCount: post.recommendCount,
     authorNickname: post.authorNickname,
+    authorSchoolId: post.authorSchoolId ?? null,
     authorSchoolName: post.authorSchoolName,
     // 번역 상태만 (원문 segments는 본문 열람 권한이 있을 때 body에)
     i18n: post.i18n ? { ...post.i18n, original: undefined } : undefined,
