@@ -187,6 +187,9 @@ export async function POST(request: Request) {
   if (jobReviewTimeline.length === 0) {
     return bad(t('community.write.jobReviewTimelineRequired'))
   }
+  if (jobReviewTimeline.some((entry) => !entry.date)) {
+    return bad(t('community.write.timelineDateRequired'))
+  }
   const jobReviewTips = normalizeJobReviewTips(body.jobReviewTips) || null
   const missingRequired = jobReviewMissingRequired(jobReviewTimeline, jobReviewTips)
   if (missingRequired) {

@@ -236,7 +236,8 @@
       "jobReviewOutcomeRequired": "Vui lòng chọn kết quả cuối cùng.",
       "cityRequired": "Vui lòng kiểm tra thành phố.",
       "jobReviewCompanyRequired": "Vui lòng nhập tên công ty.",
-      "jobReviewCompanyCategoryRequired": "Vui lòng chọn loại công ty."
+      "jobReviewCompanyCategoryRequired": "Vui lòng chọn loại công ty.",
+      "timelineDateRequired": "Vui lòng nhập ngày cho từng bước."
     },
     "roommate": {
       "required": {

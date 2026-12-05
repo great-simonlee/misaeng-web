@@ -220,7 +220,9 @@ export function CptOptWriteScreen({
           entry.prepared.trim() ||
           entry.submitted.trim() ||
           entry.resultReceived.trim() ||
-          entry.nextStep.trim()) &&
+          entry.nextStep.trim() ||
+          // A step with only its review written and no date used to slip through (saved without a date)
+          htmlToPlainText(entry.stageReviewHtml || '')) &&
         !isTimelineEntryComplete(entry),
     )
     if (incomplete) {

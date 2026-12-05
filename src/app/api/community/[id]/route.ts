@@ -566,6 +566,10 @@ export async function PATCH(request: Request, context: RouteContext) {
         { status: 400 },
       )
     }
+    // Every step needs its date (a dateless step showed as "–" in the app, owner 12-04)
+    if (cptOptTimeline.some((entry) => !entry.date)) {
+      return NextResponse.json({ error: t('community.write.timelineDateRequired') }, { status: 400 })
+    }
   }
 
   if (isJobReview) {
@@ -580,6 +584,10 @@ export async function PATCH(request: Request, context: RouteContext) {
         { error: t('community.write.jobReviewTimelineRequired') },
         { status: 400 },
       )
+    }
+    // Every step needs its date (a dateless step showed as "–" in the app, owner 12-04)
+    if (jobReviewTimeline.some((entry) => !entry.date)) {
+      return NextResponse.json({ error: t('community.write.timelineDateRequired') }, { status: 400 })
     }
     const missingRequired = jobReviewMissingRequired(jobReviewTimeline, jobReviewTips)
     if (missingRequired) {

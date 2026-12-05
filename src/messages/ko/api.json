@@ -236,7 +236,8 @@
       "jobReviewOutcomeRequired": "최종 결과를 선택해 주세요.",
       "cityRequired": "도시를 확인해 주세요.",
       "jobReviewCompanyRequired": "회사 이름을 입력해 주세요.",
-      "jobReviewCompanyCategoryRequired": "회사 카테고리를 선택해 주세요."
+      "jobReviewCompanyCategoryRequired": "회사 카테고리를 선택해 주세요.",
+      "timelineDateRequired": "진행 기록마다 날짜를 입력해 주세요."
     },
     "roommate": {
       "required": {
