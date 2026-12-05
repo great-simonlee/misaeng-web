@@ -22,6 +22,8 @@ type CommunityEngagementBarProps = {
   boardId: string
   loginNext?: string
   className?: string
+  /** false: the 추천 pill lives elsewhere (Misaeng review headers) */
+  showRecommend?: boolean
 }
 
 export function CommunityEngagementBar({
@@ -29,6 +31,7 @@ export function CommunityEngagementBar({
   boardId,
   loginNext,
   className,
+  showRecommend = true,
 }: CommunityEngagementBarProps) {
   const t = useT('community')
   const city = useCity()
@@ -132,7 +135,7 @@ export function CommunityEngagementBar({
   return (
     <>
       <div className={cn('flex flex-wrap items-center gap-2', className)}>
-        {!authLoading && !user ? (
+        {!showRecommend ? null : !authLoading && !user ? (
           <Link
             href={loginHref}
             className={cn(

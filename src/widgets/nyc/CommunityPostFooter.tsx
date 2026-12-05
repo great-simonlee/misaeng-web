@@ -27,6 +27,8 @@ type CommunityPostFooterProps = {
   onDelete?: () => void
   /** Inside the post card (Misaeng): no gray box, same side padding as the body above */
   inset?: boolean
+  /** false: the 추천 pill is in the review header (Misaeng job review / visa) */
+  showRecommend?: boolean
 }
 
 export function CommunityPostFooter({
@@ -38,6 +40,7 @@ export function CommunityPostFooter({
   editLabel,
   onDelete,
   inset = false,
+  showRecommend = true,
 }: CommunityPostFooterProps) {
   const t = useT('community')
   const city = useCity()
@@ -114,7 +117,7 @@ export function CommunityPostFooter({
 
       <div className='mt-3.5 flex flex-wrap items-center gap-2 border-t border-black/[0.05] pt-3.5'>
         <PostLikeButton kind='community' id={post.id} boardId={boardId} variant='pill' />
-        <CommunityEngagementBar postId={post.id} boardId={boardId} loginNext={loginNext} />
+        <CommunityEngagementBar postId={post.id} boardId={boardId} loginNext={loginNext} showRecommend={showRecommend} />
         <CopyLinkButton variant='pill' />
       </div>
     </div>

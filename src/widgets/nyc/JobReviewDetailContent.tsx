@@ -24,11 +24,22 @@ import { CommunityRichBody } from '@widgets/nyc/CommunityRichBody'
 import { CommunityPostFooter } from '@widgets/nyc/CommunityPostFooter'
 import { CreditReviewRequestCard } from '@widgets/nyc/CreditReviewRequestCard'
 import { ReviewAppActions } from '@widgets/nyc/ReviewAppActions'
-import { TimelineAccordion } from '@widgets/nyc/TimelineAccordion'
+import { TIMELINE_FIELD_COLORS, TimelineAccordion, type TimelineStepField } from '@widgets/nyc/TimelineAccordion'
+import { ReviewAuthorRow } from '@widgets/nyc/ReviewAuthorRow'
+import { ReviewTipsNote } from '@widgets/nyc/ReviewTipsNote'
 import { TimelineFieldGrid } from '@widgets/nyc/TimelineFieldGrid'
 import type { NycCommunityBoardId } from '@lib/constants/nyc'
 import { MISAENG_DESIGN } from '@lib/brand/design'
 import { ReviewVerificationEntry } from '@widgets/nyc/reviewDocs/ReviewVerificationEntry'
+
+/** Misaeng rail: each fact's colour, the round that goes in front of the step's name, the result pill */
+const RAIL_FIELD: Record<string, Pick<TimelineStepField, 'color' | 'role'>> = {
+  stageLabel: { color: TIMELINE_FIELD_COLORS.blue },
+  platform: { color: TIMELINE_FIELD_COLORS.purple },
+  documentsSubmitted: { color: TIMELINE_FIELD_COLORS.amber },
+  interviewRound: { color: TIMELINE_FIELD_COLORS.green, role: 'round' },
+  outcome: { color: TIMELINE_FIELD_COLORS.red, role: 'result' },
+}
 
 type JobReviewDetailContentProps = {
   post: CommunityPost
@@ -88,6 +99,15 @@ export function JobReviewDetailContent({
       isLatest: entry.id === latestEntryId,
       preview: summarizeJobReviewTimelineEntry(entry) || null,
       hasReview,
+      date: entry.date,
+      fields: fieldItems.map((field) => ({
+        key: field.key,
+        label: field.label,
+        value: field.value,
+        color: RAIL_FIELD[field.key]?.color ?? TIMELINE_FIELD_COLORS.blue,
+        role: RAIL_FIELD[field.key]?.role,
+      })),
+      reviewHtml: entry.stageReviewHtml,
       body: (
         <>
           <TimelineFieldGrid items={fieldItems} />
@@ -181,22 +201,26 @@ export function JobReviewDetailContent({
             </span>
           </>
         ) : null}
-        <span className='text-black/20' aria-hidden>
-          ·
-        </span>
-        <JobReviewActivityMeta
-          createdAt={post.createdAt}
-          updatedAt={post.updatedAt}
-          compact
-        />
-        <span className='text-black/20' aria-hidden>
-          ·
-        </span>
-        <span>
-          {t('detail.views', {
-            views: formatViewCount(format.number, post.viewCount),
-          })}
-        </span>
+        {MISAENG_DESIGN ? null : (
+          <>
+            <span className='text-black/20' aria-hidden>
+              ·
+            </span>
+            <JobReviewActivityMeta
+              createdAt={post.createdAt}
+              updatedAt={post.updatedAt}
+              compact
+            />
+            <span className='text-black/20' aria-hidden>
+              ·
+            </span>
+            <span>
+              {t('detail.views', {
+                views: formatViewCount(format.number, post.viewCount),
+              })}
+            </span>
+          </>
+        )}
         {post.jobReviewIndustry?.trim() ? (
           <span className='inline-flex rounded-full bg-[#f4f5f7] px-2.5 py-1 text-[11px] font-semibold text-[var(--muted-foreground)] ring-1 ring-black/8'>
             {post.jobReviewIndustry.trim()}
@@ -204,7 +228,35 @@ export function JobReviewDetailContent({
         ) : null}
       </div>
 
-      {timeline.length > 0 ? (
+      {MISAENG_DESIGN ? (
+        // 추천 sits with the author, right under the title (owner 12-04, same as the app)
+        <ReviewAuthorRow
+          post={post}
+          boardId='job-review'
+          loginNext={hrefForCommunityPost(post, city)}
+          className='mx-1 sm:mx-0'
+          meta={
+            <>
+              <JobReviewActivityMeta createdAt={post.createdAt} updatedAt={post.updatedAt} compact className='!text-[12px]' />
+              <span className='text-black/20' aria-hidden>
+                ·
+              </span>
+              <span>{t('detail.views', { views: formatViewCount(format.number, post.viewCount) })}</span>
+            </>
+          }
+        />
+      ) : null}
+
+      {timeline.length > 0 && MISAENG_DESIGN ? (
+        <section className='mt-8'>
+          <TimelineAccordion
+            title={t('jobReview.detail.timelineTitle', { count: timeline.length })}
+            items={accordionItems}
+            accentColor={typeStyle.accent}
+            softColor={typeStyle.soft}
+          />
+        </section>
+      ) : timeline.length > 0 ? (
         <section className='mt-8'>
           <SectionLabel>
             {t('jobReview.detail.timelineTitle', { count: timeline.length })}
@@ -242,7 +294,11 @@ export function JobReviewDetailContent({
         </section>
       )}
 
-      {tipsHtml ? (
+      {tipsHtml && MISAENG_DESIGN ? (
+        <div className='mt-6'>
+          <ReviewTipsNote title={t('jobReview.detail.tipsTitle')} html={tipsHtml} />
+        </div>
+      ) : tipsHtml ? (
         <section className='mt-8'>
           <SectionLabel>{t('jobReview.detail.tipsTitle')}</SectionLabel>
           <BoardSurface className='mt-4 overflow-hidden'>
@@ -274,7 +330,7 @@ export function JobReviewDetailContent({
       ) : null}
 
       {/* Coffee chat and questions happen in the app; comments stay on the web */}
-      {!isAuthor ? <ReviewAppActions postId={post.id} /> : null}
+      {!isAuthor ? <ReviewAppActions postId={post.id} company={post.location} /> : null}
 
       <div className='mt-8'>
         <CommunityPostFooter
@@ -285,6 +341,7 @@ export function JobReviewDetailContent({
           loginNext={hrefForCommunityPost(post, city)}
           editLabel={t('detail.editLabel')}
           onDelete={onDelete}
+          showRecommend={!MISAENG_DESIGN}
         />
       </div>
 

@@ -427,7 +427,13 @@
       "emptyTitle": "아직 등록된 채용 단계가 없어요",
       "emptyBody": "서류·인터뷰·결과처럼 날짜별 진행 기록이 여기에 1단계, 2단계로 쌓여요.",
       "emptyCta": "채용 단계 추가하기",
-      "tipsTitle": "다음 지원자에게"
+      "tipsTitle": "다음 지원자에게",
+      "askEyebrow": "이 후기를 쓴 선배에게",
+      "askHeadline": "{company} 이야기, 직접 물어보세요",
+      "askHeadlineNoCompany": "채용 이야기, 직접 물어보세요",
+      "askCoffee": "커피챗",
+      "askQuestion": "커리어 질문",
+      "askCta": "물어보기"
     },
     "timeline": {
       "editingDescription": "단계·플랫폼·서류·인터뷰·결과를 고친 뒤 「수정 완료」를 눌러 주세요.",
@@ -484,7 +490,8 @@
     "stageReview": "단계 후기",
     "views": "조회 {views}",
     "accordionHint": "스텝을 눌러 펼치거나 접을 수 있어요. 한 번에 하나만 열립니다.",
-    "editLabel": "업데이트"
+    "editLabel": "업데이트",
+    "tipsSubtitle": "먼저 겪어 본 선배가 남긴 조언"
   },
   "orientation": {
     "defaultEyebrow": "후기 작성",

@@ -429,7 +429,13 @@
       "emptyBody": "Your progress by date, like applications, interviews and results, will stack up here as Step 1, Step 2 and so on.",
       "emptyCta": "Add a hiring stage",
       "tipsTitle": "For the next applicant",
-      "timelineTitle_one": "{count} hiring stage"
+      "timelineTitle_one": "{count} hiring stage",
+      "askEyebrow": "From the senior who wrote this",
+      "askHeadline": "Ask them about {company} directly",
+      "askHeadlineNoCompany": "Ask them about it directly",
+      "askCoffee": "Coffee chat",
+      "askQuestion": "Career question",
+      "askCta": "Ask"
     },
     "timeline": {
       "editingDescription": "Edit Stage, Platform, Documents, Interview or Result, then tap \"Done editing\".",
@@ -486,7 +492,8 @@
     "stageReview": "Stage notes",
     "views": "{views} views",
     "accordionHint": "Tap a step to open or close it. Only one opens at a time.",
-    "editLabel": "Update"
+    "editLabel": "Update",
+    "tipsSubtitle": "Advice from someone who went through it"
   },
   "orientation": {
     "defaultEyebrow": "Write a review",

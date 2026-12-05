@@ -429,7 +429,13 @@
       "emptyBody": "Tiến trình theo ngày của bạn, như ứng tuyển, phỏng vấn và kết quả, sẽ được xếp tại đây theo Bước 1, Bước 2, v.v.",
       "emptyCta": "Thêm giai đoạn tuyển dụng",
       "tipsTitle": "Gửi người ứng tuyển sau",
-      "timelineTitle_one": "{count} hiring stage"
+      "timelineTitle_one": "{count} hiring stage",
+      "askEyebrow": "Gửi người đã viết bài này",
+      "askHeadline": "Hỏi trực tiếp về {company}",
+      "askHeadlineNoCompany": "Hỏi trực tiếp về quá trình tuyển dụng",
+      "askCoffee": "Coffee chat",
+      "askQuestion": "Câu hỏi nghề nghiệp",
+      "askCta": "Hỏi"
     },
     "timeline": {
       "editingDescription": "Sửa Giai đoạn, Nền tảng, Hồ sơ, Phỏng vấn hoặc Kết quả, rồi nhấn \"Sửa xong\".",
@@ -486,7 +492,8 @@
     "stageReview": "Ghi chú giai đoạn",
     "views": "{views} lượt xem",
     "accordionHint": "Nhấn vào một bước để mở hoặc đóng. Mỗi lần chỉ mở được một bước.",
-    "editLabel": "Cập nhật"
+    "editLabel": "Cập nhật",
+    "tipsSubtitle": "Lời khuyên từ người đã trải qua"
   },
   "orientation": {
     "defaultEyebrow": "Viết review",
