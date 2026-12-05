@@ -293,7 +293,10 @@
     "stepNumber": "{n}단계",
     "noStepInfo": "단계 정보 없음",
     "views": "조회수",
-    "offerVerified": "합격 인증"
+    "offerVerified": "합격 인증",
+    "companyUnknown": "회사 미기재",
+    "jobOffer": "Job Offer",
+    "comments": "댓글"
   },
   "anonymous": {
     "topicPlaceholder": "주제를 선택해 주세요",
@@ -381,7 +384,11 @@
     "companyCategory": "회사 카테고리",
     "companyNamePlaceholder": "회사명으로 검색",
     "companyCategoryPlaceholder": "카테고리를 선택해 주세요",
-    "none": "선택 안 함"
+    "none": "선택 안 함",
+    "reviewTotal_other": "후기 {count}개",
+    "sortLatest": "최신순",
+    "sortRecommend": "추천순",
+    "sortViews": "조회순"
   },
   "write": {
     "errors": {

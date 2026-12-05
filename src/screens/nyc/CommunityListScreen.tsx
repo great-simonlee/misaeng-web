@@ -92,7 +92,7 @@ function FoodPostsMapLoading() {
   )
 }
 
-type SortOption = 'newest' | 'oldest'
+type SortOption = 'newest' | 'oldest' | 'recommend' | 'views'
 
 type FoodViewMode = 'list' | 'map'
 
@@ -118,6 +118,9 @@ function pageSizeFor() {
   return Number.isInteger(n) && n > 0 ? n : PAGE_SIZE
 }
 
+/** Misaeng job reviews (owner 12-04, same as the app): 최신순 · 추천순 · 조회순 */
+const JOB_REVIEW_SORTS = ['newest', 'recommend', 'views'] as const
+
 function CommunityBoardListScreen({ boardId, title }: CommunityListScreenProps) {
   const city = useCity()
   const href = useCityPath()
@@ -138,6 +141,13 @@ function CommunityBoardListScreen({ boardId, title }: CommunityListScreenProps) 
   const isFoodBoard = boardId === 'food'
   const isCptOptBoard = boardId === 'status'
   const isJobReviewBoard = boardId === 'job-review'
+  const reviewSorts =
+    MISAENG_DESIGN && isJobReviewBoard
+      ? JOB_REVIEW_SORTS.map((id) => ({
+          id,
+          label: t(id === 'newest' ? 'list.sortLatest' : id === 'recommend' ? 'list.sortRecommend' : 'list.sortViews'),
+        }))
+      : null
   const isAnonymous = isAnonymousBoard(boardId)
   const anonymousNotice = useAnonymousBoardNotice(isAnonymous)
   const [cptOptType, setCptOptType] = useState<CptOptTypeId | 'all'>('all')
@@ -374,6 +384,40 @@ function CommunityBoardListScreen({ boardId, title }: CommunityListScreenProps) 
 
   const listSection = (
     <section className={cn('pt-4 sm:pt-5', isFoodBoard ? 'pb-20 sm:pb-24' : 'pb-14 sm:pb-16')}>
+      {reviewSorts && (paged.total > 0 || filteredPosts.length > 0) && !(error && filteredPosts.length === 0) ? (
+        // "후기 24개" on the left, 최신순 · 추천순 · 조회순 on the right (a change starts again from the first page)
+        <div className='mb-3 flex items-center justify-between gap-3 px-1'>
+          <span className='text-[13px] font-semibold text-[var(--foreground)]'>
+            {t('list.reviewTotal', { count: Math.max(paged.total, filteredPosts.length) })}
+          </span>
+          <div className='flex items-center' role='radiogroup' aria-label={t('list.sort')}>
+            {reviewSorts.map((option, index) => (
+              <span key={option.id} className='inline-flex items-center'>
+                {index > 0 ? (
+                  <span className='px-1.5 text-black/20' aria-hidden>
+                    ·
+                  </span>
+                ) : null}
+                <button
+                  type='button'
+                  role='radio'
+                  aria-checked={sort === option.id}
+                  onClick={() => setSort(option.id)}
+                  className={cn(
+                    'py-1.5 text-[13px] touch-manipulation transition-colors',
+                    sort === option.id
+                      ? 'font-bold text-[var(--brand)]'
+                      : 'font-medium text-[var(--muted-foreground)] hover:text-[var(--foreground)]',
+                  )}
+                >
+                  {option.label}
+                </button>
+              </span>
+            ))}
+          </div>
+        </div>
+      ) : null}
+
       {loading && <LoadingState className='py-20' label={t('detail.loading')} />}
 
       {!loading && error && filteredPosts.length === 0 && (
@@ -533,7 +577,9 @@ function CommunityBoardListScreen({ boardId, title }: CommunityListScreenProps) 
                   </RailChipGroup>
                 ) : null}
                 <RailChipGroup label={t('rail.sort')}>
-                  {(isCptOptBoard || isJobReviewBoard
+                  {(reviewSorts
+                    ? reviewSorts
+                    : isCptOptBoard || isJobReviewBoard
                     ? [
                         { id: 'newest' as const, label: t('list.sortRecentlyUpdated') },
                         { id: 'oldest' as const, label: t('list.sortLeastRecentlyUpdated') },
@@ -780,8 +826,10 @@ function CommunityBoardListScreen({ boardId, title }: CommunityListScreenProps) 
               <h4 className='text-[14px] font-semibold text-[var(--foreground)]'>
                 {t('list.sort')}
               </h4>
-              <div className='mt-2 grid grid-cols-2 gap-2'>
-                {(isCptOptBoard || isJobReviewBoard
+              <div className={cn('mt-2 grid gap-2', reviewSorts ? 'grid-cols-3' : 'grid-cols-2')}>
+                {(reviewSorts
+                  ? reviewSorts
+                  : isCptOptBoard || isJobReviewBoard
                   ? ([
                       { id: 'newest', label: t('list.sortRecentlyUpdated') },
                       { id: 'oldest', label: t('list.sortLeastRecentlyUpdated') },

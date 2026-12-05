@@ -297,7 +297,10 @@
     "stepNumber": "Step {n}",
     "noStepInfo": "No step details",
     "views": "Views",
-    "offerVerified": "Offer verified"
+    "offerVerified": "Offer verified",
+    "companyUnknown": "Company not given",
+    "jobOffer": "Job Offer",
+    "comments": "Comments"
   },
   "anonymous": {
     "topicPlaceholder": "Choose a topic",
@@ -386,7 +389,12 @@
     "companyCategory": "Company category",
     "companyNamePlaceholder": "Search by company name",
     "companyCategoryPlaceholder": "Choose a category",
-    "none": "None"
+    "none": "None",
+    "reviewTotal_one": "{count} review",
+    "reviewTotal_other": "{count} reviews",
+    "sortLatest": "Latest",
+    "sortRecommend": "Most recommended",
+    "sortViews": "Most viewed"
   },
   "write": {
     "errors": {

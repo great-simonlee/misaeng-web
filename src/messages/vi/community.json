@@ -297,7 +297,10 @@
     "beenThereCount_one": "{n} person has been here",
     "timelineSteps_one": "{count}-step timeline",
     "hiringSteps_one": "{count} hiring step",
-    "hiringStepsWithMore_one": "{count} hiring step · {hidden} more"
+    "hiringStepsWithMore_one": "{count} hiring step · {hidden} more",
+    "companyUnknown": "Chưa ghi công ty",
+    "jobOffer": "Job Offer",
+    "comments": "Bình luận"
   },
   "anonymous": {
     "topicPlaceholder": "Chọn chủ đề",
@@ -386,7 +389,11 @@
     "companyCategory": "Loại công ty",
     "companyNamePlaceholder": "Tìm theo tên công ty",
     "companyCategoryPlaceholder": "Chọn loại",
-    "none": "Không chọn"
+    "none": "Không chọn",
+    "reviewTotal_other": "{count} bài đánh giá",
+    "sortLatest": "Mới nhất",
+    "sortRecommend": "Nhiều đề xuất nhất",
+    "sortViews": "Xem nhiều nhất"
   },
   "write": {
     "errors": {

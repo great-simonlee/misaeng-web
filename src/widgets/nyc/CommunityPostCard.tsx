@@ -22,6 +22,8 @@ import { getCptOptTimelineDateRange } from '@lib/community/cptOpt'
 import { htmlToPlainText } from '@lib/community/html'
 import { getListingContextTag } from '@lib/community/listingMeta'
 import { BRAND_CONFIG } from '@lib/brand'
+import { MISAENG_DESIGN } from '@lib/brand/design'
+import { formatReviewPeriod } from '@lib/community/reviewPeriod'
 import { JobReviewActivityMeta } from '@widgets/nyc/JobReviewActivityMeta'
 import {
   formatJobReviewDate,
@@ -39,7 +41,7 @@ import { cn } from '@lib'
 import type { CommunityPost, JobReviewTimelineEntry } from '@/types/nyc'
 import { BoardSurface } from '@widgets/nyc/BoardPageShell'
 import { CptOptActivityMeta } from '@widgets/nyc/CptOptActivityMeta'
-import { CptOptTypeBadge } from '@widgets/nyc/CptOptTypeBadge'
+import { CptOptTypeBadge, CptOptTypeChip } from '@widgets/nyc/CptOptTypeBadge'
 import { JobReviewTypeBadge } from '@widgets/nyc/JobReviewTypeBadge'
 import { FoodCategoryBadge } from '@widgets/nyc/FoodCategoryBadge'
 import { FoodCardCommentStat } from '@widgets/nyc/FoodCardCommentStat'
@@ -88,6 +90,8 @@ export function CommunityPostCard({ post, boardId }: CommunityPostCardProps) {
     return <FoodListingCard post={post} boardId={boardId} />
   }
   if (boardId === 'status') {
+    // Ellieo keeps the classic card; this layout is Misaeng only
+    if (MISAENG_DESIGN) return <CptOptListingCardMisaeng post={post} />
     return <CptOptListingCard post={post} boardId={boardId} />
   }
   if (boardId === 'job-review') {
@@ -341,15 +345,14 @@ function JobReviewListingCardMisaeng({
   boardId: NycCommunityBoardId
 }) {
   const t = useT('community')
-  const locale = useLocale()
-  const format = useCommunityFormat()
   const postHref = usePostHref(post)
-  const timeline = sortJobReviewTimelineByDate(post.jobReviewTimeline ?? [])
-  const dateRange = getJobReviewTimelineDateRange(timeline, locale)
+  // Both ends with the year: 2026.1.29 – 2026.2.3 (owner 12-04, same as the app)
+  const period = formatReviewPeriod((post.jobReviewTimeline ?? []).map((entry) => entry.date))
   const typeStyle = getJobReviewTypeStyle(post.jobReviewType)
   const company = (post.location || '').trim()
-  // The list API marks reviews whose author proved the offer (합격 인증)
+  // The list API marks reviews whose author proved the offer (합격 인증); Job Offer when the result is an offer
   const offerVerified = (post as CommunityPost & { offerVerified?: boolean }).offerVerified === true
+  const jobOffer = offerVerified && (!post.jobReviewOutcome || post.jobReviewOutcome === 'offer')
 
   // Same layout as the app's review card: who it's about, what it says, who wrote it
   return (
@@ -358,34 +361,30 @@ function JobReviewListingCardMisaeng({
       className='group overflow-hidden transition duration-300 hover:-translate-y-0.5 hover:shadow-[0_12px_32px_rgba(15,23,42,0.08)]'
     >
       <Link href={postHref} className='block touch-manipulation p-4 sm:p-5'>
-        <div className='flex items-start gap-3'>
+        <div className='flex items-center gap-3'>
           <span
             className='flex size-10 shrink-0 items-center justify-center rounded-xl text-[15px] font-bold'
             style={{ backgroundColor: typeStyle.soft, color: typeStyle.accent }}
             aria-hidden
           >
-            {(company || post.title).slice(0, 1).toUpperCase()}
+            {company ? company.slice(0, 1).toUpperCase() : <BriefcaseIcon className='size-4' />}
           </span>
           <div className='min-w-0 flex-1'>
-            <p className='truncate text-[15px] font-semibold tracking-[-0.01em] text-[var(--foreground)]'>
-              {company || post.jobReviewIndustry || post.title}
+            {/* Reviews written without a company: "회사 미기재", not a blank line or the title */}
+            <p
+              className={cn(
+                'truncate text-[15px] font-semibold tracking-[-0.01em]',
+                company ? 'text-[var(--foreground)]' : 'text-[var(--muted)]',
+              )}
+            >
+              {company || t('card.companyUnknown')}
             </p>
             <div className='mt-1 flex min-w-0 items-center gap-1.5 text-[12px] text-[var(--muted)]'>
               <JobReviewTypeBadge type={post.jobReviewType} />
-              {dateRange ? <span className='truncate'>{dateRange}</span> : null}
+              {period ? <span className='truncate tabular-nums'>{period}</span> : null}
             </div>
           </div>
-          <div className='flex shrink-0 items-center gap-1'>
-            {offerVerified ? (
-              <span className='inline-flex items-center gap-1 rounded-full bg-[#ecfdf5] px-2.5 py-1 text-[11px] font-semibold text-[#047857]'>
-                <svg viewBox='0 0 24 24' fill='currentColor' className='size-3.5' aria-hidden>
-                  <path d='M12 2.5 14.6 4l3-.2.9 2.9 2.5 1.7-1 2.8 1 2.8-2.5 1.7-.9 2.9-3-.2L12 21.5 9.4 20l-3 .2-.9-2.9L3 15.6l1-2.8-1-2.8 2.5-1.7.9-2.9 3 .2Zm-1.2 12.6 5.2-5.3-1.2-1.2-4 4-1.9-1.9-1.2 1.2Z' />
-                </svg>
-                {t('card.offerVerified')}
-              </span>
-            ) : null}
-            <PostLikeButton kind='community' id={post.id} boardId={boardId} variant='icon' />
-          </div>
+          <PostLikeButton kind='community' id={post.id} boardId={boardId} variant='icon' />
         </div>
 
         <h3 className='mt-3.5 text-[16px] font-bold leading-snug tracking-[-0.025em] text-[var(--foreground)] sm:text-[17px]'>
@@ -396,19 +395,114 @@ function JobReviewListingCardMisaeng({
         ) : null}
 
         <div className='mt-4 flex items-center justify-between gap-3 text-[12px] font-medium text-[var(--muted)]'>
-          <ListingAuthorMeta post={post} />
-          <span className='inline-flex shrink-0 items-center gap-2.5'>
-            {/* Verification marks sit with the stats, like the app */}
+          <span className='min-w-0'>
+            <ListingAuthorMeta post={post} />
+          </span>
+          <span className='inline-flex shrink-0 items-center gap-2.5 whitespace-nowrap'>
+            {/* Job Offer as a small round mark, then the verification marks (school, workplace), then the stats */}
+            {jobOffer ? (
+              <span
+                className='inline-flex size-[22px] items-center justify-center rounded-full bg-[#059669]/10 text-[#059669]'
+                title={t('card.jobOffer')}
+                aria-label={t('card.jobOffer')}
+              >
+                <SealCheckIcon className='size-3.5' />
+              </span>
+            ) : null}
             <AuthorBadges
               schoolId={post.authorSchoolId}
+              schoolName={post.authorSchoolName}
               workplaceVerified={post.authorWorkplaceVerified}
               instagramVerified={post.authorInstagramVerified} parent={post.authorParent} anonKind={post.anonBadgeKind}
               size='md'
+              className='flex-nowrap'
             />
-            <span className='inline-flex items-center gap-1' title={t('card.views')}>
-              <EyeIcon className='size-3.5 shrink-0' />
-              <span className='tabular-nums'>{format.count(post.viewCount)}</span>
+            <CardStats post={post} showComments={post.commentCount > 0} />
+          </span>
+        </div>
+      </Link>
+    </BoardSurface>
+  )
+}
+
+/** Misaeng review cards: 추천 · 조회 (· 댓글), numbers that never wrap */
+function CardStats({ post, showComments }: { post: CommunityPost; showComments: boolean }) {
+  const t = useT('community')
+  const format = useCommunityFormat()
+  return (
+    <span className='inline-flex shrink-0 items-center gap-2.5 whitespace-nowrap'>
+      <span className='inline-flex items-center gap-1' title={t('engagement.recommend')}>
+        <RecommendIcon className='size-3.5 shrink-0' />
+        <span className='tabular-nums'>{format.count(post.recommendCount)}</span>
+      </span>
+      <span className='inline-flex items-center gap-1' title={t('card.views')}>
+        <EyeIcon className='size-3.5 shrink-0' />
+        <span className='tabular-nums'>{format.count(post.viewCount)}</span>
+      </span>
+      {showComments ? (
+        <span className='inline-flex items-center gap-1' title={t('card.comments')}>
+          <CommentIcon className='size-3.5 shrink-0' />
+          <span className='tabular-nums'>{format.count(post.commentCount)}</span>
+        </span>
+      ) : null}
+    </span>
+  )
+}
+
+/** Misaeng visa card (owner 12-04, same as the app): one slim top line — type chip, 타임라인 N단계, the period on the
+ * right — then the title and one line, then author · school · 추천 · 조회 · 댓글 */
+function CptOptListingCardMisaeng({ post }: { post: CommunityPost }) {
+  const t = useT('community')
+  const postHref = usePostHref(post)
+  const stepCount = post.cptOptTimeline?.length ?? 0
+  const period = formatReviewPeriod((post.cptOptTimeline ?? []).map((entry) => entry.date))
+  const summary = (post.cptOptTips?.trim() || post.description || '').replace(/\s+/g, ' ')
+
+  return (
+    <BoardSurface
+      as='article'
+      className='group overflow-hidden transition duration-300 hover:-translate-y-0.5 hover:shadow-[0_12px_32px_rgba(15,23,42,0.08)]'
+    >
+      <Link href={postHref} className='block touch-manipulation p-4 sm:p-5'>
+        <div className='flex min-w-0 items-center gap-2'>
+          <CptOptTypeChip type={post.cptOptType} />
+          {stepCount > 0 ? (
+            <span className='truncate text-[12px] font-semibold text-[var(--muted-foreground)]'>
+              {t('card.timelineSteps', { count: stepCount })}
             </span>
+          ) : null}
+          <span className='flex-1' />
+          {period ? (
+            <span className='inline-flex shrink-0 items-center gap-1 whitespace-nowrap text-[11.5px] tabular-nums text-[var(--muted)]'>
+              <CalendarIcon className='size-3 shrink-0' />
+              {period}
+            </span>
+          ) : null}
+        </div>
+
+        <h3 className='mt-3 text-[16px] font-bold leading-snug tracking-[-0.025em] text-[var(--foreground)] sm:text-[17px]'>
+          <span className='line-clamp-2'>{post.title}</span>
+        </h3>
+        {summary ? (
+          <p className='mt-1 line-clamp-1 text-[13px] leading-relaxed text-[var(--muted)] sm:text-[14px]'>{summary}</p>
+        ) : null}
+
+        <div className='mt-4 flex items-center justify-between gap-3 text-[12px] font-medium text-[var(--muted)]'>
+          <span className='min-w-0'>
+            <ListingAuthorMeta post={post} />
+          </span>
+          <span className='inline-flex shrink-0 items-center gap-2.5 whitespace-nowrap'>
+            <AuthorBadges
+              schoolId={post.authorSchoolId}
+              schoolName={post.authorSchoolName}
+              workplaceVerified={post.authorWorkplaceVerified}
+              instagramVerified={post.authorInstagramVerified}
+              parent={post.authorParent}
+              anonKind={post.anonBadgeKind}
+              size='md'
+              className='flex-nowrap'
+            />
+            <CardStats post={post} showComments />
           </span>
         </div>
       </Link>
@@ -664,6 +758,39 @@ function RecommendIcon({ className }: { className?: string }) {
     >
       <path d='M7 10v12' />
       <path d='M15 5.88 14 10h5.83a2 2 0 0 1 1.92 2.56l-2.33 8A2 2 0 0 1 17.5 22H4a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2h2.76a2 2 0 0 0 1.79-1.11L12 2a3.13 3.13 0 0 1 3 3.88Z' />
+    </svg>
+  )
+}
+
+function CommentIcon({ className }: { className?: string }) {
+  return (
+    <svg viewBox='0 0 24 24' fill='none' stroke='currentColor' strokeWidth='1.8' strokeLinejoin='round' className={className} aria-hidden>
+      <path d='M4 5.5A2.5 2.5 0 0 1 6.5 3h11A2.5 2.5 0 0 1 20 5.5v8a2.5 2.5 0 0 1-2.5 2.5H10l-4.5 4v-4h0A1.5 1.5 0 0 1 4 14.5v-9Z' />
+    </svg>
+  )
+}
+
+function CalendarIcon({ className }: { className?: string }) {
+  return (
+    <svg viewBox='0 0 24 24' fill='none' stroke='currentColor' strokeWidth='2' className={className} aria-hidden>
+      <rect x='3.5' y='5' width='17' height='15.5' rx='2.5' />
+      <path strokeLinecap='round' d='M3.5 10h17M8 3v4M16 3v4' />
+    </svg>
+  )
+}
+
+function BriefcaseIcon({ className }: { className?: string }) {
+  return (
+    <svg viewBox='0 0 24 24' fill='currentColor' className={className} aria-hidden>
+      <path d='M9 4h6a2 2 0 0 1 2 2v1h3a2 2 0 0 1 2 2v3.5H2V9a2 2 0 0 1 2-2h3V6a2 2 0 0 1 2-2Zm0 2v1h6V6H9ZM2 14h8v1.5h4V14h8v4a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-4Z' />
+    </svg>
+  )
+}
+
+function SealCheckIcon({ className }: { className?: string }) {
+  return (
+    <svg viewBox='0 0 24 24' fill='currentColor' className={className} aria-hidden>
+      <path d='M12 2.5 14.6 4l3-.2.9 2.9 2.5 1.7-1 2.8 1 2.8-2.5 1.7-.9 2.9-3-.2L12 21.5 9.4 20l-3 .2-.9-2.9L3 15.6l1-2.8-1-2.8 2.5-1.7.9-2.9 3 .2Zm-1.2 12.6 5.2-5.3-1.2-1.2-4 4-1.9-1.9-1.2 1.2Z' />
     </svg>
   )
 }
