@@ -85,6 +85,7 @@ import {
 import type {
   CptOptTimelineEntry,
   CptOptTypeId,
+  CommunityPost,
   FoodCategoryId,
   FoodGalleryPhoto,
   FoodMenuItem,
@@ -650,6 +651,8 @@ export async function PATCH(request: Request, context: RouteContext) {
           ? getRoommateLookingForLabel(roommateLookingFor)
           : String(body.detail ?? existing.detail).trim(),
     updatedAt: Date.now(),
+    // A step that wasn't there before (new interview, new result) moves the review up in 최신순; edits don't
+    ...(isJobReview || isCptOpt ? { timelineBumpedAt: nextTimelineBump(existing, isJobReview ? jobReviewTimeline : cptOptTimeline) } : {}),
     thumbnailUrl: isFood || isRoommate || isMarket ? thumbnailUrl : null,
     partySize: isFood ? partySize : null,
     totalSpend: isFood ? totalSpend : null,
@@ -804,4 +807,13 @@ export async function DELETE(request: Request, context: RouteContext) {
       { status: 500 },
     )
   }
+}
+
+/** The edit adds a step that wasn't in the stored post → now; otherwise the post keeps its last bump. */
+function nextTimelineBump(existing: CommunityPost, next: { id: string }[]): number | null {
+  const before = new Set(
+    [...(existing.jobReviewTimeline || []), ...(existing.cptOptTimeline || [])].map((step) => step.id),
+  )
+  if (next.some((step) => step.id && !before.has(step.id))) return Date.now()
+  return existing.timelineBumpedAt ?? null
 }

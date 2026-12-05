@@ -170,6 +170,7 @@ function normalizeCommunityPost(raw: unknown): CommunityPost | null {
     ...(isAnonBadgeKind(data.anonBadgeKind) ? { anonBadgeKind: data.anonBadgeKind } : {}),
     ...(data.pendingApproval === true ? { pendingApproval: true } : {}),
     ...(Number(data.publishedAt) > 0 ? { publishedAt: Number(data.publishedAt) } : {}),
+    ...(Number(data.timelineBumpedAt) > 0 ? { timelineBumpedAt: Number(data.timelineBumpedAt) } : {}),
     ...(Number(data.heldRejectedAt) > 0 ? { heldRejectedAt: Number(data.heldRejectedAt) } : {}),
     createdAt: Number(data.createdAt) || Date.now(),
     updatedAt: Number(data.updatedAt) || Date.now(),
@@ -415,6 +416,11 @@ async function loadAllStoredCommunityPosts(): Promise<CommunityPost[]> {
   return posts.sort((a, b) => b.updatedAt - a.updatedAt || b.createdAt - a.createdAt)
 }
 
+/** Interview / visa list order: newest of written (or published), and the last time a step was added. */
+export function reviewListedAt(post: CommunityPost): number {
+  return Math.max(post.createdAt || 0, post.publishedAt || 0, post.timelineBumpedAt || 0)
+}
+
 export async function enrichStoredCommunityPostCounts(
   post: CommunityPost,
 ): Promise<CommunityPost> {
@@ -454,6 +460,10 @@ export async function listStoredCommunityPostsRaw(
 
   // 맛집은 등록일 순으로만 — 글을 고쳐도(updatedAt) 위로 올라오지 않는다
   if (boardId === 'food') filtered.sort((a, b) => b.createdAt - a.createdAt)
+  // 면접 후기·비자: 작성일, 또는 새 단계가 추가된 시각 — 내용만 고쳐서는 위로 올라오지 않는다
+  else if (boardId === 'job-review' || (boardId != null && isStatusCommunityBoard(boardId))) {
+    filtered.sort((a, b) => reviewListedAt(b) - reviewListedAt(a))
+  }
   return filtered
 }
 

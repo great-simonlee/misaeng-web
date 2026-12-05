@@ -148,8 +148,10 @@ function keywordHaystack(post: CommunityPost, board: string | undefined) {
 /** 웹 목록 정렬 (sort 를 보냈을 때만): 비자·면접 후기는 고친 시각, 나머지는 쓴 시각 */
 export function sortForList<T extends CommunityPost>(posts: T[], board: string | undefined, sort: ListFilters['sort']): T[] {
   if (!sort) return posts
-  const updated = board === 'status' || board === 'job-review'
-  const time = (post: T) => (updated ? post.updatedAt || post.createdAt : post.createdAt)
+  // 비자·면접 후기: 작성일 또는 새 단계가 추가된 시각 (내용만 고친 updatedAt은 순서를 바꾸지 않는다)
+  const reviews = board === 'status' || board === 'job-review'
+  const time = (post: T) =>
+    reviews ? Math.max(post.createdAt || 0, post.publishedAt || 0, post.timelineBumpedAt || 0) : post.createdAt
   if (sort === 'recommend' || sort === 'views') {
     // 같은 수면 최신 글이 먼저
     const count = (post: T) => (sort === 'recommend' ? post.recommendCount : post.viewCount) || 0

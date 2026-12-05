@@ -384,6 +384,11 @@ export interface CommunityPost extends TranslationFields {
   pendingApproval?: boolean
   /** 보류 글을 공개한 시각 (ms) */
   publishedAt?: number | null
+  /**
+   * Interview / visa reviews: when a NEW step was last added (ms). 최신순 orders by this, else createdAt — fixing a typo
+   * or a field (updatedAt) no longer moves the review to the top (owner 12-04).
+   */
+  timelineBumpedAt?: number | null
   /** 직장 인증이 거절된 시각 (ms) — 보류 글은 30일 뒤 삭제 */
   heldRejectedAt?: number | null
   createdAt: number
