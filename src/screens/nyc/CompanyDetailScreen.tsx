@@ -3,10 +3,10 @@
 import Link from 'next/link'
 import { useCallback, useEffect, useMemo, useState } from 'react'
 
-import { LoadingState } from '@components'
+import { LoadingState, SchoolBadge } from '@components'
 import { useCity, useCityPath } from '@hooks/useCity'
 import { cn } from '@lib'
-import { byBrand } from '@lib/brand/design'
+import { byBrand, MISAENG_DESIGN } from '@lib/brand/design'
 import {
   fetchCompany,
   fetchCompanyReviews,
@@ -402,6 +402,10 @@ export function CompanyDetailScreen({ slug }: { slug: string }) {
                                   </span>
                                   {meta.authorNickname}
                                 </span>
+                              ) : null}
+                              {/* Misaeng: the author's school, short (NYU) even when only the full name is stored */}
+                              {MISAENG_DESIGN ? (
+                                <SchoolBadge schoolId={meta.authorSchoolId} schoolName={meta.authorSchoolName} size='author' />
                               ) : null}
                               {formatDate(meta.createdAt) ? (
                                 <span>{formatDate(meta.createdAt)}</span>

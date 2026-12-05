@@ -48,11 +48,29 @@ function getBuiltinSchools() {
   return BUILTIN_VERIFIED_SCHOOLS
 }
 
-/** 학교 id → 학교 (ERP 목록을 받으면 다시 그린다) */
-export function useVerifiedSchool(id: string | null | undefined): VerifiedSchool | null {
+/**
+ * 학교 id → 학교 (ERP 목록을 받으면 다시 그린다).
+ * `name`: posts that carry only the stored school name — matched by full name ("New York University" → NYU),
+ * short name or email domain, else shown as written (same as the app, 12-04).
+ */
+export function useVerifiedSchool(id: string | null | undefined, name?: string | null): VerifiedSchool | null {
   const schools = useVerifiedSchools()
-  if (!id) return null
-  return schools.find((school) => school.id === id) ?? BUILTIN_VERIFIED_SCHOOLS.find((school) => school.id === id) ?? null
+  if (id) {
+    const byId = schools.find((school) => school.id === id) ?? BUILTIN_VERIFIED_SCHOOLS.find((school) => school.id === id)
+    if (byId) return byId
+  }
+  const value = name?.trim()
+  if (!value) return null
+  const lower = value.toLowerCase()
+  const all = [...schools, ...BUILTIN_VERIFIED_SCHOOLS]
+  return (
+    all.find(
+      (school) =>
+        school.fullName.toLowerCase() === lower ||
+        school.shortName.toLowerCase() === lower ||
+        school.domains.some((domain) => domain.toLowerCase() === lower),
+    ) ?? { id: id || value, shortName: value, fullName: value, domains: [], enabled: true }
+  )
 }
 
 /** 학교 목록 (사용 중지 포함). ERP 목록을 받으면 다시 그린다. */

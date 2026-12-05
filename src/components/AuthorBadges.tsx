@@ -8,6 +8,8 @@ import { SchoolBadge } from './SchoolBadge'
 
 type AuthorBadgesProps = {
   schoolId?: string | null
+  /** The stored school name when the post has no school id (shown short, e.g. NYU) */
+  schoolName?: string | null
   workplaceVerified?: boolean
   instagramVerified?: boolean
   /** 학부모 계정 (1.0.7) */
@@ -28,6 +30,7 @@ type AuthorBadgesProps = {
  */
 export function AuthorBadges({
   schoolId,
+  schoolName,
   workplaceVerified,
   instagramVerified,
   parent,
@@ -36,7 +39,7 @@ export function AuthorBadges({
   className,
 }: AuthorBadgesProps) {
   const t = useT('community')
-  if (!anonKind && !schoolId && !workplaceVerified && !instagramVerified && !parent) return null
+  if (!anonKind && !schoolId && !schoolName?.trim() && !workplaceVerified && !instagramVerified && !parent) return null
 
   const chip = cn(
     'inline-flex shrink-0 items-center rounded-full font-semibold',
@@ -67,7 +70,7 @@ export function AuthorBadges({
 
   return (
     <span className={cn('inline-flex flex-wrap items-center gap-1', className)}>
-      <SchoolBadge schoolId={schoolId} size={size} />
+      <SchoolBadge schoolId={schoolId} schoolName={schoolName} size={size} />
       {workplaceVerified ? (
         <span className={cn(chip, 'bg-[#0f766e]/[0.09] text-[#0f766e] ring-[#0f766e]/15')}>
           <svg viewBox='0 0 24 24' fill='none' stroke='currentColor' strokeWidth='2.2' className={icon} aria-hidden>

@@ -6,6 +6,8 @@ import { useT } from '@lib/i18n/client'
 
 type SchoolBadgeProps = {
   schoolId?: string | null
+  /** The stored school name, for posts without a known id (still shown as the short name: NYU) */
+  schoolName?: string | null
   /** short | full — NYU vs New York University */
   variant?: 'short' | 'full'
   /** sm: 인라인 소형 / md: 메타 칩 / author: 작성자 옆 인증 배지 */
@@ -16,12 +18,13 @@ type SchoolBadgeProps = {
 /** 학교 이메일 인증 배지 (예: NYU) */
 export function SchoolBadge({
   schoolId,
+  schoolName,
   variant = 'short',
   size = 'sm',
   className,
 }: SchoolBadgeProps) {
   const t = useT('common')
-  const school = useVerifiedSchool(schoolId)
+  const school = useVerifiedSchool(schoolId, schoolName)
   if (!school) return null
 
   const label = variant === 'full' ? school.fullName : school.shortName
