@@ -220,6 +220,38 @@ export async function listActiveCompanies(): Promise<PublicCompany[]> {
   return companies
 }
 
+let logoCache: { at: number; value: Map<string, string> } | null = null
+
+/**
+ * Logo of every company with one, hidden ones too ("Show on Misaeng site" off), by id. 60 s cache.
+ * Reviews linked to a hidden company still show its logo on their cards (owner 12-04).
+ */
+export async function getCompanyLogosById(): Promise<Map<string, string>> {
+  if (logoCache && Date.now() - logoCache.at < INDEX_TTL_MS) return logoCache.value
+  const url = getSupabaseUrl()
+  if (!url || !getSupabaseSecretKey()) return new Map()
+  const res = await fetch(`${url}/rest/v1/companies?select=id,logo_url&deleted_at=is.null&logo_url=not.is.null`, {
+    headers: storageHeaders(),
+    cache: 'no-store',
+    signal: AbortSignal.timeout(15000),
+  }).catch(() => null)
+  if (!res?.ok) return logoCache?.value ?? new Map()
+  const rows = ((await res.json().catch(() => null)) as { id: string; logo_url: string | null }[] | null) ?? []
+  const value = new Map(rows.filter((r) => r?.id && isHttpsUrl(r.logo_url)).map((r) => [r.id, r.logo_url as string]))
+  logoCache = { at: Date.now(), value }
+  return value
+}
+
+/** Job reviews get `companyLogoUrl` from their linked company (hidden companies included). */
+export async function withCompanyLogos<T extends { companyId?: string | null }>(posts: T[]): Promise<(T & { companyLogoUrl?: string })[]> {
+  if (!posts.some((p) => p.companyId)) return posts
+  const logos = await getCompanyLogosById()
+  return posts.map((p) => {
+    const logo = p.companyId ? logos.get(p.companyId) : undefined
+    return logo ? { ...p, companyLogoUrl: logo } : p
+  })
+}
+
 export async function getActiveCompanyById(id: string): Promise<PublicCompany | null> {
   if (!id) return null
   return (await listActiveCompanies()).find((c) => c.id === id) ?? null

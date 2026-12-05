@@ -1,4 +1,5 @@
 import { isStatusEmployerCategoryLabel } from '@lib/constants/statusEmployer'
+import { withCompanyLogos } from '@lib/supabase/companies.server'
 import { after, NextResponse } from 'next/server'
 import { finalizePost, localizePost } from '@lib/translations/localize.server'
 
@@ -210,7 +211,8 @@ export async function GET(request: Request, context: RouteContext) {
       isAuthor ? withPrivateJobReviewSource(visible, id) : visible,
       getOfferVerifiedPostIds([post]).then((ids) => ids.has(post.id)),
     ])
-    return NextResponse.json({ post: { ...withSource, offerVerified } })
+    const [withLogo] = await withCompanyLogos([withSource])
+    return NextResponse.json({ post: { ...withLogo, offerVerified } })
   } catch (error) {
     console.error('Community get error:', error)
     return NextResponse.json({ error: 'Failed to load post.' }, { status: 500 })

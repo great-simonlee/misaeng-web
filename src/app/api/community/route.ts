@@ -10,7 +10,7 @@ import { parseContactSourceInput } from '@lib/community/contactSources'
 import { getContactSourceConfig } from '@lib/supabase/contactSources.server'
 import { resolveAuthenticatedUser } from '../agent-auth/lib/authHelpers'
 import { applyReviewBodyAccess } from '@lib/community/reviewAccess'
-import { resolveReviewCompanyId } from '@lib/supabase/companies.server'
+import { resolveReviewCompanyId, withCompanyLogos } from '@lib/supabase/companies.server'
 import { getOfferVerifiedPostIds } from '@lib/supabase/reviewVerification.server'
 import {
   normalizeCptOptTimeline,
@@ -249,7 +249,7 @@ export async function GET(request: Request) {
     // 면접·취업 후기: 작성자가 그 글로 합격 인증을 받았는지 (authorUid는 익명 정리 전 원본으로 확인)
     const offerVerified =
       board === 'job-review' ? await getOfferVerifiedPostIds(ordered) : null
-    const posts = localizePosts(ordered, locale)
+    const posts = localizePosts(board === 'job-review' ? await withCompanyLogos(ordered) : ordered, locale)
     return NextResponse.json({
       posts: posts.map((item) => {
         const finalized = finalizePost(
@@ -950,7 +950,7 @@ async function communityListPage(input: {
   const { page, nextCursor } = pageAfter(matching, cursor, limit)
   const enriched = status ? page : await enrichCommunityListPosts(page, board)
   const offerVerified = board === 'job-review' ? await getOfferVerifiedPostIds(enriched) : null
-  const posts = localizePosts(enriched, locale).map((item) => {
+  const posts = localizePosts(board === 'job-review' ? await withCompanyLogos(enriched) : enriched, locale).map((item) => {
     const finalized = finalizePost(applyReviewBodyAccess(sanitizeAnonymousCommunityPost(item, user?.uid), user))
     const shaped = light ? toListPost(finalized) : finalized
     const boostedUntil = boosts?.get(item.id)
