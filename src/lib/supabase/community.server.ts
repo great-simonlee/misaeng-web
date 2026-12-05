@@ -462,9 +462,11 @@ export async function enrichCommunityListPosts(
   posts: CommunityPost[],
   boardId?: string,
 ): Promise<CommunityPost[]> {
-  // 맛집·면접 후기 목록은 추천 수를 보여 준다 (추천은 글 JSON 이 아니라 따로 저장된다)
+  // 맛집·면접 후기·비자 목록은 추천 수를 보여 준다 (추천은 글 JSON 이 아니라 따로 저장된다)
   const withCounts =
-    boardId === 'food' || boardId === 'job-review' ? await Promise.all(posts.map(enrichStoredCommunityPostCounts)) : posts
+    boardId === 'food' || boardId === 'job-review' || (boardId != null && isStatusCommunityBoard(boardId))
+      ? await Promise.all(posts.map(enrichStoredCommunityPostCounts))
+      : posts
   return Promise.all(
     withCounts.map((item) => enrichCommunityPostAuthor(item, { persist: false, cachedProfile: true })),
   )
