@@ -41,6 +41,7 @@ import {
 /** 회사 사이트 경로. ellieo에는 없으므로 misaeng.com으로 보낸다. */
 const CORPORATE_PATHS = new Set([
   'about',
+  'applicants',
   'careers',
   'contact',
   'credit',

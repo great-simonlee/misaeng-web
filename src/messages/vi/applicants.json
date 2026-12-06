@@ -1,0 +1,108 @@
+{
+  "meta": {
+    "title": "Đặt lịch phỏng vấn cho ứng viên | Misaeng",
+    "description": "Bạn đã ứng tuyển thực tập tại Misaeng? Gửi CV và thư xin việc, rồi đặt lịch phỏng vấn 1 giờ với đội ngũ của chúng tôi tại New York."
+  },
+  "eyebrow": "Ứng viên",
+  "title": "Đặt lịch phỏng vấn.",
+  "intro": "Cảm ơn bạn đã ứng tuyển vào Misaeng. Gửi CV và thư xin việc, xác minh email, rồi chọn một khung giờ phỏng vấn 1 giờ với đội ngũ của chúng tôi tại New York.",
+  "steps": {
+    "apply": "Ứng tuyển",
+    "verify": "Xác minh email",
+    "book": "Chọn giờ",
+    "done": "Đã đặt"
+  },
+  "form": {
+    "name": "Họ và tên",
+    "namePlaceholder": "Họ và tên của bạn",
+    "email": "Email",
+    "emailPlaceholder": "you@school.edu",
+    "emailHint": "Dùng email bạn đã ứng tuyển. Chúng tôi sẽ gửi mã 6 chữ số đến email này.",
+    "resume": "CV",
+    "coverLetter": "Thư xin việc",
+    "pdfHint": "1 tệp PDF · tối đa 5 MB",
+    "choose": "Chọn PDF",
+    "change": "Đổi",
+    "submit": "Tiếp tục →",
+    "sending": "Đang gửi mã…"
+  },
+  "verify": {
+    "title": "Kiểm tra email của bạn",
+    "sentTo": "Chúng tôi đã gửi mã 6 chữ số đến {email}. Mã có hiệu lực trong 10 phút.",
+    "codeLabel": "Mã xác minh",
+    "submit": "Xác minh →",
+    "verifying": "Đang xác minh…",
+    "uploading": "Đang tải tệp lên…",
+    "resend": "Gửi mã mới",
+    "resendIn": "Gửi mã mới sau {seconds} giây",
+    "resent": "Mã mới đang được gửi đến bạn.",
+    "changeEmail": "Dùng email khác"
+  },
+  "book": {
+    "title": "Chọn giờ",
+    "subtitle": "Tất cả thời gian theo giờ miền Đông Hoa Kỳ (ET). Mỗi buổi phỏng vấn kéo dài 1 giờ.",
+    "loading": "Đang tải khung giờ…",
+    "noSlots": "Hiện chưa có khung giờ trống. Vui lòng quay lại sau hoặc gửi email cho chúng tôi.",
+    "prevWeek": "Tuần trước",
+    "nextWeek": "Tuần sau",
+    "weekOf": "Tuần từ {date}",
+    "noSlotsThisWeek": "Tuần này không còn khung giờ trống.",
+    "selected": "Đã chọn: {time}",
+    "confirm": "Đặt giờ này →",
+    "booking": "Đang đặt…",
+    "alreadyBooked": "Bạn đã có lịch phỏng vấn. Dùng liên kết trong email xác nhận để hủy hoặc đổi giờ."
+  },
+  "done": {
+    "title": "Đặt lịch thành công!",
+    "body": "Buổi phỏng vấn của bạn vào {time}.",
+    "meet": "Liên kết Google Meet",
+    "meetLater": "Chúng tôi sẽ gửi liên kết Google Meet qua email trước buổi phỏng vấn.",
+    "emailNote": "Email xác nhận đang được gửi đến bạn, kèm liên kết để hủy hoặc đổi giờ."
+  },
+  "manage": {
+    "eyebrow": "Buổi phỏng vấn của bạn",
+    "title": "Quản lý lịch phỏng vấn",
+    "loading": "Đang tải…",
+    "invalid": "Liên kết không hợp lệ. Vui lòng dùng liên kết trong email xác nhận mới nhất.",
+    "current": "Đã đặt vào",
+    "cancelledState": "Buổi phỏng vấn này đã bị hủy.",
+    "pastState": "Thời gian phỏng vấn này đã qua.",
+    "cancel": "Hủy phỏng vấn",
+    "cancelConfirm": "Hủy buổi phỏng vấn này? Sau đó bạn có thể đặt giờ mới.",
+    "cancelYes": "Có, hủy",
+    "keep": "Giữ lại",
+    "cancelling": "Đang hủy…",
+    "cancelled": "Buổi phỏng vấn đã được hủy. Chúng tôi đã gửi email xác nhận cho bạn.",
+    "reschedule": "Chọn giờ mới",
+    "rescheduleConfirm": "Đổi sang giờ này →",
+    "rescheduling": "Đang đổi…",
+    "rescheduled": "Xong! Buổi phỏng vấn của bạn giờ vào {time}. Chúng tôi đã gửi chi tiết qua email.",
+    "bookAgain": "Đặt giờ mới"
+  },
+  "errors": {
+    "INVALID_INPUT": "Vui lòng nhập họ tên và một email hợp lệ.",
+    "NAME_INVALID": "Vui lòng nhập họ tên thật (chỉ chữ cái).",
+    "VERIFICATION_FAILED": "Xác minh thất bại. Vui lòng thử lại.",
+    "RATE_LIMITED": "Quá nhiều yêu cầu. Vui lòng thử lại sau.",
+    "CODE_COOLDOWN": "Vui lòng đợi một phút trước khi yêu cầu mã mới.",
+    "CODE_INVALID": "Mã không đúng. Vui lòng kiểm tra và thử lại.",
+    "CODE_EXPIRED": "Mã đã hết hạn. Vui lòng yêu cầu mã mới.",
+    "CODE_TOO_MANY": "Nhập sai quá nhiều lần. Vui lòng yêu cầu mã mới.",
+    "EMAIL_UNAVAILABLE": "Hiện không thể gửi email. Vui lòng thử lại sau.",
+    "SESSION_EXPIRED": "Phiên đã hết hạn. Vui lòng xác minh email lại.",
+    "FILES_REQUIRED": "Vui lòng đính kèm CV và thư xin việc dạng PDF.",
+    "FILE_TOO_LARGE": "Mỗi tệp phải từ 5 MB trở xuống.",
+    "NOT_PDF": "Chỉ chấp nhận tệp PDF.",
+    "SLOT_UNAVAILABLE": "Khung giờ này không còn trống. Vui lòng chọn giờ khác.",
+    "SLOT_TAKEN": "Có người vừa đặt khung giờ này. Vui lòng chọn giờ khác.",
+    "ALREADY_BOOKED": "Bạn đã có lịch phỏng vấn. Dùng liên kết trong email xác nhận để thay đổi.",
+    "NOT_FOUND": "Liên kết không hợp lệ.",
+    "NOT_ACTIVE": "Buổi phỏng vấn này không thể thay đổi nữa.",
+    "UNAVAILABLE": "Hiện chưa thể đặt lịch. Vui lòng thử lại sau.",
+    "generic": "Đã xảy ra lỗi. Vui lòng thử lại."
+  },
+  "footer": {
+    "help": "Có câu hỏi? Gửi email cho chúng tôi tại",
+    "tagline": "Chúng tôi ở New York. Chúng tôi đọc mọi hồ sơ."
+  }
+}

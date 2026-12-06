@@ -23,6 +23,7 @@ export const NAMESPACES = [
   'consent',
   'api',
   'premium',
+  'applicants',
 ] as const
 
 export type Namespace = (typeof NAMESPACES)[number]

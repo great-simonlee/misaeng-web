@@ -32,10 +32,13 @@ export class EmailSendError extends Error {
   }
 }
 
-export async function sendEmail(input: { to: string; subject: string; html: string; text: string; brand?: BrandId }) {
+/** `from` overrides the brand sender (e.g. English "Misaeng <no-reply@misaeng.com>" for applicant mails). */
+export async function sendEmail(input: { to: string; subject: string; html: string; text: string; brand?: BrandId; from?: string }) {
   const key = process.env.RESEND_API_KEY?.trim()
   if (!key) throw new EmailSendError('RESEND_API_KEY is not set.', 503)
-  const { from, replyTo } = senderFor(input.brand)
+  const sender = senderFor(input.brand)
+  const from = input.from || sender.from
+  const replyTo = sender.replyTo
   let res: Response
   try {
     res = await fetch('https://api.resend.com/emails', {

@@ -1,0 +1,108 @@
+{
+  "meta": {
+    "title": "Interview booking for applicants | Misaeng",
+    "description": "Applied to a Misaeng internship? Send your resume and cover letter and book a 1-hour interview with our team in New York."
+  },
+  "eyebrow": "Applicants",
+  "title": "Book your interview.",
+  "intro": "Thanks for applying to Misaeng. Send your resume and cover letter, verify your email, then pick a 1-hour interview time with our team in New York.",
+  "steps": {
+    "apply": "Apply",
+    "verify": "Verify email",
+    "book": "Pick a time",
+    "done": "Booked"
+  },
+  "form": {
+    "name": "Full name",
+    "namePlaceholder": "Your full name",
+    "email": "Email",
+    "emailPlaceholder": "you@school.edu",
+    "emailHint": "Use the email you applied with. We will send a 6-digit code to it.",
+    "resume": "Resume",
+    "coverLetter": "Cover letter",
+    "pdfHint": "One PDF · max 5 MB",
+    "choose": "Choose PDF",
+    "change": "Change",
+    "submit": "Continue →",
+    "sending": "Sending code…"
+  },
+  "verify": {
+    "title": "Check your email",
+    "sentTo": "We sent a 6-digit code to {email}. It is valid for 10 minutes.",
+    "codeLabel": "Verification code",
+    "submit": "Verify →",
+    "verifying": "Verifying…",
+    "uploading": "Uploading your files…",
+    "resend": "Send a new code",
+    "resendIn": "Send a new code in {seconds}s",
+    "resent": "A new code is on its way.",
+    "changeEmail": "Use a different email"
+  },
+  "book": {
+    "title": "Pick a time",
+    "subtitle": "All times are Eastern Time (ET). Each interview is 1 hour.",
+    "loading": "Loading times…",
+    "noSlots": "No times are open right now. Please check back soon or email us.",
+    "prevWeek": "Previous week",
+    "nextWeek": "Next week",
+    "weekOf": "Week of {date}",
+    "noSlotsThisWeek": "No open times this week.",
+    "selected": "Selected: {time}",
+    "confirm": "Book this time →",
+    "booking": "Booking…",
+    "alreadyBooked": "You already have an interview booked. Use the link in your confirmation email to cancel or reschedule it."
+  },
+  "done": {
+    "title": "You're booked!",
+    "body": "Your interview is on {time}.",
+    "meet": "Google Meet link",
+    "meetLater": "We will email you the Google Meet link before the interview.",
+    "emailNote": "A confirmation is on its way to your inbox, with a link to cancel or reschedule."
+  },
+  "manage": {
+    "eyebrow": "Your interview",
+    "title": "Manage your interview",
+    "loading": "Loading…",
+    "invalid": "This link is not valid. Please use the link in your latest confirmation email.",
+    "current": "Booked for",
+    "cancelledState": "This interview was cancelled.",
+    "pastState": "This interview time has passed.",
+    "cancel": "Cancel interview",
+    "cancelConfirm": "Cancel this interview? You can book a new time afterwards.",
+    "cancelYes": "Yes, cancel",
+    "keep": "Keep it",
+    "cancelling": "Cancelling…",
+    "cancelled": "Your interview was cancelled. We emailed you a confirmation.",
+    "reschedule": "Pick a new time",
+    "rescheduleConfirm": "Move to this time →",
+    "rescheduling": "Moving…",
+    "rescheduled": "Done! Your interview is now on {time}. We emailed you the details.",
+    "bookAgain": "Book a new time"
+  },
+  "errors": {
+    "INVALID_INPUT": "Please enter your full name and a valid email.",
+    "NAME_INVALID": "Please enter your real full name (letters only).",
+    "VERIFICATION_FAILED": "Verification failed. Please try again.",
+    "RATE_LIMITED": "Too many requests. Please try again later.",
+    "CODE_COOLDOWN": "Please wait a minute before requesting another code.",
+    "CODE_INVALID": "That code is not right. Please check it and try again.",
+    "CODE_EXPIRED": "This code has expired. Please request a new one.",
+    "CODE_TOO_MANY": "Too many wrong tries. Please request a new code.",
+    "EMAIL_UNAVAILABLE": "We could not send email right now. Please try again later.",
+    "SESSION_EXPIRED": "Your session has expired. Please verify your email again.",
+    "FILES_REQUIRED": "Please attach your resume and cover letter as PDF files.",
+    "FILE_TOO_LARGE": "Each file must be 5 MB or smaller.",
+    "NOT_PDF": "Only PDF files are accepted.",
+    "SLOT_UNAVAILABLE": "That time is no longer available. Please pick another one.",
+    "SLOT_TAKEN": "Someone just booked that time. Please pick another one.",
+    "ALREADY_BOOKED": "You already have an interview booked. Use the link in your confirmation email to change it.",
+    "NOT_FOUND": "This link is not valid.",
+    "NOT_ACTIVE": "This interview can no longer be changed.",
+    "UNAVAILABLE": "Booking is not available right now. Please try again later.",
+    "generic": "Something went wrong. Please try again."
+  },
+  "footer": {
+    "help": "Questions? Email us at",
+    "tagline": "We're in New York. We read every application."
+  }
+}
