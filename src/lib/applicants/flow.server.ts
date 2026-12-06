@@ -1,6 +1,7 @@
 import { BRAND_CONFIG } from '@lib/brand'
-import { codeEmail, isEmailConfigured, noticeEmail, sendEmail } from '@lib/email/send.server'
+import { isEmailConfigured, noticeEmail, sendEmail } from '@lib/email/send.server'
 import { notifyApplicantInterview } from '@lib/erp/notifyApplicant'
+import { applicantBookedEmail, applicantCancelledEmail, applicantCodeEmail } from '@lib/applicants/mail.server'
 
 import { formatSlotEt } from './slots'
 import { bookingById, cancelBookingRow, updateBookingCalendar, type BookingRow } from './store.server'
@@ -13,10 +14,10 @@ import { bookingById, cancelBookingRow, updateBookingCalendar, type BookingRow }
  */
 
 const NOTIFY_EMAIL = () => process.env.MISAENG_APPLICANTS_NOTIFY_EMAIL?.trim() || 'simon@misaeng.com'
-const FOOTER = 'Misaeng LLC · New York · Questions? Reply to this email or write to info@misaeng.com.'
-
 function erpBaseUrl() {
-  return (process.env.ELLIEO_ERP_BASE_URL || 'https://ellieo.io').replace(/\/+$/, '')
+  // ellieo.io 307-redirects to www.ellieo.io, and fetch drops the Authorization header on a cross-origin
+  // redirect — call www directly so the ERP sees the secret
+  return (process.env.ELLIEO_ERP_BASE_URL || 'https://www.ellieo.io').replace(/\/+$/, '').replace('://ellieo.io', '://www.ellieo.io')
 }
 
 export function erpApplicantsUrl() {
@@ -61,20 +62,7 @@ async function sendQuietly(label: string, to: string, subject: string, mail: { h
 }
 
 export async function sendApplicantCode(email: string, code: string) {
-  const mail = codeEmail({
-    title: 'Your Misaeng verification code',
-    lines: ['Enter this code on misaeng.com/applicants to verify your email and book your interview.'],
-    code,
-    footer: 'The code is valid for 10 minutes. If you did not request it, you can ignore this email. — Misaeng',
-  })
-  await send(email, `${code} is your Misaeng verification code`, mail)
-}
-
-function meetLines(meetUrl: string | null) {
-  const url = meetUrl || process.env.MISAENG_INTERVIEW_MEET_URL?.trim() || ''
-  return url
-    ? [`Google Meet: ${url}`]
-    : ['We will send you the Google Meet link separately before the interview.']
+  await send(email, `${code} is your Misaeng verification code`, applicantCodeEmail(code))
 }
 
 export async function sendBookingMails(input: {
@@ -87,17 +75,12 @@ export async function sendBookingMails(input: {
 }) {
   const when = formatSlotEt(input.slotStart)
   const verb = input.kind === 'booked' ? 'confirmed' : 'rescheduled'
-  const applicantMail = noticeEmail({
-    title: `Your interview is ${verb}`,
-    lines: [
-      `Hi ${input.fullName},`,
-      `Thank you for applying to Misaeng. Your 1-hour interview is ${verb} for:`,
-      when,
-      ...meetLines(input.meetUrl),
-      'Need to cancel or pick another time? Use the button below.',
-    ],
-    ...(input.manageToken ? { button: { label: 'Cancel or reschedule', url: manageUrl(input.manageToken) } } : {}),
-    footer: FOOTER,
+  const applicantMail = applicantBookedEmail({
+    fullName: input.fullName,
+    when,
+    meetUrl: input.meetUrl || process.env.MISAENG_INTERVIEW_MEET_URL?.trim() || null,
+    manageUrl: input.manageToken ? manageUrl(input.manageToken) : null,
+    rescheduled: input.kind !== 'booked',
   })
   await sendQuietly('applicant confirmation', input.email, `Interview ${verb}: ${when}`, applicantMail)
 
@@ -113,17 +96,7 @@ export async function sendBookingMails(input: {
 
 export async function sendCancellationMails(input: { fullName: string; email: string; slotStart: string; byTeam: boolean }) {
   const when = formatSlotEt(input.slotStart)
-  const applicantMail = noticeEmail({
-    title: 'Your interview was cancelled',
-    lines: [
-      `Hi ${input.fullName},`,
-      input.byTeam
-        ? `We had to cancel your interview on ${when}. We are sorry for the inconvenience. You can book another time on our applicants page.`
-        : `Your interview on ${when} is cancelled. You can book another time on our applicants page whenever you like.`,
-    ],
-    button: { label: 'Book another time', url: `${siteUrl()}/applicants` },
-    footer: FOOTER,
-  })
+  const applicantMail = applicantCancelledEmail({ fullName: input.fullName, when, byTeam: input.byTeam, bookUrl: `${siteUrl()}/applicants` })
   await sendQuietly('applicant cancellation', input.email, `Interview cancelled: ${when}`, applicantMail)
   if (!input.byTeam) {
     const teamMail = noticeEmail({
