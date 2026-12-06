@@ -103,7 +103,7 @@ export function ApplicantsScreen() {
 
   const [slots, setSlots] = useState<Slot[] | null>(null)
   const [selected, setSelected] = useState<string | null>(null)
-  const [booked, setBooked] = useState<{ slotStart: string; meetUrl: string | null } | null>(null)
+  const [booked, setBooked] = useState<{ slotStart: string } | null>(null)
 
   const turnstileRef = useRef<HTMLDivElement>(null)
   const websiteRef = useRef<HTMLInputElement>(null)
@@ -235,7 +235,7 @@ export function ApplicantsScreen() {
     if (!selected || !sessionToken) return
     setError(null)
     setBusy('book')
-    const res = await postJson<{ slotStart?: string; meetUrl?: string | null }>('/api/applicants/book', { sessionToken, slotStart: selected })
+    const res = await postJson<{ slotStart?: string }>('/api/applicants/book', { sessionToken, slotStart: selected })
     setBusy(null)
     if (!res.ok) {
       setError(errorText(res.data.code))
@@ -251,7 +251,7 @@ export function ApplicantsScreen() {
       }
       return
     }
-    setBooked({ slotStart: res.data.slotStart || selected, meetUrl: res.data.meetUrl ?? null })
+    setBooked({ slotStart: res.data.slotStart || selected })
     setStep('done')
   }
 
@@ -395,17 +395,14 @@ export function ApplicantsScreen() {
             ✓
           </span>
           <h2 className="text-xl font-bold text-emerald-400">{t('done.title')}</h2>
-          <p className="text-base text-white">{t('done.body', { time: formatSlotEt(booked.slotStart) })}</p>
-          {booked.meetUrl ? (
-            <p className="text-sm text-white/80">
-              {t('done.meet')}:{' '}
-              <a href={booked.meetUrl} target="_blank" rel="noopener noreferrer" className="break-all text-brand underline">
-                {booked.meetUrl}
-              </a>
-            </p>
-          ) : (
-            <p className="text-sm text-white/70">{t('done.meetLater')}</p>
-          )}
+          <p className="text-base font-medium text-white">{t('done.body')}</p>
+          <div className="mx-auto max-w-sm rounded-xl border border-white/15 bg-white/5 px-4 py-3">
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-amber-400/40 bg-amber-400/15 px-2.5 py-0.5 text-[11px] font-semibold text-amber-200">
+              <span className="h-1.5 w-1.5 rounded-full bg-amber-300" aria-hidden />
+              {t('manage.status.requested')}
+            </span>
+            <p className="mt-2 text-sm text-white/85">{t('done.requested', { time: formatSlotEt(booked.slotStart) })}</p>
+          </div>
           <p className="text-xs text-white/55">{t('done.emailNote')}</p>
         </div>
       )}

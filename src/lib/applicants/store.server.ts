@@ -1,4 +1,4 @@
-import { createHash, randomBytes, randomInt, timingSafeEqual } from 'node:crypto'
+import { createHash, createHmac, randomBytes, randomInt, randomUUID, timingSafeEqual } from 'node:crypto'
 
 /*
  * Applicant interview booking data (supabase/applicant_interviews.sql) through PostgREST + Storage with the service
@@ -26,18 +26,28 @@ export type ApplicantRow = {
   created_at: string
 }
 
+/** requested = slot held, waiting for the owner · booked = confirmed (calendar event + Meet) · declined · cancelled */
+export type BookingStatus = 'requested' | 'booked' | 'declined' | 'cancelled'
+
 export type BookingRow = {
   id: string
   applicant_id: string
   slot_start: string
-  status: 'booked' | 'cancelled'
+  status: BookingStatus
   meet_url: string | null
   calendar_event_id: string | null
   calendar_html_link: string | null
   calendar_status: string
+  calendar_error: string | null
   created_at: string
   cancelled_at: string | null
+  cancelled_by: string | null
 }
+
+/** Statuses that hold a slot (supabase/applicant_interviews_confirm.sql: partial unique indexes on these) */
+export const ACTIVE_STATUSES: BookingStatus[] = ['requested', 'booked']
+export const isActiveStatus = (status: string) => (ACTIVE_STATUSES as string[]).includes(status)
+const ACTIVE_FILTER = 'status=in.(requested,booked)'
 
 export class ApplicantStoreError extends Error {
   constructor(
@@ -52,9 +62,13 @@ export class ApplicantStoreError extends Error {
   get isUniqueViolation() {
     return this.pgCode === '23505' || this.status === 409
   }
-  /** Tables not created yet (supabase/applicant_interviews.sql not run) */
+  /**
+   * Tables not created yet (supabase/applicant_interviews.sql not run), or the request → confirm migration
+   * (supabase/applicant_interviews_confirm.sql) missing: the old status check rejects 'requested' (23514) or a new
+   * column is unknown (PGRST204 / 42703).
+   */
   get isSetupMissing() {
-    return this.pgCode === 'PGRST205' || this.pgCode === '42P01'
+    return ['PGRST205', '42P01', '23514', 'PGRST204', '42703'].includes(this.pgCode || '')
   }
 }
 
@@ -109,6 +123,17 @@ export function newToken() {
 }
 
 export const tokenHash = (token: string) => sha256(`token|${token}`)
+
+/**
+ * Manage link token of a booking, derived from its id (HMAC) so the server can put the same link in every later
+ * email (confirmed, declined, …) — only its sha256 is stored, like a random token. Key: APPLICANTS_TOKEN_SECRET,
+ * else the service role key (server-only either way).
+ */
+function deriveManageToken(bookingId: string) {
+  const key = process.env.APPLICANTS_TOKEN_SECRET?.trim() || process.env.SUPABASE_SERVICE_ROLE_KEY?.trim()
+  if (!key) throw new ApplicantStoreError('Supabase is not configured.', 503)
+  return createHmac('sha256', key).update(`applicant-manage|${bookingId}`).digest('base64url')
+}
 
 /* ───────────── applicants ───────────── */
 
@@ -248,13 +273,14 @@ export async function uploadPdf(path: string, bytes: Uint8Array) {
 
 /* ───────────── bookings ───────────── */
 
-const BOOKING_COLUMNS = 'id,applicant_id,slot_start,status,meet_url,calendar_event_id,calendar_html_link,calendar_status,created_at,cancelled_at'
+const BOOKING_COLUMNS =
+  'id,applicant_id,slot_start,status,meet_url,calendar_event_id,calendar_html_link,calendar_status,calendar_error,created_at,cancelled_at,cancelled_by'
 
-/** Slot starts taken by an active booking or blocked by the team, within [fromIso, toIso] */
+/** Slot starts held by a request / booking or blocked by the team, within [fromIso, toIso] */
 export async function unavailableSlotStarts(fromIso: string, toIso: string) {
   const range = `slot_start=gte.${enc(fromIso)}&slot_start=lte.${enc(toIso)}`
   const [booked, blocked] = await Promise.all([
-    rest<{ slot_start: string }[]>(`interview_bookings?status=eq.booked&${range}&select=slot_start`),
+    rest<{ slot_start: string }[]>(`interview_bookings?${ACTIVE_FILTER}&${range}&select=slot_start`),
     rest<{ slot_start: string }[]>(`interview_blocked_slots?${range}&select=slot_start`),
   ])
   return new Set([...booked, ...blocked].map((row) => new Date(row.slot_start).toISOString()))
@@ -265,53 +291,87 @@ export async function isSlotBlocked(slotIso: string) {
   return rows.length > 0
 }
 
+/** The applicant's request or confirmed booking (at most one: partial unique index) */
 export async function activeBookingFor(applicantId: string) {
   const rows = await rest<BookingRow[]>(
-    `interview_bookings?applicant_id=eq.${enc(applicantId)}&status=eq.booked&select=${BOOKING_COLUMNS}&limit=1`,
+    `interview_bookings?applicant_id=eq.${enc(applicantId)}&${ACTIVE_FILTER}&select=${BOOKING_COLUMNS}&limit=1`,
   )
   return rows[0] ?? null
 }
 
-/** Inserts a booking. A taken slot / second active booking → ApplicantStoreError with isUniqueViolation. */
+/**
+ * Inserts an interview REQUEST (the owner confirms it in the ERP). A held slot / second active row →
+ * ApplicantStoreError with isUniqueViolation.
+ */
 export async function insertBooking(applicantId: string, slotIso: string) {
-  const { token, hash } = newToken()
+  const id = randomUUID()
+  const token = deriveManageToken(id)
   const rows = await rest<BookingRow[]>('interview_bookings', {
     method: 'POST',
     prefer: 'return=representation',
-    body: { applicant_id: applicantId, slot_start: slotIso, status: 'booked', manage_token_hash: hash },
+    body: { id, applicant_id: applicantId, slot_start: slotIso, status: 'requested', manage_token_hash: tokenHash(token) },
   })
   return { booking: rows[0], manageToken: token }
 }
 
+/**
+ * Manage link token for a booking's later emails. Bookings made before tokens were derived (random token) get the
+ * derived one stored instead, so from then on the newest email's link is the one that works.
+ */
+export async function manageTokenFor(bookingId: string) {
+  const token = deriveManageToken(bookingId)
+  const hash = tokenHash(token)
+  const rows = await rest<{ manage_token_hash: string }[]>(`interview_bookings?id=eq.${enc(bookingId)}&select=manage_token_hash&limit=1`)
+  if (rows[0] && rows[0].manage_token_hash !== hash) {
+    await rest(`interview_bookings?id=eq.${enc(bookingId)}`, { method: 'PATCH', prefer: 'return=minimal', body: { manage_token_hash: hash } })
+  }
+  return token
+}
+
+export type BookingWithApplicant = BookingRow & { applicants: { full_name: string; email: string } | null }
+
 export async function bookingForManageToken(token: string) {
   if (!token || token.length > 200) return null
-  const rows = await rest<(BookingRow & { applicants: { full_name: string; email: string } | null })[]>(
+  const rows = await rest<BookingWithApplicant[]>(
     `interview_bookings?manage_token_hash=eq.${tokenHash(token)}&select=${BOOKING_COLUMNS},applicants(full_name,email)&limit=1`,
   )
   return rows[0] ?? null
 }
 
 export async function bookingById(id: string) {
-  const rows = await rest<(BookingRow & { applicants: { full_name: string; email: string } | null })[]>(
+  const rows = await rest<BookingWithApplicant[]>(
     `interview_bookings?id=eq.${enc(id)}&select=${BOOKING_COLUMNS},applicants(full_name,email)&limit=1`,
   )
   return rows[0] ?? null
 }
 
-/** Moves an active booking to another slot (unique index rejects a taken slot) */
-export async function moveBooking(id: string, slotIso: string) {
-  const rows = await rest<BookingRow[]>(`interview_bookings?id=eq.${enc(id)}&status=eq.booked`, {
+/**
+ * Applicant picked another time for a request or a confirmed booking: same row (and link), new slot, back to
+ * 'requested' so the owner confirms again (unique index rejects a held time). The Meet link is cleared; the old
+ * calendar_event_id stays so the calendar sync deletes that event.
+ */
+export async function rerequestBooking(id: string, slotIso: string) {
+  const rows = await rest<BookingRow[]>(`interview_bookings?id=eq.${enc(id)}&${ACTIVE_FILTER}`, {
     method: 'PATCH',
     prefer: 'return=representation',
-    body: { slot_start: slotIso, updated_at: new Date().toISOString() },
+    body: {
+      slot_start: slotIso,
+      status: 'requested',
+      meet_url: null,
+      calendar_html_link: null,
+      calendar_error: null,
+      confirmed_at: null,
+      confirmed_by: null,
+      updated_at: new Date().toISOString(),
+    },
   })
   return rows[0] ?? null
 }
 
-/** Cancels an active booking; null when it was not active */
+/** Cancels a request or booking; null when it was not active */
 export async function cancelBookingRow(id: string, by: string) {
   const now = new Date().toISOString()
-  const rows = await rest<BookingRow[]>(`interview_bookings?id=eq.${enc(id)}&status=eq.booked`, {
+  const rows = await rest<BookingRow[]>(`interview_bookings?id=eq.${enc(id)}&${ACTIVE_FILTER}`, {
     method: 'PATCH',
     prefer: 'return=representation',
     body: { status: 'cancelled', cancelled_at: now, cancelled_by: by.slice(0, 200), updated_at: now },

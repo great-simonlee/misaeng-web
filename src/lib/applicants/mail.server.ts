@@ -74,56 +74,181 @@ function detailCard(rows: { label: string; value: string; href?: string }[]) {
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0">${cells}</table></td></tr></table>`
 }
 
-/** Booked / rescheduled: the time, the Meet link (or a note), and Cancel or reschedule. */
-export function applicantBookedEmail(input: { fullName: string; when: string; meetUrl: string | null; manageUrl: string | null; rescheduled: boolean }) {
-  // "Tuesday, December 8, 2026 · 12:00 PM – 1:00 PM ET" → date and time on their own lines
-  const [datePart, timePart] = input.when.split(' · ')
-  const rows: { label: string; value: string; href?: string }[] = timePart
+const SUPPORT_FOOTER = 'Questions? Reply to this email or write to <a href="mailto:info@misaeng.com" style="color:#64748b">info@misaeng.com</a>.'
+
+/** Small status pill above the card ("Awaiting confirmation", "Confirmed", …) */
+function pill(label: string, tone: 'amber' | 'green' | 'red' | 'slate') {
+  const colors = {
+    amber: 'background:#fff7ed;color:#c2410c;border:1px solid #fed7aa',
+    green: 'background:#ecfdf5;color:#047857;border:1px solid #a7f3d0',
+    red: 'background:#fef2f2;color:#b91c1c;border:1px solid #fecaca',
+    slate: 'background:#f1f5f9;color:#475569;border:1px solid #e2e8f0',
+  }[tone]
+  return `<div style="margin:0 0 12px"><span style="display:inline-block;${colors};border-radius:999px;padding:5px 12px;font-size:12px;font-weight:700;letter-spacing:0.2px">${esc(label)}</span></div>`
+}
+
+/** "Tuesday, December 8, 2026 · 12:00 PM – 1:00 PM ET" → Date + Time rows */
+function whenRows(when: string): { label: string; value: string; href?: string }[] {
+  const [datePart, timePart] = when.split(' · ')
+  return timePart
     ? [
         { label: 'Date', value: datePart },
         { label: 'Time', value: `${timePart} · 1 hour` },
       ]
-    : [{ label: 'When', value: input.when }]
-  if (input.meetUrl) rows.push({ label: 'Google Meet', value: input.meetUrl.replace(/^https?:\/\//, ''), href: input.meetUrl })
+    : [{ label: 'When', value: when }]
+}
+
+const center = (html: string, margin = '8px 0 6px') => `<div style="text-align:center;margin:${margin}">${html}</div>`
+
+/** Request received (new or a new time picked): the time, "we'll confirm shortly", Cancel / change time. */
+export function applicantRequestedEmail(input: { fullName: string; when: string; manageUrl: string | null; newTime: boolean }) {
   const body = `${p(`Hi ${esc(input.fullName)},`)}
-${p(input.rescheduled ? 'Your interview has been moved to the new time below.' : 'Thank you for applying to Misaeng. Your interview is confirmed.')}
-${detailCard(rows)}
-${input.meetUrl ? `<div style="text-align:center;margin-bottom:18px">${button('Join Google Meet', input.meetUrl)}</div>${p('A Google Calendar invite is on its way too. At the start time, open the link and ask to join — we will let you in.', 'font-size:13px;color:#64748b')}` : p('We will email you the Google Meet link before the interview.', 'font-size:14px;color:#64748b')}
-${input.manageUrl ? `<div style="text-align:center;margin:8px 0 6px">${button('Cancel or reschedule', input.manageUrl, 'ghost')}</div>` : ''}`
+${p(
+  input.newTime
+    ? 'Thanks — we got the new time you picked. We will confirm it shortly.'
+    : 'Thank you for applying to Misaeng. We got your interview request and will confirm it shortly.',
+)}
+${pill('Requested · awaiting confirmation', 'amber')}
+${detailCard(whenRows(input.when))}
+${p('Once we confirm, you will get a confirmation email with the <b style="color:#0f172a">Google Meet link</b> and a Google Calendar invite. The time stays held for you until then.', 'font-size:14px;color:#64748b')}
+${input.manageUrl ? center(button('Cancel or change time', input.manageUrl, 'ghost')) : ''}`
   const html = shell({
-    preheader: `Interview ${input.rescheduled ? 'rescheduled' : 'confirmed'}: ${input.when}`,
-    eyebrow: input.rescheduled ? 'Interview rescheduled' : 'Interview confirmed',
-    title: input.rescheduled ? 'See you at the new time' : "You're booked!",
+    preheader: `Interview requested: ${input.when} — we'll confirm shortly`,
+    eyebrow: input.newTime ? 'New time requested' : 'Interview requested',
+    title: "We'll confirm shortly",
     body,
-    footer: 'Questions? Reply to this email or write to <a href="mailto:info@misaeng.com" style="color:#64748b">info@misaeng.com</a>.',
+    footer: SUPPORT_FOOTER,
   })
   const text = [
     `Hi ${input.fullName},`,
     '',
-    input.rescheduled ? 'Your interview has been moved to:' : 'Your Misaeng interview is confirmed:',
+    input.newTime ? 'We got the new time you picked:' : 'We got your Misaeng interview request:',
     `${input.when} (1 hour)`,
-    input.meetUrl ? `Google Meet: ${input.meetUrl}` : 'We will email you the Google Meet link before the interview.',
-    ...(input.manageUrl ? ['', `Cancel or reschedule: ${input.manageUrl}`] : []),
+    '',
+    'We will confirm it shortly. The confirmation email has the Google Meet link and a calendar invite.',
+    ...(input.manageUrl ? ['', `Cancel or change time: ${input.manageUrl}`] : []),
     '',
     'Questions? Write to info@misaeng.com.',
   ].join('\n')
   return { html, text }
 }
 
-/** Cancelled (by the applicant or by the team). */
-export function applicantCancelledEmail(input: { fullName: string; when: string; byTeam: boolean; bookUrl: string }) {
+/**
+ * Confirmed by the owner: the time, the Meet link (or "the link follows"), Join Meet, Cancel or change time.
+ * `meetLinkOnly`: the calendar event came later (ERP Retry) — the same card, worded as "here is your link".
+ */
+export function applicantBookedEmail(input: { fullName: string; when: string; meetUrl: string | null; manageUrl: string | null; meetLinkOnly?: boolean }) {
+  const rows = whenRows(input.when)
+  if (input.meetUrl) rows.push({ label: 'Google Meet', value: input.meetUrl.replace(/^https?:\/\//, ''), href: input.meetUrl })
   const body = `${p(`Hi ${esc(input.fullName)},`)}
-${p(input.byTeam ? 'We had to cancel your interview below. We are sorry for the inconvenience.' : 'Your interview below is cancelled.')}
-${detailCard([{ label: 'Cancelled', value: input.when }])}
+${p(input.meetLinkOnly ? 'Here is the Google Meet link for your confirmed interview.' : 'Good news — your Misaeng interview is confirmed.')}
+${pill('Confirmed', 'green')}
+${detailCard(rows)}
+${
+  input.meetUrl
+    ? `${center(button('Join Google Meet', input.meetUrl), '0 0 18px')}${p('Google sent you a calendar invite too. At the start time, open the link and ask to join — we will let you in.', 'font-size:13px;color:#64748b')}`
+    : p('We will email you the Google Meet link before the interview.', 'font-size:14px;color:#64748b')
+}
+${input.manageUrl ? center(button('Cancel or change time', input.manageUrl, 'ghost')) : ''}`
+  const html = shell({
+    preheader: input.meetLinkOnly ? `Your Google Meet link: ${input.when}` : `Interview confirmed: ${input.when}`,
+    eyebrow: input.meetLinkOnly ? 'Your Meet link' : 'Interview confirmed',
+    title: input.meetLinkOnly ? 'See you on Google Meet' : "You're booked!",
+    body,
+    footer: SUPPORT_FOOTER,
+  })
+  const text = [
+    `Hi ${input.fullName},`,
+    '',
+    input.meetLinkOnly ? 'Here is the Google Meet link for your interview:' : 'Your Misaeng interview is confirmed:',
+    `${input.when} (1 hour)`,
+    input.meetUrl ? `Google Meet: ${input.meetUrl}` : 'We will email you the Google Meet link before the interview.',
+    ...(input.manageUrl ? ['', `Cancel or change time: ${input.manageUrl}`] : []),
+    '',
+    'Questions? Write to info@misaeng.com.',
+  ].join('\n')
+  return { html, text }
+}
+
+/** Owner can't make the requested time: please pick another one (manage link → day picker → new request). */
+export function applicantDeclinedEmail(input: { fullName: string; when: string; note: string | null; pickUrl: string }) {
+  const note = input.note?.trim()
+  const body = `${p(`Hi ${esc(input.fullName)},`)}
+${p(`Unfortunately we're not available at the time you requested. Could you pick another time?`)}
+${pill('Not available', 'red')}
+${detailCard(whenRows(input.when))}
+${
+  note
+    ? `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin:0 0 22px"><tr><td style="padding:14px 18px;background:#fff7ed;border-radius:14px;font-size:14px;line-height:1.6;color:#7c2d12"><div style="font-size:11px;font-weight:700;letter-spacing:1.5px;color:#c2410c;text-transform:uppercase;margin-bottom:4px">A note from us</div>${esc(note).replace(/\n/g, '<br>')}</td></tr></table>`
+    : ''
+}
+${center(button('Pick another time', input.pickUrl), '4px 0 10px')}
+${p('Your resume and cover letter are already with us — just choose a new time.', 'font-size:13px;color:#64748b;text-align:center')}`
+  const html = shell({
+    preheader: `We're not available at ${input.when}. Could you pick another time?`,
+    eyebrow: 'Please pick another time',
+    title: 'Could you pick another time?',
+    body,
+    footer: SUPPORT_FOOTER,
+  })
+  const text = [
+    `Hi ${input.fullName},`,
+    '',
+    `Unfortunately we're not available at ${input.when}. Could you pick another time?`,
+    ...(note ? ['', `Note from us: ${note}`] : []),
+    '',
+    `Pick another time: ${input.pickUrl}`,
+  ].join('\n')
+  return { html, text }
+}
+
+/** Cancelled (by the applicant or by the team), a request or a confirmed interview. */
+export function applicantCancelledEmail(input: { fullName: string; when: string; byTeam: boolean; wasRequest: boolean; bookUrl: string }) {
+  const what = input.wasRequest ? 'interview request' : 'interview'
+  const body = `${p(`Hi ${esc(input.fullName)},`)}
+${p(input.byTeam ? `We had to cancel your ${what} below. We are sorry for the inconvenience.` : `Your ${what} below is cancelled.`)}
+${pill('Cancelled', 'slate')}
+${detailCard(whenRows(input.when))}
 ${p('You can pick another time whenever you like.')}
-<div style="text-align:center;margin:8px 0 6px">${button('Book another time', input.bookUrl)}</div>`
+${center(button('Pick another time', input.bookUrl))}`
   const html = shell({
     preheader: `Interview cancelled: ${input.when}`,
     eyebrow: 'Interview cancelled',
-    title: 'Your interview was cancelled',
+    title: input.wasRequest ? 'Your request was cancelled' : 'Your interview was cancelled',
     body,
-    footer: 'Questions? Reply to this email or write to <a href="mailto:info@misaeng.com" style="color:#64748b">info@misaeng.com</a>.',
+    footer: SUPPORT_FOOTER,
   })
-  const text = [`Hi ${input.fullName},`, '', input.byTeam ? 'We had to cancel your interview on:' : 'Your interview is cancelled:', input.when, '', `Book another time: ${input.bookUrl}`].join('\n')
+  const text = [`Hi ${input.fullName},`, '', input.byTeam ? `We had to cancel your ${what} on:` : `Your ${what} is cancelled:`, input.when, '', `Pick another time: ${input.bookUrl}`].join('\n')
+  return { html, text }
+}
+
+/** Notice to the team (simon@misaeng.com) in the same shell: who, when, what to do, Open in ERP. */
+export function teamNoticeEmail(input: {
+  eyebrow: string
+  title: string
+  intro: string
+  fullName: string
+  email: string
+  when: string
+  extra?: { label: string; value: string; href?: string }[]
+  buttons: { label: string; url: string }[]
+}) {
+  const rows = [
+    { label: 'Applicant', value: input.fullName },
+    { label: 'Email', value: input.email, href: `mailto:${input.email}` },
+    ...whenRows(input.when),
+    ...(input.extra || []),
+  ]
+  const body = `${p(esc(input.intro))}
+${detailCard(rows)}
+${center(input.buttons.map((b, i) => button(b.label, b.url, i === 0 ? 'primary' : 'ghost')).join('<span style="display:inline-block;width:8px"></span>'))}`
+  const html = shell({
+    preheader: `${input.title} — ${input.when}`,
+    eyebrow: input.eyebrow,
+    title: input.title,
+    body,
+    footer: 'Sent to the Misaeng team from misaeng.com/applicants.',
+  })
+  const text = [input.intro, '', `Applicant: ${input.fullName}`, `Email: ${input.email}`, `Time: ${input.when}`, ...(input.extra || []).map((r) => `${r.label}: ${r.value}`), '', ...input.buttons.map((b) => `${b.label}: ${b.url}`)].join('\n')
   return { html, text }
 }

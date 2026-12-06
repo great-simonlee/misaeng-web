@@ -8,7 +8,7 @@ export const dynamic = 'force-dynamic'
 
 /**
  * POST /api/internal/applicants/cancel (ERP → Applicants → Cancel booking) { bookingId } → { ok } · 404
- * Cancels the booking, deletes the Google Calendar event (through the ERP) and emails the applicant.
+ * Cancels the request or booking, deletes the Google Calendar event if any (through the ERP) and emails the applicant.
  */
 export async function POST(request: Request) {
   if (!isInternalAuthorized(request)) return UNAUTHORIZED_INTERNAL()
