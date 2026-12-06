@@ -1,5 +1,6 @@
 import { BRAND_CONFIG } from '@lib/brand'
 import { codeEmail, isEmailConfigured, noticeEmail, sendEmail } from '@lib/email/send.server'
+import { notifyApplicantInterview } from '@lib/erp/notifyApplicant'
 
 import { formatSlotEt } from './slots'
 import { bookingById, cancelBookingRow, updateBookingCalendar, type BookingRow } from './store.server'
@@ -107,6 +108,7 @@ export async function sendBookingMails(input: {
     footer: 'misaeng.com/applicants',
   })
   await sendQuietly('team notice', NOTIFY_EMAIL(), `[Applicants] ${input.fullName} — ${when}`, teamMail)
+  notifyApplicantInterview(input.kind, input.fullName, when)
 }
 
 export async function sendCancellationMails(input: { fullName: string; email: string; slotStart: string; byTeam: boolean }) {
@@ -131,6 +133,7 @@ export async function sendCancellationMails(input: { fullName: string; email: st
       footer: 'misaeng.com/applicants',
     })
     await sendQuietly('team cancellation', NOTIFY_EMAIL(), `[Applicants] Cancelled — ${input.fullName}`, teamMail)
+    notifyApplicantInterview('cancelled', input.fullName, when)
   }
 }
 
