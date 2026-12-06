@@ -22,6 +22,8 @@ export function ContactScreen() {
   const [cooldownRemaining, setCooldownRemaining] = useState(0)
   const [messageText, setMessageText] = useState('')
   const turnstileRef = useRef<HTMLDivElement>(null)
+  // When the form appeared: the server drops sends faster than a person can type (bots fill it instantly)
+  const shownAtRef = useRef<number>(Date.now())
 
   useEffect(() => {
     if (cooldownRemaining <= 0) return
@@ -60,7 +62,7 @@ export function ContactScreen() {
       const res = await fetch('/api/contact', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ name, email, message, website, turnstileToken }),
+        body: JSON.stringify({ name, email, message, website, turnstileToken, elapsedMs: Date.now() - shownAtRef.current }),
       })
       if (!res.ok) {
         const data = (await res.json().catch(() => null)) as { error?: string } | null
