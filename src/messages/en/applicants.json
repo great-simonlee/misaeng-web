@@ -50,7 +50,12 @@
     "selected": "Selected: {time}",
     "confirm": "Book this time →",
     "booking": "Booking…",
-    "alreadyBooked": "You already have an interview booked. Use the link in your confirmation email to cancel or reschedule it."
+    "alreadyBooked": "You already have an interview booked. Use the link in your confirmation email to cancel or reschedule it.",
+    "pickDate": "1. Choose a day",
+    "pickTime": "2. Choose a time",
+    "openCount": "{count} open",
+    "full": "Full",
+    "pickDateFirst": "Choose a day to see its times."
   },
   "done": {
     "title": "You're booked!",

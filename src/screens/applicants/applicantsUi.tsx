@@ -107,7 +107,7 @@ function weekKey(iso: string) {
   return date.toISOString().slice(0, 10)
 }
 
-/** Week-by-week slot grid: Mon–Fri columns (stacked on phones), unavailable slots crossed out. */
+/** Day first, then time: a week of day cards (Mon–Fri, with how many times are open), then that day's times. */
 export function SlotPicker({ slots, selected, onSelect, disabled }: { slots: Slot[]; selected: string | null; onSelect: (start: string) => void; disabled?: boolean }) {
   const t = useT('applicants')
   const weeks = useMemo(() => {
@@ -127,21 +127,33 @@ export function SlotPicker({ slots, selected, onSelect, disabled }: { slots: Slo
     return first < 0 ? 0 : first
   })
   const week = weeks[Math.min(index, weeks.length - 1)]
+  const [day, setDay] = useState<string | null>(() => {
+    const open = week?.days.find((d) => d.list.some((s) => s.available))
+    return open?.day ?? null
+  })
   if (!week) return <Alert tone="info">{t('book.noSlots')}</Alert>
   const weekDate = new Date(`${week.key}T12:00:00Z`).toLocaleDateString('en-US', { timeZone: 'UTC', month: 'short', day: 'numeric' })
   const anyOpen = week.days.some((d) => d.list.some((s) => s.available))
+  const dayList = week.days.find((d) => d.day === day)?.list ?? null
+
+  function goWeek(next: number) {
+    setIndex(next)
+    const open = weeks[next]?.days.find((d) => d.list.some((s) => s.available))
+    setDay(open?.day ?? null)
+  }
 
   return (
     <div>
+      <p className="mb-3 text-xs font-semibold uppercase tracking-wider text-white/60">{t('book.pickDate')}</p>
       <div className="flex items-center justify-between gap-2">
-        <button type="button" className={ghostButtonClass} onClick={() => setIndex((i) => Math.max(0, i - 1))} disabled={index === 0} aria-label={t('book.prevWeek')}>
+        <button type="button" className={ghostButtonClass} onClick={() => goWeek(Math.max(0, index - 1))} disabled={index === 0} aria-label={t('book.prevWeek')}>
           ←
         </button>
         <p className="text-sm font-semibold text-white">{t('book.weekOf', { date: weekDate })}</p>
         <button
           type="button"
           className={ghostButtonClass}
-          onClick={() => setIndex((i) => Math.min(weeks.length - 1, i + 1))}
+          onClick={() => goWeek(Math.min(weeks.length - 1, index + 1))}
           disabled={index >= weeks.length - 1}
           aria-label={t('book.nextWeek')}
         >
@@ -149,36 +161,74 @@ export function SlotPicker({ slots, selected, onSelect, disabled }: { slots: Slo
         </button>
       </div>
       {!anyOpen && <p className="mt-3 text-center text-xs text-white/50">{t('book.noSlotsThisWeek')}</p>}
-      <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-5 sm:gap-2">
-        {week.days.map(({ day, list }) => (
-          <div key={day} className="min-w-0">
-            <p className="mb-1.5 text-[11px] font-semibold uppercase tracking-wider text-white/50 sm:text-center">{dayLabel(list[0].start)}</p>
-            <div className="grid grid-cols-3 gap-1.5 sm:grid-cols-1">
-              {list.map((slot) => {
-                const isSelected = selected === slot.start
-                return (
-                  <button
-                    key={slot.start}
-                    type="button"
-                    disabled={!slot.available || disabled}
-                    onClick={() => onSelect(slot.start)}
-                    aria-pressed={isSelected}
-                    className={`min-h-[40px] rounded-lg border px-2 py-2 text-sm font-medium transition ${
-                      isSelected
-                        ? 'border-brand bg-brand text-white shadow-lg shadow-brand/30'
-                        : slot.available
-                          ? 'cursor-pointer border-white/20 bg-white/5 text-white hover:border-brand/60 hover:bg-white/10'
-                          : 'cursor-not-allowed border-white/5 bg-transparent text-white/25 line-through'
-                    }`}
-                  >
-                    {timeLabel(slot.start)}
-                  </button>
-                )
-              })}
-            </div>
-          </div>
-        ))}
+      <div className="mt-4 grid grid-cols-5 gap-2">
+        {week.days.map(({ day: key, list }) => {
+          const open = list.filter((s) => s.available).length
+          const isDay = key === day
+          const date = new Date(list[0].start)
+          return (
+            <button
+              key={key}
+              type="button"
+              disabled={open === 0 || disabled}
+              onClick={() => setDay(key)}
+              aria-pressed={isDay}
+              className={`flex min-w-0 flex-col items-center rounded-xl border px-1 py-3 transition ${
+                isDay
+                  ? 'border-brand bg-brand/15 text-white shadow-lg shadow-brand/20'
+                  : open > 0
+                    ? 'cursor-pointer border-white/15 bg-white/5 text-white hover:border-brand/60 hover:bg-white/10'
+                    : 'cursor-not-allowed border-white/5 bg-transparent text-white/25'
+              }`}
+            >
+              <span className="text-[11px] font-semibold uppercase tracking-wider text-white/60">
+                {date.toLocaleDateString('en-US', { timeZone: INTERVIEW_TIME_ZONE, weekday: 'short' })}
+              </span>
+              <span className="mt-0.5 text-2xl font-bold leading-none">
+                {date.toLocaleDateString('en-US', { timeZone: INTERVIEW_TIME_ZONE, day: 'numeric' })}
+              </span>
+              <span className="mt-0.5 text-[11px] text-white/50">
+                {date.toLocaleDateString('en-US', { timeZone: INTERVIEW_TIME_ZONE, month: 'short' })}
+              </span>
+              <span className={`mt-2 truncate text-[10px] font-semibold ${open > 0 ? (isDay ? 'text-brand' : 'text-emerald-300/80') : 'text-white/30'}`}>
+                {open > 0 ? t('book.openCount', { count: open }) : t('book.full')}
+              </span>
+            </button>
+          )
+        })}
       </div>
+
+      <p className="mb-3 mt-6 text-xs font-semibold uppercase tracking-wider text-white/60">
+        {t('book.pickTime')}
+        {dayList && <span className="ml-2 normal-case tracking-normal text-white/50">· {dayLabel(dayList[0].start)}</span>}
+      </p>
+      {dayList ? (
+        <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
+          {dayList.map((slot) => {
+            const isSelected = selected === slot.start
+            return (
+              <button
+                key={slot.start}
+                type="button"
+                disabled={!slot.available || disabled}
+                onClick={() => onSelect(slot.start)}
+                aria-pressed={isSelected}
+                className={`min-h-[44px] rounded-lg border px-2 py-2.5 text-sm font-medium transition ${
+                  isSelected
+                    ? 'border-brand bg-brand text-white shadow-lg shadow-brand/30'
+                    : slot.available
+                      ? 'cursor-pointer border-white/20 bg-white/5 text-white hover:border-brand/60 hover:bg-white/10'
+                      : 'cursor-not-allowed border-white/5 bg-transparent text-white/25 line-through'
+                }`}
+              >
+                {timeLabel(slot.start)}
+              </button>
+            )
+          })}
+        </div>
+      ) : (
+        <p className="rounded-lg border border-dashed border-white/10 px-3 py-4 text-center text-sm text-white/50">{t('book.pickDateFirst')}</p>
+      )}
       {selected && <p className="mt-4 text-center text-sm text-white/80">{t('book.selected', { time: formatSlotEt(selected) })}</p>}
     </div>
   )

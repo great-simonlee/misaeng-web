@@ -50,7 +50,12 @@
     "selected": "Đã chọn: {time}",
     "confirm": "Đặt giờ này →",
     "booking": "Đang đặt…",
-    "alreadyBooked": "Bạn đã có lịch phỏng vấn. Dùng liên kết trong email xác nhận để hủy hoặc đổi giờ."
+    "alreadyBooked": "Bạn đã có lịch phỏng vấn. Dùng liên kết trong email xác nhận để hủy hoặc đổi giờ.",
+    "pickDate": "1. Chọn ngày",
+    "pickTime": "2. Chọn giờ",
+    "openCount": "Còn {count}",
+    "full": "Đã kín",
+    "pickDateFirst": "Chọn một ngày để xem giờ trống."
   },
   "done": {
     "title": "Đặt lịch thành công!",

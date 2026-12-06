@@ -50,7 +50,12 @@
     "selected": "선택: {time}",
     "confirm": "이 시간으로 예약 →",
     "booking": "예약 중…",
-    "alreadyBooked": "이미 예약한 인터뷰가 있어요. 확인 메일의 링크로 취소하거나 시간을 바꿀 수 있어요."
+    "alreadyBooked": "이미 예약한 인터뷰가 있어요. 확인 메일의 링크로 취소하거나 시간을 바꿀 수 있어요.",
+    "pickDate": "1. 날짜 선택",
+    "pickTime": "2. 시간 선택",
+    "openCount": "{count}개 가능",
+    "full": "마감",
+    "pickDateFirst": "날짜를 고르면 가능한 시간이 보여요."
   },
   "done": {
     "title": "예약됐어요!",
