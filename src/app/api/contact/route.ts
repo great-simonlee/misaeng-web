@@ -34,6 +34,21 @@ function isRateLimited(ip: string) {
   return false
 }
 
+/** Faster than this from the form appearing to sending = not a person typing a message. */
+const MIN_FILL_MS = 3000
+
+/**
+ * Messages with no real content: fewer than 3 letters or digits in any script ("......", "!!!", "ㅋ"), one
+ * character repeated ("aaaaaaaa"), or several links (ad spam). Spam that solved Turnstile still lands here.
+ */
+function looksLikeEmptyOrJunk(message: string) {
+  const meaningful = message.match(/[\p{L}\p{N}]/gu) || []
+  if (meaningful.length < 3) return true
+  if (new Set(meaningful.map((ch) => ch.toLowerCase())).size <= 2) return true
+  const links = message.match(/https?:\/\/|www\./gi) || []
+  return links.length >= 2
+}
+
 /** Bot submissions look like "HFZQBnjKBhQPeZgHjy": one long run of letters with random case and no spaces. */
 function looksLikeBotGibberish(message: string) {
   if (/\s/.test(message) || message.length < 10 || !/^[A-Za-z]+$/.test(message)) return false
@@ -64,8 +79,8 @@ async function verifyTurnstile(token: string, ip: string | null) {
  * Contact form on /contact. The mail used to go from the browser with the public EmailJS key, which let bots
  * post straight to EmailJS and made it mail a confirmation to whatever address they typed. Now only the server
  * sends, to the Misaeng team only (admin template), after a honeypot, Turnstile (when TURNSTILE_SECRET_KEY is set),
- * a per-IP limit and a gibberish check. Bot hits get 200 so they don't learn what tripped them.
- * POST { name, email, message, website (honeypot), turnstileToken } → 200 { ok } · 400 · 429 · 502
+ * a per-IP limit, junk checks (digits in the name, empty or gibberish message) and a minimum fill time. Bot hits get 200 so they don't learn what tripped them.
+ * POST { name, email, message, website (honeypot), turnstileToken, elapsedMs } → 200 { ok } · 400 · 429 · 502
  */
 export async function POST(request: Request) {
   const body = ((await request.json().catch(() => null)) || {}) as {
@@ -74,6 +89,8 @@ export async function POST(request: Request) {
     message?: string
     website?: string
     turnstileToken?: string
+    /** ms from the form appearing to send (absent from pages loaded before this check) */
+    elapsedMs?: number
   }
   const name = String(body.name || '').trim()
   const email = String(body.email || '').trim().toLowerCase()
@@ -92,7 +109,11 @@ export async function POST(request: Request) {
   if (ip && isRateLimited(ip)) {
     return NextResponse.json({ error: 'Too many messages. Please try again later.' }, { status: 429 })
   }
-  if (looksLikeBotGibberish(message)) return NextResponse.json({ ok: true })
+  // Silently dropped (200), so the sender can't tell what tripped it
+  // A real name has no digits ("Cleo1" was spam)
+  if (/\d/.test(name) || looksLikeBotGibberish(message) || looksLikeEmptyOrJunk(message)) return NextResponse.json({ ok: true })
+  const elapsedMs = Number(body.elapsedMs)
+  if (Number.isFinite(elapsedMs) && elapsedMs < MIN_FILL_MS) return NextResponse.json({ ok: true })
 
   const publicKey = process.env.NEXT_PUBLIC_EMAILJS_PUBLIC_KEY
   if (!publicKey) {
