@@ -55,7 +55,7 @@ export async function POST(request: Request) {
       if (!Number.isFinite(elapsedMs) || elapsedMs < MIN_FILL_MS) return json({ ok: true })
     }
     if (emailLimited(email)) return fail('RATE_LIMITED', 'Too many requests. Please try again later.', 429)
-    if (!isEmailConfigured()) {
+    if (!isEmailConfigured() && process.env.NODE_ENV === 'production') {
       console.error('[applicants] RESEND_API_KEY is not set — cannot send codes')
       return fail('EMAIL_UNAVAILABLE', 'We could not send email right now. Please try again later.', 503)
     }

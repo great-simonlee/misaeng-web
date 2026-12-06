@@ -1,5 +1,5 @@
 import { BRAND_CONFIG } from '@lib/brand'
-import { codeEmail, noticeEmail, sendEmail } from '@lib/email/send.server'
+import { codeEmail, isEmailConfigured, noticeEmail, sendEmail } from '@lib/email/send.server'
 
 import { formatSlotEt } from './slots'
 import { bookingById, cancelBookingRow, updateBookingCalendar, type BookingRow } from './store.server'
@@ -39,7 +39,14 @@ export function manageUrl(token: string) {
   return `${siteUrl()}/applicants/manage?token=${encodeURIComponent(token)}`
 }
 
+/** Local dev without RESEND_API_KEY: print the mail to the server log instead of failing (never in production). */
+const devMailToLog = () => process.env.NODE_ENV !== 'production' && !isEmailConfigured()
+
 async function send(to: string, subject: string, mail: { html: string; text: string }) {
+  if (devMailToLog()) {
+    console.info(`[applicants] (dev, no RESEND_API_KEY) mail to ${to}: ${subject}\n${mail.text}`)
+    return
+  }
   await sendEmail({ to, subject, html: mail.html, text: mail.text, from: applicantSender() })
 }
 
