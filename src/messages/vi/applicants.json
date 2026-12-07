@@ -7,10 +7,32 @@
   "title": "Đặt lịch phỏng vấn.",
   "intro": "Cảm ơn bạn đã ứng tuyển vào Misaeng. Gửi CV và thư xin việc, xác minh email, rồi chọn một khung giờ phỏng vấn 1 giờ với đội ngũ của chúng tôi tại New York.",
   "steps": {
+    "role": "Vị trí",
     "apply": "Ứng tuyển",
     "verify": "Xác minh email",
     "book": "Chọn giờ",
     "done": "Đã gửi yêu cầu"
+  },
+  "role": {
+    "title": "Choose a role",
+    "subtitle": "Pick the role you're applying for to see its details.",
+    "view": "View role",
+    "back": "← All open roles",
+    "apply": "Apply for this role →",
+    "none": "No open roles right now.",
+    "noneHint": "Check back soon — new roles appear here and on misaeng.com/careers.",
+    "closed": "This role is no longer open. Here are the roles open now.",
+    "closedNamed": "{title} is no longer open. Here are the roles open now.",
+    "applyingFor": "Applying for:",
+    "change": "Change",
+    "overview": "Role overview",
+    "responsibilities": "Key responsibilities",
+    "requirements": "Requirements",
+    "preferred": "Preferred",
+    "careerPath": "Performance & career path",
+    "duration": "Duration",
+    "compensation": "Compensation",
+    "applyBy": "Apply by"
   },
   "form": {
     "name": "Họ và tên",

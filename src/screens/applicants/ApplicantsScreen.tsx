@@ -4,7 +4,10 @@ import { useCallback, useEffect, useRef, useState } from 'react'
 import Script from 'next/script'
 
 import { formatSlotEt } from '@lib/applicants/slots'
+import type { JobPosition } from '@lib/careers/careers'
 import { useT } from '@lib/i18n/client'
+
+import { ApplyingForChip, NoOpenRoles, RoleClosedNotice, RoleDetail, RoleList } from './ApplicantRoles'
 
 import {
   Alert,
@@ -25,16 +28,16 @@ const TURNSTILE_SITE_KEY = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY || ''
 const PDF_MAX_BYTES = 5 * 1024 * 1024
 const RESEND_SECONDS = 60
 
-type Step = 'apply' | 'verify' | 'book' | 'done'
+type Step = 'role' | 'apply' | 'verify' | 'book' | 'done'
 type TurnstileApi = { reset: (widget?: HTMLElement) => void }
 
-const STEPS: Step[] = ['apply', 'verify', 'book', 'done']
+const STEPS: Step[] = ['role', 'apply', 'verify', 'book', 'done']
 
 function StepBar({ step }: { step: Step }) {
   const t = useT('applicants')
   const current = STEPS.indexOf(step)
   return (
-    <ol className="mb-6 grid grid-cols-4 gap-1.5" aria-label="Progress">
+    <ol className="mb-6 grid grid-cols-5 gap-1.5" aria-label="Progress">
       {STEPS.map((s, i) => (
         <li key={s} className="min-w-0" aria-current={i === current ? 'step' : undefined}>
           <span className={`block h-1 rounded-full ${i <= current ? 'bg-brand' : 'bg-white/15'}`} />
@@ -84,10 +87,31 @@ function PdfField({ id, label, file, onChange }: { id: string; label: string; fi
   )
 }
 
-export function ApplicantsScreen() {
+/** The role a link or the only open position points at (null = show the list) */
+function initialRole(positions: JobPosition[], slug: string | undefined) {
+  if (slug) return positions.find((position) => position.slug === slug) ?? null
+  return positions.length === 1 ? positions[0] : null
+}
+
+/**
+ * misaeng.com/applicants (and /applicants/<slug>): Role → Apply → Verify → Pick a time → Requested.
+ * `positions` = open roles in sort order; `slug` = the deep-linked role; `closedRole` = that link's role is not open.
+ */
+export function ApplicantsScreen({
+  positions,
+  slug,
+  closedRole,
+}: {
+  positions: JobPosition[]
+  slug?: string
+  closedRole?: { title: string | null } | null
+}) {
   const t = useT('applicants')
   const errorText = useErrorText()
-  const [step, setStep] = useState<Step>('apply')
+  const [step, setStep] = useState<Step>('role')
+  // The JD on screen in the Role step, and the role being applied for (set by "Apply for this role")
+  const [viewing, setViewing] = useState<JobPosition | null>(() => initialRole(positions, slug))
+  const [position, setPosition] = useState<JobPosition | null>(null)
   const [busy, setBusy] = useState<string | null>(null)
   const [error, setError] = useState<string | null>(null)
   const [info, setInfo] = useState<string | null>(null)
@@ -148,6 +172,21 @@ export function ApplicantsScreen() {
     return null
   }
 
+  /** Role step: show a role's JD (null = the list); the address follows so the link can be shared */
+  const openRole = (next: JobPosition | null) => {
+    setViewing(next)
+    window.history.replaceState(null, '', next ? `/applicants/${next.slug}` : '/applicants')
+    window.scrollTo({ top: 0, behavior: 'smooth' })
+  }
+
+  /** Back to the Role step (only before the email is verified: the role is saved at verification) */
+  const changeRole = () => {
+    setError(null)
+    setInfo(null)
+    setViewing(positions.length === 1 ? positions[0] : null)
+    setStep('role')
+  }
+
   const handleApply = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault()
     setError(null)
@@ -205,7 +244,12 @@ export function ApplicantsScreen() {
     setError(null)
     setInfo(null)
     setBusy('verify')
-    const res = await postJson<{ sessionToken?: string; hasBooking?: boolean }>('/api/applicants/verify', { email, code, fullName })
+    const res = await postJson<{ sessionToken?: string; hasBooking?: boolean }>('/api/applicants/verify', {
+      email,
+      code,
+      fullName,
+      positionSlug: position?.slug || '',
+    })
     if (!res.ok || !res.data.sessionToken) {
       setBusy(null)
       return setError(errorText(res.data.code))
@@ -256,8 +300,36 @@ export function ApplicantsScreen() {
   }
 
   return (
-    <ApplicantsShell eyebrow={t('eyebrow')} title={t('title')} intro={step === 'apply' ? t('intro') : undefined}>
+    <ApplicantsShell eyebrow={t('eyebrow')} title={t('title')} intro={step === 'role' && !viewing ? t('intro') : undefined}>
       <StepBar step={step} />
+
+      {step === 'role' &&
+        (positions.length === 0 ? (
+          <NoOpenRoles />
+        ) : viewing ? (
+          <RoleDetail
+            position={viewing}
+            onBack={positions.length > 1 ? () => openRole(null) : null}
+            onApply={() => {
+              setPosition(viewing)
+              setError(null)
+              setStep('apply')
+            }}
+          />
+        ) : (
+          <div className="space-y-5">
+            {closedRole && <RoleClosedNotice title={closedRole.title} />}
+            <div>
+              <h2 className="text-lg font-semibold text-white">{t('role.title')}</h2>
+              <p className="mt-1 text-sm text-white/70">{t('role.subtitle')}</p>
+            </div>
+            <RoleList positions={positions} onOpen={openRole} />
+          </div>
+        ))}
+
+      {position && (step === 'apply' || step === 'verify' || step === 'book') && (
+        <ApplyingForChip title={position.title} onChange={step === 'book' ? undefined : changeRole} />
+      )}
 
       {step === 'apply' && (
         <form className="space-y-5" onSubmit={handleApply} noValidate>

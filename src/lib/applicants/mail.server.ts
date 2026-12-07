@@ -98,10 +98,15 @@ function whenRows(when: string): { label: string; value: string; href?: string }
     : [{ label: 'When', value: when }]
 }
 
+/** Detail rows: the role applied for (when known) first, then the time */
+function bookingRows(when: string, position: string | null | undefined) {
+  return [...(position ? [{ label: 'Role', value: position }] : []), ...whenRows(when)]
+}
+
 const center = (html: string, margin = '8px 0 6px') => `<div style="text-align:center;margin:${margin}">${html}</div>`
 
 /** Request received (new or a new time picked): the time, "we'll confirm shortly", Cancel / change time. */
-export function applicantRequestedEmail(input: { fullName: string; when: string; manageUrl: string | null; newTime: boolean }) {
+export function applicantRequestedEmail(input: { fullName: string; when: string; manageUrl: string | null; newTime: boolean; position?: string | null }) {
   const body = `${p(`Hi ${esc(input.fullName)},`)}
 ${p(
   input.newTime
@@ -109,7 +114,7 @@ ${p(
     : 'Thank you for applying to Misaeng. We got your interview request and will confirm it shortly.',
 )}
 ${pill('Requested · awaiting confirmation', 'amber')}
-${detailCard(whenRows(input.when))}
+${detailCard(bookingRows(input.when, input.position))}
 ${p('Once we confirm, you will get a confirmation email with the <b style="color:#0f172a">Google Meet link</b> and a Google Calendar invite. The time stays held for you until then.', 'font-size:14px;color:#64748b')}
 ${input.manageUrl ? center(button('Cancel or change time', input.manageUrl, 'ghost')) : ''}`
   const html = shell({
@@ -123,6 +128,7 @@ ${input.manageUrl ? center(button('Cancel or change time', input.manageUrl, 'gho
     `Hi ${input.fullName},`,
     '',
     input.newTime ? 'We got the new time you picked:' : 'We got your Misaeng interview request:',
+    ...(input.position ? [`Role: ${input.position}`] : []),
     `${input.when} (1 hour)`,
     '',
     'We will confirm it shortly. The confirmation email has the Google Meet link and a calendar invite.',
@@ -137,8 +143,15 @@ ${input.manageUrl ? center(button('Cancel or change time', input.manageUrl, 'gho
  * Confirmed by the owner: the time, the Meet link (or "the link follows"), Join Meet, Cancel or change time.
  * `meetLinkOnly`: the calendar event came later (ERP Retry) — the same card, worded as "here is your link".
  */
-export function applicantBookedEmail(input: { fullName: string; when: string; meetUrl: string | null; manageUrl: string | null; meetLinkOnly?: boolean }) {
-  const rows = whenRows(input.when)
+export function applicantBookedEmail(input: {
+  fullName: string
+  when: string
+  meetUrl: string | null
+  manageUrl: string | null
+  meetLinkOnly?: boolean
+  position?: string | null
+}) {
+  const rows = bookingRows(input.when, input.position)
   if (input.meetUrl) rows.push({ label: 'Google Meet', value: input.meetUrl.replace(/^https?:\/\//, ''), href: input.meetUrl })
   const body = `${p(`Hi ${esc(input.fullName)},`)}
 ${p(input.meetLinkOnly ? 'Here is the Google Meet link for your confirmed interview.' : 'Good news — your Misaeng interview is confirmed.')}
@@ -161,6 +174,7 @@ ${input.manageUrl ? center(button('Cancel or change time', input.manageUrl, 'gho
     `Hi ${input.fullName},`,
     '',
     input.meetLinkOnly ? 'Here is the Google Meet link for your interview:' : 'Your Misaeng interview is confirmed:',
+    ...(input.position ? [`Role: ${input.position}`] : []),
     `${input.when} (1 hour)`,
     input.meetUrl ? `Google Meet: ${input.meetUrl}` : 'We will email you the Google Meet link before the interview.',
     ...(input.manageUrl ? ['', `Cancel or change time: ${input.manageUrl}`] : []),
@@ -171,12 +185,12 @@ ${input.manageUrl ? center(button('Cancel or change time', input.manageUrl, 'gho
 }
 
 /** Owner can't make the requested time: please pick another one (manage link → day picker → new request). */
-export function applicantDeclinedEmail(input: { fullName: string; when: string; note: string | null; pickUrl: string }) {
+export function applicantDeclinedEmail(input: { fullName: string; when: string; note: string | null; pickUrl: string; position?: string | null }) {
   const note = input.note?.trim()
   const body = `${p(`Hi ${esc(input.fullName)},`)}
 ${p(`Unfortunately we're not available at the time you requested. Could you pick another time?`)}
 ${pill('Not available', 'red')}
-${detailCard(whenRows(input.when))}
+${detailCard(bookingRows(input.when, input.position))}
 ${
   note
     ? `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin:0 0 22px"><tr><td style="padding:14px 18px;background:#fff7ed;border-radius:14px;font-size:14px;line-height:1.6;color:#7c2d12"><div style="font-size:11px;font-weight:700;letter-spacing:1.5px;color:#c2410c;text-transform:uppercase;margin-bottom:4px">A note from us</div>${esc(note).replace(/\n/g, '<br>')}</td></tr></table>`
@@ -195,6 +209,7 @@ ${p('Your resume and cover letter are already with us — just choose a new time
     `Hi ${input.fullName},`,
     '',
     `Unfortunately we're not available at ${input.when}. Could you pick another time?`,
+    ...(input.position ? [`Role: ${input.position}`] : []),
     ...(note ? ['', `Note from us: ${note}`] : []),
     '',
     `Pick another time: ${input.pickUrl}`,
@@ -203,12 +218,19 @@ ${p('Your resume and cover letter are already with us — just choose a new time
 }
 
 /** Cancelled (by the applicant or by the team), a request or a confirmed interview. */
-export function applicantCancelledEmail(input: { fullName: string; when: string; byTeam: boolean; wasRequest: boolean; bookUrl: string }) {
+export function applicantCancelledEmail(input: {
+  fullName: string
+  when: string
+  byTeam: boolean
+  wasRequest: boolean
+  bookUrl: string
+  position?: string | null
+}) {
   const what = input.wasRequest ? 'interview request' : 'interview'
   const body = `${p(`Hi ${esc(input.fullName)},`)}
 ${p(input.byTeam ? `We had to cancel your ${what} below. We are sorry for the inconvenience.` : `Your ${what} below is cancelled.`)}
 ${pill('Cancelled', 'slate')}
-${detailCard(whenRows(input.when))}
+${detailCard(bookingRows(input.when, input.position))}
 ${
   // Cancelled by the applicant: that's the end of it. Cancelled by us: offer a fresh booking on /applicants.
   input.byTeam ? `${p('If you would still like to interview, you can book a new time.')}
@@ -221,7 +243,7 @@ ${center(button('Book a new time', input.bookUrl))}` : ''
     body,
     footer: SUPPORT_FOOTER,
   })
-  const text = [`Hi ${input.fullName},`, '', input.byTeam ? `We had to cancel your ${what} on:` : `Your ${what} is cancelled:`, input.when, ...(input.byTeam ? ['', `Book a new time: ${input.bookUrl}`] : [])].join('\n')
+  const text = [`Hi ${input.fullName},`, '', input.byTeam ? `We had to cancel your ${what} on:` : `Your ${what} is cancelled:`, ...(input.position ? [`Role: ${input.position}`] : []), input.when, ...(input.byTeam ? ['', `Book a new time: ${input.bookUrl}`] : [])].join('\n')
   return { html, text }
 }
 
@@ -233,11 +255,13 @@ export function teamNoticeEmail(input: {
   fullName: string
   email: string
   when: string
+  position?: string | null
   extra?: { label: string; value: string; href?: string }[]
   buttons: { label: string; url: string }[]
 }) {
   const rows = [
     { label: 'Applicant', value: input.fullName },
+    { label: 'Role', value: input.position || 'No position' },
     { label: 'Email', value: input.email, href: `mailto:${input.email}` },
     ...whenRows(input.when),
     ...(input.extra || []),
@@ -252,6 +276,6 @@ ${center(input.buttons.map((b, i) => button(b.label, b.url, i === 0 ? 'primary' 
     body,
     footer: 'Sent to the Misaeng team from misaeng.com/applicants.',
   })
-  const text = [input.intro, '', `Applicant: ${input.fullName}`, `Email: ${input.email}`, `Time: ${input.when}`, ...(input.extra || []).map((r) => `${r.label}: ${r.value}`), '', ...input.buttons.map((b) => `${b.label}: ${b.url}`)].join('\n')
+  const text = [input.intro, '', `Applicant: ${input.fullName}`, `Role: ${input.position || 'No position'}`, `Email: ${input.email}`, `Time: ${input.when}`, ...(input.extra || []).map((r) => `${r.label}: ${r.value}`), '', ...input.buttons.map((b) => `${b.label}: ${b.url}`)].join('\n')
   return { html, text }
 }

@@ -10,6 +10,8 @@ import {
   teamNoticeEmail,
 } from '@lib/applicants/mail.server'
 
+import { positionTitleForApplicant } from '@lib/careers/careers.server'
+
 import { formatSlotEt } from './slots'
 import { bookingById, cancelBookingRow, isActiveStatus, manageTokenFor, updateBookingCalendar, type BookingRow } from './store.server'
 
@@ -28,7 +30,7 @@ function erpBaseUrl() {
 }
 
 export function erpApplicantsUrl() {
-  return `${erpBaseUrl()}/misaeng/applicants`
+  return `${erpBaseUrl()}/admin/hiring/applicants`
 }
 
 /** English sender: the address of EMAIL_FROM with the name "Misaeng" (EMAIL_FROM itself is Korean) */
@@ -76,9 +78,23 @@ export async function sendApplicantCode(email: string, code: string) {
  * Interview REQUEST (new, or the applicant picked another time): the applicant gets "we'll confirm shortly", the team
  * gets the notice email + the Misaeng ERP app push (Super Admin). No calendar event until the owner confirms.
  */
-export async function sendRequestMails(input: { newTime: boolean; fullName: string; email: string; slotStart: string; manageToken: string }) {
+export async function sendRequestMails(input: {
+  newTime: boolean
+  applicantId: string
+  fullName: string
+  email: string
+  slotStart: string
+  manageToken: string
+}) {
   const when = formatSlotEt(input.slotStart)
-  const applicantMail = applicantRequestedEmail({ fullName: input.fullName, when, manageUrl: manageUrl(input.manageToken), newTime: input.newTime })
+  const position = await positionTitleForApplicant(input.applicantId)
+  const applicantMail = applicantRequestedEmail({
+    fullName: input.fullName,
+    when,
+    manageUrl: manageUrl(input.manageToken),
+    newTime: input.newTime,
+    position,
+  })
   await sendQuietly(
     'applicant request',
     input.email,
@@ -95,10 +111,12 @@ export async function sendRequestMails(input: { newTime: boolean; fullName: stri
     fullName: input.fullName,
     email: input.email,
     when,
+    position,
     buttons: [{ label: 'Open in ERP', url: erpApplicantsUrl() }],
   })
-  await sendQuietly('team request notice', NOTIFY_EMAIL(), `[Applicants] Interview request — ${input.fullName} · ${when}`, teamMail)
-  notifyApplicantInterview(input.newTime ? 'rerequested' : 'requested', input.fullName, when)
+  const who = position ? `${input.fullName} · ${position}` : input.fullName
+  await sendQuietly('team request notice', NOTIFY_EMAIL(), `[Applicants] Interview request — ${who} · ${when}`, teamMail)
+  notifyApplicantInterview(input.newTime ? 'rerequested' : 'requested', input.fullName, when, position)
 }
 
 /**
@@ -117,6 +135,7 @@ export async function sendConfirmedMail(bookingId: string, opts: { meetLinkOnly?
     meetUrl: booking.meet_url || process.env.MISAENG_INTERVIEW_MEET_URL?.trim() || null,
     manageUrl: manageUrl(await manageTokenFor(booking.id)),
     meetLinkOnly: opts.meetLinkOnly,
+    position: await positionTitleForApplicant(booking.applicant_id),
   })
   await send(booking.applicants.email, opts.meetLinkOnly ? `Your Google Meet link: ${when}` : `Interview confirmed: ${when}`, mail)
   return true
@@ -132,12 +151,14 @@ export async function sendDeclinedMail(bookingId: string, note: string | null) {
     when,
     note: note?.trim().slice(0, 500) || null,
     pickUrl: manageUrl(await manageTokenFor(booking.id)),
+    position: await positionTitleForApplicant(booking.applicant_id),
   })
   await send(booking.applicants.email, `Could you pick another interview time?`, mail)
   return true
 }
 
 export async function sendCancellationMails(input: {
+  applicantId: string
   fullName: string
   email: string
   slotStart: string
@@ -146,9 +167,11 @@ export async function sendCancellationMails(input: {
   manageToken: string | null
 }) {
   const when = formatSlotEt(input.slotStart)
+  const position = await positionTitleForApplicant(input.applicantId)
   const applicantMail = applicantCancelledEmail({
     fullName: input.fullName,
     when,
+    position,
     byTeam: input.byTeam,
     wasRequest: input.wasRequest,
     // A cancelled booking's link can't book again; a new booking starts on /applicants
@@ -163,10 +186,12 @@ export async function sendCancellationMails(input: {
       fullName: input.fullName,
       email: input.email,
       when,
+      position,
       buttons: [{ label: 'Open in ERP', url: erpApplicantsUrl() }],
     })
-    await sendQuietly('team cancellation', NOTIFY_EMAIL(), `[Applicants] Cancelled — ${input.fullName} · ${when}`, teamMail)
-    notifyApplicantInterview('cancelled', input.fullName, when)
+    const who = position ? `${input.fullName} · ${position}` : input.fullName
+    await sendQuietly('team cancellation', NOTIFY_EMAIL(), `[Applicants] Cancelled — ${who} · ${when}`, teamMail)
+    notifyApplicantInterview('cancelled', input.fullName, when, position)
   }
 }
 
@@ -224,6 +249,7 @@ export async function cancelBooking(id: string, by: 'applicant' | string) {
   if (before.calendar_event_id) await syncInterviewCalendar(cancelled)
   if (before.applicants) {
     await sendCancellationMails({
+      applicantId: before.applicant_id,
       fullName: before.applicants.full_name,
       email: before.applicants.email,
       slotStart: before.slot_start,

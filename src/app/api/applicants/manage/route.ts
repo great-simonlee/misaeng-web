@@ -87,7 +87,7 @@ export async function POST(request: Request) {
         }
         throw error
       }
-      await sendRequestMails({ newTime: true, fullName, email, slotStart, manageToken: created.manageToken })
+      await sendRequestMails({ newTime: true, applicantId: booking.applicant_id, fullName, email, slotStart, manageToken: created.manageToken })
       return json({ ok: true, slotStart, token: created.manageToken })
     }
 
@@ -112,7 +112,7 @@ export async function POST(request: Request) {
       if (!moved) return NOT_ACTIVE()
       // Was confirmed: delete the Google event (Google emails the applicant the cancellation of the old time)
       if (moved.calendar_event_id && moved.calendar_status !== 'deleted') await syncInterviewCalendar(moved)
-      await sendRequestMails({ newTime: true, fullName, email, slotStart, manageToken: String(body.token) })
+      await sendRequestMails({ newTime: true, applicantId: booking.applicant_id, fullName, email, slotStart, manageToken: String(body.token) })
       return json({ ok: true, slotStart })
     }
 

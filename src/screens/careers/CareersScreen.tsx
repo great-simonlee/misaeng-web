@@ -1,83 +1,41 @@
 'use client'
 
 import Link from 'next/link'
-import { useState, useEffect } from 'react'
+import { Fragment, useState, useEffect } from 'react'
 
-type JobData = {
-  title: string
-  summary: string
-  jobDescription: {
-    roleOverview: string
-    keyResponsibilities: string[]
-  }
-  requirements: string[]
-  performanceCareerPath: string[]
+import {
+  EMPLOYMENT_LABELS,
+  formatApplyBy,
+  positionEyebrow,
+  positionPill,
+  richSegments,
+  type CareersData,
+  type JobPosition,
+} from '@lib/careers/careers'
+
+function RichText({ value, brClassName }: { value: string; brClassName?: string }) {
+  return (
+    <>
+      {richSegments(value).map((segment, i) =>
+        'br' in segment ? (
+          // A line break in the edited text; the hero keeps its old "space + desktop-only break"
+          <Fragment key={i}>
+            {brClassName ? ' ' : null}
+            <br className={brClassName} />
+          </Fragment>
+        ) : segment.bold ? (
+          <strong key={i} className='font-semibold text-[var(--foreground)]'>
+            {segment.text}
+          </strong>
+        ) : (
+          <Fragment key={i}>{segment.text}</Fragment>
+        )
+      )}
+    </>
+  )
 }
 
-const PARTNERSHIP_JOB: JobData = {
-  title: 'Partnership & Operations Intern',
-  summary:
-    'Support partnership outreach, operations, and day-to-day execution as we scale Ellieo in New York City. Ideal for someone detail-oriented and eager to learn startup operations.',
-  jobDescription: {
-    roleOverview:
-      'We are looking for a results-driven Partnership Intern to join our team in New York. This role is focused on the front-line expansion of our housing platform, Ellieo. You will be responsible for identifying potential housing providers and assisting students in discovering verified housing options. This is a hands-on role where your efforts in market outreach directly impact our growth in the New York City market.',
-    keyResponsibilities: [
-      'Identify potential housing partners, including independent landlords, property management companies, licensed real estate brokers, and co-living spaces across New York City.',
-      'Visit potential properties to verify their condition and collect necessary visual/descriptive data for platform listing.',
-      'Schedule and coordinate introductory meetings between senior management and potential partners.',
-      'Represent Misaeng/Ellieo at campus events or student housing fairs to drive user community growth.',
-      'Document outreach data and partnership leads in our internal CRM/tracking system.',
-      'Prepare weekly reports on outreach success rates and partner feedback.',
-      'Collaborate with the marketing team to align partnership pitches with current promotional campaigns.',
-    ],
-  },
-  requirements: [
-    'Proactive Mindset: A self-starter who takes initiative in identifying new opportunities and managing outreach.',
-    'Communication: Superior verbal and written communication skills; comfortable engaging with various stakeholders.',
-    'Availability: Must be able to commit to 10–20 hours per week (Flexible schedule; approx. 15 hours/week preferred).',
-  ],
-  performanceCareerPath: [
-    'Weekly Individual Performance Meetings to review outreach activity, property data collection, and successful partner onboarding.',
-    'Career Growth: High-performing interns will be considered for Full-time Operations or Management positions after a 2-month evaluation period.',
-    'Assessment will be based on the accuracy of property information collected and the efficiency of partnership outreach.',
-  ],
-}
-
-const MARKETING_JOB: JobData = {
-  title: 'Marketing & Content Strategy Intern',
-  summary:
-    'Build Ellieo’s brand presence and community engagement through viral-ready content, social channels, and New York City trend-driven marketing. Ideal for someone creative and trend-savvy.',
-  jobDescription: {
-    roleOverview:
-      'We are looking for a creative and trend-savvy Marketing Intern to join our team in New York. This role focuses on supporting Ellieo’s brand presence through AI-driven storytelling. Working closely with the Operations Manager, you will assist in creating content and managing social channels. This is a hands-on role where you will learn to use cutting-edge AI technology to fuel our user growth and platform credibility.',
-    keyResponsibilities: [
-      'AI-Powered Content Execution: Support the production of high-fidelity short-form videos (Reels/TikToks) by utilizing the Higgsfield Creator Plan under the guidance of the management team.',
-      'Content Production: Script, film, and edit high-quality short-form videos (Reels/TikToks) focusing on New York City lifestyle, housing tips, and property showcases.',
-      'Trend Analysis: Monitor and analyze the latest memes, social media trends, and New York City-specific viral topics to integrate them into our content calendar.',
-      'Sales Support: Create visually compelling marketing materials (pitch decks, brochures) to assist the Partnership team in onboarding new housing providers.',
-      'Community Engagement: Interact with student groups and international communities in New York City to foster trust and drive user acquisition.',
-      'Brand Monitoring: Track engagement metrics and community feedback to optimize content performance and growth strategies.',
-    ],
-  },
-  requirements: [
-    'Creative Flair: Proficiency in video editing tools (CapCut or Premiere) and design platforms (Canva or Adobe).',
-    'Trend Sensitivity: A deep understanding of Gen Z/Millennial digital culture and a "social-first" mindset.',
-    'Communication: Strong storytelling skills with the ability to create witty, relatable, and professional copy.',
-    'Availability: Must be able to commit to 10–20 hours per week (Flexible schedule; approx. 15 hours/week preferred).',
-  ],
-  performanceCareerPath: [
-    'Weekly Creative Sync: Individual meetings to review content performance (engagement, reach) and brainstorm upcoming trend-based campaigns.',
-    'Career Growth: High-performing interns will be considered for Full-time Creative Lead or Marketing Management positions after a 2-month evaluation period.',
-    'Assessment: Based on the quality/consistency of content produced and the growth of Ellieo’s digital community engagement.',
-  ],
-}
-
-const JOBS = [
-  { key: 'partnership', job: PARTNERSHIP_JOB },
-  { key: 'marketing', job: MARKETING_JOB },
-] as const
-
-function JobCard({ job, onClick }: { job: JobData; onClick: () => void }) {
+function JobCard({ job, onClick }: { job: JobPosition; onClick: () => void }) {
   return (
     <button
       type='button'
@@ -86,10 +44,10 @@ function JobCard({ job, onClick }: { job: JobData; onClick: () => void }) {
     >
       <div className='flex flex-wrap items-start justify-between gap-2'>
         <p className='text-[10px] font-semibold uppercase tracking-[0.2em] text-brand'>
-          Intern
+          {EMPLOYMENT_LABELS[job.employmentType]}
         </p>
         <span className='rounded-full bg-brand/10 px-2.5 py-1 text-[10px] font-medium text-brand'>
-          New York City Internship
+          {positionPill(job)}
         </span>
       </div>
       <h3 className='mt-3 line-clamp-2 text-base font-bold tracking-tight text-[var(--foreground)] sm:text-lg'>
@@ -108,7 +66,7 @@ function JobCard({ job, onClick }: { job: JobData; onClick: () => void }) {
   )
 }
 
-function JobDetailModal({ job, onClose }: { job: JobData; onClose: () => void }) {
+function JobDetailModal({ job, onClose }: { job: JobPosition; onClose: () => void }) {
   useEffect(() => {
     const handleEscape = (e: KeyboardEvent) => {
       if (e.key === 'Escape') onClose()
@@ -116,6 +74,14 @@ function JobDetailModal({ job, onClose }: { job: JobData; onClose: () => void })
     document.addEventListener('keydown', handleEscape)
     return () => document.removeEventListener('keydown', handleEscape)
   }, [onClose])
+
+  // Only what the role has set (the two current internships set none of these)
+  const meta = [
+    job.duration,
+    job.compensation,
+    job.applyBy ? `Apply by ${formatApplyBy(job.applyBy)}` : null,
+  ].filter((part): part is string => Boolean(part))
+  const sections = job.sections
 
   return (
     <div
@@ -133,7 +99,7 @@ function JobDetailModal({ job, onClose }: { job: JobData; onClose: () => void })
         <div className='flex shrink-0 items-start justify-between gap-4 border-b border-[var(--border)] bg-[var(--background)] p-6 sm:p-8'>
           <div>
             <p className='text-[10px] font-semibold uppercase tracking-[0.22em] text-brand'>
-              Intern · New York City
+              {positionEyebrow(job)}
             </p>
             <h2
               id='job-modal-title'
@@ -141,6 +107,9 @@ function JobDetailModal({ job, onClose }: { job: JobData; onClose: () => void })
             >
               {job.title}
             </h2>
+            {meta.length > 0 && (
+              <p className='mt-1.5 text-xs text-[var(--muted-foreground)]'>{meta.join(' · ')}</p>
+            )}
           </div>
           <button
             type='button'
@@ -166,13 +135,13 @@ function JobDetailModal({ job, onClose }: { job: JobData; onClose: () => void })
                 Job Description
               </h3>
               <p className='mt-3 text-sm leading-relaxed text-[var(--muted-foreground)]'>
-                {job.jobDescription.roleOverview}
+                {sections.roleOverview}
               </p>
               <p className='mt-8 text-xs font-bold uppercase tracking-[0.18em] text-[var(--muted)]'>
                 Key Responsibilities
               </p>
               <ul className='mt-1.5 list-inside list-disc space-y-1 text-sm leading-relaxed text-[var(--muted-foreground)]'>
-                {job.jobDescription.keyResponsibilities.map((item, i) => (
+                {sections.keyResponsibilities.map((item, i) => (
                   <li key={i}>{item}</li>
                 ))}
               </ul>
@@ -183,18 +152,31 @@ function JobDetailModal({ job, onClose }: { job: JobData; onClose: () => void })
                 Requirements
               </h3>
               <ul className='mt-3 list-inside list-disc space-y-1 text-sm leading-relaxed text-[var(--muted-foreground)]'>
-                {job.requirements.map((item, i) => (
+                {sections.requirements.map((item, i) => (
                   <li key={i}>{item}</li>
                 ))}
               </ul>
             </section>
+
+            {sections.preferred.length > 0 && (
+              <section>
+                <h3 className='text-xs font-bold uppercase tracking-[0.18em] text-[var(--muted)]'>
+                  Preferred
+                </h3>
+                <ul className='mt-3 list-inside list-disc space-y-1 text-sm leading-relaxed text-[var(--muted-foreground)]'>
+                  {sections.preferred.map((item, i) => (
+                    <li key={i}>{item}</li>
+                  ))}
+                </ul>
+              </section>
+            )}
 
             <section>
               <h3 className='text-xs font-bold uppercase tracking-[0.18em] text-[var(--muted)]'>
                 Performance & Career Path
               </h3>
               <ul className='mt-3 list-inside list-disc space-y-1 text-sm leading-relaxed text-[var(--muted-foreground)]'>
-                {job.performanceCareerPath.map((item, i) => (
+                {sections.performanceCareerPath.map((item, i) => (
                   <li key={i}>{item}</li>
                 ))}
               </ul>
@@ -202,13 +184,13 @@ function JobDetailModal({ job, onClose }: { job: JobData; onClose: () => void })
           </div>
 
           <div className='mt-8 flex flex-wrap gap-3'>
-            <a
-              href='#apply'
+            <Link
+              href={`/applicants/${job.slug}`}
               onClick={onClose}
               className='inline-flex min-h-[44px] items-center justify-center rounded-xl bg-brand px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-brand-hover'
             >
-              How to apply
-            </a>
+              Apply & book an interview
+            </Link>
             <Link
               href='/contact'
               onClick={onClose}
@@ -223,8 +205,11 @@ function JobDetailModal({ job, onClose }: { job: JobData; onClose: () => void })
   )
 }
 
-export function CareersScreen() {
-  const [selectedJob, setSelectedJob] = useState<JobData | null>(null)
+/** misaeng.com/careers: page text + open positions from the ERP (Admin → Hiring), or the built-in copy. */
+export function CareersScreen({ data }: { data: CareersData }) {
+  const [selectedJob, setSelectedJob] = useState<JobPosition | null>(null)
+  const { page, positions } = data
+  const exampleRole = positions[0]?.title || 'Partnership & Operations Intern'
 
   return (
     <div className='min-h-screen min-w-0 overflow-x-hidden bg-[var(--background)]'>
@@ -233,15 +218,13 @@ export function CareersScreen() {
         <div className='mx-auto max-w-7xl px-4 py-8 sm:px-6 sm:py-8 lg:px-8 lg:py-10'>
           <div className='text-center sm:text-left'>
             <p className='text-[10px] font-semibold uppercase tracking-[0.28em] text-[var(--muted)]'>
-              Careers
+              {page.heroEyebrow}
             </p>
             <h1 className='mt-3 text-2xl font-bold tracking-tight text-[var(--foreground)] sm:text-4xl lg:text-[2.75rem] lg:leading-[1.15]'>
-              Join Misaeng
+              {page.heroTitle}
             </h1>
             <p className='mt-3 max-w-xl text-sm leading-[1.65] text-[var(--muted-foreground)] sm:mt-4 sm:text-base sm:leading-[1.7]'>
-              We are building Ellieo—next-gen housing for New York City.{' '}
-              <br className='hidden sm:block' /> We’re looking for driven interns to help us grow
-              from the ground up.
+              <RichText value={page.heroSubtitle} brClassName='hidden sm:block' />
             </p>
           </div>
 
@@ -251,18 +234,10 @@ export function CareersScreen() {
             style={{ backgroundColor: 'color-mix(in srgb, var(--surface) 92%, transparent)' }}
           >
             <p className='text-[10px] font-semibold uppercase tracking-[0.22em] text-[var(--muted)]'>
-              Open positions
+              {page.openingsTitle}
             </p>
             <p className='mt-3 text-sm leading-relaxed text-[var(--foreground)] sm:text-base'>
-              <strong className='font-semibold text-[var(--foreground)]'>
-                Partnership & Operations Intern
-              </strong>
-              —support partnership outreach and day-to-day execution. <br />
-              <strong className='font-semibold text-[var(--foreground)]'>
-                Marketing & Content Strategy Intern
-              </strong>
-              —shape our brand, content, and growth channels. Both roles are New York City-based and
-              ideal for those eager to learn startup operations.
+              <RichText value={page.openingsBody} />
             </p>
             <div className='mt-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center'>
               <a
@@ -292,13 +267,19 @@ export function CareersScreen() {
         aria-labelledby='openings-heading'
       >
         <h2 id='openings-heading' className='sr-only'>
-          Open positions
+          {page.openingsTitle}
         </h2>
-        <div className='grid grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-4 lg:grid-cols-3'>
-          {JOBS.map(({ key, job }) => (
-            <JobCard key={key} job={job} onClick={() => setSelectedJob(job)} />
-          ))}
-        </div>
+        {positions.length > 0 ? (
+          <div className='grid grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-4 lg:grid-cols-3'>
+            {positions.map((job) => (
+              <JobCard key={job.slug} job={job} onClick={() => setSelectedJob(job)} />
+            ))}
+          </div>
+        ) : (
+          <p className='rounded-xl border border-dashed border-[var(--border)] px-4 py-6 text-center text-sm text-[var(--muted-foreground)]'>
+            No open roles right now. Check back soon.
+          </p>
+        )}
       </section>
 
       {selectedJob && <JobDetailModal job={selectedJob} onClose={() => setSelectedJob(null)} />}
@@ -317,12 +298,10 @@ export function CareersScreen() {
             id='apply-heading'
             className='text-[10px] font-semibold uppercase tracking-[0.28em] text-[var(--muted)]'
           >
-            How to apply
+            {page.applyTitle}
           </h2>
           <p className='mt-2 text-sm leading-relaxed text-[var(--foreground)] sm:text-base'>
-            Please send your <strong className='font-semibold'>resume</strong> and{' '}
-            <strong className='font-semibold'>cover letter</strong> to the email below. We’ll get
-            back to qualified candidates as we review applications.
+            <RichText value={page.applyBody} />
           </p>
           <div className='mt-4 grid gap-4 sm:grid-cols-3 sm:gap-x-6'>
             <div className='flex flex-col gap-0.5 sm:gap-1'>
@@ -330,10 +309,10 @@ export function CareersScreen() {
                 Email
               </span>
               <a
-                href='mailto:info@misaeng.com'
+                href={`mailto:${page.contactEmail}`}
                 className='font-mono text-sm font-medium text-[var(--foreground)] underline decoration-[var(--border)] underline-offset-2 transition hover:decoration-brand/50 hover:text-brand'
               >
-                info@misaeng.com
+                {page.contactEmail}
               </a>
             </div>
             <div className='flex flex-col gap-0.5 sm:gap-1'>
@@ -349,10 +328,19 @@ export function CareersScreen() {
                 Example
               </span>
               <span className='font-mono text-sm text-[var(--foreground)]'>
-                [Partnership & Operations Intern] Jane Doe
+                [{exampleRole}] Jane Doe
               </span>
             </div>
           </div>
+          {positions.length > 0 && (
+            <Link
+              href='/applicants'
+              className='mt-5 inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-xl bg-brand px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-brand-hover sm:w-auto'
+            >
+              Apply & book an interview
+              <span aria-hidden>→</span>
+            </Link>
+          )}
         </div>
       </section>
     </div>

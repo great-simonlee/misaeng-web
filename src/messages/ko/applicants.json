@@ -7,10 +7,32 @@
   "title": "인터뷰를 예약하세요.",
   "intro": "미생에 지원해 주셔서 감사합니다. 이력서와 커버레터를 보내고 이메일을 인증한 뒤, 뉴욕 팀과의 1시간 인터뷰 시간을 골라 주세요.",
   "steps": {
+    "role": "직무",
     "apply": "지원",
     "verify": "이메일 인증",
     "book": "시간 선택",
     "done": "요청 완료"
+  },
+  "role": {
+    "title": "Choose a role",
+    "subtitle": "Pick the role you're applying for to see its details.",
+    "view": "View role",
+    "back": "← All open roles",
+    "apply": "Apply for this role →",
+    "none": "No open roles right now.",
+    "noneHint": "Check back soon — new roles appear here and on misaeng.com/careers.",
+    "closed": "This role is no longer open. Here are the roles open now.",
+    "closedNamed": "{title} is no longer open. Here are the roles open now.",
+    "applyingFor": "Applying for:",
+    "change": "Change",
+    "overview": "Role overview",
+    "responsibilities": "Key responsibilities",
+    "requirements": "Requirements",
+    "preferred": "Preferred",
+    "careerPath": "Performance & career path",
+    "duration": "Duration",
+    "compensation": "Compensation",
+    "applyBy": "Apply by"
   },
   "form": {
     "name": "이름 (전체)",

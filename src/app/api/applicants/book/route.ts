@@ -48,6 +48,7 @@ export async function POST(request: Request) {
 
     await sendRequestMails({
       newTime: false,
+      applicantId: applicant.id,
       fullName: applicant.full_name,
       email: applicant.email,
       slotStart,

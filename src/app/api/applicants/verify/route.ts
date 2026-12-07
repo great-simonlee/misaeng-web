@@ -1,6 +1,7 @@
 import { getClientIp } from '@lib/consent/requestMeta'
 import { cleanEmail, cleanName, createWindowLimiter, EMAIL_PATTERN, fail, isPlausibleName, json, NAME_MAX_LENGTH, storeFailure } from '@lib/applicants/guard.server'
-import { activeBookingFor, ApplicantCodeError, findApplicantByEmail, startSession, verifyCode } from '@lib/applicants/store.server'
+import { activeBookingFor, ApplicantCodeError, findApplicantByEmail, startSession, updateApplicant, verifyCode } from '@lib/applicants/store.server'
+import { openPositionIdForSlug } from '@lib/careers/careers.server'
 
 export const runtime = 'nodejs'
 export const dynamic = 'force-dynamic'
@@ -8,8 +9,11 @@ export const dynamic = 'force-dynamic'
 const ipLimited = createWindowLimiter(10 * 60_000, 20)
 
 /**
- * Step 2: POST { email, code, fullName } → 200 { ok, sessionToken, hasFiles, hasBooking } · 400 · 429
+ * Step 2: POST { email, code, fullName, positionSlug? } → 200 { ok, sessionToken, hasFiles, hasBooking } · 400 · 429
  * The code allows 5 tries and lives 10 minutes. The session (2 h) lets the page upload files and book.
+ * The chosen open role (positionSlug) is saved on the applicant — unless they already have an active request /
+ * booking (one active application per applicant: that one keeps its role). Before supabase/hiring_positions.sql runs
+ * (or for an unknown / closed slug) the applicant is saved without a role.
  */
 export async function POST(request: Request) {
   const body = ((await request.json().catch(() => null)) || {}) as Record<string, unknown>
@@ -28,6 +32,14 @@ export async function POST(request: Request) {
     const name = fullName && fullName.length <= NAME_MAX_LENGTH && isPlausibleName(fullName) ? fullName : applicant.full_name
     const sessionToken = await startSession(applicant.id, name)
     const booking = await activeBookingFor(applicant.id)
+    if (!booking) {
+      const position = await openPositionIdForSlug(body.positionSlug)
+      if (position) {
+        await updateApplicant(applicant.id, { position_id: position.id }).catch((error) =>
+          console.error('[applicants] saving the role failed:', error),
+        )
+      }
+    }
     return json({
       ok: true,
       sessionToken,
