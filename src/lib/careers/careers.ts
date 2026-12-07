@@ -38,6 +38,7 @@ export type CareersPage = {
   heroTitle: string
   heroSubtitle: string
   openingsTitle: string
+  /** Stored but no longer shown on /careers (the cards list the roles; ERP no longer edits page text) */
   openingsBody: string
   applyTitle: string
   applyBody: string

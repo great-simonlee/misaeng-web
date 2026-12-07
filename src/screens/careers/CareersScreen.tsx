@@ -236,8 +236,12 @@ export function CareersScreen({ data }: { data: CareersData }) {
             <p className='text-[10px] font-semibold uppercase tracking-[0.22em] text-[var(--muted)]'>
               {page.openingsTitle}
             </p>
+            {/* Roles come only from the position cards below (edited in ERP → Admin → Hiring → Positions); the old
+                openings blurb named roles by hand and went stale, so it is no longer shown. */}
             <p className='mt-3 text-sm leading-relaxed text-[var(--foreground)] sm:text-base'>
-              <RichText value={page.openingsBody} />
+              {positions.length > 0
+                ? `${positions.length} open ${positions.length === 1 ? 'role' : 'roles'} — tap a card below for the full job description.`
+                : 'No open roles right now. Check back soon.'}
             </p>
             <div className='mt-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center'>
               <a
