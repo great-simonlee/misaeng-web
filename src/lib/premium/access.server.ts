@@ -1,4 +1,6 @@
 import { BRAND_CONFIG } from '@lib/brand'
+import { getSupabaseProfile } from '@lib/supabase/profile.server'
+import { listVerifiedSchools, type VerifiedSchoolEntry } from '@lib/verification/verifiedSchools'
 import {
   listEntitlements,
   listPaidByPayer,
@@ -52,6 +54,12 @@ export type PremiumState = {
  */
 export const LAUNCH_FREE_SINCE = '2026-11-23T05:00:00.000Z'
 export const LAUNCH_FREE_UNTIL = '2027-01-01T04:59:59.000Z'
+/**
+ * Verified-student bonus (owner 2026-12-07): members who verified a school by the end of 2026-12-31 New York time
+ * (verifying needs an account, so they also joined by then) keep the launch gift until the end of 2027-01-31.
+ * Shown as soon as they qualify, so the "N일 남음" bar already counts to Jan 31.
+ */
+export const LAUNCH_VERIFIED_UNTIL = '2027-02-01T04:59:59.000Z'
 
 function launchExcluded(email: string | undefined) {
   const list = ['simon+appreview@misaeng.com', ...(process.env.PREMIUM_LAUNCH_EXCLUDE_EMAILS || '').split(',')]
@@ -60,18 +68,38 @@ function launchExcluded(email: string | undefined) {
   return Boolean(email && list.includes(email))
 }
 
-function withLaunchGift(value: PremiumState, uid: string, email: string | undefined): PremiumState {
+/** A school verified by the end of 2026 (old single-school profiles have no date: verified long before). */
+export function verifiedSchoolByLaunchEnd(schools: VerifiedSchoolEntry[]): boolean {
+  return schools.some((s) => s.verifiedAt === null || s.verifiedAt <= Date.parse(LAUNCH_FREE_UNTIL))
+}
+
+// Once a member qualifies it never changes, so only "not yet" answers expire.
+const verifiedBonus = new Map<string, { at: number; ok: boolean }>()
+
+async function launchGiftUntil(uid: string): Promise<string> {
+  const hit = verifiedBonus.get(uid)
+  if (hit && (hit.ok || Date.now() - hit.at < CACHE_MS)) return hit.ok ? LAUNCH_VERIFIED_UNTIL : LAUNCH_FREE_UNTIL
+  const profile = await getSupabaseProfile(uid).catch(() => null)
+  if (!profile) return LAUNCH_FREE_UNTIL // unknown this time: ask again next request
+  const ok = verifiedSchoolByLaunchEnd(listVerifiedSchools(profile))
+  verifiedBonus.set(uid, { at: Date.now(), ok })
+  return ok ? LAUNCH_VERIFIED_UNTIL : LAUNCH_FREE_UNTIL
+}
+
+async function withLaunchGift(value: PremiumState, uid: string, email: string | undefined): Promise<PremiumState> {
   // A parent pass that ends before the launch gift: show the (longer) launch gift instead.
   const passOnly = Boolean(value.premium && value.parentPass && value.until === value.parentPass.until)
   if ((value.premium && !passOnly) || !uid || BRAND_CONFIG.id !== 'misaeng' || launchExcluded(email)) return value
-  if (Date.now() >= Date.parse(LAUNCH_FREE_UNTIL)) return value
-  if (passOnly && Date.parse(value.until!) >= Date.parse(LAUNCH_FREE_UNTIL)) return value
+  if (Date.now() >= Date.parse(LAUNCH_VERIFIED_UNTIL)) return value
+  const until = await launchGiftUntil(uid)
+  if (Date.now() >= Date.parse(until)) return value
+  if (passOnly && Date.parse(value.until!) >= Date.parse(until)) return value
   return {
     ...value,
     premium: true,
     plan: 'code',
     source: 'code',
-    until: LAUNCH_FREE_UNTIL,
+    until,
     since: LAUNCH_FREE_SINCE,
     status: 'active',
     cancelAtPeriodEnd: false,
@@ -159,6 +187,7 @@ export function sameStripeMode(row: PremiumEntitlement) {
 /** Forget a user's cached state (after a webhook / App Store write). */
 export function invalidatePremium(uid: string) {
   cache.delete(uid)
+  verifiedBonus.delete(uid)
 }
 
 export async function getPremiumState(user: PremiumUser): Promise<PremiumState> {
