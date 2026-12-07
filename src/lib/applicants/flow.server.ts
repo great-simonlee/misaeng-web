@@ -151,7 +151,8 @@ export async function sendCancellationMails(input: {
     when,
     byTeam: input.byTeam,
     wasRequest: input.wasRequest,
-    bookUrl: input.manageToken ? manageUrl(input.manageToken) : `${siteUrl()}/applicants`,
+    // A cancelled booking's link can't book again; a new booking starts on /applicants
+    bookUrl: `${siteUrl()}/applicants`,
   })
   await sendQuietly('applicant cancellation', input.email, `Interview cancelled: ${when}`, applicantMail)
   if (!input.byTeam) {

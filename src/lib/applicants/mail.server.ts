@@ -209,8 +209,11 @@ export function applicantCancelledEmail(input: { fullName: string; when: string;
 ${p(input.byTeam ? `We had to cancel your ${what} below. We are sorry for the inconvenience.` : `Your ${what} below is cancelled.`)}
 ${pill('Cancelled', 'slate')}
 ${detailCard(whenRows(input.when))}
-${p('You can pick another time whenever you like.')}
-${center(button('Pick another time', input.bookUrl))}`
+${
+  // Cancelled by the applicant: that's the end of it. Cancelled by us: offer a fresh booking on /applicants.
+  input.byTeam ? `${p('If you would still like to interview, you can book a new time.')}
+${center(button('Book a new time', input.bookUrl))}` : ''
+}`
   const html = shell({
     preheader: `Interview cancelled: ${input.when}`,
     eyebrow: 'Interview cancelled',
@@ -218,7 +221,7 @@ ${center(button('Pick another time', input.bookUrl))}`
     body,
     footer: SUPPORT_FOOTER,
   })
-  const text = [`Hi ${input.fullName},`, '', input.byTeam ? `We had to cancel your ${what} on:` : `Your ${what} is cancelled:`, input.when, '', `Pick another time: ${input.bookUrl}`].join('\n')
+  const text = [`Hi ${input.fullName},`, '', input.byTeam ? `We had to cancel your ${what} on:` : `Your ${what} is cancelled:`, input.when, ...(input.byTeam ? ['', `Book a new time: ${input.bookUrl}`] : [])].join('\n')
   return { html, text }
 }
 
