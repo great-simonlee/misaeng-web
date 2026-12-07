@@ -177,9 +177,10 @@ export function ApplicantManageScreen({ token: initialToken }: { token: string }
     const res = await postJson('/api/applicants/manage', { token, action: 'cancel' })
     setBusy(false)
     if (!res.ok) return setError(errorText(res.data.code))
+    // Show the cancelled state at once (a slow or rate-limited reload used to leave "Confirmed" + Change time on screen)
+    setBooking((prev) => (prev ? { ...prev, status: 'cancelled', meetUrl: null, canChange: false, canRebook: false } : prev))
     setSuccess(t('manage.cancelled'))
     setMode('view')
-    void reload(token)
   }
 
   const submitTime = async () => {
@@ -248,7 +249,8 @@ export function ApplicantManageScreen({ token: initialToken }: { token: string }
             </div>
           )}
 
-          {mode === 'view' && !active && booking.canRebook && (
+          {/* After a decline the applicant picks another time; a cancelled interview just says so */}
+          {mode === 'view' && booking.status === 'declined' && booking.canRebook && (
             <button type="button" className={primaryButtonClass} onClick={openPicker}>
               {t('manage.pickNew')}
             </button>

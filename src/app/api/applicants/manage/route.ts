@@ -42,7 +42,7 @@ export async function GET(request: Request) {
         past: !future,
         canChange: isActiveStatus(booking.status) && future,
         // Declined / cancelled: pick a new time from this link (a new request), unless another one is already active
-        canRebook: !isActiveStatus(booking.status) && !(await activeBookingFor(booking.applicant_id)),
+        canRebook: booking.status === 'declined' && !(await activeBookingFor(booking.applicant_id)),
       },
     })
   } catch (error) {
@@ -68,7 +68,8 @@ export async function POST(request: Request) {
     const email = booking.applicants?.email || ''
 
     if (body.action === 'rebook') {
-      if (isActiveStatus(booking.status)) return NOT_ACTIVE()
+      // Only a declined request is re-picked from its link; a cancelled interview stays cancelled (book again on /applicants)
+      if (booking.status !== 'declined') return NOT_ACTIVE()
       const slotStart = normalizeBookableSlot(body.slotStart)
       if (!slotStart || (await isSlotBlocked(slotStart))) return SLOT_UNAVAILABLE()
       if (await activeBookingFor(booking.applicant_id)) {
