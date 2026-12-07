@@ -20,7 +20,6 @@ export function RoleList({ positions, onOpen }: { positions: JobPosition[]; onOp
           >
             <p className="text-base font-semibold text-white sm:text-lg">{position.title}</p>
             <p className="mt-1 text-xs font-medium text-white/55">{positionMeta(position)}</p>
-            {position.summary && <p className="mt-2 line-clamp-3 text-sm leading-relaxed text-white/70">{position.summary}</p>}
             <span className="mt-3 inline-flex items-center gap-1 text-xs font-semibold text-brand">
               {t('role.view')}
               <span className="transition group-hover:translate-x-0.5" aria-hidden>
