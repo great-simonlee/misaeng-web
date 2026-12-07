@@ -56,10 +56,10 @@ export const LAUNCH_FREE_SINCE = '2026-11-23T05:00:00.000Z'
 export const LAUNCH_FREE_UNTIL = '2027-01-01T04:59:59.000Z'
 /**
  * Verified-student bonus (owner 2026-12-07): members who verified a school by the end of 2026-12-31 New York time
- * (verifying needs an account, so they also joined by then) keep the launch gift until the end of 2027-01-31.
- * Shown as soon as they qualify, so the "N일 남음" bar already counts to Jan 31.
+ * (verifying needs an account, so they also joined by then) keep the launch gift until the end of 2027-03-31 New
+ * York time (EDT by then). Shown as soon as they qualify, so the "N일 남음" bar already counts to Mar 31.
  */
-export const LAUNCH_VERIFIED_UNTIL = '2027-02-01T04:59:59.000Z'
+export const LAUNCH_VERIFIED_UNTIL = '2027-04-01T03:59:59.000Z'
 
 function launchExcluded(email: string | undefined) {
   const list = ['simon+appreview@misaeng.com', ...(process.env.PREMIUM_LAUNCH_EXCLUDE_EMAILS || '').split(',')]
