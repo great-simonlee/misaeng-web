@@ -125,6 +125,7 @@
     "INVALID_INPUT": "Vui lòng nhập họ tên và một email hợp lệ.",
     "NAME_INVALID": "Vui lòng nhập họ tên thật (chỉ chữ cái).",
     "VERIFICATION_FAILED": "Xác minh thất bại. Vui lòng thử lại.",
+    "VERIFICATION_PENDING": "Vui lòng đợi kiểm tra bảo mật hoàn tất rồi nhấn lại.",
     "RATE_LIMITED": "Quá nhiều yêu cầu. Vui lòng thử lại sau.",
     "CODE_COOLDOWN": "Vui lòng đợi một phút trước khi yêu cầu mã mới.",
     "CODE_INVALID": "Mã không đúng. Vui lòng kiểm tra và thử lại.",

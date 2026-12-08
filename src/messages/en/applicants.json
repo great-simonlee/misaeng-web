@@ -125,6 +125,7 @@
     "INVALID_INPUT": "Please enter your full name and a valid email.",
     "NAME_INVALID": "Please enter your real full name (letters only).",
     "VERIFICATION_FAILED": "Verification failed. Please try again.",
+    "VERIFICATION_PENDING": "Please wait a moment for the security check to finish, then press Continue again.",
     "RATE_LIMITED": "Too many requests. Please try again later.",
     "CODE_COOLDOWN": "Please wait a minute before requesting another code.",
     "CODE_INVALID": "That code is not right. Please check it and try again.",

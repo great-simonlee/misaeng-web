@@ -125,6 +125,7 @@
     "INVALID_INPUT": "이름과 올바른 이메일을 입력해 주세요.",
     "NAME_INVALID": "실제 이름을 입력해 주세요 (문자만).",
     "VERIFICATION_FAILED": "확인에 실패했어요. 다시 시도해 주세요.",
+    "VERIFICATION_PENDING": "보안 확인이 끝날 때까지 잠시 기다린 뒤 다시 눌러 주세요.",
     "RATE_LIMITED": "요청이 너무 많아요. 잠시 후 다시 시도해 주세요.",
     "CODE_COOLDOWN": "1분 뒤에 새 인증번호를 요청할 수 있어요.",
     "CODE_INVALID": "인증번호가 맞지 않아요. 확인 후 다시 입력해 주세요.",

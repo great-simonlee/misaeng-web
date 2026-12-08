@@ -1,7 +1,8 @@
 'use client'
 
 import { useState, useEffect, useRef } from 'react'
-import Script from 'next/script'
+
+import { TurnstileWidget, type TurnstileHandle } from '@widgets/TurnstileWidget'
 
 /** Cloudflare Turnstile 사이트 키. 없으면 위젯 없이 보낸다 (서버도 TURNSTILE_SECRET_KEY가 없으면 검사하지 않음) */
 const TURNSTILE_SITE_KEY = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY || ''
@@ -15,13 +16,12 @@ const TOAST_DURATION_SECONDS = 5
 /** 메시지 필드 최대 글자 수 (이메일 가독성·스팸 완화용) */
 const MESSAGE_MAX_LENGTH = 2000
 
-type TurnstileApi = { reset: (widget?: HTMLElement) => void }
 
 export function ContactScreen() {
   const [status, setStatus] = useState<'idle' | 'sending' | 'success' | 'error'>('idle')
   const [cooldownRemaining, setCooldownRemaining] = useState(0)
   const [messageText, setMessageText] = useState('')
-  const turnstileRef = useRef<HTMLDivElement>(null)
+  const turnstileRef = useRef<TurnstileHandle>(null)
   // When the form appeared: the server drops sends faster than a person can type (bots fill it instantly)
   const shownAtRef = useRef<number>(Date.now())
 
@@ -77,8 +77,7 @@ export function ContactScreen() {
       console.error('Contact form error:', err)
       setStatus('error')
     } finally {
-      const turnstile = (window as unknown as { turnstile?: TurnstileApi }).turnstile
-      if (turnstile && turnstileRef.current) turnstile.reset(turnstileRef.current)
+      turnstileRef.current?.reset()
     }
   }
 
@@ -175,12 +174,7 @@ export function ContactScreen() {
                   <label htmlFor="contact-website">Website</label>
                   <input id="contact-website" name="website" type="text" tabIndex={-1} autoComplete="off" />
                 </div>
-                {TURNSTILE_SITE_KEY && (
-                  <>
-                    <Script src="https://challenges.cloudflare.com/turnstile/v0/api.js" strategy="afterInteractive" />
-                    <div ref={turnstileRef} className="cf-turnstile" data-sitekey={TURNSTILE_SITE_KEY} data-theme="dark" />
-                  </>
-                )}
+                {TURNSTILE_SITE_KEY && <TurnstileWidget ref={turnstileRef} siteKey={TURNSTILE_SITE_KEY} theme="dark" />}
                 {!(status === 'success' && cooldownRemaining > 0) && (
                   <button
                     type="submit"

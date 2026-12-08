@@ -1,11 +1,11 @@
 'use client'
 
 import { useCallback, useEffect, useRef, useState } from 'react'
-import Script from 'next/script'
 
 import { formatSlotEt } from '@lib/applicants/slots'
 import type { JobPosition } from '@lib/careers/careers'
 import { useT } from '@lib/i18n/client'
+import { TurnstileWidget, type TurnstileHandle } from '@widgets/TurnstileWidget'
 
 import { ApplyingForChip, NoOpenRoles, RoleClosedNotice, RoleDetail, RoleList } from './ApplicantRoles'
 
@@ -29,8 +29,6 @@ const PDF_MAX_BYTES = 5 * 1024 * 1024
 const RESEND_SECONDS = 60
 
 type Step = 'role' | 'apply' | 'verify' | 'book' | 'done'
-type TurnstileApi = { reset: (widget?: HTMLElement) => void }
-
 const STEPS: Step[] = ['role', 'apply', 'verify', 'book', 'done']
 
 function StepBar({ step }: { step: Step }) {
@@ -129,7 +127,8 @@ export function ApplicantsScreen({
   const [selected, setSelected] = useState<string | null>(null)
   const [booked, setBooked] = useState<{ slotStart: string } | null>(null)
 
-  const turnstileRef = useRef<HTMLDivElement>(null)
+  const turnstileRef = useRef<TurnstileHandle>(null)
+  const [turnstileToken, setTurnstileToken] = useState('')
   const websiteRef = useRef<HTMLInputElement>(null)
   // When the form appeared: the server drops sends faster than a person can fill it in
   const shownAtRef = useRef<number>(0)
@@ -143,10 +142,7 @@ export function ApplicantsScreen({
     return () => clearTimeout(timer)
   }, [resendIn])
 
-  const resetTurnstile = () => {
-    const turnstile = (window as unknown as { turnstile?: TurnstileApi }).turnstile
-    if (turnstile && turnstileRef.current) turnstile.reset(turnstileRef.current)
-  }
+  const resetTurnstile = () => turnstileRef.current?.reset()
 
   const loadSlots = useCallback(async () => {
     setSlots(null)
@@ -196,13 +192,15 @@ export function ApplicantsScreen({
     const fileProblem = checkPdf(resume) || checkPdf(coverLetter)
     if (fileProblem) return setError(errorText(fileProblem))
 
-    const formData = new FormData(e.currentTarget)
+    // The security check has not answered yet (or expired): say so instead of a refusal from the server
+    const token = turnstileToken || ((new FormData(e.currentTarget).get('cf-turnstile-response') as string) || '')
+    if (TURNSTILE_SITE_KEY && !token) return setError(errorText('VERIFICATION_PENDING'))
     setBusy('code')
     const res = await postJson('/api/applicants/code', {
       fullName: name,
       email,
       website: websiteRef.current?.value || '',
-      turnstileToken: (formData.get('cf-turnstile-response') as string) || '',
+      turnstileToken: token,
       elapsedMs: Date.now() - shownAtRef.current,
     })
     setBusy(null)
@@ -376,12 +374,7 @@ export function ApplicantsScreen({
             <label htmlFor="applicant-website">Website</label>
             <input ref={websiteRef} id="applicant-website" name="website" type="text" tabIndex={-1} autoComplete="off" />
           </div>
-          {TURNSTILE_SITE_KEY && (
-            <>
-              <Script src="https://challenges.cloudflare.com/turnstile/v0/api.js" strategy="afterInteractive" />
-              <div ref={turnstileRef} className="cf-turnstile" data-sitekey={TURNSTILE_SITE_KEY} data-theme="dark" />
-            </>
-          )}
+          {TURNSTILE_SITE_KEY && <TurnstileWidget ref={turnstileRef} siteKey={TURNSTILE_SITE_KEY} theme="dark" onToken={setTurnstileToken} />}
           {error && <Alert tone="error">{error}</Alert>}
           <button type="submit" disabled={busy !== null || filesUploaded} className={primaryButtonClass}>
             {busy === 'code' ? t('form.sending') : t('form.submit')}
