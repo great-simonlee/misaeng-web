@@ -3,6 +3,7 @@ import { NextResponse } from 'next/server'
 import { BRAND_CONFIG } from '@lib/brand'
 import { getClientIp, getClientUserAgent } from '@lib/consent/requestMeta'
 import { saveContactMessage, setContactMailStatus, type ContactSpamReason } from '@lib/contact/store.server'
+import { notifyContactMessage } from '@lib/erp/notifyContactMessage'
 
 export const runtime = 'nodejs'
 export const dynamic = 'force-dynamic'
@@ -38,6 +39,14 @@ function isRateLimited(ip: string) {
 
 /** Faster than this from the form appearing to sending = not a person typing a message. */
 const MIN_FILL_MS = 3000
+
+const SPAM_REASON_LABELS: Record<ContactSpamReason, string> = {
+  links: 'many links',
+  empty: 'almost no text',
+  gibberish: 'random letters',
+  name_digits: 'digits in the name',
+  too_fast: 'sent too fast',
+}
 
 /** Links at which a message counts as ad spam (owner 2026-12-08: was 2, a partner may send a site + Instagram). */
 const SPAM_LINKS = 4
@@ -137,6 +146,8 @@ export async function POST(request: Request) {
     ip,
     userAgent: getClientUserAgent(request),
   })
+  // ERP app push to the owner only, spam suspected included (owner 2026-12-08)
+  notifyContactMessage({ name, message, spamSuspected: Boolean(spamReason), reasonLabel: spamReason ? SPAM_REASON_LABELS[spamReason] : undefined })
   if (spamReason) return NextResponse.json({ ok: true })
 
   const publicKey = process.env.NEXT_PUBLIC_EMAILJS_PUBLIC_KEY
