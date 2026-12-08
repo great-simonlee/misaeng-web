@@ -35,7 +35,7 @@ export async function POST(request: Request) {
 
     let created
     try {
-      created = await insertBooking(applicant.id, slotStart)
+      created = await insertBooking(applicant.id, slotStart, applicant.full_name)
     } catch (error) {
       if (error instanceof ApplicantStoreError && error.isUniqueViolation) {
         if (await activeBookingFor(applicant.id)) {

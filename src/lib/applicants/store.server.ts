@@ -291,8 +291,22 @@ export async function isSlotBlocked(slotIso: string) {
   return rows.length > 0
 }
 
-/** The applicant's request or confirmed booking (at most one: partial unique index) */
+/**
+ * A request nobody confirmed before its time came stays 'requested' (the ERP shows "Expired"), so it still counted as
+ * active and blocked a new request (owner 2026-12-08). Those are closed here: cancelled, cancelled_by 'expired'.
+ * Confirmed interviews are left alone.
+ */
+async function closeExpiredRequests(applicantId: string) {
+  const now = new Date().toISOString()
+  await rest(
+    `interview_bookings?applicant_id=eq.${enc(applicantId)}&status=eq.requested&slot_start=lte.${enc(now)}`,
+    { method: 'PATCH', prefer: 'return=minimal', body: { status: 'cancelled', cancelled_at: now, cancelled_by: 'expired', updated_at: now } },
+  )
+}
+
+/** The applicant's request or confirmed booking (at most one: partial unique index); expired requests are closed first */
 export async function activeBookingFor(applicantId: string) {
+  await closeExpiredRequests(applicantId)
   const rows = await rest<BookingRow[]>(
     `interview_bookings?applicant_id=eq.${enc(applicantId)}&${ACTIVE_FILTER}&select=${BOOKING_COLUMNS}&limit=1`,
   )
@@ -301,16 +315,25 @@ export async function activeBookingFor(applicantId: string) {
 
 /**
  * Inserts an interview REQUEST (the owner confirms it in the ERP). A held slot / second active row →
- * ApplicantStoreError with isUniqueViolation.
+ * ApplicantStoreError with isUniqueViolation. applicantName = the name typed for this request (kept on the booking,
+ * supabase/applicant_booking_name.sql; without that column the booking is saved without it).
  */
-export async function insertBooking(applicantId: string, slotIso: string) {
+export async function insertBooking(applicantId: string, slotIso: string, applicantName?: string | null) {
   const id = randomUUID()
   const token = deriveManageToken(id)
-  const rows = await rest<BookingRow[]>('interview_bookings', {
-    method: 'POST',
-    prefer: 'return=representation',
-    body: { id, applicant_id: applicantId, slot_start: slotIso, status: 'requested', manage_token_hash: tokenHash(token) },
-  })
+  const body: Record<string, unknown> = { id, applicant_id: applicantId, slot_start: slotIso, status: 'requested', manage_token_hash: tokenHash(token) }
+  const name = applicantName?.trim().slice(0, 100)
+  let rows: BookingRow[]
+  try {
+    rows = await rest<BookingRow[]>('interview_bookings', {
+      method: 'POST',
+      prefer: 'return=representation',
+      body: name ? { ...body, applicant_name: name } : body,
+    })
+  } catch (error) {
+    if (!(name && error instanceof ApplicantStoreError && ['PGRST204', '42703'].includes(error.pgCode || ''))) throw error
+    rows = await rest<BookingRow[]>('interview_bookings', { method: 'POST', prefer: 'return=representation', body })
+  }
   return { booking: rows[0], manageToken: token }
 }
 
