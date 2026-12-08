@@ -26,6 +26,8 @@ import {
 /** Cloudflare Turnstile site key (same as /contact). Without it the form sends without the widget. */
 const TURNSTILE_SITE_KEY = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY || ''
 const PDF_MAX_BYTES = 5 * 1024 * 1024
+/** How long the apply step waits for Cloudflare before letting the applicant continue without it */
+const TURNSTILE_WAIT_MS = 10_000
 const RESEND_SECONDS = 60
 
 type Step = 'role' | 'apply' | 'verify' | 'book' | 'done'
@@ -129,6 +131,9 @@ export function ApplicantsScreen({
 
   const turnstileRef = useRef<TurnstileHandle>(null)
   const [turnstileToken, setTurnstileToken] = useState('')
+  // The check failed in this browser or did not finish in time: the applicant may go on without it (owner 2026-12-08;
+  // the emailed code is the real check, the server records the miss)
+  const [turnstileUnavailable, setTurnstileUnavailable] = useState(false)
   const websiteRef = useRef<HTMLInputElement>(null)
   // When the form appeared: the server drops sends faster than a person can fill it in
   const shownAtRef = useRef<number>(0)
@@ -143,6 +148,13 @@ export function ApplicantsScreen({
   }, [resendIn])
 
   const resetTurnstile = () => turnstileRef.current?.reset()
+
+  // Apply step: no answer from the check within 10 s → don't hold the applicant (counted from when the form shows)
+  useEffect(() => {
+    if (step !== 'apply' || !TURNSTILE_SITE_KEY) return
+    const timer = setTimeout(() => setTurnstileUnavailable(true), TURNSTILE_WAIT_MS)
+    return () => clearTimeout(timer)
+  }, [step])
 
   const loadSlots = useCallback(async () => {
     setSlots(null)
@@ -194,7 +206,7 @@ export function ApplicantsScreen({
 
     // The security check has not answered yet (or expired): say so instead of a refusal from the server
     const token = turnstileToken || ((new FormData(e.currentTarget).get('cf-turnstile-response') as string) || '')
-    if (TURNSTILE_SITE_KEY && !token) return setError(errorText('VERIFICATION_PENDING'))
+    if (TURNSTILE_SITE_KEY && !token && !turnstileUnavailable) return setError(errorText('VERIFICATION_PENDING'))
     setBusy('code')
     const res = await postJson('/api/applicants/code', {
       fullName: name,
@@ -374,7 +386,16 @@ export function ApplicantsScreen({
             <label htmlFor="applicant-website">Website</label>
             <input ref={websiteRef} id="applicant-website" name="website" type="text" tabIndex={-1} autoComplete="off" />
           </div>
-          {TURNSTILE_SITE_KEY && <TurnstileWidget ref={turnstileRef} siteKey={TURNSTILE_SITE_KEY} theme="dark" onToken={setTurnstileToken} />}
+          {TURNSTILE_SITE_KEY && (
+            <TurnstileWidget
+              ref={turnstileRef}
+              siteKey={TURNSTILE_SITE_KEY}
+              page="applicants"
+              theme="dark"
+              onToken={setTurnstileToken}
+              onUnavailable={() => setTurnstileUnavailable(true)}
+            />
+          )}
           {error && <Alert tone="error">{error}</Alert>}
           <button type="submit" disabled={busy !== null || filesUploaded} className={primaryButtonClass}>
             {busy === 'code' ? t('form.sending') : t('form.submit')}

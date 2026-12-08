@@ -174,7 +174,7 @@ export function ContactScreen() {
                   <label htmlFor="contact-website">Website</label>
                   <input id="contact-website" name="website" type="text" tabIndex={-1} autoComplete="off" />
                 </div>
-                {TURNSTILE_SITE_KEY && <TurnstileWidget ref={turnstileRef} siteKey={TURNSTILE_SITE_KEY} theme="dark" />}
+                {TURNSTILE_SITE_KEY && <TurnstileWidget ref={turnstileRef} siteKey={TURNSTILE_SITE_KEY} page="contact" theme="dark" />}
                 {!(status === 'success' && cooldownRemaining > 0) && (
                   <button
                     type="submit"

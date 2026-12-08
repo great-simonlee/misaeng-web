@@ -18,6 +18,25 @@ type TurnstileApi = {
 
 export type TurnstileHandle = { reset: () => void }
 
+/** Which form the widget sits on (the server's turnstile_failures.page). */
+export type TurnstilePage = 'applicants' | 'contact'
+
+/**
+ * A widget failure in this browser → misaeng-web /api/turnstile/failure (owner 2026-12-08: find out why some people
+ * can't pass). Once per event + code per widget; never throws.
+ */
+function reportFailure(page: TurnstilePage, event: 'error' | 'timeout' | 'unsupported', code: string, sent: Set<string>) {
+  const key = `${event}:${code}`
+  if (sent.has(key)) return
+  sent.add(key)
+  void fetch('/api/turnstile/failure', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ page, event, code }),
+    keepalive: true,
+  }).catch(() => undefined)
+}
+
 const SCRIPT_PREFIX = 'https://challenges.cloudflare.com/turnstile/v0/api.js'
 let loading: Promise<TurnstileApi> | null = null
 
@@ -60,23 +79,30 @@ function loadTurnstile(): Promise<TurnstileApi> {
 
 export function TurnstileWidget({
   siteKey,
+  page,
   theme = 'dark',
   onToken,
+  onUnavailable,
   ref,
 }: {
   siteKey: string
+  page: TurnstilePage
   theme?: 'dark' | 'light' | 'auto'
   /** The current token ('' when expired, failed or reset). */
   onToken?: (token: string) => void
+  /** The check failed in this browser (error / timeout / unsupported); the form may let the person go on without it. */
+  onUnavailable?: () => void
   ref?: Ref<TurnstileHandle>
 }) {
   const box = useRef<HTMLDivElement>(null)
   const widgetId = useRef<string | null>(null)
   const onTokenRef = useRef(onToken)
+  const onUnavailableRef = useRef(onUnavailable)
 
   useEffect(() => {
     onTokenRef.current = onToken
-  }, [onToken])
+    onUnavailableRef.current = onUnavailable
+  }, [onToken, onUnavailable])
 
   useImperativeHandle(
     ref,
@@ -95,6 +121,12 @@ export function TurnstileWidget({
 
   useEffect(() => {
     let cancelled = false
+    const sent = new Set<string>()
+    const failed = (event: 'error' | 'timeout' | 'unsupported', code = '') => {
+      onTokenRef.current?.('')
+      reportFailure(page, event, String(code || ''), sent)
+      onUnavailableRef.current?.()
+    }
     // A token from an earlier widget (this form shown before) was used or expired: start without one
     onTokenRef.current?.('')
     loadTurnstile()
@@ -105,10 +137,16 @@ export function TurnstileWidget({
           theme,
           callback: (token: string) => onTokenRef.current?.(token),
           'expired-callback': () => onTokenRef.current?.(''),
-          'error-callback': () => onTokenRef.current?.(''),
+          // Turnstile passes its error code (e.g. 600010); it keeps retrying on its own
+          'error-callback': (code: string) => failed('error', code),
+          'timeout-callback': () => failed('timeout'),
+          'unsupported-callback': () => failed('unsupported'),
         })
       })
-      .catch((error) => console.error('[turnstile]', error))
+      .catch((error) => {
+        console.error('[turnstile]', error)
+        if (!cancelled) failed('error', 'script-load')
+      })
     return () => {
       cancelled = true
       const id = widgetId.current
@@ -120,7 +158,7 @@ export function TurnstileWidget({
         // Already removed with its element
       }
     }
-  }, [siteKey, theme])
+  }, [siteKey, theme, page])
 
   return <div ref={box} className="min-h-[65px]" />
 }

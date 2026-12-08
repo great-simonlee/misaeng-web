@@ -46,7 +46,11 @@ export async function POST(request: Request) {
   try {
     const canSkipTurnstile = resend && (await hasRecentCode(email, ip))
     if (!canSkipTurnstile) {
-      if (!(await verifyTurnstile(String(body.turnstileToken || ''), ip))) {
+      // Owner 2026-12-08: some people can't pass Cloudflare (VPN / iCloud Private Relay / school networks), so a failed
+      // or missing check no longer stops an applicant — it is recorded, and the emailed 6-digit code is the real check
+      // (plus the honeypot, name / fill-time drops and the IP / email limits below).
+      const human = await verifyTurnstile(String(body.turnstileToken || ''), ip, getClientUserAgent(request))
+      if (!human && process.env.APPLICANTS_TURNSTILE_REQUIRED === 'true') {
         return fail('VERIFICATION_FAILED', 'Verification failed. Please try again.')
       }
       // Silently dropped (200), so a bot can't tell what tripped it

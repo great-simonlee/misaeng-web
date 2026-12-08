@@ -1,5 +1,7 @@
 import { NextResponse } from 'next/server'
 
+import { verifyTurnstileToken } from '@lib/turnstile/failures.server'
+
 import { ApplicantStoreError } from './store.server'
 
 /*
@@ -7,7 +9,6 @@ import { ApplicantStoreError } from './store.server'
  * as one pm2 process), Turnstile when TURNSTILE_SECRET_KEY is set, and silent 200s for bot-like requests.
  */
 
-const TURNSTILE_VERIFY_URL = 'https://challenges.cloudflare.com/turnstile/v0/siteverify'
 
 export const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/
 export const NAME_MAX_LENGTH = 100
@@ -53,23 +54,9 @@ export function createWindowLimiter(windowMs: number, max: number) {
   }
 }
 
-export async function verifyTurnstile(token: string, ip: string | null) {
-  const secret = process.env.TURNSTILE_SECRET_KEY
-  if (!secret) return true
-  if (!token) return false
-  try {
-    const res = await fetch(TURNSTILE_VERIFY_URL, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-      body: new URLSearchParams({ secret, response: token, ...(ip ? { remoteip: ip } : {}) }),
-      signal: AbortSignal.timeout(10_000),
-    })
-    const data = (await res.json().catch(() => null)) as { success?: boolean } | null
-    return data?.success === true
-  } catch (error) {
-    console.error('[applicants] Turnstile error:', error)
-    return false
-  }
+/** Applicants' siteverify (failures recorded in turnstile_failures, src/lib/turnstile/failures.server.ts) */
+export function verifyTurnstile(token: string, ip: string | null, userAgent: string | null = null) {
+  return verifyTurnstileToken(token, { page: 'applicants', ip, userAgent })
 }
 
 /** A real name has letters and no digits */

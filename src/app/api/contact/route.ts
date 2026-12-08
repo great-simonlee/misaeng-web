@@ -4,12 +4,12 @@ import { BRAND_CONFIG } from '@lib/brand'
 import { getClientIp, getClientUserAgent } from '@lib/consent/requestMeta'
 import { saveContactMessage, setContactMailStatus, type ContactSpamReason } from '@lib/contact/store.server'
 import { notifyContactMessage } from '@lib/erp/notifyContactMessage'
+import { verifyTurnstileToken } from '@lib/turnstile/failures.server'
 
 export const runtime = 'nodejs'
 export const dynamic = 'force-dynamic'
 
 const EMAILJS_SEND_URL = 'https://api.emailjs.com/api/v1.0/email/send'
-const TURNSTILE_VERIFY_URL = 'https://challenges.cloudflare.com/turnstile/v0/siteverify'
 
 const NAME_MAX_LENGTH = 100
 const MESSAGE_MAX_LENGTH = 2000
@@ -71,24 +71,6 @@ function looksLikeBotGibberish(message: string) {
   return caseSwitches >= 4
 }
 
-async function verifyTurnstile(token: string, ip: string | null) {
-  const secret = process.env.TURNSTILE_SECRET_KEY
-  if (!secret) return true
-  if (!token) return false
-  try {
-    const res = await fetch(TURNSTILE_VERIFY_URL, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-      body: new URLSearchParams({ secret, response: token, ...(ip ? { remoteip: ip } : {}) }),
-      signal: AbortSignal.timeout(10_000),
-    })
-    const data = (await res.json().catch(() => null)) as { success?: boolean } | null
-    return data?.success === true
-  } catch (error) {
-    console.error('Contact form (Turnstile) error:', error)
-    return false
-  }
-}
 
 /**
  * Contact form on /contact. The mail used to go from the browser with the public EmailJS key, which let bots
@@ -122,7 +104,8 @@ export async function POST(request: Request) {
   }
 
   const ip = getClientIp(request)
-  if (!(await verifyTurnstile(String(body.turnstileToken || ''), ip))) {
+  // A failure is recorded with Cloudflare's reason (turnstile_failures)
+  if (!(await verifyTurnstileToken(String(body.turnstileToken || ''), { page: 'contact', ip, userAgent: getClientUserAgent(request) }))) {
     return NextResponse.json({ error: 'Verification failed. Please try again.' }, { status: 400 })
   }
   if (ip && isRateLimited(ip)) {
