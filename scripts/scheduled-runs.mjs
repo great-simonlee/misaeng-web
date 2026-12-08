@@ -5,9 +5,8 @@
  *              the run gets there, if later)
  *   visa-news  Mon–Fri — starts 16:30 New York time; app push at 17:00 on Mon / Fri only (other days publish without a
  *              push, and the next push includes what they published)
- *   crawl-tfc       Fridays 17:00 New York — ERP Crawl URL for TFC, fully automatic (owner, 2026-11-29): new units
- *                   added, changes written, units gone from the site marked unavailable; report mail + ERP alert
- *   crawl-rockrose  every day 15:00 New York — the same for Rockrose
+ * (The ERP Crawl URL runs, crawl-tfc / crawl-rockrose, moved to Vercel Cron in ellieo-erp on 2026-12-07: not run from
+ * here any more.)
  * The work itself is in ellieo-erp (lib/scheduledRuns.js): this script starts today's run and calls its next step
  * until it is done, waiting what the ERP asks between steps (5 s between careers-site / Google requests, 30 s while a
  * Claude batch is running). Nothing new → the ERP sends no push.
@@ -16,8 +15,6 @@
  * below is written `*\/15` so it does not end this comment; in the crontab drop the backslash:
  *   *\/15 14-21 * * * cd ~/misaeng-web-v2 && flock -n /tmp/misaeng-postings.lock node scripts/scheduled-runs.mjs postings >> ~/scheduled-runs.log 2>&1
  *   *\/15 20-23 * * 1-5 cd ~/misaeng-web-v2 && flock -n /tmp/misaeng-visa-news.lock node scripts/scheduled-runs.mjs visa-news >> ~/scheduled-runs.log 2>&1
- *   *\/15 21-22 * * 5 cd ~/misaeng-web-v2 && flock -n /tmp/misaeng-crawl-tfc.lock node scripts/scheduled-runs.mjs crawl-tfc >> ~/scheduled-runs.log 2>&1
- *   *\/15 19-20 * * * cd ~/misaeng-web-v2 && flock -n /tmp/misaeng-crawl-rockrose.lock node scripts/scheduled-runs.mjs crawl-rockrose >> ~/scheduled-runs.log 2>&1
  * A call outside the job's window does nothing; a call while today's run is open picks it up again (e.g. after a
  * reboot); a call after today's run ended does nothing.
  *
@@ -44,9 +41,6 @@ const JOBS = {
     pushDays: new Set(['Mon', 'Fri']),
     days: new Set(['Mon', 'Tue', 'Wed', 'Thu', 'Fri']),
   },
-  // ERP Crawl URL (one step; no app push — the ERP mails / alerts the owner what it changed)
-  'crawl-tfc': { start: [17, 0], notify: [17, 0], until: [18, 0], pushDays: null, days: new Set(['Fri']) },
-  'crawl-rockrose': { start: [15, 0], notify: [15, 0], until: [16, 0], pushDays: null, days: null },
 }
 const MAX_RUN_MS = 3.5 * 3_600_000
 const MAX_FAILURES = 10
