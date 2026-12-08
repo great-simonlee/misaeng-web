@@ -12,8 +12,8 @@ export function AppDownloadBar() {
         <div className='flex min-w-0 items-center gap-2.5 sm:gap-3'>
           {/* 두 앱 아이콘을 겹쳐서 (28px) */}
           <span className='flex shrink-0 -space-x-1.5'>
-            <Image src='/img/app_icon.png' alt='' width={28} height={28} className='size-7 rounded-lg ring-2 ring-[#0f172a]' aria-hidden />
-            <Image src='/img/ellieo_app_icon.png' alt='' width={28} height={28} className='size-7 rounded-lg ring-2 ring-[#0f172a]' aria-hidden />
+            <Image src='/img/app_icon.png' alt='' width={28} height={28} loading='eager' className='size-7 rounded-lg ring-2 ring-[#0f172a]' aria-hidden />
+            <Image src='/img/ellieo_app_icon.png' alt='' width={28} height={28} loading='eager' className='size-7 rounded-lg ring-2 ring-[#0f172a]' aria-hidden />
           </span>
           <div className='min-w-0'>
             <p className='truncate text-sm font-semibold text-white sm:text-[15px]'>Get the Misaeng &amp; Ellieo apps</p>

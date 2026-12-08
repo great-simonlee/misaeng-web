@@ -10,7 +10,7 @@ import { BRAND } from '@lib/brand'
 import { LocaleProvider } from '@lib/i18n/client'
 import type { Locale } from '@lib/i18n/locales'
 import type { MessageTree } from '@lib/i18n/translate'
-import { pretendard } from '@lib/fonts/pretendard'
+import { pretendardVariables } from '@lib/fonts/pretendard'
 import { SiteFooter } from '@widgets/SiteFooter'
 import { PreferredLocaleSync } from '@widgets/PreferredLocaleSync'
 import { ProfileSetupPrompt } from '@widgets/ProfileSetupPrompt'
@@ -58,7 +58,7 @@ export function RootDocument({
       {/* overflow-x-clip (not hidden): hidden turns <body> into a scroll container and breaks position: sticky.
           Horizontal scroll is still blocked by html { overflow-x: hidden } in globals.css. */}
       <body
-        className={`${pretendard.variable} min-w-0 overflow-x-clip antialiased bg-[var(--background)] text-[var(--foreground)]`}
+        className={`${pretendardVariables} min-w-0 overflow-x-clip antialiased bg-[var(--background)] text-[var(--foreground)]`}
         suppressHydrationWarning
       >
         <LocaleProvider locale={i18n.locale} messages={i18n.messages}>

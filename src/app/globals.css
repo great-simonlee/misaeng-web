@@ -68,14 +68,15 @@
   --color-slate-muted: var(--slate-muted);
   --color-accent: var(--accent);
   --color-accent-muted: var(--accent-muted);
-  --font-sans: var(--font-pretendard);
+  /* Latin subset first (preloaded), then the full Korean Pretendard (src/lib/fonts/pretendard.ts) */
+  --font-sans: var(--font-pretendard-latin), var(--font-pretendard);
   --font-mono: var(--font-geist-mono);
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: var(--font-pretendard), system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI',
+  font-family: var(--font-pretendard-latin), var(--font-pretendard), system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI',
     sans-serif;
   transition: background-color 0.2s ease, color 0.2s ease;
   -webkit-tap-highlight-color: transparent;
@@ -110,13 +111,18 @@ body {
   }
 }
 
-/* Shimmer effect for primary CTA */
+/*
+ * Shimmer effect for primary CTA: one soft highlight sweeps across, then a rest (2026-12-08: the old gradient had two
+ * highlights moving 4 widths in 2.5 s ease-in-out, so the button seemed to blink). The highlight sits at 50 % of a
+ * 250 % wide gradient: at both ends of the sweep the button shows plain color, so the loop restarts unseen.
+ */
 @keyframes shimmer {
   0% {
-    background-position: -200% 0;
+    background-position: 100% 0;
   }
+  55%,
   100% {
-    background-position: 200% 0;
+    background-position: 0% 0;
   }
 }
 
@@ -124,13 +130,19 @@ body {
   background: linear-gradient(
     90deg,
     var(--btn-primary-bg) 0%,
-    #ff6b3d 25%,
-    var(--btn-primary-bg) 50%,
-    #ff6b3d 75%,
+    var(--btn-primary-bg) 38%,
+    #ff6b3d 50%,
+    var(--btn-primary-bg) 62%,
     var(--btn-primary-bg) 100%
   );
-  background-size: 200% 100%;
-  animation: shimmer 2.5s ease-in-out infinite;
+  background-size: 250% 100%;
+  animation: shimmer 5s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-shimmer {
+    animation: none;
+  }
 }
 
 @keyframes skeleton-shimmer {
