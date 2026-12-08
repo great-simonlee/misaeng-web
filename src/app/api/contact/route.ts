@@ -1,6 +1,8 @@
 import { NextResponse } from 'next/server'
 
-import { getClientIp } from '@lib/consent/requestMeta'
+import { BRAND_CONFIG } from '@lib/brand'
+import { getClientIp, getClientUserAgent } from '@lib/consent/requestMeta'
+import { saveContactMessage, setContactMailStatus, type ContactSpamReason } from '@lib/contact/store.server'
 
 export const runtime = 'nodejs'
 export const dynamic = 'force-dynamic'
@@ -37,16 +39,20 @@ function isRateLimited(ip: string) {
 /** Faster than this from the form appearing to sending = not a person typing a message. */
 const MIN_FILL_MS = 3000
 
+/** Links at which a message counts as ad spam (owner 2026-12-08: was 2, a partner may send a site + Instagram). */
+const SPAM_LINKS = 4
+
 /**
  * Messages with no real content: fewer than 3 letters or digits in any script ("......", "!!!", "ㅋ"), one
- * character repeated ("aaaaaaaa"), or several links (ad spam). Spam that solved Turnstile still lands here.
+ * character repeated ("aaaaaaaa") → 'empty'; SPAM_LINKS or more links → 'links'. Spam that solved Turnstile still lands
+ * here. → the reason, or null.
  */
-function looksLikeEmptyOrJunk(message: string) {
+function emptyOrJunkReason(message: string): ContactSpamReason | null {
   const meaningful = message.match(/[\p{L}\p{N}]/gu) || []
-  if (meaningful.length < 3) return true
-  if (new Set(meaningful.map((ch) => ch.toLowerCase())).size <= 2) return true
+  if (meaningful.length < 3) return 'empty'
+  if (new Set(meaningful.map((ch) => ch.toLowerCase())).size <= 2) return 'empty'
   const links = message.match(/https?:\/\/|www\./gi) || []
-  return links.length >= 2
+  return links.length >= SPAM_LINKS ? 'links' : null
 }
 
 /** Bot submissions look like "HFZQBnjKBhQPeZgHjy": one long run of letters with random case and no spaces. */
@@ -79,7 +85,11 @@ async function verifyTurnstile(token: string, ip: string | null) {
  * Contact form on /contact. The mail used to go from the browser with the public EmailJS key, which let bots
  * post straight to EmailJS and made it mail a confirmation to whatever address they typed. Now only the server
  * sends, to the Misaeng team only (admin template), after a honeypot, Turnstile (when TURNSTILE_SECRET_KEY is set),
- * a per-IP limit, junk checks (digits in the name, empty or gibberish message) and a minimum fill time. Bot hits get 200 so they don't learn what tripped them.
+ * a per-IP limit, junk checks (digits in the name, empty or gibberish message, many links) and a minimum fill time.
+ * Bot hits get 200 so they don't learn what tripped them.
+ * Owner 2026-12-08: every message past honeypot / Turnstile / the limit is saved (supabase/contact_messages.sql, ERP →
+ * Contact messages). Junk-rule hits are saved as "spam suspected" (spam_reason) and not mailed, so a real person
+ * caught by a rule is never lost; a failed mail no longer loses the message either.
  * POST { name, email, message, website (honeypot), turnstileToken, elapsedMs } → 200 { ok } · 400 · 429 · 502
  */
 export async function POST(request: Request) {
@@ -109,16 +119,37 @@ export async function POST(request: Request) {
   if (ip && isRateLimited(ip)) {
     return NextResponse.json({ error: 'Too many messages. Please try again later.' }, { status: 429 })
   }
-  // Silently dropped (200), so the sender can't tell what tripped it
+  // Held as spam suspected (saved, no mail) with a 200, so the sender can't tell what tripped it
   // A real name has no digits ("Cleo1" was spam)
-  if (/\d/.test(name) || looksLikeBotGibberish(message) || looksLikeEmptyOrJunk(message)) return NextResponse.json({ ok: true })
   const elapsedMs = Number(body.elapsedMs)
-  if (Number.isFinite(elapsedMs) && elapsedMs < MIN_FILL_MS) return NextResponse.json({ ok: true })
+  const spamReason: ContactSpamReason | null = /\d/.test(name)
+    ? 'name_digits'
+    : looksLikeBotGibberish(message)
+      ? 'gibberish'
+      : emptyOrJunkReason(message) ||
+        (Number.isFinite(elapsedMs) && elapsedMs < MIN_FILL_MS ? 'too_fast' : null)
+  const saved = await saveContactMessage({
+    brand: BRAND_CONFIG.id === 'ellieo' ? 'ellieo' : 'misaeng',
+    name,
+    email,
+    message,
+    spamReason,
+    ip,
+    userAgent: getClientUserAgent(request),
+  })
+  if (spamReason) return NextResponse.json({ ok: true })
 
   const publicKey = process.env.NEXT_PUBLIC_EMAILJS_PUBLIC_KEY
+  // The message is saved: a mail problem is logged and marked on the row, the sender still gets "sent"
+  const mailFailed = async () => {
+    await setContactMailStatus(saved, 'failed')
+    return saved
+      ? NextResponse.json({ ok: true })
+      : NextResponse.json({ error: 'Something went wrong. Please email us directly.' }, { status: 502 })
+  }
   if (!publicKey) {
     console.error('Contact form: NEXT_PUBLIC_EMAILJS_PUBLIC_KEY is missing')
-    return NextResponse.json({ error: 'Something went wrong. Please email us directly.' }, { status: 502 })
+    return mailFailed()
   }
 
   try {
@@ -136,11 +167,12 @@ export async function POST(request: Request) {
     })
     if (!res.ok) {
       console.error('Contact form (EmailJS) failed:', res.status, await res.text().catch(() => ''))
-      return NextResponse.json({ error: 'Something went wrong. Please email us directly.' }, { status: 502 })
+      return mailFailed()
     }
+    await setContactMailStatus(saved, 'sent')
     return NextResponse.json({ ok: true })
   } catch (error) {
     console.error('Contact form (EmailJS) error:', error)
-    return NextResponse.json({ error: 'Something went wrong. Please email us directly.' }, { status: 502 })
+    return mailFailed()
   }
 }
