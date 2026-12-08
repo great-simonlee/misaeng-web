@@ -8,7 +8,7 @@ import { useCity, useCityPath } from '@hooks/useCity'
 import { cn } from '@lib'
 import { fetchCommunityPage } from '@lib/community/client'
 import { cityLoginPath, hrefForCommunityPost, hrefForHousingListing } from '@lib/constants/cities'
-import { getHousingUnitRent, getListingArea, getListingDisplayAddress, getListingImages } from '@lib/constants/housingMock'
+import { getHousingUnitRent, getListingArea, getListingDisplayAddress, getListingFloorPlans, getListingImages } from '@lib/constants/housingMock'
 import { fetchPostings, type PublicPosting } from '@lib/company/postings'
 import { fetchHousingPage } from '@lib/housing/fetchListings'
 import { useT } from '@lib/i18n/client'
@@ -293,16 +293,27 @@ function LaunchStrip() {
 }
 
 function HousingTile({ listing }: { listing: HousingListing }) {
+  const tHousing = useT('housing')
   const photo = getListingImages(listing)[0]
+  // 사진이 없으면 첫 평면도 (잘리지 않게, 흰 배경)
+  const floorPlan = photo ? null : getListingFloorPlans(listing)[0] ?? null
   const rent = getHousingUnitRent(listing)
   const area = getListingArea(listing)
   const address = getListingDisplayAddress(listing)
   return (
     <Link href={hrefForHousingListing(listing)} className={cn(CARD, 'group block overflow-hidden transition duration-300 hover:-translate-y-0.5 hover:shadow-[0_20px_40px_-24px_rgba(15,23,42,0.25)]')}>
-      <div className='aspect-[4/3] overflow-hidden bg-[#f1f2f4]'>
+      <div className={cn('relative aspect-[4/3] overflow-hidden', floorPlan ? 'bg-white' : 'bg-[#f1f2f4]')}>
         {photo ? (
           // eslint-disable-next-line @next/next/no-img-element -- listing photo (remote, varied hosts)
           <img src={photo} alt='' loading='lazy' className='size-full object-cover transition duration-500 group-hover:scale-[1.03]' />
+        ) : floorPlan ? (
+          <>
+            {/* eslint-disable-next-line @next/next/no-img-element -- floor plan (remote, varied hosts) */}
+            <img src={floorPlan} alt='' loading='lazy' className='size-full object-contain p-3 pt-9' />
+            <span className='absolute left-2.5 top-2.5 inline-flex items-center rounded-full bg-white/95 px-2 py-0.5 text-[11px] font-semibold tracking-tight text-[var(--foreground)] shadow-[0_1px_2px_rgba(15,23,42,0.08),0_4px_10px_rgba(15,23,42,0.1)]'>
+              {tHousing('card.floorPlanOnly')}
+            </span>
+          </>
         ) : null}
       </div>
       <div className='px-4 pb-4 pt-3'>

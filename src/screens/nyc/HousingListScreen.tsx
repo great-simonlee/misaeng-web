@@ -112,6 +112,8 @@ export function HousingListScreen() {
   const [roomType, setRoomType] = useState<RoomTypeFilter>('all')
   const [neighborhood, setNeighborhood] = useState<NeighborhoodFilter>('all')
   const [perks, setPerks] = useState<HousingPerkId[]>([])
+  // 사진 있는 매물만 (owner 12-07: 평면도만 있는 매물 숨기기). 기본 꺼짐
+  const [photosOnly, setPhotosOnly] = useState(false)
   const [priceMin, setPriceMin] = useState<number>(
     getHousingPriceBounds('unit').min,
   )
@@ -127,6 +129,7 @@ export function HousingListScreen() {
   const [draftNeighborhood, setDraftNeighborhood] =
     useState<NeighborhoodFilter>('all')
   const [draftPerks, setDraftPerks] = useState<HousingPerkId[]>([])
+  const [draftPhotosOnly, setDraftPhotosOnly] = useState(false)
   const [draftPriceMin, setDraftPriceMin] = useState<number>(
     getHousingPriceBounds('unit').min,
   )
@@ -196,8 +199,8 @@ export function HousingListScreen() {
    * and sends 24 listings at a time; the next page loads when the bottom of the grid comes near.
    */
   const listFilter = useMemo(
-    () => ({ kind: listingKind, unit: unitType, room: roomType, area: neighborhood, perks, min: priceMin, max: priceMax }),
-    [listingKind, unitType, roomType, neighborhood, perks, priceMin, priceMax],
+    () => ({ kind: listingKind, unit: unitType, room: roomType, area: neighborhood, perks, min: priceMin, max: priceMax, photos: photosOnly }),
+    [listingKind, unitType, roomType, neighborhood, perks, priceMin, priceMax, photosOnly],
   )
   const paged = usePagedList<HousingListing>(JSON.stringify([city, listFilter]), (cursor, signal) =>
     fetchHousingPage({ city, limit: HOUSING_PAGE_SIZE, cursor, filter: housingFilterToParams(listFilter), signal }).then((page) => ({
@@ -221,6 +224,7 @@ export function HousingListScreen() {
     if (neighborhood !== 'all') count += 1
     if (isHousingPriceFilterActive(listingKind, priceMin, priceMax)) count += 1
     count += perks.length
+    if (photosOnly) count += 1
     return count
   }, [
     listingKind,
@@ -230,6 +234,7 @@ export function HousingListScreen() {
     perks,
     priceMin,
     priceMax,
+    photosOnly,
   ])
 
   const neighborhoodOptions = useMemo(() => {
@@ -260,6 +265,7 @@ export function HousingListScreen() {
         parts.push(t(`perks.${perk}`))
       }
     }
+    if (photosOnly) parts.push(t('list.photosOnly'))
     if (parts.length === 0) {
       return t('list.summaryAll', { count: paged.total })
     }
@@ -276,6 +282,7 @@ export function HousingListScreen() {
     perks,
     priceMin,
     priceMax,
+    photosOnly,
     paged.total,
   ])
 
@@ -305,6 +312,7 @@ export function HousingListScreen() {
     setDraftRoomType(roomType)
     setDraftNeighborhood(neighborhood)
     setDraftPerks(perks)
+    setDraftPhotosOnly(photosOnly)
     setDraftPriceMin(priceMin)
     setDraftPriceMax(priceMax)
     setFiltersOpen(true)
@@ -316,6 +324,7 @@ export function HousingListScreen() {
     setRoomType(draftListingKind === 'room' ? draftRoomType : 'all')
     setNeighborhood(draftNeighborhood)
     setPerks(draftPerks)
+    setPhotosOnly(draftPhotosOnly)
     setPriceMin(draftPriceMin)
     setPriceMax(draftPriceMax)
     setFiltersOpen(false)
@@ -328,6 +337,7 @@ export function HousingListScreen() {
     setRoomType('all')
     setNeighborhood('all')
     setPerks([])
+    setPhotosOnly(false)
     setPriceMin(range.min)
     setPriceMax(range.max)
     setDraftListingKind('all')
@@ -335,6 +345,7 @@ export function HousingListScreen() {
     setDraftRoomType('all')
     setDraftNeighborhood('all')
     setDraftPerks([])
+    setDraftPhotosOnly(false)
     setDraftPriceMin(range.min)
     setDraftPriceMax(range.max)
   }
@@ -372,6 +383,7 @@ export function HousingListScreen() {
         perks: draftPerks,
         min: draftPriceMin,
         max: draftPriceMax,
+        photos: draftPhotosOnly,
       }
       void fetchHousingPage({ city, limit: 1, filter: housingFilterToParams(draft), signal: abort.signal })
         .then((page) => setDraftResultCount(page.total))
@@ -391,6 +403,7 @@ export function HousingListScreen() {
     draftPerks,
     draftPriceMin,
     draftPriceMax,
+    draftPhotosOnly,
   ])
 
   const pricePresets =
@@ -453,6 +466,9 @@ export function HousingListScreen() {
               </RailChipGroup>
               ) : null}
               <RailChipGroup label={tCommunity('rail.perks')}>
+                <RailChip active={photosOnly} onClick={() => setPhotosOnly((prev) => !prev)}>
+                  {t('list.photosOnly')}
+                </RailChip>
                 {HOUSING_PERKS.map((perk) => (
                   <RailChip key={perk.id} active={perks.includes(perk.id)} onClick={() => toggleQuickPerk(perk.id)}>
                     {t(`perks.${perk.id}`)}
@@ -531,6 +547,11 @@ export function HousingListScreen() {
                     onClick={() => toggleQuickPrice(preset.min, preset.max)}
                   />
                 ))}
+                <QuickChip
+                  label={t('list.photosOnly')}
+                  active={photosOnly}
+                  onClick={() => setPhotosOnly((prev) => !prev)}
+                />
                 {HOUSING_PERKS.map((perk) => (
                   <QuickChip
                     key={perk.id}
@@ -650,6 +671,7 @@ export function HousingListScreen() {
                 setDraftRoomType('all')
                 setDraftNeighborhood('all')
                 setDraftPerks([])
+                setDraftPhotosOnly(false)
                 setDraftPriceMin(getHousingPriceBounds('unit').min)
                 setDraftPriceMax(getHousingPriceBounds('unit').max)
               }}
@@ -851,6 +873,19 @@ export function HousingListScreen() {
                 </section>
               </>
             )}
+
+            <section>
+              <h4 className='text-[15px] font-semibold text-[var(--foreground)]'>
+                {t('list.sheet.photos')}
+              </h4>
+              <div className='mt-3 flex flex-wrap gap-2'>
+                <SheetChip
+                  label={t('list.photosOnly')}
+                  active={draftPhotosOnly}
+                  onClick={() => setDraftPhotosOnly((prev) => !prev)}
+                />
+              </div>
+            </section>
 
             <section>
               <h4 className='text-[15px] font-semibold text-[var(--foreground)]'>

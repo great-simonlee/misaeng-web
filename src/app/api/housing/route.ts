@@ -9,6 +9,7 @@ import { pageAfter, pageLimit } from '@lib/community/listPage'
 import { getListingArea } from '@lib/constants/housingMock'
 import { matchesHousingFilter, readHousingFilter } from '@lib/housing/listFilter'
 import { normalizeHousingListing } from '@lib/housing/normalize'
+import { getListingMediaRank, partitionListingsByMedia } from '@lib/housing/listing'
 import type { HousingListing } from '@/types/nyc'
 import { agentHousingListings } from '@lib/agents/listings.server'
 import { getBrokerageSettings, withMisaengDisclosure } from '@lib/agents/brokerage.server'
@@ -27,10 +28,15 @@ export async function GET(request: Request) {
       getBrokerageSettings(),
     ])
     // Misaeng's own (ERP) listings get the brokerage disclosure; licensed agents' listings (Premium first) carry their own.
-    const listings = [
-      ...agents,
-      ...localizeListings(withMisaengDisclosure(stored, brokerage), locale),
-    ].map(toPublicHousingListing)
+    // Listings with photos always come first, floor-plan-only next, no media last (owner 12-07);
+    // agents-first-then-newest stays as is inside each bucket.
+    const listings = partitionListingsByMedia(
+      [
+        ...agents,
+        ...localizeListings(withMisaengDisclosure(stored, brokerage), locale),
+      ].map(toPublicHousingListing),
+      (raw) => normalizeHousingListing(raw),
+    )
     // ?limit= (web list, owner 11-23): open listings newest first, filtered here, one page at a time.
     // Without it the full list as before (apps, hub).
     const limit = pageLimit(params.get('limit'))
@@ -38,7 +44,7 @@ export async function GET(request: Request) {
       const open = listings
         .map((raw) => ({ raw, listing: normalizeHousingListing(raw) }))
         .filter((item): item is { raw: (typeof listings)[number]; listing: HousingListing } => Boolean(item.listing) && item.listing!.status === 'open')
-        .sort((a, b) => b.listing.createdAt - a.listing.createdAt)
+        .sort((a, b) => getListingMediaRank(a.listing) - getListingMediaRank(b.listing) || b.listing.createdAt - a.listing.createdAt)
       // 동네 칩 숫자는 필터와 상관없이 전체 매물 기준 (화면이 예전에 하던 것과 같다)
       const areaCounts: Record<string, number> = {}
       for (const { listing } of open) areaCounts[getListingArea(listing)] = (areaCounts[getListingArea(listing)] ?? 0) + 1

@@ -41,6 +41,7 @@ import {
 } from '@lib/constants/housingMock'
 import { BRAND_CONFIG } from '@lib/brand'
 import {
+  listingHasPhotos,
   translateHousingFeatureLabels,
   translateListingCardBadges,
 } from '@lib/housing/listing'
@@ -265,6 +266,9 @@ export function HousingDetailScreen({ postId }: HousingDetailScreenProps) {
   const availableDate = getListingAvailableDate(listing)
   const youtubeUrl = getListingYoutubeUrl(listing)
   const layoutIndex = getListingLayoutImageIndex(listing)
+  // 평면도·룸 레이아웃은 잘리지 않게 흰 배경에 contain. 사진이 없으면 갤러리 아래 안내 문구
+  const photoSet = new Set(listing.unit.images.map((src) => src.trim()))
+  const hasPhotos = listingHasPhotos(listing)
   const amenityLabels = translateHousingFeatureLabels(
     listing.property.amenities,
     HOUSING_AMENITY_LABELS,
@@ -316,7 +320,10 @@ export function HousingDetailScreen({ postId }: HousingDetailScreenProps) {
                   {images.map((src, index) => (
                     <div
                       key={`${src}-${index}`}
-                      className='relative h-full w-full min-w-full shrink-0 snap-start snap-always'
+                      className={cn(
+                        'relative h-full w-full min-w-full shrink-0 snap-start snap-always',
+                        !photoSet.has(src) && 'bg-white',
+                      )}
                     >
                       <Image
                         src={src}
@@ -325,7 +332,7 @@ export function HousingDetailScreen({ postId }: HousingDetailScreenProps) {
                         priority={index === 0}
                         draggable={false}
                         unoptimized={shouldUnoptimizeHousingImage(src)}
-                        className='object-cover'
+                        className={photoSet.has(src) ? 'object-cover' : 'object-contain p-4 sm:p-6'}
                         sizes='(max-width: 1024px) 100vw, 55vw'
                       />
                     </div>
@@ -432,7 +439,7 @@ export function HousingDetailScreen({ postId }: HousingDetailScreenProps) {
                               alt=''
                               fill
                               unoptimized={shouldUnoptimizeHousingImage(src)}
-                              className='object-cover'
+                              className={photoSet.has(src) ? 'object-cover' : 'bg-white object-contain p-1'}
                               sizes='96px'
                             />
                           </span>
@@ -477,6 +484,13 @@ export function HousingDetailScreen({ postId }: HousingDetailScreenProps) {
                 )}
               </div>
             )}
+
+            {!hasPhotos ? (
+              <p className='mt-3 flex items-start gap-1.5 rounded-xl bg-[#f4f5f7] px-3.5 py-2.5 text-[13px] leading-relaxed text-[var(--muted)]'>
+                <LayoutPlanIcon className='mt-[3px] size-3.5 shrink-0' />
+                <span className='break-keep'>{t('detail.photosComing')}</span>
+              </p>
+            ) : null}
 
             <div className='mt-6 hidden space-y-4 lg:block'>
               {listing.roommateWaiting && (

@@ -150,7 +150,9 @@
     },
     "loadingLabel": "Loading listings",
     "loadingDescription": "Loading listings…",
-    "moveInNow": "Available now"
+    "moveInNow": "Available now",
+    "floorPlanOnly": "Floor plan only",
+    "floorPlanLabel": "{address} floor plan"
   },
   "roommateIntro": {
     "title": "Roommates waiting",
@@ -222,7 +224,8 @@
     "googlePlay": "Get it on Google Play",
     "orKakao": "Can't install the app? Ask us on KakaoTalk or by email.",
     "emailInquiryShort": "Email us",
-    "close": "Close"
+    "close": "Close",
+    "photosComing": "Photos are on the way. Ask us and we'll send photos and videos."
   },
   "listingKinds": {
     "unit": {
@@ -272,8 +275,10 @@
       "roomRent": "Monthly rent per room",
       "benefits": "Perks",
       "amenities": "Amenities",
-      "area": "Neighborhood"
-    }
+      "area": "Neighborhood",
+      "photos": "Photos"
+    },
+    "photosOnly": "With photos only"
   },
   "new": {
     "errors": {

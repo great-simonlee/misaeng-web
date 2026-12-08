@@ -275,7 +275,13 @@ export function normalizeHousingListing(raw: unknown): HousingListing | null {
       rooms,
       promotions: normalizePromotions(unitRaw.promotions),
       images: asStringArray(unitRaw.images),
-      layoutImage: String(unitRaw.layoutImage || '').trim() || null,
+      ...(() => {
+        // layoutImages (1–2 floor plans) wins; older JSON has only layoutImage
+        const single = String(unitRaw.layoutImage || '').trim()
+        const list = asStringArray(unitRaw.layoutImages)
+        const layoutImages = list.length > 0 ? list : single ? [single] : []
+        return { layoutImage: layoutImages[0] ?? null, layoutImages }
+      })(),
       roomLayouts: (() => {
         const raw = unitRaw.roomLayouts
         if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return {}

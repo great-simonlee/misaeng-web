@@ -16,6 +16,7 @@ import {
   getListingArea,
   getListingCardBadges,
   getListingDisplayAddress,
+  getListingFloorPlans,
   getListingImages,
   getListingAvailableDate,
   getListingUnitNet,
@@ -48,6 +49,8 @@ export function HousingPostCard({
 }: HousingPostCardProps) {
   const t = useT('housing')
   const images = getListingImages(listing)
+  // 사진이 없으면 첫 평면도를 잘리지 않게 보여준다 (ERP 레이아웃 그룹 자동 업로드)
+  const floorPlan = images.length === 0 ? getListingFloorPlans(listing)[0] ?? null : null
   const displayAddress = getListingDisplayAddress(listing)
   const area = getListingArea(listing)
   const unitRent = getHousingUnitRent(listing)
@@ -55,11 +58,10 @@ export function HousingPostCard({
   const availableDate = getListingAvailableDate(listing)
   const roomRows = sortHousingRooms(getPricedRooms(listing))
   const showOptionRows = shouldShowListingRoomRows(listing)
-  const badgeLabels = translateListingCardBadges(
-    listing,
-    getListingCardBadges(listing),
-    t,
-  )
+  const badgeLabels = [
+    ...(floorPlan ? [{ key: 'floor-plan-only', label: t('card.floorPlanOnly') }] : []),
+    ...translateListingCardBadges(listing, getListingCardBadges(listing), t),
+  ]
   const {
     ref: galleryRef,
     index: activeIndex,
@@ -105,6 +107,22 @@ export function HousingPostCard({
               </Link>
             ))}
           </div>
+        ) : floorPlan ? (
+          <Link
+            href={hrefForHousingListing(listing)}
+            className='relative block h-full w-full bg-white'
+            aria-label={t('card.floorPlanLabel', { address: displayAddress })}
+          >
+            <Image
+              src={floorPlan}
+              alt=''
+              fill
+              draggable={false}
+              unoptimized={shouldUnoptimizeHousingImage(floorPlan)}
+              className='object-contain p-3 pt-10 sm:pt-9'
+              sizes='(max-width: 640px) 100vw, (max-width: 768px) 50vw, (max-width: 1024px) 33vw, 25vw'
+            />
+          </Link>
         ) : (
           <div className='flex h-full items-center justify-center text-[14px] text-[var(--muted)] sm:text-[12px]'>
             {t('card.noPhoto')}
@@ -115,10 +133,12 @@ export function HousingPostCard({
           className='pointer-events-none absolute inset-x-0 top-0 h-16 bg-gradient-to-b from-black/20 to-transparent sm:h-14'
           aria-hidden
         />
-        <div
-          className='pointer-events-none absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-black/40 to-transparent sm:h-16'
-          aria-hidden
-        />
+        {!floorPlan && (
+          <div
+            className='pointer-events-none absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-black/40 to-transparent sm:h-16'
+            aria-hidden
+          />
+        )}
 
         <div className='absolute inset-x-3 top-3 z-10 flex items-start justify-between gap-2 sm:inset-x-2.5 sm:top-2.5'>
           <div className='pointer-events-none flex min-w-0 flex-1 flex-wrap content-start gap-1'>

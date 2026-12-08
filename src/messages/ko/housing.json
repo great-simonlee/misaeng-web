@@ -147,7 +147,9 @@
     },
     "loadingLabel": "매물 불러오는 중",
     "loadingDescription": "매물을 불러오는 중입니다",
-    "moveInNow": "바로 입주"
+    "moveInNow": "바로 입주",
+    "floorPlanOnly": "평면도만",
+    "floorPlanLabel": "{address} 평면도"
   },
   "roommateIntro": {
     "title": "기다리는 룸메이트",
@@ -219,7 +221,8 @@
     "googlePlay": "Google Play에서 받기",
     "orKakao": "앱 설치가 어렵다면 카카오톡이나 이메일로 문의해 주세요.",
     "emailInquiryShort": "이메일 문의",
-    "close": "닫기"
+    "close": "닫기",
+    "photosComing": "실제 사진은 준비 중이에요. 문의하시면 사진·영상을 보내드려요."
   },
   "listingKinds": {
     "unit": {
@@ -266,8 +269,10 @@
       "roomRent": "룸 월세",
       "benefits": "혜택",
       "amenities": "어메니티",
-      "area": "지역"
-    }
+      "area": "지역",
+      "photos": "사진"
+    },
+    "photosOnly": "사진 있는 매물만"
   },
   "new": {
     "errors": {

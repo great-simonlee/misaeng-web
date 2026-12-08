@@ -1058,6 +1058,7 @@ function toHousingListing(
       promotions: row.promotion ? [row.promotion] : [],
       images: media.photos,
       layoutImage: media.floorPlan,
+      layoutImages: media.floorPlan ? [media.floorPlan] : [],
       youtubeUrl: row.youtube_id ? `https://www.youtube.com/watch?v=${row.youtube_id}` : null,
       unitType: unitTypeOf(row.kind, beds, baths),
     },

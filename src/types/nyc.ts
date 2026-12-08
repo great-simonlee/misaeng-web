@@ -121,8 +121,10 @@ export interface HousingUnit {
   rooms: HousingRoom[]
   promotions: HousingUnitPromotion[]
   images: string[]
-  /** ERP에서 업로드한 유닛 전체 레이아웃 (없으면 null) */
+  /** ERP에서 업로드한 유닛 전체 레이아웃 (없으면 null). layoutImages[0]과 같다 */
   layoutImage?: string | null
+  /** 유닛 평면도 1–2장 (레이아웃 그룹 자동 업로드). 예전 데이터는 layoutImage 하나만 있다 */
+  layoutImages?: string[]
   /** 룸 타입별 레이아웃 이미지 URL */
   roomLayouts?: Partial<Record<HousingRoomType, string>>
   youtubeUrl?: string | null

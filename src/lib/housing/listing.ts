@@ -117,14 +117,51 @@ export function getListingYoutubeUrl(listing: HousingListing): string | null {
 }
 
 export function getListingLayoutImage(listing: HousingListing): string | null {
-  const url = String(listing.unit.layoutImage || '').trim()
-  return url || null
+  return getListingFloorPlans(listing)[0] ?? null
 }
 
-/** 상세 갤러리: 사진 → 유닛 레이아웃 → 룸 레이아웃 */
+/** 유닛 평면도 (최대 2장). layoutImages 우선, 없으면 예전 layoutImage 하나 */
+export function getListingFloorPlans(listing: HousingListing): string[] {
+  const list = (listing.unit.layoutImages ?? [])
+    .map((url) => String(url || '').trim())
+    .filter(Boolean)
+  const single = String(listing.unit.layoutImage || '').trim()
+  const plans = list.length > 0 ? list : single ? [single] : []
+  return Array.from(new Set(plans)).slice(0, 2)
+}
+
+export function listingHasPhotos(listing: HousingListing): boolean {
+  return getListingImages(listing).some((url) => String(url || '').trim())
+}
+
+/** 사진 없이 평면도만 있는 매물 (ERP 레이아웃 그룹 자동 업로드) */
+export function isFloorPlanOnly(listing: HousingListing): boolean {
+  return !listingHasPhotos(listing) && getListingFloorPlans(listing).length > 0
+}
+
+/** 목록 정렬 버킷: 0 사진 있음 → 1 평면도만 → 2 사진·평면도 없음 */
+export function getListingMediaRank(listing: HousingListing): 0 | 1 | 2 {
+  if (listingHasPhotos(listing)) return 0
+  return getListingFloorPlans(listing).length > 0 ? 1 : 2
+}
+
+/** 사진 있는 매물을 항상 앞으로. 각 버킷 안에서는 기존 순서를 유지한다 (stable partition) */
+export function partitionListingsByMedia<T>(
+  items: T[],
+  toListing: (item: T) => HousingListing | null | undefined,
+): T[] {
+  const buckets: [T[], T[], T[]] = [[], [], []]
+  for (const item of items) {
+    const listing = toListing(item)
+    buckets[listing ? getListingMediaRank(listing) : 2].push(item)
+  }
+  return [...buckets[0], ...buckets[1], ...buckets[2]]
+}
+
+/** 상세 갤러리: 사진 → 유닛 평면도 (최대 2장) → 룸 레이아웃 */
 export function getListingGalleryImages(listing: HousingListing): string[] {
   const photos = getListingImages(listing)
-  const layout = getListingLayoutImage(listing)
+  const floorPlans = getListingFloorPlans(listing)
   const roomLayoutEntries = Object.entries(listing.unit.roomLayouts || {})
     .map(([type, url]) => ({
       type: type as HousingRoomType,
@@ -141,7 +178,7 @@ export function getListingGalleryImages(listing: HousingListing): string[] {
   const out: string[] = []
   for (const src of [
     ...photos,
-    ...(layout ? [layout] : []),
+    ...floorPlans,
     ...roomLayoutEntries.map((item) => item.url),
   ]) {
     const key = src.trim()
@@ -152,7 +189,7 @@ export function getListingGalleryImages(listing: HousingListing): string[] {
   return out
 }
 
-/** 유닛 레이아웃이 갤러리에서 위치한 인덱스. 없으면 null */
+/** 첫 유닛 평면도가 갤러리에서 위치한 인덱스. 없으면 null */
 export function getListingLayoutImageIndex(listing: HousingListing): number | null {
   const layout = getListingLayoutImage(listing)
   if (!layout) return null

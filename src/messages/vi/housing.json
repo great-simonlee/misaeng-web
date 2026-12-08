@@ -150,7 +150,9 @@
     },
     "loadingLabel": "Đang tải tin đăng",
     "loadingDescription": "Đang tải tin đăng…",
-    "moveInNow": "Vào ở ngay"
+    "moveInNow": "Vào ở ngay",
+    "floorPlanOnly": "Chỉ có sơ đồ",
+    "floorPlanLabel": "Sơ đồ căn hộ {address}"
   },
   "roommateIntro": {
     "title": "Roommate đang chờ",
@@ -222,7 +224,8 @@
     "googlePlay": "Get it on Google Play",
     "orKakao": "Can't install the app? Ask us on KakaoTalk or by email.",
     "emailInquiryShort": "Email us",
-    "close": "Close"
+    "close": "Close",
+    "photosComing": "Ảnh thực tế đang được cập nhật. Hãy liên hệ, chúng tôi sẽ gửi ảnh và video cho bạn."
   },
   "listingKinds": {
     "unit": {
@@ -270,10 +273,12 @@
       "benefits": "Ưu đãi",
       "amenities": "Tiện ích",
       "area": "Khu vực",
-      "showResults_one": "Show {count} listing"
+      "showResults_one": "Show {count} listing",
+      "photos": "Ảnh"
     },
     "summaryAll_one": "{count} listing",
-    "summaryFiltered_one": "{filters} · {count} listing"
+    "summaryFiltered_one": "{filters} · {count} listing",
+    "photosOnly": "Chỉ tin có ảnh"
   },
   "new": {
     "errors": {
