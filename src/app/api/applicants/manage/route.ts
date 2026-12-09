@@ -6,6 +6,7 @@ import {
   activeBookingFor,
   ApplicantStoreError,
   bookingForManageToken,
+  bookingHistory,
   insertBooking,
   isActiveStatus,
   isSlotBlocked,
@@ -53,8 +54,9 @@ export async function GET(request: Request) {
 /**
  * POST { token, action } → 200 { ok, slotStart?, token? } · 400 · 404 · 409
  *   cancel                 a request or a confirmed interview (before it starts)
- *   reschedule {slotStart} a request or a confirmed interview → the same row as a NEW REQUEST at that time (a confirmed
- *                          interview's calendar event is deleted, Google tells the applicant); the owner confirms again
+ *   reschedule {slotStart} a request or a confirmed interview → the same row as a NEW REQUEST at that time; the owner
+ *                          confirms again. A confirmed interview keeps its Google event + Meet link meanwhile (the ERP
+ *                          marks it "Reschedule requested", no mail); confirming moves it, declining deletes it.
  *   rebook {slotStart}     after a decline / cancel → a new request (new row; its manage token is returned)
  */
 export async function POST(request: Request) {
@@ -110,9 +112,18 @@ export async function POST(request: Request) {
         throw error
       }
       if (!moved) return NOT_ACTIVE()
-      // Was confirmed: delete the Google event (Google emails the applicant the cancellation of the old time)
+      // Was confirmed: the ERP marks the kept Google event "Reschedule requested" (no mail to the applicant)
       if (moved.calendar_event_id && moved.calendar_status !== 'deleted') await syncInterviewCalendar(moved)
-      await sendRequestMails({ newTime: true, applicantId: booking.applicant_id, fullName, email, slotStart, manageToken: String(body.token) })
+      const history = await bookingHistory(booking.id).catch(() => null)
+      await sendRequestMails({
+        newTime: true,
+        applicantId: booking.applicant_id,
+        fullName,
+        email,
+        slotStart,
+        manageToken: String(body.token),
+        fromSlotStart: history?.confirmed_slot_start || null,
+      })
       return json({ ok: true, slotStart })
     }
 

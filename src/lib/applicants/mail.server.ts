@@ -63,11 +63,13 @@ export function applicantCodeEmail(code: string) {
   return { html, text }
 }
 
-function detailCard(rows: { label: string; value: string; href?: string }[]) {
+type DetailRow = { label: string; value: string; href?: string; struck?: boolean }
+
+function detailCard(rows: DetailRow[]) {
   const cells = rows
     .map(
       (r, i) => `<tr><td style="padding:${i ? '12px' : '0'} 0 0;font-size:11px;font-weight:700;letter-spacing:1.5px;color:#94a3b8;text-transform:uppercase">${esc(r.label)}</td></tr>
-<tr><td style="padding:4px 0 0;font-size:16px;font-weight:700;color:${NAVY};${r.href ? 'word-break:break-all;' : ''}">${r.href ? `<a href="${esc(r.href)}" style="color:${ORANGE};text-decoration:none">${esc(r.value)}</a>` : esc(r.value)}</td></tr>`,
+<tr><td style="padding:4px 0 0;font-size:16px;font-weight:700;color:${r.struck ? '#94a3b8;text-decoration:line-through' : NAVY};${r.href ? 'word-break:break-all;' : ''}">${r.href ? `<a href="${esc(r.href)}" style="color:${ORANGE};text-decoration:none">${esc(r.value)}</a>` : esc(r.value)}</td></tr>`,
     )
     .join('')
   return `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin:6px 0 22px;background:#f8fafc;border:1px solid #e2e8f0;border-left:4px solid ${ORANGE};border-radius:14px"><tr><td style="padding:18px 20px">
@@ -103,23 +105,42 @@ function bookingRows(when: string, position: string | null | undefined) {
   return [...(position ? [{ label: 'Role', value: position }] : []), ...whenRows(when)]
 }
 
+/** Reschedule card: the old time struck through, then the new one (role first when known) */
+function rescheduleRows(fromWhen: string, when: string, position: string | null | undefined, newLabel = 'New time'): DetailRow[] {
+  return [
+    ...(position ? [{ label: 'Role', value: position }] : []),
+    { label: 'Previous time', value: fromWhen, struck: true },
+    { label: newLabel, value: `${when} · 1 hour` },
+  ]
+}
+
 const center = (html: string, margin = '8px 0 6px') => `<div style="text-align:center;margin:${margin}">${html}</div>`
 
 /** Request received (new or a new time picked): the time, "we'll confirm shortly", Cancel / change time. */
-export function applicantRequestedEmail(input: { fullName: string; when: string; manageUrl: string | null; newTime: boolean; position?: string | null }) {
+export function applicantRequestedEmail(input: {
+  fullName: string
+  when: string
+  manageUrl: string | null
+  newTime: boolean
+  position?: string | null
+  /** A confirmed interview being moved: its confirmed time */
+  fromWhen?: string | null
+}) {
   const body = `${p(`Hi ${esc(input.fullName)},`)}
 ${p(
-  input.newTime
-    ? 'Thanks — we got the new time you picked. We will confirm it shortly.'
-    : 'Thank you for applying to Misaeng. We got your interview request and will confirm it shortly.',
+  input.fromWhen
+    ? `Thanks — we got your request to reschedule your interview from <b style="color:#0f172a">${esc(input.fromWhen)}</b>. We will confirm the new time shortly.`
+    : input.newTime
+      ? 'Thanks — we got the new time you picked. We will confirm it shortly.'
+      : 'Thank you for applying to Misaeng. We got your interview request and will confirm it shortly.',
 )}
-${pill('Requested · awaiting confirmation', 'amber')}
-${detailCard(bookingRows(input.when, input.position))}
+${pill(input.fromWhen ? 'Reschedule requested · awaiting confirmation' : 'Requested · awaiting confirmation', 'amber')}
+${detailCard(input.fromWhen ? rescheduleRows(input.fromWhen, input.when, input.position, 'Requested time') : bookingRows(input.when, input.position))}
 ${p('Once we confirm, you will get a confirmation email with the <b style="color:#0f172a">Google Meet link</b> and a Google Calendar invite. The time stays held for you until then.', 'font-size:14px;color:#64748b')}
 ${input.manageUrl ? center(button('Cancel or change time', input.manageUrl, 'ghost')) : ''}`
   const html = shell({
     preheader: `Interview requested: ${input.when} — we'll confirm shortly`,
-    eyebrow: input.newTime ? 'New time requested' : 'Interview requested',
+    eyebrow: input.fromWhen ? 'Reschedule requested' : input.newTime ? 'New time requested' : 'Interview requested',
     title: "We'll confirm shortly",
     body,
     footer: SUPPORT_FOOTER,
@@ -127,7 +148,11 @@ ${input.manageUrl ? center(button('Cancel or change time', input.manageUrl, 'gho
   const text = [
     `Hi ${input.fullName},`,
     '',
-    input.newTime ? 'We got the new time you picked:' : 'We got your Misaeng interview request:',
+    input.fromWhen
+      ? `We got your request to reschedule your interview from ${input.fromWhen} to:`
+      : input.newTime
+        ? 'We got the new time you picked:'
+        : 'We got your Misaeng interview request:',
     ...(input.position ? [`Role: ${input.position}`] : []),
     `${input.when} (1 hour)`,
     '',
@@ -177,6 +202,54 @@ ${input.manageUrl ? center(button('Cancel or change time', input.manageUrl, 'gho
     ...(input.position ? [`Role: ${input.position}`] : []),
     `${input.when} (1 hour)`,
     input.meetUrl ? `Google Meet: ${input.meetUrl}` : 'We will email you the Google Meet link before the interview.',
+    ...(input.manageUrl ? ['', `Cancel or change time: ${input.manageUrl}`] : []),
+    '',
+    'Questions? Write to info@misaeng.com.',
+  ].join('\n')
+  return { html, text }
+}
+
+/**
+ * The owner confirmed the new time of a moved interview: previous time struck through → new time, the same Meet link.
+ * Google also sends "Updated invitation" for the moved calendar event.
+ */
+export function applicantRescheduledEmail(input: {
+  fullName: string
+  fromWhen: string
+  when: string
+  meetUrl: string | null
+  manageUrl: string | null
+  position?: string | null
+}) {
+  const rows = rescheduleRows(input.fromWhen, input.when, input.position)
+  if (input.meetUrl) rows.push({ label: 'Google Meet (same link)', value: input.meetUrl.replace(/^https?:\/\//, ''), href: input.meetUrl })
+  const body = `${p(`Hi ${esc(input.fullName)},`)}
+${p(`Your Misaeng interview has been rescheduled. The new time is confirmed:`)}
+${pill('Rescheduled · confirmed', 'green')}
+${detailCard(rows)}
+${
+  input.meetUrl
+    ? `${center(button('Join Google Meet', input.meetUrl), '0 0 18px')}${p('The Google Meet link has not changed. Your Google Calendar invite was updated to the new time — no need to accept it again.', 'font-size:13px;color:#64748b')}`
+    : p('We will email you the Google Meet link before the interview.', 'font-size:14px;color:#64748b')
+}
+${input.manageUrl ? center(button('Cancel or change time', input.manageUrl, 'ghost')) : ''}`
+  const html = shell({
+    preheader: `Interview rescheduled: ${input.fromWhen} → ${input.when}`,
+    eyebrow: 'Interview rescheduled',
+    title: 'Your new time is confirmed',
+    body,
+    footer: SUPPORT_FOOTER,
+  })
+  const text = [
+    `Hi ${input.fullName},`,
+    '',
+    'Your Misaeng interview has been rescheduled. The new time is confirmed:',
+    ...(input.position ? [`Role: ${input.position}`] : []),
+    `Previous time: ${input.fromWhen} (no longer scheduled)`,
+    `New time: ${input.when} (1 hour)`,
+    input.meetUrl ? `Google Meet (same link): ${input.meetUrl}` : 'We will email you the Google Meet link before the interview.',
+    '',
+    'Your Google Calendar invite was updated to the new time.',
     ...(input.manageUrl ? ['', `Cancel or change time: ${input.manageUrl}`] : []),
     '',
     'Questions? Write to info@misaeng.com.',

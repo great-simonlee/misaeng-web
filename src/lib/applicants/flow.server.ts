@@ -7,13 +7,14 @@ import {
   applicantCodeEmail,
   applicantDeclinedEmail,
   applicantRequestedEmail,
+  applicantRescheduledEmail,
   teamNoticeEmail,
 } from '@lib/applicants/mail.server'
 
 import { positionTitleForApplicant } from '@lib/careers/careers.server'
 
 import { formatSlotEt } from './slots'
-import { bookingById, cancelBookingRow, isActiveStatus, manageTokenFor, updateBookingCalendar, type BookingRow } from './store.server'
+import { bookingById, bookingHistory, cancelBookingRow, isActiveStatus, manageTokenFor, updateBookingCalendar, type BookingRow } from './store.server'
 
 /*
  * Applicant interview mails (Resend, English) and the Google Calendar sync through ellieo-erp.
@@ -85,8 +86,11 @@ export async function sendRequestMails(input: {
   email: string
   slotStart: string
   manageToken: string
+  /** A confirmed interview being moved: its confirmed time (reschedule wording) */
+  fromSlotStart?: string | null
 }) {
   const when = formatSlotEt(input.slotStart)
+  const fromWhen = input.fromSlotStart ? formatSlotEt(input.fromSlotStart) : null
   const position = await positionTitleForApplicant(input.applicantId)
   const applicantMail = applicantRequestedEmail({
     fullName: input.fullName,
@@ -94,20 +98,27 @@ export async function sendRequestMails(input: {
     manageUrl: manageUrl(input.manageToken),
     newTime: input.newTime,
     position,
+    fromWhen,
   })
   await sendQuietly(
     'applicant request',
     input.email,
-    input.newTime ? `New interview time requested: ${when}` : `Interview requested: ${when} — we'll confirm shortly`,
+    fromWhen
+      ? `Reschedule requested: ${when} — we'll confirm shortly`
+      : input.newTime
+        ? `New interview time requested: ${when}`
+        : `Interview requested: ${when} — we'll confirm shortly`,
     applicantMail,
   )
 
   const teamMail = teamNoticeEmail({
-    eyebrow: input.newTime ? 'New time requested' : 'New interview request',
+    eyebrow: fromWhen ? 'Reschedule requested' : input.newTime ? 'New time requested' : 'New interview request',
     title: input.fullName,
-    intro: input.newTime
-      ? 'This applicant picked a new interview time. Confirm or decline it in the ERP — the time is held until then.'
-      : 'A new interview request came in. Confirm or decline it in the ERP — the time is held until then.',
+    intro: fromWhen
+      ? `This applicant wants to move their confirmed interview (${fromWhen}). Confirm the new time in the ERP to move the calendar event (same Meet link); declining cancels the interview.`
+      : input.newTime
+        ? 'This applicant picked a new interview time. Confirm or decline it in the ERP — the time is held until then.'
+        : 'A new interview request came in. Confirm or decline it in the ERP — the time is held until then.',
     fullName: input.fullName,
     email: input.email,
     when,
@@ -129,13 +140,36 @@ export async function sendConfirmedMail(bookingId: string, opts: { meetLinkOnly?
   if (!booking || booking.status !== 'booked' || !booking.applicants) return false
   if (opts.meetLinkOnly && !booking.meet_url) return false
   const when = formatSlotEt(booking.slot_start)
+  const meetUrl = booking.meet_url || process.env.MISAENG_INTERVIEW_MEET_URL?.trim() || null
+  const position = await positionTitleForApplicant(booking.applicant_id)
+  // Just confirmed a moved interview (the ERP wrote previous_slot_start and this time as the confirmed one)
+  const history = opts.meetLinkOnly ? null : await bookingHistory(booking.id)
+  const rescheduled =
+    history &&
+    history.reschedule_count > 0 &&
+    history.previous_slot_start &&
+    history.confirmed_slot_start &&
+    Date.parse(history.confirmed_slot_start) === Date.parse(booking.slot_start)
+  if (rescheduled) {
+    const fromWhen = formatSlotEt(history.previous_slot_start!)
+    const mail = applicantRescheduledEmail({
+      fullName: booking.applicants.full_name,
+      fromWhen,
+      when,
+      meetUrl,
+      manageUrl: manageUrl(await manageTokenFor(booking.id)),
+      position,
+    })
+    await send(booking.applicants.email, `Interview rescheduled: ${when}`, mail)
+    return true
+  }
   const mail = applicantBookedEmail({
     fullName: booking.applicants.full_name,
     when,
-    meetUrl: booking.meet_url || process.env.MISAENG_INTERVIEW_MEET_URL?.trim() || null,
+    meetUrl,
     manageUrl: manageUrl(await manageTokenFor(booking.id)),
     meetLinkOnly: opts.meetLinkOnly,
-    position: await positionTitleForApplicant(booking.applicant_id),
+    position,
   })
   await send(booking.applicants.email, opts.meetLinkOnly ? `Your Google Meet link: ${when}` : `Interview confirmed: ${when}`, mail)
   return true

@@ -298,10 +298,37 @@ export async function isSlotBlocked(slotIso: string) {
  */
 async function closeExpiredRequests(applicantId: string) {
   const now = new Date().toISOString()
-  await rest(
-    `interview_bookings?applicant_id=eq.${enc(applicantId)}&status=eq.requested&slot_start=lte.${enc(now)}`,
-    { method: 'PATCH', prefer: 'return=minimal', body: { status: 'cancelled', cancelled_at: now, cancelled_by: 'expired', updated_at: now } },
+  const closed = await rest<BookingRow[]>(
+    `interview_bookings?applicant_id=eq.${enc(applicantId)}&status=eq.requested&slot_start=lte.${enc(now)}&select=${BOOKING_COLUMNS}`,
+    { method: 'PATCH', prefer: 'return=representation', body: { status: 'cancelled', cancelled_at: now, cancelled_by: 'expired', updated_at: now } },
   )
+  // A reschedule nobody confirmed still has the confirmed interview's Google event: delete it
+  const withEvent = (closed || []).filter((row) => row.calendar_event_id && row.calendar_status !== 'deleted')
+  if (withEvent.length) {
+    const { syncInterviewCalendar } = await import('./flow.server')
+    for (const row of withEvent) await syncInterviewCalendar(row)
+  }
+}
+
+/** Reschedule history of a booking (supabase/applicant_interview_reschedules.sql) */
+export type BookingHistory = {
+  confirmed_slot_start: string | null
+  original_slot_start: string | null
+  previous_slot_start: string | null
+  reschedule_count: number
+}
+
+/** Null when the booking is missing or the migration has not run (callers then treat it as never rescheduled) */
+export async function bookingHistory(id: string): Promise<BookingHistory | null> {
+  try {
+    const rows = await rest<BookingHistory[]>(
+      `interview_bookings?id=eq.${enc(id)}&select=confirmed_slot_start,original_slot_start,previous_slot_start,reschedule_count&limit=1`,
+    )
+    return rows[0] ?? null
+  } catch (error) {
+    if (error instanceof ApplicantStoreError && (error.pgCode === '42703' || error.pgCode === 'PGRST204')) return null
+    throw error
+  }
 }
 
 /** The applicant's request or confirmed booking (at most one: partial unique index); expired requests are closed first */
