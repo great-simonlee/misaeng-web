@@ -43,6 +43,7 @@ import {
 } from '@lib/constants/housingMock'
 import { BRAND_CONFIG } from '@lib/brand'
 import {
+  getUnitLaundry,
   listingHasOwnPhotos,
   listingUsesSharedPhotos,
   translateHousingFeatureLabels,
@@ -770,11 +771,18 @@ function HousingPropertySection({
     balcony: 'outdoorBalcony',
     terrace: 'outdoorTerrace',
     patio: 'outdoorPatio',
+    outdoor: 'outdoorSpace',
   } as const
   const outdoorLabel =
     features && features.outdoor !== 'none'
       ? t(`detail.property.${outdoorKey[features.outdoor]}`)
       : ''
+  const laundryKey = {
+    both: 'detail.property.yes',
+    washer: 'detail.property.washerOnly',
+    dryer: 'detail.property.dryerOnly',
+    none: 'detail.property.no',
+  } as const
   const flexWallLabel =
     features?.flexWall === 'allowed'
       ? t('detail.property.flexWallAllowed')
@@ -808,7 +816,7 @@ function HousingPropertySection({
         {features ? (
           <PropertyRow
             label={t('detail.property.unitWasherDryer')}
-            value={t(features.washerDryer ? 'detail.property.yes' : 'detail.property.no')}
+            value={t(laundryKey[getUnitLaundry(features)])}
           />
         ) : null}
         {outdoorLabel ? (

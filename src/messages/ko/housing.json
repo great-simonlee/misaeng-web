@@ -211,9 +211,12 @@
       "unitFlexWall": "플렉스 벽",
       "yes": "있음",
       "no": "없음",
+      "washerOnly": "세탁기만",
+      "dryerOnly": "건조기만",
       "outdoorBalcony": "발코니",
       "outdoorTerrace": "테라스",
       "outdoorPatio": "파티오",
+      "outdoorSpace": "야외 공간",
       "flexWallAllowed": "가능",
       "flexWallNotAllowed": "불가"
     },

@@ -99,10 +99,14 @@ export interface HousingProperty {
 
 /** Unit-level features set in the ERP (What to Post ⚙). Absent = derive from building text */
 export type HousingUnitFeatures = {
-  /** In-unit washer/dryer */
+  /** In-unit washer/dryer (both) */
   washerDryer: boolean
-  /** Private outdoor space */
-  outdoor: 'none' | 'balcony' | 'terrace' | 'patio'
+  /** In-unit washer alone (ERP layout groups). Absent = only washerDryer is known */
+  washer?: boolean
+  /** In-unit dryer alone (ERP layout groups). Absent = only washerDryer is known */
+  dryer?: boolean
+  /** Private outdoor space. 'outdoor' = outdoor space of unspecified kind */
+  outdoor: 'none' | 'balcony' | 'terrace' | 'patio' | 'outdoor'
   /** inherit = building partWall setting */
   flexWall: 'inherit' | 'allowed' | 'not_allowed'
 }

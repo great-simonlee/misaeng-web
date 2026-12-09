@@ -148,15 +148,19 @@ function normalizePromotions(value: unknown): HousingListing['unit']['promotions
     })
 }
 
-const OUTDOOR_OPTIONS = new Set(['none', 'balcony', 'terrace', 'patio'])
+const OUTDOOR_OPTIONS = new Set(['none', 'balcony', 'terrace', 'patio', 'outdoor'])
 const FLEX_WALL_OPTIONS = new Set(['inherit', 'allowed', 'not_allowed'])
 
 /** ERP unit options (What to Post ⚙). null when the unit has none saved */
 export function normalizeUnitFeatures(value: unknown): HousingUnitFeatures | null {
   if (!value || typeof value !== 'object' || Array.isArray(value)) return null
   const raw = value as Record<string, unknown>
+  // washer / dryer: passed through only when the ERP sent them as booleans (layout groups); otherwise washerDryer
+  // alone decides, as before
   return {
     washerDryer: raw.washerDryer === true,
+    ...(typeof raw.washer === 'boolean' ? { washer: raw.washer } : {}),
+    ...(typeof raw.dryer === 'boolean' ? { dryer: raw.dryer } : {}),
     outdoor: OUTDOOR_OPTIONS.has(String(raw.outdoor))
       ? (raw.outdoor as HousingUnitFeatures['outdoor'])
       : 'none',

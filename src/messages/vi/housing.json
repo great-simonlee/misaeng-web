@@ -214,9 +214,12 @@
       "unitFlexWall": "Vách ngăn",
       "yes": "Có",
       "no": "Không",
+      "washerOnly": "Chỉ có máy giặt",
+      "dryerOnly": "Chỉ có máy sấy",
       "outdoorBalcony": "Ban công",
       "outdoorTerrace": "Sân hiên",
       "outdoorPatio": "Patio",
+      "outdoorSpace": "Không gian ngoài trời",
       "flexWallAllowed": "Được phép",
       "flexWallNotAllowed": "Không được phép"
     },

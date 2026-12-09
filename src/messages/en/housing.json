@@ -214,9 +214,12 @@
       "unitFlexWall": "Flex wall",
       "yes": "Yes",
       "no": "No",
+      "washerOnly": "Washer only",
+      "dryerOnly": "Dryer only",
       "outdoorBalcony": "Balcony",
       "outdoorTerrace": "Terrace",
       "outdoorPatio": "Patio",
+      "outdoorSpace": "Outdoor space",
       "flexWallAllowed": "Allowed",
       "flexWallNotAllowed": "Not allowed"
     },

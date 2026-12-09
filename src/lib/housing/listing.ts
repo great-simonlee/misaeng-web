@@ -6,6 +6,7 @@ import type {
   HousingProperty,
   HousingRoom,
   HousingRoomType,
+  HousingUnitFeatures,
   HousingUnitPromotion,
   HousingUnitType,
 } from '@/types/nyc'
@@ -482,6 +483,25 @@ const AMENITY_STRING_TO_PERK: Record<string, HousingPerkId> = {
 
 function normalizeAmenityKey(value: string) {
   return value.trim().toLowerCase()
+}
+
+/**
+ * In-unit washer / dryer for display (ERP unit option). 'both' | 'washer' | 'dryer' | 'none'.
+ * Uses features.washer / features.dryer when the ERP sent either; otherwise washerDryer alone (both or none).
+ * Filters / perks stay on washerDryer (both).
+ */
+export function getUnitLaundry(
+  features: HousingUnitFeatures,
+): 'both' | 'washer' | 'dryer' | 'none' {
+  if (typeof features.washer !== 'boolean' && typeof features.dryer !== 'boolean') {
+    return features.washerDryer ? 'both' : 'none'
+  }
+  const washer = features.washer === true
+  const dryer = features.dryer === true
+  if (washer && dryer) return 'both'
+  if (washer) return 'washer'
+  if (dryer) return 'dryer'
+  return 'none'
 }
 
 /** 세탁기 기준 매칭 (식기세척기 제외). 건조기만 있는 매물은 제외. ERP unit option first */
