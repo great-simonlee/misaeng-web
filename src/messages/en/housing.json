@@ -152,6 +152,9 @@
     "loadingDescription": "Loading listings…",
     "moveInNow": "Available now",
     "floorPlanOnly": "Floor plan only",
+    "sameLayoutPhotos": "Photos of a unit with the same layout",
+    "sameLayoutVideo": "Video of a unit with the same layout",
+    "sameLayoutBadge": "Same-layout photos",
     "floorPlanLabel": "{address} floor plan"
   },
   "roommateIntro": {

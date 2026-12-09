@@ -128,11 +128,22 @@ export interface HousingUnit {
   /** 룸 타입별 레이아웃 이미지 URL */
   roomLayouts?: Partial<Record<HousingRoomType, string>>
   youtubeUrl?: string | null
+  /**
+   * 같은 레이아웃 그룹의 다른 유닛 사진·영상 (ERP, owner 12-09). 자기 사진이 없을 때만 있다.
+   * 앱·웹은 "같은 레이아웃 유닛 사진"으로만 표시하고 어느 유닛인지는 보여주지 않는다
+   */
+  sharedMedia?: HousingSharedMedia | null
   listingUrl?: string | null
   /** 업로드 시 스냅샷 (없으면 beds/baths에서 파생) */
   unitType?: HousingUnitType | null
   /** Unit options from the ERP; filters use these first when present */
   features?: HousingUnitFeatures | null
+}
+
+/** 같은 레이아웃 유닛에서 빌려 온 사진·영상 */
+export interface HousingSharedMedia {
+  images: string[]
+  youtubeUrl: string | null
 }
 
 /** ERP units.rooms[] 원소 */

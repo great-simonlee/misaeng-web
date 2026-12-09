@@ -16,8 +16,9 @@ import {
   getListingArea,
   getListingCardBadges,
   getListingDisplayAddress,
+  getListingDisplayPhotos,
   getListingFloorPlans,
-  getListingImages,
+  listingUsesSharedPhotos,
   getListingAvailableDate,
   getListingUnitNet,
   getPricedRooms,
@@ -48,7 +49,9 @@ export function HousingPostCard({
   highlightRoomType = 'all',
 }: HousingPostCardProps) {
   const t = useT('housing')
-  const images = getListingImages(listing)
+  // 자기 사진이 없으면 같은 레이아웃 유닛 사진 (owner 12-09)
+  const images = getListingDisplayPhotos(listing)
+  const sharedPhotos = listingUsesSharedPhotos(listing)
   // 사진이 없으면 첫 평면도를 잘리지 않게 보여준다 (ERP 레이아웃 그룹 자동 업로드)
   const floorPlan = images.length === 0 ? getListingFloorPlans(listing)[0] ?? null : null
   const displayAddress = getListingDisplayAddress(listing)
@@ -60,6 +63,7 @@ export function HousingPostCard({
   const showOptionRows = shouldShowListingRoomRows(listing)
   const badgeLabels = [
     ...(floorPlan ? [{ key: 'floor-plan-only', label: t('card.floorPlanOnly') }] : []),
+    ...(sharedPhotos ? [{ key: 'same-layout', label: t('card.sameLayoutBadge') }] : []),
     ...translateListingCardBadges(listing, getListingCardBadges(listing), t),
   ]
   const {

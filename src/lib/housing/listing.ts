@@ -112,8 +112,31 @@ export function getListingImages(listing: HousingListing): string[] {
   return listing.unit.images
 }
 
+/** 같은 레이아웃 유닛 사진 (자기 사진이 없을 때만, ERP owner 12-09) */
+export function getListingSharedPhotos(listing: HousingListing): string[] {
+  if (listingHasOwnPhotos(listing)) return []
+  return (listing.unit.sharedMedia?.images ?? []).map((url) => String(url || '').trim()).filter(Boolean)
+}
+
+/** 자기 사진 대신 같은 레이아웃 유닛 사진을 보여주는 매물 */
+export function listingUsesSharedPhotos(listing: HousingListing): boolean {
+  return getListingSharedPhotos(listing).length > 0
+}
+
+/** 카드·갤러리에 보여줄 사진: 자기 사진, 없으면 같은 레이아웃 유닛 사진 */
+export function getListingDisplayPhotos(listing: HousingListing): string[] {
+  return listingHasOwnPhotos(listing) ? getListingImages(listing) : getListingSharedPhotos(listing)
+}
+
+/** 자기 영상, 없으면 같은 레이아웃 유닛 영상 (자기 사진이 없는 매물만) */
 export function getListingYoutubeUrl(listing: HousingListing): string | null {
-  return listing.unit.youtubeUrl ?? null
+  return listing.unit.youtubeUrl ?? getListingSharedYoutubeUrl(listing)
+}
+
+/** 같은 레이아웃 유닛 영상 — 자기 영상이 없을 때만 */
+export function getListingSharedYoutubeUrl(listing: HousingListing): string | null {
+  if (listing.unit.youtubeUrl || listingHasOwnPhotos(listing)) return null
+  return listing.unit.sharedMedia?.youtubeUrl ?? null
 }
 
 export function getListingLayoutImage(listing: HousingListing): string | null {
@@ -130,8 +153,14 @@ export function getListingFloorPlans(listing: HousingListing): string[] {
   return Array.from(new Set(plans)).slice(0, 2)
 }
 
-export function listingHasPhotos(listing: HousingListing): boolean {
+/** 이 유닛 자기 사진이 있다 */
+export function listingHasOwnPhotos(listing: HousingListing): boolean {
   return getListingImages(listing).some((url) => String(url || '').trim())
+}
+
+/** 보여줄 사진이 있다 (자기 사진 또는 같은 레이아웃 유닛 사진). "사진 있는 매물만" 필터 */
+export function listingHasPhotos(listing: HousingListing): boolean {
+  return listingHasOwnPhotos(listing) || listingUsesSharedPhotos(listing)
 }
 
 /** 사진 없이 평면도만 있는 매물 (ERP 레이아웃 그룹 자동 업로드) */
@@ -139,10 +168,11 @@ export function isFloorPlanOnly(listing: HousingListing): boolean {
   return !listingHasPhotos(listing) && getListingFloorPlans(listing).length > 0
 }
 
-/** 목록 정렬 버킷: 0 사진 있음 → 1 평면도만 → 2 사진·평면도 없음 */
-export function getListingMediaRank(listing: HousingListing): 0 | 1 | 2 {
-  if (listingHasPhotos(listing)) return 0
-  return getListingFloorPlans(listing).length > 0 ? 1 : 2
+/** 목록 정렬 버킷: 0 자기 사진 → 1 같은 레이아웃 유닛 사진 → 2 평면도만 → 3 사진·평면도 없음 */
+export function getListingMediaRank(listing: HousingListing): 0 | 1 | 2 | 3 {
+  if (listingHasOwnPhotos(listing)) return 0
+  if (listingUsesSharedPhotos(listing)) return 1
+  return getListingFloorPlans(listing).length > 0 ? 2 : 3
 }
 
 /** 사진 있는 매물을 항상 앞으로. 각 버킷 안에서는 기존 순서를 유지한다 (stable partition) */
@@ -150,17 +180,17 @@ export function partitionListingsByMedia<T>(
   items: T[],
   toListing: (item: T) => HousingListing | null | undefined,
 ): T[] {
-  const buckets: [T[], T[], T[]] = [[], [], []]
+  const buckets: [T[], T[], T[], T[]] = [[], [], [], []]
   for (const item of items) {
     const listing = toListing(item)
-    buckets[listing ? getListingMediaRank(listing) : 2].push(item)
+    buckets[listing ? getListingMediaRank(listing) : 3].push(item)
   }
-  return [...buckets[0], ...buckets[1], ...buckets[2]]
+  return buckets.flat()
 }
 
-/** 상세 갤러리: 사진 → 유닛 평면도 (최대 2장) → 룸 레이아웃 */
+/** 상세 갤러리: 사진 (없으면 같은 레이아웃 유닛 사진) → 유닛 평면도 (최대 2장) → 룸 레이아웃 */
 export function getListingGalleryImages(listing: HousingListing): string[] {
-  const photos = getListingImages(listing)
+  const photos = getListingDisplayPhotos(listing)
   const floorPlans = getListingFloorPlans(listing)
   const roomLayoutEntries = Object.entries(listing.unit.roomLayouts || {})
     .map(([type, url]) => ({

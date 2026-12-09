@@ -149,6 +149,9 @@
     "loadingDescription": "매물을 불러오는 중입니다",
     "moveInNow": "바로 입주",
     "floorPlanOnly": "평면도만",
+    "sameLayoutPhotos": "같은 레이아웃 유닛 사진",
+    "sameLayoutVideo": "같은 레이아웃 유닛 영상",
+    "sameLayoutBadge": "같은 레이아웃 사진",
     "floorPlanLabel": "{address} 평면도"
   },
   "roommateIntro": {

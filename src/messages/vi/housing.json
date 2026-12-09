@@ -152,6 +152,9 @@
     "loadingDescription": "Đang tải tin đăng…",
     "moveInNow": "Vào ở ngay",
     "floorPlanOnly": "Chỉ có sơ đồ",
+    "sameLayoutPhotos": "Ảnh căn hộ cùng bố cục",
+    "sameLayoutVideo": "Video căn hộ cùng bố cục",
+    "sameLayoutBadge": "Ảnh cùng bố cục",
     "floorPlanLabel": "Sơ đồ căn hộ {address}"
   },
   "roommateIntro": {

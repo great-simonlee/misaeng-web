@@ -297,6 +297,16 @@ export function normalizeHousingListing(raw: unknown): HousingListing | null {
         return out
       })(),
       youtubeUrl: String(unitRaw.youtubeUrl || '').trim() || null,
+      sharedMedia: (() => {
+        // Same-layout unit's photos (ERP, owner 12-09): only for a listing with no photos of its own; the source unit
+        // (top-level sharedMediaFrom) stays in the ERP
+        const raw = unitRaw.sharedMedia
+        if (asStringArray(unitRaw.images).length > 0 || !raw || typeof raw !== 'object' || Array.isArray(raw)) return null
+        const shared = raw as Record<string, unknown>
+        const images = asStringArray(shared.images)
+        const youtubeUrl = String(shared.youtubeUrl || '').trim() || null
+        return images.length > 0 || youtubeUrl ? { images, youtubeUrl } : null
+      })(),
       listingUrl: String(unitRaw.listingUrl || '').trim() || null,
       unitType: UNIT_TYPES.has(unitType)
         ? (unitType as HousingListing['unit']['unitType'])
