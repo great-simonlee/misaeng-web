@@ -314,15 +314,17 @@ export async function PATCH(request: Request, context: RouteContext) {
   const isJobReview = existing.categoryId === 'job-review'
   const isRoommate = existing.categoryId === 'roommate'
   const isMarket = existing.categoryId === 'marketplace'
+  // 질문·자유 feed posts keep their photos (up to 4) + thumbnail on edit, same as POST /api/community
+  const isFeed = isAnonymousBoard(existing.categoryId)
   const menuItems = isFood
     ? normalizeFoodMenuItems(body.menuItems ?? existing.menuItems).slice(0, FOOD_PHOTOS_MAX)
     : []
   // foodLayout은 body에서 받지 않는다 — ...existing으로 기존 값 유지
   const galleryPhotos =
-    isFood || isRoommate || isMarket
+    isFood || isRoommate || isMarket || isFeed
       ? normalizeFoodGalleryPhotos(body.galleryPhotos ?? existing.galleryPhotos).slice(
           0,
-          isMarket ? MARKET_PHOTO_MAX : isFood ? FOOD_INTERIOR_MAX : undefined,
+          isMarket ? MARKET_PHOTO_MAX : isFood ? FOOD_INTERIOR_MAX : isFeed ? 4 : undefined,
         )
       : []
   // 중고거래: 위치는 ZIP 코드만. 예전 글의 동네 이름은 위치를 바꾸지 않으면 그대로 둔다
@@ -666,7 +668,7 @@ export async function PATCH(request: Request, context: RouteContext) {
     updatedAt: Date.now(),
     // A step that wasn't there before (new interview, new result) moves the review up in 최신순; edits don't
     ...(isJobReview || isCptOpt ? { timelineBumpedAt: nextTimelineBump(existing, isJobReview ? jobReviewTimeline : cptOptTimeline) } : {}),
-    thumbnailUrl: isFood || isRoommate || isMarket ? thumbnailUrl : null,
+    thumbnailUrl: isFood || isRoommate || isMarket || isFeed ? thumbnailUrl : null,
     partySize: isFood ? partySize : null,
     totalSpend: isFood ? totalSpend : null,
     tipIncluded: isFood ? tipIncluded : null,
