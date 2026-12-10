@@ -129,6 +129,34 @@ export async function listStoredHousingListings(
   return listings.filter((listing) => listing.status === 'open' && (city ? housingListingMatchesCity(listing, city) : true))
 }
 
+/**
+ * The listing file exactly as stored (not normalized), for the few writers here (agents' company listings, owner
+ * 2026-12-09) that must keep every field the ERP wrote — translations, erpSync, sharedMedia …
+ */
+export async function readRawHousingListing(id: string): Promise<{ bucket: string; raw: Record<string, unknown> } | null> {
+  if (!isHousingStorageConfigured()) return null
+  const listingId = String(id || '').trim()
+  if (!/^[A-Za-z0-9_-]+$/.test(listingId)) return null
+  const bucket = await resolveBucket()
+  const res = await storageFetch(`/storage/v1/object/${bucket}/listings/${listingId}.json`, { method: 'GET', headers: storageHeaders() })
+  if (!res?.ok) return null
+  const raw = await res.json().catch(() => null)
+  return raw && typeof raw === 'object' && !Array.isArray(raw) ? { bucket, raw: raw as Record<string, unknown> } : null
+}
+
+/** Writes a listing file back (upsert) and drops this server's listing cache. */
+export async function writeRawHousingListing(bucket: string, raw: Record<string, unknown>) {
+  const id = String(raw.id || '').trim()
+  if (!/^[A-Za-z0-9_-]+$/.test(id)) throw new Error('Listing id is required.')
+  const res = await storageFetch(`/storage/v1/object/${bucket}/listings/${id}.json`, {
+    method: 'POST',
+    headers: { ...storageHeaders('application/json'), 'x-upsert': 'true', 'cache-control': 'no-cache' },
+    body: JSON.stringify(raw),
+  })
+  if (!res?.ok) throw new Error(`Could not save listing ${id}.`)
+  housingCache.clear()
+}
+
 export async function getStoredHousingListing(
   id: string,
 ): Promise<HousingListing | null> {

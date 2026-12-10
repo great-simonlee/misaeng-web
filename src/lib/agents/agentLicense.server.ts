@@ -286,6 +286,41 @@ async function activeInHouse(uids: string[]) {
   return out
 }
 
+/** The business email on the member's approved license (lower case), or null. */
+export async function activeLicenseEmail(uid: string) {
+  const row = await activeLicense(uid)
+  return row ? normalizeAgentEmail(contactOf(row).email) : null
+}
+
+/**
+ * Profile photos of approved, unexpired agents by their business email (lower case → URL). The ERP's listings name
+ * their agent by email only, so this is how a Misaeng listing gets its agent's photo (owner 2026-12-09). Never throws.
+ */
+export async function agentPhotosByEmail(emails: string[]): Promise<Map<string, string>> {
+  const out = new Map<string, string>()
+  const wanted = new Set(emails.map(normalizeAgentEmail).filter((e): e is string => Boolean(e)))
+  if (!wanted.size) return out
+  try {
+    if (!(await hasProfilePhotoColumn())) return out
+    const split = await hasSplitColumns()
+    const { data, error } = await db()
+      .from(TABLE)
+      .select(`contact, profile_photo_path${split ? `, ${SPLIT_COLUMNS}` : ''}`)
+      .eq('status', 'approved')
+      .gte('expires_on', todayNY())
+      .not('profile_photo_path', 'is', null)
+    if (error) return out
+    for (const row of (data ?? []) as unknown as Pick<Row, 'contact' | 'contact_email' | 'contact_phone' | 'profile_photo_path'>[]) {
+      const email = normalizeAgentEmail(contactOf(row).email)
+      const url = agentProfilePhotoUrl(row.profile_photo_path)
+      if (email && url && wanted.has(email) && !out.has(email)) out.set(email, url)
+    }
+  } catch {
+    // No photo rather than no listing
+  }
+  return out
+}
+
 /** Is this member in-house right now (adds a qualifying member, see inHouse.server.ts)? Never throws. */
 export async function isInHouseAgent(uid: string) {
   const { isInHouse } = await import('./inHouse.server')

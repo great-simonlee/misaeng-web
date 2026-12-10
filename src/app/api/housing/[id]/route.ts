@@ -5,7 +5,7 @@ import { getRequestLocale } from '@lib/i18n/server'
 import { toPublicHousingListing } from '@lib/housing/publicListing'
 import { getStoredHousingListing } from '@lib/supabase/housing.server'
 import { agentHousingListing } from '@lib/agents/listings.server'
-import { getBrokerageSettings, withMisaengDisclosure } from '@lib/agents/brokerage.server'
+import { agentPhotosForListings, getBrokerageSettings, withMisaengDisclosure } from '@lib/agents/brokerage.server'
 import { signedInUid } from '@lib/agents/http.server'
 
 export const runtime = 'nodejs'
@@ -34,7 +34,7 @@ export async function GET(request: Request, { params }: HousingDetailRouteProps)
       return NextResponse.json({ listing: null }, { status: 404 })
     }
     const locale = await getRequestLocale(request)
-    const [disclosed] = withMisaengDisclosure([listing], await getBrokerageSettings())
+    const [disclosed] = withMisaengDisclosure([listing], await getBrokerageSettings(), await agentPhotosForListings([listing]))
     return NextResponse.json({
       listing: toPublicHousingListing(localizeListing(disclosed, locale)),
     })

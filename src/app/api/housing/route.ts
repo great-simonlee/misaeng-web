@@ -12,7 +12,7 @@ import { normalizeHousingListing } from '@lib/housing/normalize'
 import { getListingMediaRank, partitionListingsByMedia } from '@lib/housing/listing'
 import type { HousingListing } from '@/types/nyc'
 import { agentHousingListings } from '@lib/agents/listings.server'
-import { getBrokerageSettings, withMisaengDisclosure } from '@lib/agents/brokerage.server'
+import { agentPhotosForListings, getBrokerageSettings, withMisaengDisclosure } from '@lib/agents/brokerage.server'
 
 export const runtime = 'nodejs'
 export const dynamic = 'force-dynamic'
@@ -33,7 +33,7 @@ export async function GET(request: Request) {
     const listings = partitionListingsByMedia(
       [
         ...agents,
-        ...localizeListings(withMisaengDisclosure(stored, brokerage), locale),
+        ...localizeListings(withMisaengDisclosure(stored, brokerage, await agentPhotosForListings(stored)), locale),
       ].map(toPublicHousingListing),
       (raw) => normalizeHousingListing(raw),
     )

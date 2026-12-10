@@ -1,3 +1,4 @@
+import { TtlCache } from '@lib/supabase/listCache.server'
 import { getSupabaseServiceClient } from '@lib/supabase/server'
 import type { HousingListedBy, HousingListing } from '@/types/nyc'
 
@@ -81,7 +82,7 @@ export async function saveBrokerageSettings(input: Partial<BrokerageSettings>, b
  * phone / email, published with the listing) under the brokerage from settings. Without an ERP agent the responsible
  * broker is named. Agent listings (source 'agent') are returned as they are.
  */
-export function misaengDisclosure(listing: HousingListing, brokerage: BrokerageSettings): HousingListedBy {
+export function misaengDisclosure(listing: HousingListing, brokerage: BrokerageSettings, photos: Map<string, string> = new Map()): HousingListedBy {
   const erp = listing.listedBy
   if (erp?.source === 'agent') return erp
   const agentName = erp?.agentName || brokerage.responsibleBroker || null
@@ -93,17 +94,34 @@ export function misaengDisclosure(listing: HousingListing, brokerage: BrokerageS
     licenseLabel: agentName ? erp?.licenseLabel || licenseTypeLabel(licenseType) : null,
     phone: erp?.phone || brokerage.officePhone || null,
     email: erp?.email || listing.contactEmail || brokerage.officeEmail || null,
-    photoUrl: null,
+    // The agent's Misaeng profile photo, found by their email (owner 2026-12-09)
+    photoUrl: (erp?.email && photos.get(String(erp.email).trim().toLowerCase())) || null,
     responsibleBroker: brokerage.responsibleBroker || null,
     officeAddress: brokerage.officeAddress || null,
     source: 'misaeng',
   }
 }
 
-export function withMisaengDisclosure<T extends HousingListing>(listings: T[], brokerage: BrokerageSettings): T[] {
+export function withMisaengDisclosure<T extends HousingListing>(listings: T[], brokerage: BrokerageSettings, photos: Map<string, string> = new Map()): T[] {
   return listings.map((listing) =>
     listing.listedBy?.source === 'agent'
       ? listing
-      : { ...listing, listedBy: misaengDisclosure(listing, brokerage), tenantFees: listing.tenantFees ?? { brokerFee: 0 } },
+      : { ...listing, listedBy: misaengDisclosure(listing, brokerage, photos), tenantFees: listing.tenantFees ?? { brokerFee: 0 } },
   )
+}
+
+const photoCache = new TtlCache<Map<string, string>>(60_000, 50)
+
+/** Profile photos of the agents named on these Misaeng listings (email → URL), cached a minute. Never throws. */
+export async function agentPhotosForListings(listings: HousingListing[]): Promise<Map<string, string>> {
+  const emails = [
+    ...new Set(
+      listings
+        .filter((l) => l.listedBy?.source !== 'agent' && l.listedBy?.email)
+        .map((l) => String(l.listedBy?.email).trim().toLowerCase()),
+    ),
+  ].sort()
+  if (!emails.length) return new Map()
+  const { agentPhotosByEmail } = await import('./agentLicense.server')
+  return photoCache.get(emails.join(','), () => agentPhotosByEmail(emails)).catch(() => new Map())
 }
