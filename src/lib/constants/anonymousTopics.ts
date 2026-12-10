@@ -1,15 +1,15 @@
 /** 익명게시판 제목 최대 글자 수 */
 export const ANONYMOUS_TITLE_MAX = 40
 
-/** 미국 한인 유학생용 익명게시판 주제 */
+/** 미국 한인 유학생용 익명게시판 주제 (글 쓸 때 고르는 목록 — 12-10: 학교생활 제외, 금융·투자 추가) */
 export const ANONYMOUS_TOPICS = [
   'OPT·CPT·STEM OPT',
   '비자·신분',
   '취업·인턴',
   '주거·룸메',
-  '학교생활',
   '학업·수업',
   '재정·세금·보험',
+  '금융·투자',
   '인간관계',
   '멘탈·고민',
   '운전·교통',
@@ -21,10 +21,15 @@ export const ANONYMOUS_TOPICS = [
 
 export type AnonymousTopic = (typeof ANONYMOUS_TOPICS)[number]
 
+/** 더 이상 고를 수 없지만 옛 글에 남아 있는 주제 — 라벨만 계속 보여 준다. */
+export const LEGACY_ANONYMOUS_TOPICS = ['학교생활'] as const
+
+export type LegacyAnonymousTopic = (typeof LEGACY_ANONYMOUS_TOPICS)[number]
+
 /**
  * 주제 값(글에 저장되는 한국어)은 그대로 두고, 화면 표시는 `t('community.anonymousTopics.<key>')`.
  */
-const ANONYMOUS_TOPIC_KEYS: Record<AnonymousTopic, string> = {
+const ANONYMOUS_TOPIC_KEYS: Record<AnonymousTopic | LegacyAnonymousTopic, string> = {
   'OPT·CPT·STEM OPT': 'opt',
   '비자·신분': 'visa',
   '취업·인턴': 'jobs',
@@ -32,6 +37,7 @@ const ANONYMOUS_TOPIC_KEYS: Record<AnonymousTopic, string> = {
   학교생활: 'campusLife',
   '학업·수업': 'classes',
   '재정·세금·보험': 'finance',
+  '금융·투자': 'investing',
   인간관계: 'relationships',
   '멘탈·고민': 'mentalHealth',
   '운전·교통': 'transportation',
@@ -43,8 +49,8 @@ const ANONYMOUS_TOPIC_KEYS: Record<AnonymousTopic, string> = {
 
 /** 주제 번역 키 (`community` 네임스페이스 기준). 목록에 없는 옛 주제는 null → 원래 값을 그대로 보여 준다. */
 export function anonymousTopicKey(topic: string): string | null {
-  return isAnonymousTopic(topic)
-    ? `anonymousTopics.${ANONYMOUS_TOPIC_KEYS[topic]}`
+  return Object.prototype.hasOwnProperty.call(ANONYMOUS_TOPIC_KEYS, topic)
+    ? `anonymousTopics.${ANONYMOUS_TOPIC_KEYS[topic as AnonymousTopic | LegacyAnonymousTopic]}`
     : null
 }
 
