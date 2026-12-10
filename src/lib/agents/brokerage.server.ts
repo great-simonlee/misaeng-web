@@ -29,9 +29,9 @@ export const DEFAULT_BROKERAGE: BrokerageSettings = {
   officePhone: '',
   officeEmail: '',
   officeAddress: '',
-  fairHousingNoticeUrl: 'https://dos.ny.gov/system/files/documents/2024/03/fair-housing-notice.pdf',
+  fairHousingNoticeUrl: 'https://dos.ny.gov/system/files/documents/2025/03/nys-housing-and-anti-discrimination-notice_02.2025.pdf',
   housingDisclosureUrl:
-    'https://dos.ny.gov/system/files/documents/2024/03/nys-housing-and-anti-discrimination-disclosure-form.pdf',
+    'https://dos.ny.gov/system/files/documents/2026/03/dos-2156-nys-housing-and-anti-discrimination-disclosure-form_11.2025.pdf',
 }
 
 let cached: { at: number; value: BrokerageSettings } | null = null

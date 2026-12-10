@@ -9,9 +9,9 @@ import type { HousingListedBy as ListedBy, HousingListing } from '@/types/nyc'
 import { HousingReportListing } from './HousingReportListing'
 
 /** NY DOS Fair Housing Notice + Housing & Anti-Discrimination Disclosure (brokers must show them; ERP can change). */
-export const FAIR_HOUSING_NOTICE_URL = 'https://dos.ny.gov/system/files/documents/2024/03/fair-housing-notice.pdf'
+export const FAIR_HOUSING_NOTICE_URL = 'https://dos.ny.gov/system/files/documents/2025/03/nys-housing-and-anti-discrimination-notice_02.2025.pdf'
 export const HOUSING_DISCLOSURE_URL =
-  'https://dos.ny.gov/system/files/documents/2024/03/nys-housing-and-anti-discrimination-disclosure-form.pdf'
+  'https://dos.ny.gov/system/files/documents/2026/03/dos-2156-nys-housing-and-anti-discrimination-disclosure-form_11.2025.pdf'
 
 /**
  * "Listed by" block on a housing listing (NY 19 NYCRR 175.25 advertising disclosure, owner 11-26): brokerage, agent
