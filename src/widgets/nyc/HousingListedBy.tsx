@@ -70,7 +70,7 @@ export function formatAgentPhone(phone: string) {
 
 /**
  * Misaeng: "라이센스 에이전트" (owner 2026-12-09, second pass: compact) — photo, name with a small verified mark and the
- * license words, then the brokerage, phone and email as one quiet line of small text (all three stay visible:
+ * license words and the brokerage, then phone · email as one quiet line of small text (all three stay visible:
  * NY 19 NYCRR 175.25; phone / email still tap to call / mail) and the Fair Housing links in fine print. No "no tenant
  * fee" line: the 중개비 무료 badge already says it; a fee the tenant pays (NYC FARE Act) is still shown.
  */
@@ -79,7 +79,6 @@ function LicensedAgentCard({ listing, by, className }: { listing: HousingListing
   const fee = listing.tenantFees?.brokerFee ?? 0
   const name = by.agentName || by.brokerage
   const parts: { key: string; node: React.ReactNode }[] = [
-    { key: 'brokerage', node: by.brokerage },
     ...(by.phone
       ? [{ key: 'phone', node: <a href={`tel:${by.phone.replace(/[^\d+]/g, '')}`} className='hover:text-[var(--foreground)]'>{formatAgentPhone(by.phone)}</a> }]
       : []),
@@ -99,16 +98,19 @@ function LicensedAgentCard({ listing, by, className }: { listing: HousingListing
               </svg>
             </p>
             {by.agentName && by.licenseLabel ? <p className='truncate text-xs text-[var(--muted-foreground)]'>{by.licenseLabel}</p> : null}
+            {by.agentName ? <p className='truncate text-xs text-[var(--muted-foreground)]'>{by.brokerage}</p> : null}
           </div>
         </div>
-        <p className='mt-2.5 text-[13px] leading-relaxed text-[var(--muted-foreground)]'>
+        {parts.length ? (
+        <p className='mt-2.5 truncate text-[13px] text-[var(--muted-foreground)]'>
           {parts.map((part, i) => (
             <span key={part.key}>
               {i > 0 ? <span aria-hidden className='px-1.5 text-black/20'>·</span> : null}
-              <span className='break-all'>{part.node}</span>
+              <span>{part.node}</span>
             </span>
           ))}
         </p>
+        ) : null}
         {by.officeAddress ? <p className='mt-0.5 text-xs text-[var(--muted-foreground)]'>{by.officeAddress}</p> : null}
         {fee > 0 ? (
           <p className='mt-1.5 text-[13px] text-[var(--foreground)]'>{t('listedBy.brokerFee', { amount: `$${fee.toLocaleString('en-US')}` })}</p>
