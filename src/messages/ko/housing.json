@@ -588,8 +588,8 @@
     "emailLabel": "이메일",
     "brokerFee": "세입자 중개 수수료 {amount}",
     "noFee": "세입자 중개 수수료 없음",
-    "fairHousing": "공정주택 안내 (Fair Housing Notice)",
-    "disclosure": "NY 주택 차별 금지 안내서"
+    "fairHousing": "Fair Housing Notice",
+    "disclosure": "NY Housing & Anti-Discrimination Disclosure"
   },
   "report": {
     "button": "매물 신고",
