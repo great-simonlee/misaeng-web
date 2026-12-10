@@ -30,7 +30,6 @@ import {
   getListingAvailableDate,
   getListingYoutubeUrl,
   getListingDisplayPhotos,
-  getListingSharedYoutubeUrl,
   getListingGalleryImages,
   getListingLayoutImageIndex,
   getPricedRooms,
@@ -275,7 +274,6 @@ export function HousingDetailScreen({ postId }: HousingDetailScreenProps) {
   const hasOwnPhotos = listingHasOwnPhotos(listing)
   // 같은 레이아웃 유닛 사진·영상 (owner 12-09): 어느 유닛인지는 보여주지 않는다
   const sharedPhotos = listingUsesSharedPhotos(listing)
-  const sharedVideo = Boolean(getListingSharedYoutubeUrl(listing))
   const amenityLabels = translateHousingFeatureLabels(
     listing.property.amenities,
     HOUSING_AMENITY_LABELS,
@@ -351,12 +349,6 @@ export function HousingDetailScreen({ postId }: HousingDetailScreenProps) {
                 </div>
               )}
 
-              {sharedPhotos && photoSet.has(images[activeImage] ?? '') ? (
-                <p className='pointer-events-none absolute left-3 top-3 z-10 inline-flex max-w-[calc(100%-5rem)] items-center rounded-full bg-black/55 px-2.5 py-1 text-[11px] font-medium text-white sm:left-4 sm:top-4'>
-                  {t('card.sameLayoutPhotos')}
-                </p>
-              ) : null}
-
               <div className='absolute right-3 top-3 z-10 sm:right-4 sm:top-4'>
                 <PostLikeButton
                   kind='housing'
@@ -410,7 +402,7 @@ export function HousingDetailScreen({ postId }: HousingDetailScreenProps) {
                     className='inline-flex items-center gap-1 rounded-full bg-black/55 px-2.5 py-1 text-[11px] font-medium text-white touch-manipulation transition hover:bg-black/70'
                   >
                     <YoutubePlayIcon className='size-3 shrink-0 text-[#FF0000]' />
-                    {sharedVideo ? t('card.sameLayoutVideo') : t('detail.watchVideo')}
+                    {t('detail.watchVideo')}
                   </a>
                 ) : null}
                 {images.length > 1 ? (
@@ -498,7 +490,7 @@ export function HousingDetailScreen({ postId }: HousingDetailScreenProps) {
               </div>
             )}
 
-            {!hasOwnPhotos ? (
+            {!hasOwnPhotos && !sharedPhotos ? (
               <p className='mt-3 flex items-start gap-1.5 rounded-xl bg-[#f4f5f7] px-3.5 py-2.5 text-[13px] leading-relaxed text-[var(--muted)]'>
                 <LayoutPlanIcon className='mt-[3px] size-3.5 shrink-0' />
                 <span className='break-keep'>{t('detail.photosComing')}</span>

@@ -8,7 +8,7 @@ import { useCity, useCityPath } from '@hooks/useCity'
 import { cn } from '@lib'
 import { fetchCommunityPage } from '@lib/community/client'
 import { cityLoginPath, hrefForCommunityPost, hrefForHousingListing } from '@lib/constants/cities'
-import { getHousingUnitRent, getListingArea, getListingDisplayAddress, getListingDisplayPhotos, getListingFloorPlans, listingUsesSharedPhotos } from '@lib/constants/housingMock'
+import { getHousingUnitRent, getListingArea, getListingDisplayAddress, getListingDisplayPhotos, getListingFloorPlans } from '@lib/constants/housingMock'
 import { fetchPostings, type PublicPosting } from '@lib/company/postings'
 import { fetchHousingPage } from '@lib/housing/fetchListings'
 import { useT } from '@lib/i18n/client'
@@ -296,7 +296,6 @@ function HousingTile({ listing }: { listing: HousingListing }) {
   const tHousing = useT('housing')
   // 자기 사진이 없으면 같은 레이아웃 유닛 사진 (owner 12-09)
   const photo = getListingDisplayPhotos(listing)[0]
-  const sharedPhoto = Boolean(photo) && listingUsesSharedPhotos(listing)
   // 사진이 없으면 첫 평면도 (잘리지 않게, 흰 배경)
   const floorPlan = photo ? null : getListingFloorPlans(listing)[0] ?? null
   const rent = getHousingUnitRent(listing)
@@ -309,11 +308,6 @@ function HousingTile({ listing }: { listing: HousingListing }) {
           <>
             {/* eslint-disable-next-line @next/next/no-img-element -- listing photo (remote, varied hosts) */}
             <img src={photo} alt='' loading='lazy' className='size-full object-cover transition duration-500 group-hover:scale-[1.03]' />
-            {sharedPhoto ? (
-              <span className='absolute left-2.5 top-2.5 inline-flex items-center rounded-full bg-white/95 px-2 py-0.5 text-[11px] font-semibold tracking-tight text-[var(--foreground)] shadow-[0_1px_2px_rgba(15,23,42,0.08),0_4px_10px_rgba(15,23,42,0.1)]'>
-                {tHousing('card.sameLayoutBadge')}
-              </span>
-            ) : null}
           </>
         ) : floorPlan ? (
           <>
