@@ -71,18 +71,17 @@ export function formatAgentPhone(phone: string) {
 /**
  * Misaeng: "라이센스 에이전트" (owner 2026-12-09, second pass: compact) — photo, name with a small verified mark and the
  * license words and the brokerage, then phone · email as one quiet line of small text (all three stay visible:
- * NY 19 NYCRR 175.25; phone / email still tap to call / mail) and the Fair Housing links in fine print. No "no tenant
+ * NY 19 NYCRR 175.25; phone / email plain text, no call / mail links) and the Fair Housing links in fine print. No "no tenant
  * fee" line: the 중개비 무료 badge already says it; a fee the tenant pays (NYC FARE Act) is still shown.
  */
 function LicensedAgentCard({ listing, by, className }: { listing: HousingListing; by: ListedBy; className?: string }) {
   const t = useT('housing')
   const fee = listing.tenantFees?.brokerFee ?? 0
   const name = by.agentName || by.brokerage
+  // Plain text: tapping never calls or mails (owner 2026-12-09); still visible for NY 19 NYCRR 175.25
   const parts: { key: string; node: React.ReactNode }[] = [
-    ...(by.phone
-      ? [{ key: 'phone', node: <a href={`tel:${by.phone.replace(/[^\d+]/g, '')}`} className='hover:text-[var(--foreground)]'>{formatAgentPhone(by.phone)}</a> }]
-      : []),
-    ...(by.email ? [{ key: 'email', node: <a href={`mailto:${by.email}`} className='hover:text-[var(--foreground)]'>{by.email}</a> }] : []),
+    ...(by.phone ? [{ key: 'phone', node: formatAgentPhone(by.phone) }] : []),
+    ...(by.email ? [{ key: 'email', node: by.email }] : []),
   ]
   return (
     <section className={className} aria-label={t('listedBy.agentTitle')}>
