@@ -82,6 +82,8 @@ import { withoutModeratedPosts } from '@lib/community/moderation'
 import { getViewerReportedKeys } from '@lib/community/reports.server'
 import { parsePollInput, pollOptionTexts, POLL_INVALID_CODE } from '@lib/community/poll'
 import { pollViewsFor, withPollView } from '@lib/supabase/pollVotes.server'
+import { ATTACHMENT_INVALID_CODE } from '@lib/community/attachment'
+import { attachmentViewsFor, parseAttachmentInput, withAttachmentView } from '@lib/community/attachment.server'
 import {
   canWriteOnBoard,
   canWritePosts,
@@ -204,11 +206,17 @@ export async function GET(request: Request) {
       const posts = localizePosts(await withLiveAuthors(await listStoredCommunityPostsByAuthor(user.uid)), locale, {
         hidePending: false,
       })
-      const minePolls = await pollViewsFor(posts, user.uid)
+      const [minePolls, mineAttachments] = await Promise.all([
+        pollViewsFor(posts, user.uid),
+        attachmentViewsFor(posts, locale),
+      ])
       const mineList = posts.map((item) =>
-        withPollView(
-          withFeedAuthor(finalizePost(applyReviewBodyAccess(sanitizeAnonymousCommunityPost(item, user.uid), user))),
-          minePolls,
+        withAttachmentView(
+          withPollView(
+            withFeedAuthor(finalizePost(applyReviewBodyAccess(sanitizeAnonymousCommunityPost(item, user.uid), user))),
+            minePolls,
+          ),
+          mineAttachments,
         ),
       )
       return NextResponse.json({ posts: mineList })
@@ -268,7 +276,10 @@ export async function GET(request: Request) {
     const offerVerified =
       board === 'job-review' ? await getOfferVerifiedPostIds(ordered) : null
     const posts = localizePosts(board === 'job-review' ? await withCompanyLogos(ordered) : ordered, locale)
-    const listPolls = await pollViewsFor(posts, user?.uid)
+    const [listPolls, listAttachments] = await Promise.all([
+      pollViewsFor(posts, user?.uid),
+      attachmentViewsFor(posts, locale),
+    ])
     return NextResponse.json({
       posts: posts.map((item) => {
         const finalized = finalizePost(
@@ -276,7 +287,7 @@ export async function GET(request: Request) {
         )
         const boostedUntil = boosts?.get(item.id)
         const withBoost = boostedUntil ? { ...withFeedAuthor(finalized), boostedUntil } : withFeedAuthor(finalized)
-        const shaped = withPollView(withBoost, listPolls)
+        const shaped = withAttachmentView(withPollView(withBoost, listPolls), listAttachments)
         return offerVerified ? { ...shaped, offerVerified: offerVerified.has(item.id) } : shaped
       }),
     })
@@ -343,6 +354,8 @@ type CreateBody = {
   poll?: unknown
   /** 질문 (12-10): the feed post is a question whose author can adopt one answer — never together with a poll */
   isQuestion?: boolean
+  /** 피드 첨부 (12-10): { kind: 'housing' | 'job' | 'food' | 'company', id } — feed only, never with photos or a poll */
+  attachment?: unknown
 }
 
 export async function POST(request: Request) {
@@ -472,6 +485,20 @@ export async function POST(request: Request) {
   }
   if (poll && Array.isArray(body?.galleryPhotos) && body.galleryPhotos.length > 0) {
     return NextResponse.json({ error: 'A poll post cannot have photos.', code: POLL_INVALID_CODE }, { status: 400 })
+  }
+  // 피드 첨부 (owner 12-10): one Misaeng item (매물 / 채용 / 맛집 / 회사) that must exist now; no photos or poll with it
+  const attachmentInput = isAnonymousBoard(categoryId)
+    ? await parseAttachmentInput(body?.attachment, locale)
+    : ({ ok: true, attachment: null } as const)
+  if (!attachmentInput.ok) {
+    return NextResponse.json({ error: attachmentInput.reason, code: ATTACHMENT_INVALID_CODE }, { status: 400 })
+  }
+  const attachment = attachmentInput.attachment
+  if (attachment && (poll || (Array.isArray(body?.galleryPhotos) && body.galleryPhotos.length > 0))) {
+    return NextResponse.json(
+      { error: 'An attachment cannot go with photos or a poll.', code: ATTACHMENT_INVALID_CODE },
+      { status: 400 },
+    )
   }
   const id = `c_${now.toString(36)}_${Math.random().toString(36).slice(2, 8)}`
   const isFood = categoryId === 'food'
@@ -815,6 +842,7 @@ export async function POST(request: Request) {
     ...(isAnonymousBoard(categoryId) && showNickname ? { showAuthor: true } : {}),
     ...(space ? { space } : {}),
     ...(poll ? { poll } : {}),
+    ...(attachment ? { attachment } : {}),
     ...(isQuestion ? { isQuestion: true, adoptedCommentId: null, adoptedAt: null } : {}),
     ...(anonBadgeKind ? { anonBadgeKind } : {}),
     ...(held ? { pendingApproval: true } : {}),
@@ -905,10 +933,16 @@ export async function POST(request: Request) {
     )
     // 보류 글: 포인트·ERP 알림은 직장 인증이 승인되어 공개될 때 (src/lib/community/heldPosts.server.ts)
     // 투표: the author sees the (empty) results right away
-    const createdPolls = await pollViewsFor([saved], user.uid)
+    const [createdPolls, createdAttachments] = await Promise.all([
+      pollViewsFor([saved], user.uid),
+      attachmentViewsFor([saved], locale),
+    ])
     if (held) {
       return NextResponse.json({
-        post: withPollView(withFeedAuthor(sanitizeAnonymousCommunityPost(saved, user.uid)), createdPolls),
+        post: withAttachmentView(
+          withPollView(withFeedAuthor(sanitizeAnonymousCommunityPost(saved, user.uid)), createdPolls),
+          createdAttachments,
+        ),
         pendingApproval: true,
       })
     }
@@ -928,7 +962,10 @@ export async function POST(request: Request) {
     // 새 글 알림: only users who turned this board on (default off, owner 11-23)
     after(() => notifyNewBoardPost(saved))
     return NextResponse.json({
-      post: withPollView(withFeedAuthor(sanitizeAnonymousCommunityPost(saved, user.uid)), createdPolls),
+      post: withAttachmentView(
+          withPollView(withFeedAuthor(sanitizeAnonymousCommunityPost(saved, user.uid)), createdPolls),
+          createdAttachments,
+        ),
     })
   } catch (error) {
     console.error('Community create error:', error)
@@ -1008,13 +1045,17 @@ async function communityListPage(input: {
   const matching = filtered.filter((post) => shownIds.has(post.id))
   const { page, nextCursor } = pageAfter(matching, cursor, limit)
   const enriched = status ? page : await enrichCommunityListPosts(page, board)
-  const [offerVerified, pagePolls] = await Promise.all([
+  const [offerVerified, pagePolls, pageAttachments] = await Promise.all([
     board === 'job-review' ? getOfferVerifiedPostIds(enriched) : null,
     pollViewsFor(enriched, user?.uid),
+    attachmentViewsFor(enriched, locale),
   ])
   const posts = localizePosts(board === 'job-review' ? await withCompanyLogos(enriched) : enriched, locale).map((item) => {
     const finalized = finalizePost(applyReviewBodyAccess(sanitizeAnonymousCommunityPost(item, user?.uid), user))
-    const shaped = withPollView(withFeedAuthor(light ? toListPost(finalized) : finalized), pagePolls)
+    const shaped = withAttachmentView(
+      withPollView(withFeedAuthor(light ? toListPost(finalized) : finalized), pagePolls),
+      pageAttachments,
+    )
     const boostedUntil = boosts?.get(item.id)
     const withBoost = boostedUntil ? { ...shaped, boostedUntil } : shaped
     return offerVerified ? { ...withBoost, offerVerified: offerVerified.has(item.id) } : withBoost

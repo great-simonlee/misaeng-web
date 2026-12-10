@@ -376,6 +376,8 @@ export interface CommunityPost extends TranslationFields {
   space?: 'ko' | 'vi' | 'ja'
   /** 질문·자유 feed poll (src/lib/community/poll.ts): fixed once created; votes live in Postgres */
   poll?: import('@lib/community/poll').StoredPoll | null
+  /** 질문·자유 feed attachment (src/lib/community/attachment.ts): stored { kind, id }; reads expand it to a snapshot */
+  attachment?: import('@lib/community/attachment').StoredAttachment | import('@lib/community/attachment').AttachmentView | null
   /** 질문·자유 feed question (owner 12-10): the author can adopt one top-level answer (src/lib/community/answers.ts) */
   isQuestion?: boolean
   /** Adopted answer (comment id) of a question; null / missing = unresolved */

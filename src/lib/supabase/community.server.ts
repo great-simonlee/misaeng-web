@@ -1,4 +1,5 @@
 import { normalizeStoredPoll } from '@lib/community/poll'
+import { normalizeStoredAttachment } from '@lib/community/attachment'
 import { normalizeQuestionFields } from '@lib/community/answers'
 import { pickTranslationFields } from '@lib/translations/content'
 import { ApiMessageError } from '@lib/i18n/apiError'
@@ -283,6 +284,10 @@ function normalizeCommunityPost(raw: unknown): CommunityPost | null {
     ...(isAnonymousBoard(categoryId) && data.showAuthor === true ? { showAuthor: true, showNickname: true } : {}),
     // 피드 투표 (12-10): options / multi / endsAt — fixed once created, read back so saves never drop it
     ...(isAnonymousBoard(categoryId) && normalizeStoredPoll(data.poll) ? { poll: normalizeStoredPoll(data.poll) } : {}),
+    // 피드 첨부 (12-10): { kind, id } of a Misaeng item — fixed once created, read back so saves never drop it
+    ...(isAnonymousBoard(categoryId) && normalizeStoredAttachment(data.attachment)
+      ? { attachment: normalizeStoredAttachment(data.attachment) }
+      : {}),
     // 질문 + 답변 채택 (12-10): every feed post says whether it is a question and which answer was adopted
     ...(isAnonymousBoard(categoryId) ? normalizeQuestionFields(data) : {}),
     // 중고거래: 가격·카테고리·거래 상태·결제 방법 (목록 필터, 문의, 부분 수정이 이 값을 쓴다)

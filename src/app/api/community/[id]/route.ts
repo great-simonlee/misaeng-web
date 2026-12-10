@@ -64,6 +64,7 @@ import { CONTENT_BLOCKED_CODE, findBlockedContent } from '@lib/community/content
 import { CONTENT_HIDDEN_CODE, isModerationHidden, reportKey } from '@lib/community/moderation'
 import { isHeldPost } from '@lib/community/heldPosts'
 import { pollViewsFor, withPollView } from '@lib/supabase/pollVotes.server'
+import { attachmentViewsFor, withAttachmentView } from '@lib/community/attachment.server'
 import { getViewerReportedKeys } from '@lib/community/reports.server'
 import { isAnonymousBoard, isMisaengEmail, isStatusCommunityBoard } from '@lib/constants/nyc'
 import {
@@ -199,16 +200,23 @@ export async function GET(request: Request, context: RouteContext) {
         )
       }
     }
-    const visible = withPollView(
-      withFeedAuthor(
-        finalizePost(
-          applyReviewBodyAccess(
-            sanitizeAnonymousCommunityPost(localizePost(post, locale, { viewerUid: user?.uid }), user?.uid),
-            user,
+    const [detailPolls, detailAttachments] = await Promise.all([
+      pollViewsFor([post], user?.uid),
+      attachmentViewsFor([post], locale),
+    ])
+    const visible = withAttachmentView(
+      withPollView(
+        withFeedAuthor(
+          finalizePost(
+            applyReviewBodyAccess(
+              sanitizeAnonymousCommunityPost(localizePost(post, locale, { viewerUid: user?.uid }), user?.uid),
+              user,
+            ),
           ),
         ),
+        detailPolls,
       ),
-      await pollViewsFor([post], user?.uid),
+      detailAttachments,
     )
     // 연락 경로는 비공개 — 수정 화면을 위해 작성자 본인에게만 내려준다.
     const isAuthor = Boolean(user?.uid && user.uid === post.authorUid)
@@ -321,7 +329,8 @@ export async function PATCH(request: Request, context: RouteContext) {
     : []
   // foodLayout은 body에서 받지 않는다 — ...existing으로 기존 값 유지
   const galleryPhotos =
-    isFood || isRoommate || isMarket || isFeed
+    // a feed post with a Misaeng attachment never gets photos (one card per post)
+    isFood || isRoommate || isMarket || (isFeed && !existing.attachment)
       ? normalizeFoodGalleryPhotos(body.galleryPhotos ?? existing.galleryPhotos).slice(
           0,
           isMarket ? MARKET_PHOTO_MAX : isFood ? FOOD_INTERIOR_MAX : isFeed ? 4 : undefined,
@@ -761,9 +770,12 @@ export async function PATCH(request: Request, context: RouteContext) {
       after(() => syncAutoMentor(user.uid))
     }
     return NextResponse.json({
-      post: withPollView(
-        withFeedAuthor(sanitizeAnonymousCommunityPost(saved, user.uid)),
-        await pollViewsFor([saved], user.uid),
+      post: withAttachmentView(
+        withPollView(
+          withFeedAuthor(sanitizeAnonymousCommunityPost(saved, user.uid)),
+          await pollViewsFor([saved], user.uid),
+        ),
+        await attachmentViewsFor([saved], locale),
       ),
     })
   } catch (error) {
