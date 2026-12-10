@@ -1,9 +1,9 @@
 'use client'
 
 import Link from 'next/link'
-import { useCallback, useEffect, useMemo, useState } from 'react'
+import { useCallback, useEffect, useMemo, useState, type ReactNode } from 'react'
 
-import { AuthorBadges, UserAvatar } from '@components'
+import { AuthorBadges, BottomSheet, UserAvatar } from '@components'
 import { useAuth } from '@hooks/useAuth'
 import { useCity, useCityPath } from '@hooks/useCity'
 import { getErrorMessage, useToast } from '@hooks/useToast'
@@ -22,6 +22,7 @@ import {
   updateCommunityCommentRequest,
 } from '@lib/community/comments.client'
 import { localizeCommunityError } from '@lib/community/client'
+import { ADOPT_ERROR_CODES, ADOPT_UNDO_MS, canUndoAdoption } from '@lib/community/answers'
 import { createCommunityReportRequest } from '@lib/community/engagement.client'
 import {
   getIdentityVerifyHref,
@@ -37,6 +38,15 @@ import { TranslationNotice, useTranslatedContent } from '@widgets/TranslationNot
 import { useCommunityFormat } from '@widgets/nyc/CommunityPostCard'
 import { CommunityReportSheet } from '@widgets/nyc/CommunityReportSheet'
 import { CommunityBlockAction } from '@widgets/nyc/CommunityBlockAction'
+import { adoptFeedAnswer, FeedRequestError, undoFeedAdoption } from '@widgets/nyc/feed/feedApi'
+
+/** 피드 질문 (owner 12-10): the asker adopts one top-level answer; it is pinned on top (undo within 10 minutes) */
+type QuestionContext = {
+  isAsker: boolean
+  adoptedCommentId: string | null
+  adoptedAt: number | null
+  onChange: (adoptedCommentId: string | null, adoptedAt: number | null) => void
+}
 
 type CommunityCommentsSectionProps = {
   postId: string
@@ -44,6 +54,7 @@ type CommunityCommentsSectionProps = {
   anonymousBoard?: boolean
   loginNext?: string
   onCountChange?: (count: number) => void
+  question?: QuestionContext
 }
 
 export function CommunityCommentsSection({
@@ -52,6 +63,7 @@ export function CommunityCommentsSection({
   anonymousBoard = false,
   loginNext,
   onCountChange,
+  question,
 }: CommunityCommentsSectionProps) {
   const t = useT('community')
   const city = useCity()
@@ -89,6 +101,8 @@ export function CommunityCommentsSection({
   const [editingId, setEditingId] = useState<string | null>(null)
   const [editDraft, setEditDraft] = useState('')
   const [savingEdit, setSavingEdit] = useState(false)
+  const [adoptTargetId, setAdoptTargetId] = useState<string | null>(null)
+  const [adopting, setAdopting] = useState(false)
 
   const loadComments = useCallback(async () => {
     setLoading(true)
@@ -320,6 +334,63 @@ export function CommunityCommentsSection({
     }
   }
 
+  function adoptErrorMessage(err: unknown): string {
+    const code = err instanceof FeedRequestError ? err.code : null
+    if (code === ADOPT_ERROR_CODES.locked) return t('feed.question.undoLocked')
+    if (code === ADOPT_ERROR_CODES.alreadyAdopted) return t('feed.question.alreadyAdopted')
+    if (code === ADOPT_ERROR_CODES.ownComment) return t('feed.question.ownComment')
+    return t('feed.question.adoptFailed')
+  }
+
+  async function handleAdopt() {
+    if (!question || !adoptTargetId || adopting) return
+    setAdopting(true)
+    try {
+      const result = await adoptFeedAnswer(postId, adoptTargetId)
+      question.onChange(result.adoptedCommentId, result.adoptedAt ?? Date.now())
+      setAdoptTargetId(null)
+      success(t('feed.question.adoptedToast'))
+    } catch (err) {
+      toastError(adoptErrorMessage(err))
+    } finally {
+      setAdopting(false)
+    }
+  }
+
+  async function handleUndoAdopt() {
+    if (!question || adopting) return
+    setAdopting(true)
+    try {
+      await undoFeedAdoption(postId)
+      question.onChange(null, null)
+      success(t('feed.question.undoneToast'))
+    } catch (err) {
+      toastError(adoptErrorMessage(err))
+    } finally {
+      setAdopting(false)
+    }
+  }
+
+  // The adopted answer is pinned on top (the server also marks it `adopted`)
+  const adoptedId = question?.adoptedCommentId ?? null
+  const adoptedThread = question && adoptedId ? threads.find((thread) => thread.id === adoptedId && thread.status !== 'deleted') : undefined
+  const listedThreads = adoptedThread ? threads.filter((thread) => thread.id !== adoptedThread.id) : threads
+  const canAdopt = Boolean(question?.isAsker && !adoptedThread && user?.uid)
+  const undoable = Boolean(question?.isAsker && adoptedThread && canUndoAdoption(question.adoptedAt))
+
+  function threadAdoptAction(thread: CommunityComment): ReactNode {
+    if (!canAdopt || thread.status === 'deleted' || thread.authorUid === user?.uid || thread.isMine) return null
+    return (
+      <button
+        type='button'
+        onClick={() => setAdoptTargetId(thread.id)}
+        className='mt-2 ml-12 inline-flex h-6 items-center rounded-full bg-emerald-50 px-2.5 text-[12px] font-semibold text-emerald-700 ring-1 ring-inset ring-emerald-600/20 touch-manipulation hover:bg-emerald-100'
+      >
+        {t('feed.question.adopt')}
+      </button>
+    )
+  }
+
   return (
     <section className='mt-6 overflow-hidden rounded-2xl bg-white ring-1 ring-black/[0.05] sm:mt-7'>
       <div className='px-5 py-5 sm:px-6'>
@@ -402,6 +473,62 @@ export function CommunityCommentsSection({
           </p>
         )}
 
+        {!loading && adoptedThread ? (
+          <div className='my-3 rounded-2xl bg-emerald-50/70 px-4 py-3.5 ring-1 ring-inset ring-emerald-600/20'>
+            <div className='mb-2.5 flex items-center justify-between gap-2'>
+              <span className='inline-flex items-center gap-1 text-[12px] font-bold text-emerald-700'>
+                <svg viewBox='0 0 24 24' className='size-3.5' aria-hidden>
+                  <circle cx='12' cy='12' r='10' fill='currentColor' />
+                  <path d='m7.5 12.3 3 3 6-6.3' fill='none' stroke='white' strokeWidth='2.2' strokeLinecap='round' strokeLinejoin='round' />
+                </svg>
+                {t('feed.question.adopted')}
+              </span>
+              {undoable ? (
+                <button
+                  type='button'
+                  disabled={adopting}
+                  onClick={() => void handleUndoAdopt()}
+                  title={t('feed.question.undoHint', { minutes: Math.round(ADOPT_UNDO_MS / 60000) })}
+                  className='text-[12px] font-semibold text-emerald-700/80 underline-offset-2 hover:underline disabled:opacity-50'
+                >
+                  {t('feed.question.undo')}
+                </button>
+              ) : null}
+            </div>
+            <CommentItem
+              comment={adoptedThread}
+              anonymousBoard={anonymousBoard}
+              isAuthor={Boolean(user?.uid && user.uid === adoptedThread.authorUid)}
+              viewerNickname={myNickname}
+              canReport={Boolean(user)}
+              loginHref={loginHref}
+              onReport={
+                user?.uid && user.uid !== adoptedThread.authorUid
+                  ? () => setReportTargetId(adoptedThread.id)
+                  : undefined
+              }
+              blockPostId={postId}
+              onBlocked={() => void loadComments()}
+            />
+            {adoptedThread.replies.length > 0 ? (
+              <div className='mt-3 ml-3 space-y-3 border-l-2 border-emerald-600/20 pl-4'>
+                {adoptedThread.replies.map((reply) => (
+                  <CommentItem
+                    key={reply.id}
+                    comment={reply}
+                    anonymousBoard={anonymousBoard}
+                    isAuthor={Boolean(user?.uid && user.uid === reply.authorUid)}
+                    viewerNickname={myNickname}
+                    canReport={Boolean(user)}
+                    loginHref={loginHref}
+                    isReply
+                  />
+                ))}
+              </div>
+            ) : null}
+          </div>
+        ) : null}
+
         {!loading && threads.length === 0 && (
           <p className='py-8 text-center text-[13px] text-[var(--muted)]'>
             {t('comments.empty')}
@@ -409,12 +536,12 @@ export function CommunityCommentsSection({
         )}
 
         {!loading &&
-          threads.map((thread, index) => (
+          listedThreads.map((thread, index) => (
             <div
               key={thread.id}
               className={cn(
                 'py-4',
-                index !== threads.length - 1 && 'border-b border-black/[0.05]',
+                index !== listedThreads.length - 1 && 'border-b border-black/[0.05]',
               )}
             >
               <CommentItem
@@ -463,6 +590,7 @@ export function CommunityCommentsSection({
                     : undefined
                 }
               />
+              {threadAdoptAction(thread)}
 
               {thread.replies.length > 0 && (
                 <div className='mt-4 ml-3 space-y-4 border-l-2 border-[var(--brand)]/25 pl-5 sm:ml-5 sm:pl-6'>
@@ -553,6 +681,36 @@ export function CommunityCommentsSection({
           ))}
       </div>
 
+      {question ? (
+        <BottomSheet
+          open={Boolean(adoptTargetId)}
+          onClose={() => setAdoptTargetId(null)}
+          title={t('feed.question.adoptTitle')}
+          scrollable={false}
+          footer={
+            <div className='flex gap-2'>
+              <button
+                type='button'
+                onClick={() => setAdoptTargetId(null)}
+                className='h-11 flex-1 rounded-xl text-[14px] font-semibold text-[var(--muted-foreground)] ring-1 ring-inset ring-black/[0.08] hover:bg-[#fafbfc]'
+              >
+                {t('comments.cancel')}
+              </button>
+              <button
+                type='button'
+                disabled={adopting}
+                onClick={() => void handleAdopt()}
+                className='h-11 flex-1 rounded-xl bg-emerald-600 text-[14px] font-semibold text-white hover:bg-emerald-700 disabled:opacity-60'
+              >
+                {t('feed.question.adoptConfirm')}
+              </button>
+            </div>
+          }
+        >
+          <p className='text-[14px] leading-relaxed text-[var(--muted-foreground)]'>{t('feed.question.adoptBody')}</p>
+        </BottomSheet>
+      ) : null}
+
       <CommunityReportSheet
         open={Boolean(reportTargetId)}
         onClose={() => setReportTargetId(null)}
@@ -612,24 +770,33 @@ function CommentItem({
   const format = useCommunityFormat()
   const translated = useTranslatedContent<CommunityComment, CommunityComment>(comment, 'comment')
   const shownComment = translated.item
-  const displayName = anonymousBoard
-    ? maskAnonymousDisplayName(t('author.anonymous'))
-    : getCommentAuthorDisplayName(
-        comment,
-        isAuthor ? viewerNickname : null,
-        t,
-      )
-  const avatarName = anonymousBoard || comment.authorDeleted
-    ? null
-    : sanitizeCommunityNickname(comment.authorNickname, comment.authorEmail) ||
-      (isAuthor ? sanitizeCommunityNickname(viewerNickname) : null)
-  const photoURL = anonymousBoard
-    ? null
-    : comment.authorPhotoURL?.trim() || null
+  // 피드 (owner 12-10): comments that show their writer come with `author` (+ `isPostAuthor`); older ones stay anonymous
+  const shownAuthor = anonymousBoard && comment.author?.nickname ? comment.author : null
+  const anonymous = anonymousBoard && !shownAuthor
+  const displayName = shownAuthor
+    ? shownAuthor.nickname
+    : anonymous
+      ? maskAnonymousDisplayName(t('author.anonymous'))
+      : getCommentAuthorDisplayName(
+          comment,
+          isAuthor ? viewerNickname : null,
+          t,
+        )
+  const avatarName = shownAuthor
+    ? shownAuthor.nickname
+    : anonymous || comment.authorDeleted
+      ? null
+      : sanitizeCommunityNickname(comment.authorNickname, comment.authorEmail) ||
+        (isAuthor ? sanitizeCommunityNickname(viewerNickname) : null)
+  const photoURL = shownAuthor
+    ? shownAuthor.avatarUrl?.trim() || null
+    : anonymous
+      ? null
+      : comment.authorPhotoURL?.trim() || null
 
   return (
     <div className='flex gap-3'>
-      {!anonymousBoard ? (
+      {!anonymous ? (
         <UserAvatar
           photoURL={photoURL}
           name={avatarName}
@@ -648,7 +815,12 @@ function CommentItem({
             >
               {displayName}
             </span>
-            {!anonymousBoard ? (
+            {shownAuthor && comment.isPostAuthor ? (
+              <span className='inline-flex h-[18px] items-center rounded-full bg-[var(--brand-soft)] px-1.5 text-[10px] font-bold text-[var(--brand-deep)] ring-1 ring-inset ring-[rgb(var(--brand-rgb)/0.2)]'>
+                {t('feed.postAuthor')}
+              </span>
+            ) : null}
+            {shownAuthor ? null : !anonymousBoard ? (
               <AuthorBadges schoolId={comment.authorSchoolId} workplaceVerified={comment.authorWorkplaceVerified} instagramVerified={comment.authorInstagramVerified} parent={comment.authorParent} />
             ) : comment.anonBadgeKind ? (
               <AuthorBadges anonKind={comment.anonBadgeKind} />

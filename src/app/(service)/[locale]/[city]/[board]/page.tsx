@@ -17,6 +17,7 @@ import {
 } from '@lib/constants/nyc'
 import { CommunityBoardWipScreen } from '@screens/nyc/CommunityBoardWipScreen'
 import { CommunityListScreen } from '@screens/nyc/CommunityListScreen'
+import { FeedScreen } from '@screens/nyc/FeedScreen'
 
 interface CommunityBoardPageProps {
   params: Promise<{ locale: string; city: string; board: string }>
@@ -55,6 +56,9 @@ export default async function CommunityBoardPage({
   if (isCommunityBoardWip(board) && (board !== 'marketplace' || BRAND_CONFIG.id !== 'misaeng')) {
     return <CommunityBoardWipScreen boardId={board} title={title} />
   }
+
+  // 피드 (owner 12-10): Misaeng's 질문·자유 is one newest-first feed per community space, like the app
+  if (board === 'anonymous' && BRAND_CONFIG.id === 'misaeng') return <FeedScreen />
 
   const list = <CommunityListScreen boardId={board} title={title} />
   return isMemberOnlyBoard(board) ? <MemberGate>{list}</MemberGate> : list

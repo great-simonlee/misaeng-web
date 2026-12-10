@@ -29,7 +29,7 @@
       "description": "Find roommates, rooms, and sublets"
     },
     "anonymous": {
-      "title": "Ask & Talk",
+      "title": "Feed",
       "description": "Ask anything, talk freely"
     },
     "comingSoon": "Coming Soon"
@@ -769,5 +769,138 @@
     "hideSold": "Hide sold",
     "reset": "Reset",
     "resultCount": "{count} items"
+  },
+  "feed": {
+    "title": "Feed",
+    "composerPrompt": "Questions, wins, anything goes!",
+    "newPost": "New post",
+    "editTitle": "Edit post",
+    "post": "Post",
+    "save": "Save",
+    "placeholder": "Share something or ask a question",
+    "addPhotos": "Photos",
+    "emptyTitle": "No posts yet",
+    "emptyBody": "Be the first to share something",
+    "discardTitle": "Discard this post?",
+    "needSpace": "Choose a community first",
+    "ruleNickname": "Your nickname and profile photo appear on your feed posts.",
+    "ruleNoTargeting": "Posts that single out, hint at, or gossip about a specific person may be removed.",
+    "addTopic": "Topic",
+    "topicTitle": "What is it about?",
+    "topicHint": "A topic helps the right people find your post",
+    "removeTopic": "Remove topic",
+    "startersTitle": "Need an idea?",
+    "starters": {
+      "food": {
+        "text": "The best thing I ate in New York this week"
+      },
+      "opt": {
+        "text": "What felt overwhelming while preparing for OPT"
+      },
+      "housing": {
+        "text": "One tip for finding a place"
+      }
+    },
+    "topicNames": {
+      "investing": "Finance & investing"
+    },
+    "poll": {
+      "add": "Poll",
+      "optionPlaceholder": "Option {number}",
+      "addOption": "Add option",
+      "removeOption": "Remove option",
+      "duration": "Duration",
+      "day1": "1 day",
+      "day3": "3 days",
+      "day7": "7 days",
+      "allowMultiple": "Allow multiple answers",
+      "remove": "Remove poll",
+      "vote": "Vote",
+      "voters": "{count} voted",
+      "closed": "Poll ended",
+      "daysLeft": "{count}d left",
+      "hoursLeft": "{count}h left",
+      "minutesLeft": "{count}m left",
+      "revote": "Change vote",
+      "multiHint": "Multiple choice",
+      "resultsHidden": "Vote to see the results",
+      "placeholderQuestion": "Ask a question…",
+      "duplicateOptions": "Options must be different",
+      "voteFailed": "Couldn't save your vote. Please try again.",
+      "closedError": "This poll has ended",
+      "tooMany": "Too many tries. Please wait a moment.",
+      "myChoice": "Your choice"
+    },
+    "question": {
+      "toggle": "Question",
+      "toggleOn": "Posting as a question",
+      "badge": "Question",
+      "badgeShort": "Q",
+      "resolved": "Solved",
+      "placeholder": "What would you like to ask?",
+      "adopt": "Accept",
+      "adopted": "Accepted answer",
+      "adoptTitle": "Accept this answer?",
+      "adoptBody": "You can undo it only within 10 minutes. One answer can be accepted per question.",
+      "adoptConfirm": "Accept",
+      "adoptedToast": "Answer accepted",
+      "undo": "Undo accept",
+      "undoneToast": "Accept undone",
+      "undoLocked": "It's been over 10 minutes, so it can't be undone",
+      "alreadyAdopted": "Another answer is already accepted",
+      "ownComment": "You can't accept your own comment",
+      "adoptFailed": "Couldn't accept the answer. Please try again",
+      "undoHint": "You can undo within {minutes} min"
+    },
+    "attach": {
+      "shareToFeed": "Share to feed",
+      "tag": "Attach from Misaeng",
+      "remove": "Remove attachment",
+      "missing": "This item is no longer available",
+      "empty": "No results",
+      "loadFailed": "Couldn't load",
+      "retry": "Try again",
+      "kinds": {
+        "food": "Eats",
+        "company": "Companies",
+        "job": "Jobs",
+        "housing": "Listings"
+      },
+      "labels": {
+        "housing": "Misaeng listing",
+        "job": "Misaeng job",
+        "food": "Misaeng eats",
+        "company": "Misaeng company"
+      },
+      "search": {
+        "food": "Search by place or neighborhood",
+        "company": "Search by company name",
+        "job": "Search by job title or company",
+        "housing": "Search by neighborhood or building"
+      }
+    },
+    "anonymous": "Anonymous",
+    "postAuthor": "Author",
+    "loading": "Loading the feed…",
+    "loadFailed": "Couldn't load the feed",
+    "photoLimit": "You can add up to {count} photos",
+    "uploading": "Uploading photos…",
+    "removePhoto": "Remove photo",
+    "close": "Close",
+    "tooLong": "Up to {max} characters",
+    "pollNeedsOptions": "Fill in at least 2 options",
+    "loginToVote": "Log in to vote",
+    "composerAria": "Write a post",
+    "topicAria": "Choose a topic",
+    "readMore": "More",
+    "like": "Like",
+    "comments": "Comments",
+    "attachment": {
+      "housing": "Misaeng listing",
+      "job": "Misaeng job",
+      "food": "Misaeng food spot",
+      "company": "Misaeng company",
+      "missing": "This item is no longer available"
+    }
   }
 }

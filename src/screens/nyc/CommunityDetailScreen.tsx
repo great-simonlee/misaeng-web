@@ -48,6 +48,7 @@ import { JobReviewDetailContent } from '@widgets/nyc/JobReviewDetailContent'
 import { MarketDetailContent } from '@widgets/nyc/MarketListing'
 import { RoommateDetailContent } from '@widgets/nyc/RoommateDetailContent'
 import { EmptyState } from '@widgets/nyc/EmptyState'
+import { FeedPostDetail } from '@widgets/nyc/feed/FeedPostDetail'
 import { ReviewVerificationEntry } from '@widgets/nyc/reviewDocs/ReviewVerificationEntry'
 import { analyticsPostType } from '@lib/analytics/postType'
 import { useTrackView } from '@lib/analytics/useTrackView'
@@ -240,6 +241,8 @@ export function CommunityDetailScreen({
   // 질문·자유: the writer may show their nickname (comments there stay anonymous)
   const anonymous = anonymousBoard && post.showNickname !== true
   const isFood = boardId === 'food'
+  // 피드 (owner 12-10): Misaeng's 질문·자유 post page is the feed post (like the app)
+  const isFeed = anonymousBoard && MISAENG_DESIGN
   const isCptOpt = boardId === 'status'
   const isJobReview = boardId === 'job-review'
   const isRoommate = boardId === 'roommate'
@@ -305,7 +308,15 @@ export function CommunityDetailScreen({
             </div>
           ) : null}
 
-          {isFood ? (
+          {isFeed ? (
+            <FeedPostDetail
+              post={post}
+              isAuthor={isAuthor}
+              onDelete={() => void handleDelete()}
+              translationNotice={post.i18n && post.i18n.state !== 'original' ? translationNotice : null}
+              contentLang={translated.lang}
+            />
+          ) : isFood ? (
             <FoodDetailContent
               post={post}
               translationNotice={translationNotice}
@@ -435,8 +446,8 @@ export function CommunityDetailScreen({
             <ReviewVerificationEntry postId={post.id} className='mt-4' />
           ) : null}
 
-          {/* 중고거래 puts comments inside its left column */}
-          {isMarketDetail ? null : (
+          {/* 중고거래 puts comments inside its left column; the feed post renders its own (question answers) */}
+          {isMarketDetail || isFeed ? null : (
             <CommunityCommentsSection
               postId={post.id}
               boardId={boardId}

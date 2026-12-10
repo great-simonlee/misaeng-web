@@ -1,0 +1,45 @@
+import { ANONYMOUS_TOPICS, anonymousTopicKey } from '@lib/constants/anonymousTopics'
+import type { Translate } from '@lib/i18n/translate'
+
+/**
+ * 피드 주제 (owner 12-10, same as the app's FeedTopics): one per post, stored in Korean in the post's `location`.
+ * The picker offers ANONYMOUS_TOPICS (no 학교생활, with 금융·투자); old posts may still carry 학교생활 or a free value.
+ * Each topic has its own color (picker tile) and a line icon (`FeedTopicIcon`).
+ */
+export const FEED_TOPICS = ANONYMOUS_TOPICS
+
+/** The topic key (`community.anonymousTopics.<key>`) of a stored value, or null for a free / unknown value */
+export function feedTopicKey(value: string): string | null {
+  const key = anonymousTopicKey(value)
+  return key ? key.replace(/^anonymousTopics\./, '') : null
+}
+
+/** Label in the UI language; unknown values are shown as written */
+export function feedTopicLabel(value: string, t: Translate): string {
+  const key = anonymousTopicKey(value)
+  return key ? t(key) : value
+}
+
+/** Each topic's own color (app FeedTopics.tints) */
+export const FEED_TOPIC_COLORS: Record<string, string> = {
+  opt: '#3B6EF5',
+  visa: '#6B5CE8',
+  jobs: '#F08C00',
+  housing: '#1FA363',
+  campusLife: '#0A9BD6',
+  classes: '#9C52E0',
+  finance: '#12A68C',
+  investing: '#E6474D',
+  relationships: '#E84A80',
+  mentalHealth: '#5C6BF0',
+  transportation: '#F2612E',
+  lifeTips: '#E0A800',
+  secondhand: '#5CA31F',
+  daily: '#A1633D',
+  other: '#6B7380',
+}
+
+export function feedTopicColor(value: string): string {
+  const key = feedTopicKey(value)
+  return (key && FEED_TOPIC_COLORS[key]) || '#6B7380'
+}

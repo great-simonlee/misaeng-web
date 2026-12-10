@@ -29,7 +29,7 @@
       "description": "룸메이트·방·서블렛 구하기"
     },
     "anonymous": {
-      "title": "질문·자유",
+      "title": "피드",
       "description": "궁금한 건 묻고, 편하게 이야기 나누기"
     },
     "comingSoon": "Coming Soon"
@@ -757,5 +757,138 @@
     "hideSold": "판매완료 숨기기",
     "reset": "초기화",
     "resultCount": "{count}개"
+  },
+  "feed": {
+    "title": "피드",
+    "composerPrompt": "궁금한 거, 자랑하고 싶은 거 뭐든지!",
+    "newPost": "새 글",
+    "editTitle": "글 수정",
+    "post": "게시",
+    "save": "저장",
+    "placeholder": "자유롭게 이야기하거나 궁금한 걸 물어보세요",
+    "addPhotos": "사진",
+    "emptyTitle": "아직 글이 없어요",
+    "emptyBody": "첫 글을 남겨 보세요",
+    "discardTitle": "작성 중인 글을 지울까요?",
+    "needSpace": "먼저 커뮤니티를 골라 주세요",
+    "ruleNickname": "피드 글에는 내 닉네임과 프로필 사진이 보여요.",
+    "ruleNoTargeting": "특정인을 지칭·암시하거나 뒷담화하는 글은 삭제될 수 있어요.",
+    "addTopic": "주제",
+    "topicTitle": "어떤 이야기인가요?",
+    "topicHint": "주제를 고르면 관심 있는 사람들이 더 쉽게 찾아요",
+    "removeTopic": "주제 빼기",
+    "startersTitle": "이런 이야기는 어때요?",
+    "starters": {
+      "food": {
+        "text": "이번 주 뉴욕에서 제일 맛있었던 것"
+      },
+      "opt": {
+        "text": "OPT 준비하면서 막막했던 점"
+      },
+      "housing": {
+        "text": "집 구할 때 꿀팁 하나"
+      }
+    },
+    "topicNames": {
+      "investing": "금융·투자"
+    },
+    "poll": {
+      "add": "투표",
+      "optionPlaceholder": "선택지 {number}",
+      "addOption": "선택지 추가",
+      "removeOption": "선택지 빼기",
+      "duration": "기간",
+      "day1": "1일",
+      "day3": "3일",
+      "day7": "7일",
+      "allowMultiple": "여러 개 선택 허용",
+      "remove": "투표 삭제",
+      "vote": "투표하기",
+      "voters": "{count}명 참여",
+      "closed": "투표 종료",
+      "daysLeft": "{count}일 남음",
+      "hoursLeft": "{count}시간 남음",
+      "minutesLeft": "{count}분 남음",
+      "revote": "다시 투표",
+      "multiHint": "복수 선택",
+      "resultsHidden": "투표하면 결과가 보여요",
+      "placeholderQuestion": "무엇을 물어볼까요?",
+      "duplicateOptions": "같은 선택지가 있어요",
+      "voteFailed": "투표하지 못했어요. 다시 시도해 주세요",
+      "closedError": "이미 끝난 투표예요",
+      "tooMany": "잠시 후 다시 시도해 주세요",
+      "myChoice": "내 선택"
+    },
+    "question": {
+      "toggle": "질문",
+      "toggleOn": "질문으로 올려요",
+      "badge": "질문",
+      "badgeShort": "Q",
+      "resolved": "해결됨",
+      "placeholder": "무엇이 궁금한가요?",
+      "adopt": "채택하기",
+      "adopted": "채택된 답변",
+      "adoptTitle": "이 답변을 채택할까요?",
+      "adoptBody": "채택은 10분 안에만 취소할 수 있어요. 질문 하나에 답변 하나만 채택돼요.",
+      "adoptConfirm": "채택하기",
+      "adoptedToast": "답변을 채택했어요",
+      "undo": "채택 취소",
+      "undoneToast": "채택을 취소했어요",
+      "undoLocked": "10분이 지나 채택을 취소할 수 없어요",
+      "alreadyAdopted": "이미 채택된 답변이 있어요",
+      "ownComment": "내 댓글은 채택할 수 없어요",
+      "adoptFailed": "채택하지 못했어요. 다시 시도해 주세요",
+      "undoHint": "{minutes}분 안에 취소할 수 있어요"
+    },
+    "attach": {
+      "shareToFeed": "피드에 공유",
+      "tag": "미생에서 첨부",
+      "remove": "첨부 빼기",
+      "missing": "더 이상 볼 수 없는 항목이에요",
+      "empty": "검색 결과가 없어요",
+      "loadFailed": "불러오지 못했어요",
+      "retry": "다시 시도",
+      "kinds": {
+        "food": "맛집",
+        "company": "회사",
+        "job": "채용",
+        "housing": "매물"
+      },
+      "labels": {
+        "housing": "미생 매물",
+        "job": "미생 채용",
+        "food": "미생 맛집",
+        "company": "미생 회사"
+      },
+      "search": {
+        "food": "가게 이름, 동네로 검색",
+        "company": "회사 이름으로 검색",
+        "job": "공고 제목, 회사로 검색",
+        "housing": "동네, 건물 이름으로 검색"
+      }
+    },
+    "anonymous": "익명",
+    "postAuthor": "작성자",
+    "loading": "피드를 불러오는 중…",
+    "loadFailed": "피드를 불러오지 못했어요",
+    "photoLimit": "사진은 {count}장까지 올릴 수 있어요",
+    "uploading": "사진 올리는 중…",
+    "removePhoto": "사진 빼기",
+    "close": "닫기",
+    "tooLong": "{max}자까지 쓸 수 있어요",
+    "pollNeedsOptions": "선택지를 2개 이상 채워 주세요",
+    "loginToVote": "로그인하면 투표할 수 있어요",
+    "composerAria": "새 글 쓰기",
+    "topicAria": "주제 고르기",
+    "readMore": "더 보기",
+    "like": "좋아요",
+    "comments": "댓글",
+    "attachment": {
+      "housing": "미생 매물",
+      "job": "미생 채용",
+      "food": "미생 맛집",
+      "company": "미생 회사",
+      "missing": "더 이상 볼 수 없는 항목이에요"
+    }
   }
 }

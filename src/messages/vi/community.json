@@ -29,7 +29,7 @@
       "description": "Tìm roommate, phòng và sublet"
     },
     "anonymous": {
-      "title": "Hỏi đáp & Tự do",
+      "title": "Bảng tin",
       "description": "Hỏi bất cứ điều gì, trò chuyện thoải mái"
     },
     "comingSoon": "Sắp ra mắt"
@@ -767,5 +767,138 @@
     "hideSold": "Hide sold",
     "reset": "Reset",
     "resultCount": "{count} items"
+  },
+  "feed": {
+    "title": "Bảng tin",
+    "composerPrompt": "Thắc mắc, chuyện vui muốn khoe, gì cũng được!",
+    "newPost": "Bài viết mới",
+    "editTitle": "Sửa bài viết",
+    "post": "Đăng",
+    "save": "Lưu",
+    "placeholder": "Chia sẻ điều gì đó hoặc đặt câu hỏi",
+    "addPhotos": "Ảnh",
+    "emptyTitle": "Chưa có bài viết nào",
+    "emptyBody": "Hãy là người đầu tiên chia sẻ nhé",
+    "discardTitle": "Bỏ bài viết này?",
+    "needSpace": "Hãy chọn cộng đồng trước nhé",
+    "ruleNickname": "Bài đăng trên bảng tin sẽ hiện biệt danh và ảnh đại diện của bạn.",
+    "ruleNoTargeting": "Bài viết nhắm vào, ám chỉ hoặc nói xấu một người cụ thể có thể bị xoá.",
+    "addTopic": "Chủ đề",
+    "topicTitle": "Bài viết về chủ đề gì?",
+    "topicHint": "Chọn chủ đề để người quan tâm dễ tìm thấy bài của bạn",
+    "removeTopic": "Bỏ chủ đề",
+    "startersTitle": "Gợi ý cho bạn",
+    "starters": {
+      "food": {
+        "text": "Món ngon nhất mình ăn ở New York tuần này"
+      },
+      "opt": {
+        "text": "Điều khiến mình bối rối nhất khi chuẩn bị OPT"
+      },
+      "housing": {
+        "text": "Một mẹo nhỏ khi tìm nhà"
+      }
+    },
+    "topicNames": {
+      "investing": "Tài chính & đầu tư"
+    },
+    "poll": {
+      "add": "Bình chọn",
+      "optionPlaceholder": "Lựa chọn {number}",
+      "addOption": "Thêm lựa chọn",
+      "removeOption": "Bỏ lựa chọn",
+      "duration": "Thời hạn",
+      "day1": "1 ngày",
+      "day3": "3 ngày",
+      "day7": "7 ngày",
+      "allowMultiple": "Cho phép chọn nhiều đáp án",
+      "remove": "Xóa bình chọn",
+      "vote": "Bình chọn",
+      "voters": "{count} người đã bình chọn",
+      "closed": "Đã kết thúc",
+      "daysLeft": "Còn {count} ngày",
+      "hoursLeft": "Còn {count} giờ",
+      "minutesLeft": "Còn {count} phút",
+      "revote": "Bình chọn lại",
+      "multiHint": "Chọn nhiều",
+      "resultsHidden": "Bình chọn để xem kết quả",
+      "placeholderQuestion": "Bạn muốn hỏi mọi người điều gì?",
+      "duplicateOptions": "Các lựa chọn không được trùng nhau",
+      "voteFailed": "Chưa lưu được bình chọn. Bạn thử lại nhé.",
+      "closedError": "Cuộc bình chọn này đã kết thúc",
+      "tooMany": "Bạn thao tác hơi nhanh. Vui lòng thử lại sau giây lát.",
+      "myChoice": "Lựa chọn của bạn"
+    },
+    "question": {
+      "toggle": "Câu hỏi",
+      "toggleOn": "Đăng dưới dạng câu hỏi",
+      "badge": "Câu hỏi",
+      "badgeShort": "H",
+      "resolved": "Đã giải đáp",
+      "placeholder": "Bạn muốn hỏi điều gì?",
+      "adopt": "Chọn",
+      "adopted": "Câu trả lời được chọn",
+      "adoptTitle": "Chọn câu trả lời này?",
+      "adoptBody": "Bạn chỉ có thể hủy trong vòng 10 phút. Mỗi câu hỏi chỉ chọn được một câu trả lời.",
+      "adoptConfirm": "Chọn",
+      "adoptedToast": "Đã chọn câu trả lời",
+      "undo": "Hủy chọn",
+      "undoneToast": "Đã hủy chọn",
+      "undoLocked": "Đã quá 10 phút nên không thể hủy",
+      "alreadyAdopted": "Đã có câu trả lời khác được chọn",
+      "ownComment": "Bạn không thể chọn bình luận của chính mình",
+      "adoptFailed": "Không chọn được câu trả lời. Vui lòng thử lại",
+      "undoHint": "Bạn có thể hủy trong vòng {minutes} phút"
+    },
+    "attach": {
+      "shareToFeed": "Chia sẻ lên bảng tin",
+      "tag": "Đính kèm từ Misaeng",
+      "remove": "Bỏ đính kèm",
+      "missing": "Mục này không còn nữa",
+      "empty": "Không có kết quả",
+      "loadFailed": "Không tải được",
+      "retry": "Thử lại",
+      "kinds": {
+        "food": "Quán ăn",
+        "company": "Công ty",
+        "job": "Việc làm",
+        "housing": "Nhà ở"
+      },
+      "labels": {
+        "housing": "Nhà ở Misaeng",
+        "job": "Việc làm Misaeng",
+        "food": "Quán ăn Misaeng",
+        "company": "Công ty Misaeng"
+      },
+      "search": {
+        "food": "Tìm theo tên quán hoặc khu vực",
+        "company": "Tìm theo tên công ty",
+        "job": "Tìm theo vị trí hoặc công ty",
+        "housing": "Tìm theo khu vực hoặc tên tòa nhà"
+      }
+    },
+    "anonymous": "Ẩn danh",
+    "postAuthor": "Tác giả",
+    "loading": "Đang tải bảng tin…",
+    "loadFailed": "Không tải được bảng tin",
+    "photoLimit": "Bạn có thể thêm tối đa {count} ảnh",
+    "uploading": "Đang tải ảnh lên…",
+    "removePhoto": "Bỏ ảnh",
+    "close": "Đóng",
+    "tooLong": "Tối đa {max} ký tự",
+    "pollNeedsOptions": "Hãy điền ít nhất 2 lựa chọn",
+    "loginToVote": "Đăng nhập để bình chọn",
+    "composerAria": "Viết bài",
+    "topicAria": "Chọn chủ đề",
+    "readMore": "Xem thêm",
+    "like": "Thích",
+    "comments": "Bình luận",
+    "attachment": {
+      "housing": "Nhà trên Misaeng",
+      "job": "Việc làm trên Misaeng",
+      "food": "Quán ăn trên Misaeng",
+      "company": "Công ty trên Misaeng",
+      "missing": "Mục này không còn nữa"
+    }
   }
 }

@@ -8,6 +8,7 @@ import { SchoolVerificationRequired } from '@widgets/nyc/SchoolVerificationRequi
 import { CptOptWriteScreen } from '@screens/nyc/CptOptWriteScreen'
 import { JobReviewWriteScreen } from '@screens/nyc/JobReviewWriteScreen'
 import { AnonymousWriteScreen } from '@screens/nyc/AnonymousWriteScreen'
+import { FeedComposerScreen } from '@screens/nyc/FeedComposerScreen'
 import { RoommateWriteScreen } from '@screens/nyc/RoommateWriteScreen'
 import { MISAENG_DESIGN } from '@lib/brand/design'
 import { useCommunityBoardWriteForm } from './community-new/useCommunityBoardWriteForm'
@@ -31,6 +32,8 @@ export function CommunityNewScreen({
     return <RoommateWriteScreen title={title} editPostId={editPostId} />
   }
   if (boardId === 'anonymous') {
+    // 피드 (owner 12-10): Misaeng writes feed posts in the Threads-style composer, like the app
+    if (MISAENG_DESIGN) return <FeedComposerScreen editPostId={editPostId} />
     return <AnonymousWriteScreen title={title} editPostId={editPostId} />
   }
 
