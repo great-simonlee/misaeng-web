@@ -14,7 +14,7 @@ import { useSupportConfig } from '@lib/support/client'
 import { AppInquiryModal } from '@widgets/nyc/AppInquiryModal'
 import {
   formatHousingAvailableDate,
-  isHousingAvailableNow,
+  housingMoveInDay,
   formatListingBedBath,
   formatPropertyAmenityFee,
   formatHousingPartWall,
@@ -534,9 +534,7 @@ export function HousingDetailScreen({ postId }: HousingDetailScreenProps) {
                 {formatListingBedBath(listing)}
               </p>
               <p className='text-[13px] font-medium text-[var(--muted)]'>
-                {isHousingAvailableNow(availableDate)
-              ? t('card.moveInNow')
-              : t('card.moveIn', { date: formatHousingAvailableDate(availableDate) || t('card.moveInTbd') })}
+                {t('card.moveIn', { date: formatHousingAvailableDate(housingMoveInDay(availableDate)) || t('card.moveInTbd') })}
               </p>
             </div>
 

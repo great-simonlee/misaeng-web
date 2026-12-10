@@ -22,6 +22,7 @@ export {
   formatHousingDateShort,
   formatHousingAvailableDate,
   isHousingAvailableNow,
+  housingMoveInDay,
   formatListingBedBath,
   formatPropertyAmenityFee,
   formatHousingPartWall,

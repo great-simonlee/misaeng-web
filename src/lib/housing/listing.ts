@@ -637,6 +637,12 @@ export function formatHousingAvailableDate(value: string): string {
   return formatHousingDateShort(value)
 }
 
+/** Move-in date to show: a unit available now shows today's New York date, not "바로 입주" (owner 2026-12-10). */
+export function housingMoveInDay(value: string | null | undefined): string {
+  if (!isHousingAvailableNow(value)) return String(value ?? '')
+  return new Intl.DateTimeFormat('en-CA', { timeZone: 'America/New_York' }).format(new Date())
+}
+
 export function formatHousingCreditOfferLabel(
   offer: HousingCreditOffer,
   t?: Translate,

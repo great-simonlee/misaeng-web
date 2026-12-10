@@ -8,7 +8,7 @@ import { hrefForHousingListing } from '@lib/constants/cities'
 import { usePagedGallery } from '@hooks/usePagedGallery'
 import {
   formatHousingAvailableDate,
-  isHousingAvailableNow,
+  housingMoveInDay,
   formatListingBedBath,
   getHousingRoomLabel,
   getHousingRoomNet,
@@ -193,9 +193,7 @@ export function HousingPostCard({
             <span className='mx-1 text-[#d0d4db]'>·</span>
             {formatListingBedBath(listing)}
             <span className='mx-1 text-[#d0d4db]'>·</span>
-            {isHousingAvailableNow(availableDate)
-              ? t('card.moveInNow')
-              : t('card.moveIn', { date: formatHousingAvailableDate(availableDate) || t('card.moveInTbd') })}
+            {t('card.moveIn', { date: formatHousingAvailableDate(housingMoveInDay(availableDate)) || t('card.moveInTbd') })}
           </p>
         </Link>
 
