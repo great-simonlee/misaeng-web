@@ -815,6 +815,11 @@ export async function DELETE(request: Request, context: RouteContext) {
     } catch (creditError) {
       console.error('Community credit revoke (post) error:', creditError)
     }
+    // 질문 글 삭제: 대기 중인 답변 채택 포인트 취소 (owner 12-10)
+    if (existing.isQuestion) {
+      const { cancelAnswerAdoption } = await import('@lib/community/answers.server')
+      await cancelAnswerAdoption(id, 'post_deleted')
+    }
     return NextResponse.json({ ok: true })
   } catch (error) {
     console.error('Community delete error:', error)

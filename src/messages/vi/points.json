@@ -36,7 +36,8 @@
     "verify_workplace": "Xác minh nơi làm việc",
     "verify_former_workplace": "Xác minh nơi làm việc cũ",
     "parent_invite": "Mời phụ huynh",
-    "onboarding_quiz": "Quiz Misaeng"
+    "onboarding_quiz": "Quiz Misaeng",
+    "accepted_answer": "Câu trả lời được chọn"
   },
   "entryTypes": {
     "earn": "Nhận",

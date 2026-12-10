@@ -341,6 +341,8 @@ type CreateBody = {
   roommateMoveOutDate?: string | null
   /** 피드 투표 (12-10): { options: string[], multi?: boolean, durationDays?: 1 | 3 | 7 } — 질문·자유 feed only */
   poll?: unknown
+  /** 질문 (12-10): the feed post is a question whose author can adopt one answer — never together with a poll */
+  isQuestion?: boolean
 }
 
 export async function POST(request: Request) {
@@ -463,6 +465,11 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: pollInput.reason, code: POLL_INVALID_CODE }, { status: 400 })
   }
   const poll = pollInput.poll
+  // 질문 + 답변 채택 (owner 12-10): feed only, and a question is never a poll
+  const isQuestion = isAnonymousBoard(categoryId) && body?.isQuestion === true
+  if (isQuestion && poll) {
+    return NextResponse.json({ error: 'A question cannot have a poll.', code: POLL_INVALID_CODE }, { status: 400 })
+  }
   if (poll && Array.isArray(body?.galleryPhotos) && body.galleryPhotos.length > 0) {
     return NextResponse.json({ error: 'A poll post cannot have photos.', code: POLL_INVALID_CODE }, { status: 400 })
   }
@@ -808,6 +815,7 @@ export async function POST(request: Request) {
     ...(isAnonymousBoard(categoryId) && showNickname ? { showAuthor: true } : {}),
     ...(space ? { space } : {}),
     ...(poll ? { poll } : {}),
+    ...(isQuestion ? { isQuestion: true, adoptedCommentId: null, adoptedAt: null } : {}),
     ...(anonBadgeKind ? { anonBadgeKind } : {}),
     ...(held ? { pendingApproval: true } : {}),
     // 작성 화면 언어 = 원문 언어 (번역이 다르면 ERP 번역 단계에서 바로잡는다)

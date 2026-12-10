@@ -513,6 +513,11 @@
         "title": "Chưa thể xác minh giấy phép",
         "body": "Nếu có thắc mắc, hãy email info@misaeng.com. Bạn có thể gửi lại bất cứ lúc nào."
       }
+    },
+    "answerAdopted": {
+      "title": "Câu trả lời của bạn đã được chọn",
+      "body": "Người hỏi đã chọn câu trả lời của bạn: {preview}",
+      "bodyShort": "Người hỏi đã chọn câu trả lời của bạn."
     }
   },
   "reviewDocs": {

@@ -2,6 +2,7 @@ import { resolveAuthenticatedUser } from '../../agent-auth/lib/authHelpers'
 import { getRequestT } from '@lib/i18n/server'
 import type { Translate } from '@lib/i18n/translate'
 import { getPointsHistoryFor } from '@lib/points/facade.server'
+import { settleAnswerAdoptionsFor } from '@lib/community/answers.server'
 import { pointsErrorResponse, pointsJson } from '@lib/points/http.server'
 import { decodeHistoryCursor, type PointsHistoryItem } from '@lib/points/ledger.server'
 
@@ -32,6 +33,7 @@ export async function GET(request: Request) {
     const cursor = searchParams.get('cursor')
     if (cursor && !decodeHistoryCursor(cursor)) return pointsJson({ error: tApi('points.invalidCursor') }, 400)
     const limit = Number(searchParams.get('limit') || 30)
+    await settleAnswerAdoptionsFor(user.uid) // 72 h 지난 답변 채택 포인트 (lazy)
     const history = await getPointsHistoryFor(user.uid, cursor, Number.isFinite(limit) ? limit : 30)
     return pointsJson({
       engine: history.engine,

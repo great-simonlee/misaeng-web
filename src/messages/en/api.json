@@ -513,6 +513,11 @@
         "title": "Agent verification not approved",
         "body": "Questions? Email info@misaeng.com. You can apply again anytime."
       }
+    },
+    "answerAdopted": {
+      "title": "Your answer was accepted",
+      "body": "The asker accepted your answer: {preview}",
+      "bodyShort": "The asker accepted your answer."
     }
   },
   "reviewDocs": {

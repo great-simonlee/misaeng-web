@@ -1,4 +1,5 @@
-import { NextResponse } from 'next/server'
+import { after, NextResponse } from 'next/server'
+import { settleAnswerAdoptionsFor } from '@lib/community/answers.server'
 
 import { BRAND_CONFIG } from '@lib/brand'
 import { countHeldPosts } from '@lib/community/heldPosts.server'
@@ -42,6 +43,9 @@ export async function GET(request: Request) {
   const t = await getRequestT(request, 'api')
   const user = await resolveAuthenticatedUser()
   if (!user?.uid) return NextResponse.json({ error: t('common.loginRequired') }, { status: 401 })
+  // 72 h 지난 답변 채택 포인트를 응답 뒤에 정산 (lazy, src/lib/community/answers.server.ts)
+  const settleUid = user.uid
+  after(() => settleAnswerAdoptionsFor(settleUid))
 
   // ERP 학교 목록을 불러 둔다 (아래 getVerifiedSchool·resolveSchoolFromEmail이 ERP에서 더한 학교도 찾게)
   const [profile] = await Promise.all([getSupabaseProfile(user.uid).catch(() => null), getSchoolRegistry()])

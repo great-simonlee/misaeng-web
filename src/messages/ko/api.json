@@ -513,6 +513,11 @@
         "title": "에이전트 인증이 반려됐어요",
         "body": "자세한 내용은 info@misaeng.com 으로 문의해 주세요. 언제든 다시 신청할 수 있어요."
       }
+    },
+    "answerAdopted": {
+      "title": "내 답변이 채택됐어요",
+      "body": "질문한 분이 내 답변을 채택했어요: {preview}",
+      "bodyShort": "질문한 분이 내 답변을 채택했어요."
     }
   },
   "reviewDocs": {

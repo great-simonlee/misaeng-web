@@ -22,7 +22,9 @@ import { notifyUsers, previewText } from '@lib/push/notify.server'
 import {
   getStoredCommunityPost,
   isCommunityStorageConfigured,
+  patchStoredCommunityPost,
 } from '@lib/supabase/community.server'
+import { cancelAnswerAdoption } from '@lib/community/answers.server'
 import {
   isCommunityCommentStorageConfigured,
   listStoredCommunityComments,
@@ -113,6 +115,8 @@ export async function GET(request: Request, context: RouteContext) {
       comments: localizeComments(comments, locale, { viewerUid: user?.uid, anonymous: isAnonymous }).map((item) => ({
         ...hideCommentAuthorEmail(item, user?.uid),
         isMine: Boolean(user?.uid && item.authorUid === user.uid),
+        // 질문 글의 채택된 답변 (owner 12-10)
+        adopted: Boolean(post?.adoptedCommentId && item.id === post.adoptedCommentId),
       })),
     })
   } catch (error) {
@@ -594,6 +598,16 @@ export async function DELETE(request: Request, context: RouteContext) {
       }
     } catch (creditError) {
       console.error('Community credit revoke (comment) error:', creditError)
+    }
+    // 채택된 답변이 지워지면 질문은 다시 미해결, 대기 중인 채택 포인트는 취소 (owner 12-10)
+    try {
+      const post = await resolvePost(postId)
+      if (post?.adoptedCommentId === commentId) {
+        await patchStoredCommunityPost(postId, { adoptedCommentId: null, adoptedAt: null })
+        await cancelAnswerAdoption(postId, 'comment_deleted', commentId)
+      }
+    } catch (adoptError) {
+      console.error('Community adopted answer delete error:', adoptError)
     }
     return NextResponse.json({ ok: true, commentId })
   } catch (error) {

@@ -58,7 +58,12 @@ export const POINT_RULE_DEFAULTS = {
   'earn.comment': { value: 1, enabled: true, public: true, description: '' },
   'cap.comment_daily': { value: 5, enabled: true, public: true, description: 'Max comment points per day' },
   'rule.comment_min_chars': { value: 20, enabled: true, public: true, description: '' },
-  'earn.accepted_answer': { value: 5, enabled: false, public: true, description: 'No accepted-answer feature yet' },
+  // Feed questions (owner 2026-12-10, supabase/community_answers.sql, src/lib/community/answers.server.ts)
+  'earn.accepted_answer': { value: 20, enabled: true, public: true, description: 'Feed question: the answerer whose comment the asker adopted. System-paid after rule.accepted_answer_pending_hours, only when every anti-abuse rule passes' },
+  'cap.accepted_answer_daily': { value: 60, enabled: true, public: true, description: 'Max adopted-answer points one answerer can get per New York day (pending + paid)' },
+  'rule.accepted_answer_min_account_days': { value: 7, enabled: true, public: false, description: 'Answerer account age (days) needed for adopted-answer points' },
+  'rule.accepted_answer_pair_days': { value: 30, enabled: true, public: false, description: 'Days before the same asker → answerer pair can pay again' },
+  'rule.accepted_answer_pending_hours': { value: 72, enabled: true, public: true, description: 'Hours an adopted-answer reward stays pending before it is paid' },
 
   // 3.4 anti-farming
   'cap.interview_monthly': { value: 3, enabled: true, public: true, description: '' },

@@ -36,7 +36,8 @@
     "verify_workplace": "Workplace verification",
     "verify_former_workplace": "Former workplace verification",
     "parent_invite": "Parent invite",
-    "onboarding_quiz": "Misaeng quiz"
+    "onboarding_quiz": "Misaeng quiz",
+    "accepted_answer": "Accepted answer"
   },
   "entryTypes": {
     "earn": "Earned",

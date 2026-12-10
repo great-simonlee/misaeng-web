@@ -376,6 +376,12 @@ export interface CommunityPost extends TranslationFields {
   space?: 'ko' | 'vi' | 'ja'
   /** 질문·자유 feed poll (src/lib/community/poll.ts): fixed once created; votes live in Postgres */
   poll?: import('@lib/community/poll').StoredPoll | null
+  /** 질문·자유 feed question (owner 12-10): the author can adopt one top-level answer (src/lib/community/answers.ts) */
+  isQuestion?: boolean
+  /** Adopted answer (comment id) of a question; null / missing = unresolved */
+  adoptedCommentId?: string | null
+  /** When the answer was adopted (ms). Undo is allowed for ADOPT_UNDO_MS */
+  adoptedAt?: number | null
   /** 중고거래: 가격 (달러, 0 = 나눔), 카테고리, 거래 상태 (src/lib/community/marketplace.ts) */
   price?: number | null
   marketCategory?: string | null
@@ -652,6 +658,8 @@ export interface CommunityComment extends TranslationFields {
   anonBadgeKind?: AnonBadgeKind | null
   /** 보는 사람이 쓴 댓글인지 (GET 응답에만 있음) */
   isMine?: boolean
+  /** 질문 글의 채택된 답변인지 (GET 응답에만 있음) */
+  adopted?: boolean
   /** The author deleted their account (src/lib/account) */
   authorDeleted?: boolean
   createdAt: number
