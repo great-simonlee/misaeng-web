@@ -8,7 +8,8 @@ import { authRest, enc } from './store.server'
  * 6 codes per hour per member and purpose.
  */
 
-export type EmailCodePurpose = 'school_email' | 'work_email'
+// agent_email (owner 2026-12-10): a Licensed Agent changing the business email on their profile
+export type EmailCodePurpose = 'school_email' | 'work_email' | 'agent_email'
 
 const TTL_MS = 10 * 60_000
 const MAX_ATTEMPTS = 5

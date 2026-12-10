@@ -404,7 +404,7 @@ function joinContact(phone: string | null, email: string | null) {
 }
 
 /** Phone and email of a row: the split columns when set, else read out of `contact` ("phone · email" or one of them). */
-function contactOf(row: Pick<Row, 'contact' | 'contact_email' | 'contact_phone'>) {
+export function contactOf(row: Pick<Row, 'contact' | 'contact_email' | 'contact_phone'>) {
   const parts = (row.contact ?? '').split('·').map((part) => part.trim()).filter(Boolean)
   return {
     phone: row.contact_phone || parts.map(normalizeAgentPhone).find(Boolean) || null,
