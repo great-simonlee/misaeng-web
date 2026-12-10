@@ -115,7 +115,7 @@ async function findHousing(id: string): Promise<HousingListing | null> {
 }
 
 /** The snapshot of one item, or null when it doesn't exist / isn't public any more. */
-async function resolveOne(item: StoredAttachment, locale: Locale): Promise<AttachmentView | null> {
+export async function resolveOne(item: StoredAttachment, locale: Locale): Promise<AttachmentView | null> {
   switch (item.kind) {
     case 'housing': {
       const listing = await findHousing(item.id)
