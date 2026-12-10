@@ -12,6 +12,8 @@ import {
   saveStoredRecommends,
 } from '@lib/supabase/communityEngagement.server'
 import type { CommunityRecommend } from '@/types/nyc'
+import { isPostInViewerSpace } from '@lib/community/space.server'
+import { getStoredCommunityPost } from '@lib/supabase/community.server'
 
 export const runtime = 'nodejs'
 export const dynamic = 'force-dynamic'
@@ -86,6 +88,13 @@ export async function POST(request: Request, context: RouteContext) {
   const { id: postId } = await context.params
   const payload = (await request.json().catch(() => null)) as ToggleBody | null
   const boardId = String(payload?.boardId || '').trim()
+  // 질문·자유 feed (12-10): a post of another community space → not found
+  if (!postId.startsWith('mock-')) {
+    const post = await getStoredCommunityPost(postId).catch(() => null)
+    if (post && !(await isPostInViewerSpace(post, user.uid))) {
+      return NextResponse.json({ error: t('common.postNotFound') }, { status: 404 })
+    }
+  }
 
   const existing = await listStoredRecommends(postId)
   const mineIndex = existing.findIndex(

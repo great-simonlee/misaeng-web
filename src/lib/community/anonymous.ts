@@ -1,5 +1,6 @@
 import { sanitizeGuestAuthorForViewer } from '@lib/community/guest'
 import { isAnonymousBoard } from '@lib/constants/nyc'
+import { postCommunitySpace, type CommunitySpace } from '@lib/community/space'
 import type { CommunityComment, CommunityPost } from '@/types/nyc'
 
 function isViewerAuthor(
@@ -79,4 +80,20 @@ export function hideCommentAuthorEmail(
   viewerUid?: string | null,
 ): CommunityComment {
   return isViewerAuthor(comment.authorUid, viewerUid) ? comment : { ...comment, authorEmail: '' }
+}
+
+/**
+ * 질문·자유 feed (owner 2026-12-10) response fields, added on top of the old ones (old app builds keep reading
+ * authorNickname / showNickname): `author` = { nickname, avatarUrl } of a post that shows its author, null on
+ * anonymous posts (everything written anonymously before the feed stays anonymous); `space` = the post's space.
+ * Call after sanitizeAnonymousCommunityPost / finalizePost.
+ */
+export function withFeedAuthor<T extends CommunityPost>(
+  post: T,
+): T & { author: { nickname: string; avatarUrl: string | null } | null; space?: CommunitySpace; showAuthor?: boolean } {
+  const anonymous = isAnonymousBoard(post.categoryId) && post.showNickname !== true
+  const nickname = anonymous ? '' : post.authorNickname?.trim() || ''
+  const author = nickname ? { nickname, avatarUrl: post.authorPhotoURL?.trim() || null } : null
+  if (!isAnonymousBoard(post.categoryId)) return { ...post, author }
+  return { ...post, author, space: postCommunitySpace(post), showAuthor: post.showAuthor === true }
 }

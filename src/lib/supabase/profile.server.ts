@@ -95,6 +95,8 @@ export type SupabaseProfileRecord = {
   deletionReason?: string | null
   /** 선호 언어 (BCP 47, src/lib/i18n/locales.ts) */
   preferredLocale?: string | null
+  /** Community space picked after signup: ko | vi | ja (src/lib/community/space.ts). null/missing = not picked yet */
+  communitySpace?: 'ko' | 'vi' | 'ja' | null
   /** 공개 추천 코드 (8자) */
   referralCode?: string | null
   /** 연결된 추천인 uid */

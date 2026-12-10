@@ -38,6 +38,7 @@ import { CONTENT_BLOCKED_CODE, findBlockedContent } from '@lib/community/content
 import { moderateComments } from '@lib/community/moderation'
 import { getViewerReportedKeys } from '@lib/community/reports.server'
 import { isMisaengEmail } from '@lib/constants/nyc'
+import { isPostInViewerSpace } from '@lib/community/space.server'
 
 export const runtime = 'nodejs'
 export const dynamic = 'force-dynamic'
@@ -46,21 +47,25 @@ interface RouteContext {
   params: Promise<{ id: string }>
 }
 
-async function resolvePostCategoryId(postId: string): Promise<string | null> {
+async function resolvePost(postId: string) {
   if (postId.startsWith('mock-')) {
-    return getMockCommunityPost(postId)?.categoryId ?? null
+    return getMockCommunityPost(postId) ?? null
   }
   if (!isCommunityStorageConfigured()) return null
-  const post = await getStoredCommunityPost(postId)
-  return post?.categoryId ?? null
+  return getStoredCommunityPost(postId)
 }
 
 export async function GET(request: Request, context: RouteContext) {
   try {
     const { id: postId } = await context.params
-    const categoryId = await resolvePostCategoryId(postId)
+    const post = await resolvePost(postId)
+    const categoryId = post?.categoryId ?? null
     const isAnonymous = categoryId ? isAnonymousBoard(categoryId) : false
     const user = await resolveAuthenticatedUser()
+    // 질문·자유 feed (12-10): comments of a post in another community space → not found
+    if (post && !(await isPostInViewerSpace(post, user?.uid))) {
+      return NextResponse.json({ comments: [], error: 'Not found' }, { status: 404 })
+    }
     const stored = isCommunityCommentStorageConfigured()
       ? await listStoredCommunityComments(postId)
       : []
@@ -278,7 +283,7 @@ export async function POST(request: Request, context: RouteContext) {
       ? Boolean(targetPost && (!isHeldPost(targetPost) || targetPost.authorUid === user.uid))
       : true)
 
-  if (!postExists) {
+  if (!postExists || (targetPost && !(await isPostInViewerSpace(targetPost, user.uid)))) {
     return NextResponse.json({ error: t('common.postNotFound') }, { status: 404 })
   }
 
@@ -300,7 +305,7 @@ export async function POST(request: Request, context: RouteContext) {
     )
   }
 
-  const categoryId = await resolvePostCategoryId(postId)
+  const categoryId = (await resolvePost(postId))?.categoryId ?? null
   const isAnonymous = categoryId ? isAnonymousBoard(categoryId) : false
 
   const existing = await listStoredCommunityComments(postId)
@@ -499,7 +504,7 @@ export async function PATCH(request: Request, context: RouteContext) {
 
   try {
     await saveStoredCommunityComments(postId, next)
-    const categoryId = await resolvePostCategoryId(postId)
+    const categoryId = (await resolvePost(postId))?.categoryId ?? null
     const isAnonymous = categoryId ? isAnonymousBoard(categoryId) : false
     return NextResponse.json({
       comment: isAnonymous

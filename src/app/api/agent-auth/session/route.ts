@@ -13,6 +13,7 @@ import {
 } from '@lib/supabase/avatar.server'
 import { getSupabaseAvatarBucket } from '@lib/supabase/server'
 import { getSupabaseProfile } from '@lib/supabase/profile.server'
+import { profileCommunitySpace } from '@lib/community/space'
 import { isSupabaseAuthMode } from '@lib/auth/accounts.server'
 import { clearMisaengSession, MISAENG_ACCESS_COOKIE } from '@lib/auth/session.server'
 import { signOut } from '@lib/auth/supabaseAuth.server'
@@ -40,7 +41,7 @@ export async function GET() {
   }
 
   let photoURL = user.photoURL ?? null
-  let storedProfile = null
+  let storedProfile: Awaited<ReturnType<typeof getSupabaseProfile>> = null
 
   if (isSupabaseStorageConfigured()) {
     storedProfile = await getSupabaseProfile(user.uid).catch(() => null)
@@ -60,7 +61,13 @@ export async function GET() {
     configured: true,
     connected: true,
     user: enrichedUser,
-    profile: storedProfile,
+    profile: storedProfile
+      ? {
+          ...storedProfile,
+          communitySpace: profileCommunitySpace(storedProfile),
+          preferredLocale: storedProfile.preferredLocale ?? null,
+        }
+      : null,
     ...(photoURL ? { avatarURL: photoURL } : {}),
   })
 }

@@ -57,7 +57,8 @@ import {
 } from '@lib/community/food'
 import { parseCityId } from '@lib/constants/cities'
 import { htmlToPlainText, sanitizeCommunityHtml } from '@lib/community/html'
-import { sanitizeAnonymousCommunityPost } from '@lib/community/anonymous'
+import { sanitizeAnonymousCommunityPost, withFeedAuthor } from '@lib/community/anonymous'
+import { isPostInViewerSpace } from '@lib/community/space.server'
 import { BLOCKED_USER_CODE, getViewerBlockedUids } from '@lib/community/blocks.server'
 import { CONTENT_BLOCKED_CODE, findBlockedContent } from '@lib/community/contentFilter'
 import { CONTENT_HIDDEN_CODE, isModerationHidden, reportKey } from '@lib/community/moderation'
@@ -165,6 +166,10 @@ export async function GET(request: Request, context: RouteContext) {
       }
     }
     const user = await resolveAuthenticatedUser()
+    // 질문·자유 feed (12-10): posts of another community space → not found (the author always sees their own)
+    if (!(await isPostInViewerSpace(post, user?.uid))) {
+      return NextResponse.json({ error: 'Not found' }, { status: 404 })
+    }
     const locale = await getRequestLocale(request)
     // 신고로 숨겨진 글(작성자·운영팀만 볼 수 있음)이나 내가 신고한 글
     const isAuthorViewer = Boolean(user?.uid && user.uid === post.authorUid)
@@ -193,10 +198,12 @@ export async function GET(request: Request, context: RouteContext) {
         )
       }
     }
-    const visible = finalizePost(
-      applyReviewBodyAccess(
-        sanitizeAnonymousCommunityPost(localizePost(post, locale, { viewerUid: user?.uid }), user?.uid),
-        user,
+    const visible = withFeedAuthor(
+      finalizePost(
+        applyReviewBodyAccess(
+          sanitizeAnonymousCommunityPost(localizePost(post, locale, { viewerUid: user?.uid }), user?.uid),
+          user,
+        ),
       ),
     )
     // 연락 경로는 비공개 — 수정 화면을 위해 작성자 본인에게만 내려준다.
@@ -635,7 +642,8 @@ export async function PATCH(request: Request, context: RouteContext) {
   const next = {
     ...existing,
     // 질문·자유: 수정할 때 익명 / 닉네임 공개를 바꿀 수 있다 (안 보내면 그대로)
-    ...(isAnonymousBoard(existing.categoryId) && typeof body.showNickname === 'boolean'
+    // (질문·자유 feed posts — showAuthor — always show the author: the switch only applies to older posts)
+    ...(isAnonymousBoard(existing.categoryId) && existing.showAuthor !== true && typeof body.showNickname === 'boolean'
       ? { showNickname: body.showNickname }
       : {}),
     ...(isCptOpt ? { categoryId: 'status' as const } : {}),
@@ -746,7 +754,7 @@ export async function PATCH(request: Request, context: RouteContext) {
       after(() => syncAutoMentor(user.uid))
     }
     return NextResponse.json({
-      post: sanitizeAnonymousCommunityPost(saved, user.uid),
+      post: withFeedAuthor(sanitizeAnonymousCommunityPost(saved, user.uid)),
     })
   } catch (error) {
     console.error('Community update error:', error)
@@ -777,7 +785,7 @@ export async function DELETE(request: Request, context: RouteContext) {
 
   const { id } = await context.params
   const existing = await getStoredCommunityPost(id)
-  if (!existing) {
+  if (!existing || !(await isPostInViewerSpace(existing, user.uid))) {
     return NextResponse.json({ error: t('common.postNotFound') }, { status: 404 })
   }
   if (existing.authorUid !== user.uid) {

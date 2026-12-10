@@ -21,6 +21,7 @@ import { isPhoneSmsEnabled } from '@lib/constants/verificationSafety'
 import { getRequestT } from '@lib/i18n/server'
 import { getLatestSupabaseAvatarUrl, isSupabaseStorageConfigured } from '@lib/supabase/avatar.server'
 import { getSupabaseProfile } from '@lib/supabase/profile.server'
+import { profileCommunitySpace } from '@lib/community/space'
 import { getSupabaseAvatarBucket } from '@lib/supabase/server'
 import { instagramStateFromProfile } from '@lib/verification/instagram'
 import { listVerifiedSchools, MAX_VERIFIED_SCHOOLS } from '@lib/verification/verifiedSchools'
@@ -101,6 +102,10 @@ export async function GET(request: Request) {
       occupationType: profile?.occupationType || null,
       profileComplete,
       suspended: profile?.status === 'suspended',
+      /** 'ko' | 'vi' | 'ja', null until the member picks a community after signup (src/lib/community/space.ts) */
+      communitySpace: profileCommunitySpace(profile),
+      /** 'ko' | 'en' | 'vi' or null (brand default) */
+      preferredLocale: profile?.preferredLocale ?? null,
       // Shown under the name: approved company first, then the verified school.
       affiliation: (workplaceStatus === 'approved' && company) || schoolName,
       school: {

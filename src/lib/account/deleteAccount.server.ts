@@ -91,6 +91,7 @@ const PERSONAL_PROFILE_FIELDS: Record<Exclude<keyof SupabaseProfileRecord, KeptP
   photoURL: true,
   gender: true,
   occupationType: true,
+  communitySpace: true,
   schoolEmail: true,
   schoolEmailVerified: true,
   verifiedSchoolId: true,

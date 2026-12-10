@@ -51,6 +51,7 @@ import { getSupabaseProfile, type SupabaseProfileRecord } from '@lib/supabase/pr
 import { isModerationHidden, normalizeModeration } from '@lib/community/moderation'
 import { isAnonBadgeKind, isHeldPost } from '@lib/community/heldPosts'
 import { sanitizeCommunityNickname } from '@lib/community/author'
+import { isCommunitySpace } from '@lib/community/space'
 import type { CommunityPost, JobReviewSourceId } from '@/types/nyc'
 import { listStoredCommunityComments } from '@lib/supabase/communityComments.server'
 import { listStoredRecommends } from '@lib/supabase/communityEngagement.server'
@@ -275,6 +276,9 @@ function normalizeCommunityPost(raw: unknown): CommunityPost | null {
         : resolveCityId(typeof data.city === 'string' ? data.city : null),
     // 질문·자유: 닉네임 공개 여부 — 다시 저장할 때 익명으로 돌아가지 않도록 읽는다
     ...(isAnonymousBoard(categoryId) ? { showNickname: data.showNickname === true } : {}),
+    // 질문·자유 feed (12-10): the post's space (missing = 'ko') and the "always shows the author" mark of feed posts
+    ...(isAnonymousBoard(categoryId) && isCommunitySpace(data.space) ? { space: data.space } : {}),
+    ...(isAnonymousBoard(categoryId) && data.showAuthor === true ? { showAuthor: true, showNickname: true } : {}),
     // 중고거래: 가격·카테고리·거래 상태·결제 방법 (목록 필터, 문의, 부분 수정이 이 값을 쓴다)
     ...(categoryId === 'marketplace'
       ? {
@@ -458,8 +462,10 @@ export async function listStoredCommunityPostsRaw(
       return communityPostMatchesCity(post, city)
     })
 
-  // 맛집은 등록일 순으로만 — 글을 고쳐도(updatedAt) 위로 올라오지 않는다
-  if (boardId === 'food') filtered.sort((a, b) => b.createdAt - a.createdAt)
+  // 맛집·질문·자유 feed (12-10)는 등록일 순으로만 — 글을 고쳐도(updatedAt) 위로 올라오지 않는다
+  if (boardId === 'food' || (boardId != null && isAnonymousBoard(boardId))) {
+    filtered.sort((a, b) => b.createdAt - a.createdAt || (a.id < b.id ? 1 : -1))
+  }
   // 면접 후기·비자: 작성일, 또는 새 단계가 추가된 시각 — 내용만 고쳐서는 위로 올라오지 않는다
   else if (boardId === 'job-review' || (boardId != null && isStatusCommunityBoard(boardId))) {
     filtered.sort((a, b) => reviewListedAt(b) - reviewListedAt(a))

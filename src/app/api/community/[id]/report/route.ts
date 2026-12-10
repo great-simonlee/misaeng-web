@@ -9,6 +9,7 @@ import { accountSuspendedResponse } from '@lib/supabase/profile.server'
 import { COMMUNITY_REPORT_REASONS } from '@lib/constants/communityEngagement'
 import { isCommunityEngagementStorageConfigured } from '@lib/supabase/communityEngagement.server'
 import { getStoredCommunityPost, patchStoredCommunityPost } from '@lib/supabase/community.server'
+import { isPostInViewerSpace } from '@lib/community/space.server'
 import {
   listStoredCommunityComments,
   saveStoredCommunityComments,
@@ -111,6 +112,10 @@ export async function POST(request: Request, context: RouteContext) {
       return NextResponse.json({ error: t('common.postNotFound') }, { status: 404 })
     }
     if (targetType === 'post' && !post && !postId.startsWith('mock-')) {
+      return NextResponse.json({ error: t('common.postNotFound') }, { status: 404 })
+    }
+    // 질문·자유 feed (12-10): a post of another community space does not exist for the reporter
+    if (post && !(await isPostInViewerSpace(post, user.uid))) {
       return NextResponse.json({ error: t('common.postNotFound') }, { status: 404 })
     }
     const boardId = String(payload?.boardId || '').trim() || post?.categoryId || ''

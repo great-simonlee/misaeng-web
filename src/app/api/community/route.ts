@@ -67,7 +67,15 @@ import {
   isCommunityBoardId,
   isStatusCommunityBoard,
 } from '@lib/constants/nyc'
-import { sanitizeAnonymousCommunityPost } from '@lib/community/anonymous'
+import { sanitizeAnonymousCommunityPost, withFeedAuthor } from '@lib/community/anonymous'
+import {
+  COMMUNITY_SPACE_REQUIRED_CODE,
+  isPostVisibleInSpace,
+  isSpaceScopedBoard,
+  profileCommunitySpace,
+  type CommunitySpace,
+} from '@lib/community/space'
+import { getViewerCommunitySpace } from '@lib/community/space.server'
 import { getViewerBlockedUids, withoutBlockedAuthors } from '@lib/community/blocks.server'
 import { CONTENT_BLOCKED_CODE, findBlockedContent } from '@lib/community/contentFilter'
 import { withoutModeratedPosts } from '@lib/community/moderation'
@@ -194,18 +202,18 @@ export async function GET(request: Request) {
       const posts = localizePosts(await withLiveAuthors(await listStoredCommunityPostsByAuthor(user.uid)), locale, {
         hidePending: false,
       })
-      return NextResponse.json({
-        posts: posts.map((item) =>
-          finalizePost(
-            applyReviewBodyAccess(sanitizeAnonymousCommunityPost(item, user.uid), user),
-          ),
-        ),
-      })
+      const mineList = posts.map((item) =>
+        withFeedAuthor(finalizePost(applyReviewBodyAccess(sanitizeAnonymousCommunityPost(item, user.uid), user))),
+      )
+      return NextResponse.json({ posts: mineList })
     }
 
     const user = await resolveAuthenticatedUser()
     const city = resolveCityId(searchParams.get('city'))
     const locale = await getRequestLocale(request)
+    // 질문·자유 feed (12-10): only the viewer's community space (guests / no space picked yet → ko), newest first,
+    // no topic filter (the 질문/자유 topic tabs are gone; old app builds that still send ?topic= get the whole feed)
+    const space = isSpaceScopedBoard(board) ? await getViewerCommunitySpace(user?.uid) : null
     // 앱이 ?limit= 을 보내면 페이지 단위로 (예전 앱은 지금처럼 전체 목록)
     const limit = pageLimit(searchParams.get('limit'))
     if (limit != null) {
@@ -217,7 +225,8 @@ export async function GET(request: Request) {
           user,
           limit,
           cursor: searchParams.get('cursor'),
-          filters: readListFilters(searchParams),
+          filters: space ? { ...readListFilters(searchParams), topic: undefined, sort: undefined } : readListFilters(searchParams),
+          space,
           light: searchParams.get('view') === 'list',
           roommate: board === 'roommate' ? readRoommateFilters(searchParams) : null,
         }),
@@ -230,7 +239,10 @@ export async function GET(request: Request) {
       getViewerReportedKeys(user?.uid),
     ])
     // 숨김 글은 목록 캐시에서 이미 빠진다. 내가 신고한 글은 보는 사람마다 뺀다 (차단과 같은 방식)
-    const unfiltered = withoutModeratedPosts(withoutBlockedAuthors(stored, blocked), reported)
+    const inSpace = space
+      ? stored.filter((post) => isPostVisibleInSpace(post, { uid: user?.uid, space }))
+      : stored
+    const unfiltered = withoutModeratedPosts(withoutBlockedAuthors(inSpace, blocked), reported)
     // 중고거래: 페이지 목록과 같은 규칙 (판매완료 빼기, category / category=free 탭)
     const listFilters = readListFilters(searchParams)
     const visible =
@@ -256,7 +268,7 @@ export async function GET(request: Request) {
           applyReviewBodyAccess(sanitizeAnonymousCommunityPost(item, user?.uid), user),
         )
         const boostedUntil = boosts?.get(item.id)
-        const withBoost = boostedUntil ? { ...finalized, boostedUntil } : finalized
+        const withBoost = boostedUntil ? { ...withFeedAuthor(finalized), boostedUntil } : withFeedAuthor(finalized)
         return offerVerified ? { ...withBoost, offerVerified: offerVerified.has(item.id) } : withBoost
       }),
     })
@@ -361,6 +373,14 @@ export async function POST(request: Request) {
   if (!isCommunityBoardId(categoryId)) {
     return NextResponse.json({ error: t('community.invalidBoard') }, { status: 400 })
   }
+  // 질문·자유 feed: the post goes to the author's community space (any space the client sends is ignored)
+  const space = isSpaceScopedBoard(categoryId) ? profileCommunitySpace(profile) : null
+  if (isSpaceScopedBoard(categoryId) && !space) {
+    return NextResponse.json(
+      { error: 'Choose a community first', code: COMMUNITY_SPACE_REQUIRED_CODE },
+      { status: 409 },
+    )
+  }
   if (isParentAccount(profile) && !canWriteOnBoard(profile, categoryId)) {
     return NextResponse.json(
       { error: t('community.parent.boardNotAllowed'), code: PARENT_BOARD_NOT_ALLOWED_CODE },
@@ -431,8 +451,10 @@ export async function POST(request: Request) {
   const isJobReview = categoryId === 'job-review'
   const isRoommate = categoryId === 'roommate'
   const isMarket = categoryId === 'marketplace'
-  // 질문·자유 보드: 기본은 익명, 글쓴이가 고르면 닉네임·프로필·인증 배지를 보인다
-  const showNickname = isAnonymousBoard(categoryId) && body?.showNickname === true
+  // 질문·자유 feed (owner 2026-12-10): posts show the author's nickname, profile photo and badges by default
+  // (showAuthor). Old app builds still have the 익명 / 닉네임 switch and always send showNickname: an explicit
+  // `false` keeps that post anonymous, so nobody who picked 익명 on an old build is exposed.
+  const showNickname = isAnonymousBoard(categoryId) && body?.showNickname !== false
   const isAnonymous = isAnonymousBoard(categoryId) && !showNickname
   const foodLayout = isFood ? normalizeFoodLayout(body?.foodLayout) : undefined
   // 서버 상한: 새 형식 12/6 (예전 앱·웹은 8/4로 스스로 제한)
@@ -762,6 +784,8 @@ export async function POST(request: Request) {
   const post: CommunityPost = {
     id,
     ...(isAnonymousBoard(categoryId) ? { showNickname } : {}),
+    ...(isAnonymousBoard(categoryId) && showNickname ? { showAuthor: true } : {}),
+    ...(space ? { space } : {}),
     ...(anonBadgeKind ? { anonBadgeKind } : {}),
     ...(held ? { pendingApproval: true } : {}),
     // 작성 화면 언어 = 원문 언어 (번역이 다르면 ERP 번역 단계에서 바로잡는다)
@@ -852,7 +876,7 @@ export async function POST(request: Request) {
     // 보류 글: 포인트·ERP 알림은 직장 인증이 승인되어 공개될 때 (src/lib/community/heldPosts.server.ts)
     if (held) {
       return NextResponse.json({
-        post: sanitizeAnonymousCommunityPost(saved, user.uid),
+        post: withFeedAuthor(sanitizeAnonymousCommunityPost(saved, user.uid)),
         pendingApproval: true,
       })
     }
@@ -872,7 +896,7 @@ export async function POST(request: Request) {
     // 새 글 알림: only users who turned this board on (default off, owner 11-23)
     after(() => notifyNewBoardPost(saved))
     return NextResponse.json({
-      post: sanitizeAnonymousCommunityPost(saved, user.uid),
+      post: withFeedAuthor(sanitizeAnonymousCommunityPost(saved, user.uid)),
     })
   } catch (error) {
     console.error('Community create error:', error)
@@ -900,8 +924,10 @@ async function communityListPage(input: {
   light: boolean
   /** Web 룸메이트 list (owner 11-23): its own filters and sort (src/lib/community/roommateList.ts) */
   roommate?: RoommateFilters | null
+  /** 질문·자유 feed: the viewer's community space (null on other boards) */
+  space?: CommunitySpace | null
 }) {
-  const { board, city, locale, user, limit, cursor, filters, light, roommate } = input
+  const { board, city, locale, user, limit, cursor, filters, light, roommate, space } = input
   const status = board != null && isStatusCommunityBoard(board)
   const [raw, blocked, reported] = await Promise.all([
     listStoredCommunityPostsRaw(board, city),
@@ -915,7 +941,8 @@ async function communityListPage(input: {
       filters.sort === 'recommend'
       ? await Promise.all(raw.map(enrichStoredCommunityPostCounts))
       : raw
-  const visible = withoutModeratedPosts(withoutBlockedAuthors(stored, blocked), reported)
+  const inSpace = space ? stored.filter((post) => isPostVisibleInSpace(post, { uid: user?.uid, space })) : stored
+  const visible = withoutModeratedPosts(withoutBlockedAuthors(inSpace, blocked), reported)
   const boosts = board === 'roommate' ? await loadRoommateBoosts() : null
   const ordered =
     boosts && boosts.size > 0
@@ -952,7 +979,7 @@ async function communityListPage(input: {
   const offerVerified = board === 'job-review' ? await getOfferVerifiedPostIds(enriched) : null
   const posts = localizePosts(board === 'job-review' ? await withCompanyLogos(enriched) : enriched, locale).map((item) => {
     const finalized = finalizePost(applyReviewBodyAccess(sanitizeAnonymousCommunityPost(item, user?.uid), user))
-    const shaped = light ? toListPost(finalized) : finalized
+    const shaped = withFeedAuthor(light ? toListPost(finalized) : finalized)
     const boostedUntil = boosts?.get(item.id)
     const withBoost = boostedUntil ? { ...shaped, boostedUntil } : shaped
     return offerVerified ? { ...withBoost, offerVerified: offerVerified.has(item.id) } : withBoost

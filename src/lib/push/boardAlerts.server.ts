@@ -1,4 +1,12 @@
 import { BRAND_CONFIG } from '@lib/brand'
+import {
+  isSpaceScopedBoard,
+  postCommunitySpace,
+  viewerCommunitySpace,
+  type CommunitySpace,
+} from '@lib/community/space'
+import { listProfileCache } from '@lib/supabase/listCache.server'
+import { getSupabaseProfile } from '@lib/supabase/profile.server'
 import { resolvePostCity } from '@lib/constants/cities'
 import type { CommunityPost } from '@/types/nyc'
 import { notifyUsersInChunks } from './notify.server'
@@ -29,7 +37,11 @@ const TEXT_KEY: Record<BoardAlertBoard, string> = {
 }
 
 export function notifyNewBoardPost(
-  post: Pick<CommunityPost, 'id' | 'categoryId' | 'authorUid'> & { pendingApproval?: boolean; city?: CommunityPost['city'] },
+  post: Pick<CommunityPost, 'id' | 'categoryId' | 'authorUid'> & {
+    pendingApproval?: boolean
+    city?: CommunityPost['city']
+    space?: CommunityPost['space']
+  },
 ) {
   // Only misaeng.com serves the app
   if (BRAND_CONFIG.id !== 'misaeng') return
@@ -38,9 +50,14 @@ export function notifyNewBoardPost(
   void run(board, post).catch((error) => console.error('New board post push error:', error))
 }
 
-async function run(board: BoardAlertBoard, post: Pick<CommunityPost, 'id' | 'authorUid'> & { city?: CommunityPost['city'] }) {
+async function run(
+  board: BoardAlertBoard,
+  post: Pick<CommunityPost, 'id' | 'authorUid'> & { city?: CommunityPost['city']; space?: CommunityPost['space'] },
+) {
   const author = post.authorUid?.trim() || ''
-  const userIds = (await boardAlertSubscribers(board)).filter((uid) => uid !== author)
+  const subscribers = (await boardAlertSubscribers(board)).filter((uid) => uid !== author)
+  // 질문·자유 feed (12-10): only members of the post's community space can see it, so only they get the alert
+  const userIds = isSpaceScopedBoard(board) ? await inSpace(subscribers, postCommunitySpace(post)) : subscribers
   if (userIds.length === 0) return
   // One per author per board per day (posting, deleting and posting again must not push everyone each time)
   const day = new Date().toISOString().slice(0, 10)
@@ -59,4 +76,18 @@ async function run(board: BoardAlertBoard, post: Pick<CommunityPost, 'id' | 'aut
       threadId: `new-board-post-${board}`,
     }),
   })
+}
+
+async function inSpace(uids: string[], space: CommunitySpace): Promise<string[]> {
+  const kept: string[] = []
+  for (let i = 0; i < uids.length; i += 20) {
+    const chunk = uids.slice(i, i + 20)
+    const profiles = await Promise.all(
+      chunk.map((uid) => listProfileCache.get(uid, () => getSupabaseProfile(uid)).catch(() => null)),
+    )
+    chunk.forEach((uid, index) => {
+      if (viewerCommunitySpace(profiles[index]) === space) kept.push(uid)
+    })
+  }
+  return kept
 }

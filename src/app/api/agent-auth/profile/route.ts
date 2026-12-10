@@ -20,7 +20,15 @@ import {
   isSupabaseProfileConfigured,
   upsertSupabaseProfile,
   accountSuspendedResponse,
+  type SupabaseProfileRecord,
 } from '@lib/supabase/profile.server'
+import {
+  isLocaleAllowedInSpace,
+  nativeLocaleOfSpace,
+  parseCommunitySpace,
+  profileCommunitySpace,
+  SPACE_LOCALES,
+} from '@lib/community/space'
 
 type ProfilePatchBody = {
   nickname?: string
@@ -31,6 +39,8 @@ type ProfilePatchBody = {
   gender?: string | null
   occupationType?: string | null
   preferredLocale?: string | null
+  /** ko | vi | ja (src/lib/community/space.ts) — validated together with preferredLocale */
+  communitySpace?: string | null
 }
 
 function asTrimmedString(value: unknown): string {
@@ -134,6 +144,42 @@ export async function PATCH(request: Request) {
     patch.preferredLocale = preferredLocale
   }
 
+  // Community space + language (owner 2026-12-10): ko → ko|en, vi → vi|en, ja → en. Sent together or separately.
+  if (body.communitySpace !== undefined || (typeof patch.preferredLocale === 'string' && patch.preferredLocale)) {
+    const current = await getSupabaseProfile(user.uid)
+    let space = profileCommunitySpace(current)
+    if (body.communitySpace !== undefined) {
+      const picked = parseCommunitySpace(body.communitySpace)
+      if (!picked) {
+        return NextResponse.json(
+          { error: 'Unsupported community. Choose ko, vi or ja.', code: 'COMMUNITY_SPACE_INVALID' },
+          { status: 400 },
+        )
+      }
+      space = picked
+      patch.communitySpace = picked
+    }
+    if (space) {
+      if (typeof patch.preferredLocale === 'string' && patch.preferredLocale) {
+        if (!isLocaleAllowedInSpace(space, patch.preferredLocale)) {
+          return NextResponse.json(
+            {
+              error: `This language is not available in this community. Allowed: ${SPACE_LOCALES[space].join(', ')}.`,
+              code: 'LOCALE_NOT_ALLOWED_IN_SPACE',
+              allowedLocales: SPACE_LOCALES[space],
+            },
+            { status: 400 },
+          )
+        }
+      } else if (body.preferredLocale === undefined && body.communitySpace !== undefined) {
+        // Only the space changed: keep the language when the new space allows it (en is allowed everywhere),
+        // otherwise switch to the space's own language (ja → en)
+        const currentLocale = parseLocale(current?.preferredLocale ?? '')
+        if (!isLocaleAllowedInSpace(space, currentLocale)) patch.preferredLocale = nativeLocaleOfSpace(space)
+      }
+    }
+  }
+
   if (nicknameChanged && typeof patch.nickname === 'string') {
     try {
       await claimNickname(user.uid, patch.nickname)
@@ -170,7 +216,7 @@ export async function PATCH(request: Request) {
         console.error('Nickname release error:', error)
       })
     }
-    return NextResponse.json({ ok: true, profile })
+    return NextResponse.json({ ok: true, profile: withSpaceFields(profile) })
   } catch (error) {
     if (nicknameChanged && typeof patch.nickname === 'string') {
       await releaseNickname(user.uid, patch.nickname).catch(() => {})
@@ -192,5 +238,14 @@ export async function GET(request: Request) {
   }
 
   const profile = await getSupabaseProfile(user.uid)
-  return NextResponse.json({ ok: true, profile })
+  return NextResponse.json({ ok: true, profile: profile ? withSpaceFields(profile) : null })
+}
+
+/** communitySpace / preferredLocale are always present (null when not set) so the app can tell "not picked yet" */
+function withSpaceFields(profile: SupabaseProfileRecord) {
+  return {
+    ...profile,
+    communitySpace: profileCommunitySpace(profile),
+    preferredLocale: profile.preferredLocale ?? null,
+  }
 }
