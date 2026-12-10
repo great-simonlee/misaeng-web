@@ -662,6 +662,15 @@ export interface CommunityComment extends TranslationFields {
   isMine?: boolean
   /** 질문 글의 채택된 답변인지 (GET 응답에만 있음) */
   adopted?: boolean
+  /**
+   * 질문·자유 feed (owner 2026-12-10): stored true on comments written since comments show the writer's nickname.
+   * Comments without it on the 'anonymous' board stay anonymous (privacy).
+   */
+  showAuthor?: boolean
+  /** Response only: the shown writer ({ nickname, avatarUrl }), null for anonymous comments */
+  author?: { nickname: string; avatarUrl: string | null } | null
+  /** Response only: the commenter wrote the post (only when both the post and the comment show their author) */
+  isPostAuthor?: boolean
   /** The author deleted their account (src/lib/account) */
   authorDeleted?: boolean
   createdAt: number

@@ -6,7 +6,7 @@ import { getRequestLocale, getRequestT, getT } from '@lib/i18n/server'
 
 import { resolveAuthenticatedUser } from '../../../agent-auth/lib/authHelpers'
 import {
-  sanitizeAnonymousCommunityComment, hideCommentAuthorEmail,
+  sanitizeAnonymousCommunityComment, hideCommentAuthorEmail, commentShowsAuthor, withCommentAuthor,
 } from '@lib/community/anonymous'
 import {
   canComment,
@@ -14,7 +14,7 @@ import {
   SCHOOL_VERIFY_REQUIRED_CODE,
   WORKPLACE_PENDING_COMMENT_CODE,
 } from '@lib/community/schoolGate'
-import { anonBadgeKindFor, isHeldPost } from '@lib/community/heldPosts'
+import { isHeldPost } from '@lib/community/heldPosts'
 import { getMockCommunityPost } from '@lib/constants/communityMock'
 import { listMockCommunityComments } from '@lib/constants/communityCommentsMock'
 import { isAnonymousBoard } from '@lib/constants/nyc'
@@ -77,8 +77,10 @@ export async function GET(request: Request, context: RouteContext) {
       blocked,
     )
 
-    if (stored.length > 0 && !isAnonymous) {
-      const enriched = await enrichCommentAuthors(stored)
+    // 질문·자유 feed (12-10): comments with showAuthor show the writer like other boards; older ones stay anonymous
+    const shows = (item: CommunityComment) => commentShowsAuthor(item, categoryId)
+    if (stored.length > 0 && stored.some(shows)) {
+      const enriched = await enrichCommentAuthors(stored, shows)
       const changed = enriched.some(
         (item, index) =>
           item.authorPhotoURL !== stored[index]?.authorPhotoURL ||
@@ -93,7 +95,7 @@ export async function GET(request: Request, context: RouteContext) {
         }
       }
       comments = withoutBlockedAuthors(enriched, blocked)
-      comments = await attachCommentBadges(comments)
+      comments = await attachCommentBadges(comments, shows)
     }
 
     // 신고로 숨겨진 댓글·내가 신고한 댓글 (운영팀은 모두 본다). 익명 정리 전에 (authorUid 필요)
@@ -105,19 +107,26 @@ export async function GET(request: Request, context: RouteContext) {
 
     if (isAnonymous) {
       comments = comments.map((item) =>
-        sanitizeAnonymousCommunityComment(item, user?.uid),
+        shows(item) ? item : sanitizeAnonymousCommunityComment(item, user?.uid),
       )
     }
 
     const locale = await getRequestLocale(request)
     // isMine: 앱이 내 댓글(수정·삭제)과 남의 댓글(신고·차단)을 구분하는 값. 익명 댓글의 작성자 uid는 내보내지 않는다
+    // author / isPostAuthor (12-10): see withCommentAuthor — null on anonymous comments
     return NextResponse.json({
-      comments: localizeComments(comments, locale, { viewerUid: user?.uid, anonymous: isAnonymous }).map((item) => ({
-        ...hideCommentAuthorEmail(item, user?.uid),
-        isMine: Boolean(user?.uid && item.authorUid === user.uid),
-        // 질문 글의 채택된 답변 (owner 12-10)
-        adopted: Boolean(post?.adoptedCommentId && item.id === post.adoptedCommentId),
-      })),
+      comments: comments.map((raw) => {
+        const [item] = localizeComments([raw], locale, {
+          viewerUid: user?.uid,
+          anonymous: isAnonymous && !shows(raw),
+        })
+        return {
+          ...hideCommentAuthorEmail(withCommentAuthor(item, { categoryId, post }), user?.uid),
+          isMine: Boolean(user?.uid && item.authorUid === user.uid),
+          // 질문 글의 채택된 답변 (owner 12-10)
+          adopted: Boolean(post?.adoptedCommentId && item.id === post.adoptedCommentId),
+        }
+      }),
     })
   } catch (error) {
     console.error('Community comments list error:', error)
@@ -129,15 +138,19 @@ export async function GET(request: Request, context: RouteContext) {
 }
 
 /** 작성자 프로필 (응답에만): 지금 닉네임·사진과 인증 배지(대표 학교·직장인·인스타그램). 바뀌면 예전 댓글에도 바로 보인다 */
-async function attachCommentBadges(comments: CommunityComment[]): Promise<CommunityComment[]> {
-  const uids = [...new Set(comments.map((item) => item.authorUid).filter(Boolean))]
+async function attachCommentBadges(
+  comments: CommunityComment[],
+  shows: (item: CommunityComment) => boolean,
+): Promise<CommunityComment[]> {
+  const uids = [...new Set(comments.filter(shows).map((item) => item.authorUid).filter(Boolean))]
   const profiles = new Map(
     await Promise.all(
       uids.map(async (uid) => [uid, await listProfileCache.get(uid, () => getSupabaseProfile(uid))] as const),
     ),
   )
   return comments.map((item) => {
-    const profile = profiles.get(item.authorUid)
+    // 익명 댓글에는 프로필을 붙이지 않는다
+    const profile = shows(item) ? profiles.get(item.authorUid) : undefined
     if (!profile) return item
     if (item.authorDeleted || profile.status === 'deleted') {
       return {
@@ -171,9 +184,10 @@ async function attachCommentBadges(comments: CommunityComment[]): Promise<Commun
 
 async function enrichCommentAuthors(
   comments: CommunityComment[],
+  shows: (item: CommunityComment) => boolean,
 ): Promise<CommunityComment[]> {
   const needsEnrich = comments.filter((item) => {
-    if (item.status !== 'open' || item.authorDeleted) return false
+    if (item.status !== 'open' || item.authorDeleted || !shows(item)) return false
     if (!item.authorPhotoURL?.trim()) return true
     const nick = item.authorNickname?.trim() || ''
     if (!nick) return true
@@ -195,7 +209,8 @@ async function enrichCommentAuthors(
   const byUid = new Map(profiles)
 
   return comments.map((item) => {
-    const profile = byUid.get(item.authorUid)
+    // 익명 댓글은 저장할 때도 닉네임·사진을 채우지 않는다
+    const profile = shows(item) ? byUid.get(item.authorUid) : undefined
     if (!profile || profile.status === 'deleted') return item
     const email =
       (typeof profile.email === 'string' ? profile.email : null) ||
@@ -309,8 +324,11 @@ export async function POST(request: Request, context: RouteContext) {
     )
   }
 
-  const categoryId = (await resolvePost(postId))?.categoryId ?? null
-  const isAnonymous = categoryId ? isAnonymousBoard(categoryId) : false
+  const resolvedPost = await resolvePost(postId)
+  const categoryId = resolvedPost?.categoryId ?? null
+  // 질문·자유 feed (owner 2026-12-10): new comments (and replies) show the writer's nickname + avatar (showAuthor).
+  // Comments written before stay anonymous. So no comment is written anonymously any more.
+  const showAuthor = categoryId ? isAnonymousBoard(categoryId) : false
 
   const existing = await listStoredCommunityComments(postId)
   let parentId =
@@ -331,9 +349,8 @@ export async function POST(request: Request, context: RouteContext) {
   }
 
   const now = Date.now()
-  const authorNickname = isAnonymous
-    ? null
-    : resolveCommunityNickname(
+  const authorNickname =
+    resolveCommunityNickname(
         profile
           ? {
               nickname:
@@ -355,24 +372,20 @@ export async function POST(request: Request, context: RouteContext) {
         user.email,
       ) ||
       null
-  const authorPhotoURL = isAnonymous
-    ? null
-    : (typeof profile?.photoURL === 'string' && profile.photoURL.trim()) ||
+  const authorPhotoURL =
+    (typeof profile?.photoURL === 'string' && profile.photoURL.trim()) ||
       (typeof payload?.authorPhotoURL === 'string'
         ? payload.authorPhotoURL.trim() || null
         : null) ||
       null
-  const authorSchoolId = isAnonymous
-    ? null
-    : (typeof profile?.verifiedSchoolId === 'string' &&
+  const authorSchoolId =
+    (typeof profile?.verifiedSchoolId === 'string' &&
         profile.verifiedSchoolId.trim()) ||
       null
 
-  // 익명 댓글: 배지 종류만 남긴다 (1.0.7부터 새 댓글만, 학교 이름은 없음)
-  const anonBadgeKind = isAnonymous ? anonBadgeKindFor(profile) : null
-
+  // (익명 댓글의 anonBadgeKind는 예전 댓글에만 남아 있다 — 새 댓글은 작성자를 보인다)
   const comment: CommunityComment = {
-    ...(anonBadgeKind ? { anonBadgeKind } : {}),
+    ...(showAuthor ? { showAuthor: true } : {}),
     id: `cmt_${now.toString(36)}_${Math.random().toString(36).slice(2, 8)}`,
     postId,
     parentId,
@@ -410,7 +423,8 @@ export async function POST(request: Request, context: RouteContext) {
         parentAuthorUid: parent?.authorUid ?? null,
         body: comment.body,
       })
-      void notifyCommentPush({ comment, post, parent, isAnonymous }).catch((pushError) => {
+      // 새 댓글은 작성자를 보이므로 푸시에도 닉네임
+      void notifyCommentPush({ comment, post, parent, isAnonymous: false }).catch((pushError) => {
         console.error('Community comment push error:', pushError)
       })
     } catch (creditError) {
@@ -418,7 +432,10 @@ export async function POST(request: Request, context: RouteContext) {
     }
 
     return NextResponse.json({
-      comment: sanitizeAnonymousCommunityComment(comment, user.uid),
+      comment: {
+        ...withCommentAuthor(comment, { categoryId, post: resolvedPost }),
+        isMine: true,
+      },
     })
   } catch (error) {
     console.error('Community comment create error:', error)
@@ -508,12 +525,12 @@ export async function PATCH(request: Request, context: RouteContext) {
 
   try {
     await saveStoredCommunityComments(postId, next)
-    const categoryId = (await resolvePost(postId))?.categoryId ?? null
-    const isAnonymous = categoryId ? isAnonymousBoard(categoryId) : false
+    const post = await resolvePost(postId)
+    const categoryId = post?.categoryId ?? null
     return NextResponse.json({
-      comment: isAnonymous
-        ? sanitizeAnonymousCommunityComment(updated, user.uid)
-        : updated,
+      comment: commentShowsAuthor(updated, categoryId)
+        ? { ...withCommentAuthor(updated, { categoryId, post }), isMine: true }
+        : sanitizeAnonymousCommunityComment(updated, user.uid),
     })
   } catch (error) {
     console.error('Community comment update error:', error)

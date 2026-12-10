@@ -97,3 +97,52 @@ export function withFeedAuthor<T extends CommunityPost>(
   if (!isAnonymousBoard(post.categoryId)) return { ...post, author }
   return { ...post, author, space: postCommunitySpace(post), showAuthor: post.showAuthor === true }
 }
+
+/**
+ * 질문·자유 feed comments (owner 2026-12-10): new comments store `showAuthor: true` and show the writer's nickname
+ * + avatar. Comments on the 'anonymous' board written before that have no flag and stay anonymous (privacy).
+ * Other boards always show the commenter.
+ */
+export function commentShowsAuthor(
+  comment: Pick<CommunityComment, 'showAuthor'>,
+  categoryId: string | null | undefined,
+): boolean {
+  return !categoryId || !isAnonymousBoard(categoryId) || comment.showAuthor === true
+}
+
+/** Whether a post shows its writer (질문·자유 posts only when the nickname was made public). */
+export function postShowsAuthor(post: Pick<CommunityPost, 'categoryId' | 'showNickname'> | null | undefined): boolean {
+  if (!post) return false
+  return !isAnonymousBoard(post.categoryId) || post.showNickname === true
+}
+
+/**
+ * Response fields added on top of the old ones (old app builds keep reading authorNickname / authorPhotoURL):
+ * `author` = { nickname, avatarUrl } or null for anonymous / deleted / hidden comments, and `isPostAuthor` when the
+ * commenter wrote the post — only when both the post and the comment show their writer, so it never links an
+ * anonymous post or comment to a nickname. `authorUid` must still be the real one (call before any uid masking
+ * of shown comments; anonymous comments get no flag anyway).
+ */
+export function withCommentAuthor<T extends CommunityComment>(
+  comment: T,
+  {
+    categoryId,
+    post,
+  }: {
+    categoryId: string | null | undefined
+    post: Pick<CommunityPost, 'categoryId' | 'showNickname' | 'authorUid'> | null | undefined
+  },
+): T & { author: { nickname: string; avatarUrl: string | null } | null; isPostAuthor?: boolean } {
+  const shows = commentShowsAuthor(comment, categoryId) && comment.status === 'open'
+  const nickname = shows ? comment.authorNickname?.trim() || '' : ''
+  const author = nickname ? { nickname, avatarUrl: comment.authorPhotoURL?.trim() || null } : null
+  const isPostAuthor = Boolean(
+    author &&
+      !comment.authorDeleted &&
+      comment.authorUid &&
+      post?.authorUid &&
+      comment.authorUid === post.authorUid &&
+      postShowsAuthor(post),
+  )
+  return { ...comment, author, ...(isPostAuthor ? { isPostAuthor: true } : {}) }
+}

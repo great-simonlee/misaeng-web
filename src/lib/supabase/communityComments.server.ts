@@ -98,6 +98,8 @@ function normalizeComment(raw: unknown): CommunityComment | null {
     authorSchoolId:
       typeof data.authorSchoolId === 'string' ? data.authorSchoolId : null,
     ...(data.authorDeleted === true ? { authorDeleted: true } : {}),
+    // 질문·자유 feed (12-10): comments that show the writer's nickname — 다시 저장할 때 잃지 않도록
+    ...(data.showAuthor === true ? { showAuthor: true } : {}),
     // 익명 댓글 배지 종류 (1.0.7부터) — 다시 저장할 때 잃지 않도록
     ...(isAnonBadgeKind(data.anonBadgeKind) ? { anonBadgeKind: data.anonBadgeKind } : {}),
     createdAt: Number(data.createdAt) || Date.now(),
