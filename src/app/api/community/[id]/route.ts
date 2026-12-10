@@ -63,6 +63,7 @@ import { BLOCKED_USER_CODE, getViewerBlockedUids } from '@lib/community/blocks.s
 import { CONTENT_BLOCKED_CODE, findBlockedContent } from '@lib/community/contentFilter'
 import { CONTENT_HIDDEN_CODE, isModerationHidden, reportKey } from '@lib/community/moderation'
 import { isHeldPost } from '@lib/community/heldPosts'
+import { pollViewsFor, withPollView } from '@lib/supabase/pollVotes.server'
 import { getViewerReportedKeys } from '@lib/community/reports.server'
 import { isAnonymousBoard, isMisaengEmail, isStatusCommunityBoard } from '@lib/constants/nyc'
 import {
@@ -198,13 +199,16 @@ export async function GET(request: Request, context: RouteContext) {
         )
       }
     }
-    const visible = withFeedAuthor(
-      finalizePost(
-        applyReviewBodyAccess(
-          sanitizeAnonymousCommunityPost(localizePost(post, locale, { viewerUid: user?.uid }), user?.uid),
-          user,
+    const visible = withPollView(
+      withFeedAuthor(
+        finalizePost(
+          applyReviewBodyAccess(
+            sanitizeAnonymousCommunityPost(localizePost(post, locale, { viewerUid: user?.uid }), user?.uid),
+            user,
+          ),
         ),
       ),
+      await pollViewsFor([post], user?.uid),
     )
     // 연락 경로는 비공개 — 수정 화면을 위해 작성자 본인에게만 내려준다.
     const isAuthor = Boolean(user?.uid && user.uid === post.authorUid)
@@ -640,6 +644,7 @@ export async function PATCH(request: Request, context: RouteContext) {
   }
 
   const next = {
+    // 피드 투표 stays as created: a PATCH never sends or changes `poll` (it is not read from the body)
     ...existing,
     // 질문·자유: 수정할 때 익명 / 닉네임 공개를 바꿀 수 있다 (안 보내면 그대로)
     // (질문·자유 feed posts — showAuthor — always show the author: the switch only applies to older posts)
@@ -754,7 +759,10 @@ export async function PATCH(request: Request, context: RouteContext) {
       after(() => syncAutoMentor(user.uid))
     }
     return NextResponse.json({
-      post: withFeedAuthor(sanitizeAnonymousCommunityPost(saved, user.uid)),
+      post: withPollView(
+        withFeedAuthor(sanitizeAnonymousCommunityPost(saved, user.uid)),
+        await pollViewsFor([saved], user.uid),
+      ),
     })
   } catch (error) {
     console.error('Community update error:', error)

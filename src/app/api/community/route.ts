@@ -80,6 +80,8 @@ import { getViewerBlockedUids, withoutBlockedAuthors } from '@lib/community/bloc
 import { CONTENT_BLOCKED_CODE, findBlockedContent } from '@lib/community/contentFilter'
 import { withoutModeratedPosts } from '@lib/community/moderation'
 import { getViewerReportedKeys } from '@lib/community/reports.server'
+import { parsePollInput, pollOptionTexts, POLL_INVALID_CODE } from '@lib/community/poll'
+import { pollViewsFor, withPollView } from '@lib/supabase/pollVotes.server'
 import {
   canWriteOnBoard,
   canWritePosts,
@@ -202,8 +204,12 @@ export async function GET(request: Request) {
       const posts = localizePosts(await withLiveAuthors(await listStoredCommunityPostsByAuthor(user.uid)), locale, {
         hidePending: false,
       })
+      const minePolls = await pollViewsFor(posts, user.uid)
       const mineList = posts.map((item) =>
-        withFeedAuthor(finalizePost(applyReviewBodyAccess(sanitizeAnonymousCommunityPost(item, user.uid), user))),
+        withPollView(
+          withFeedAuthor(finalizePost(applyReviewBodyAccess(sanitizeAnonymousCommunityPost(item, user.uid), user))),
+          minePolls,
+        ),
       )
       return NextResponse.json({ posts: mineList })
     }
@@ -262,6 +268,7 @@ export async function GET(request: Request) {
     const offerVerified =
       board === 'job-review' ? await getOfferVerifiedPostIds(ordered) : null
     const posts = localizePosts(board === 'job-review' ? await withCompanyLogos(ordered) : ordered, locale)
+    const listPolls = await pollViewsFor(posts, user?.uid)
     return NextResponse.json({
       posts: posts.map((item) => {
         const finalized = finalizePost(
@@ -269,7 +276,8 @@ export async function GET(request: Request) {
         )
         const boostedUntil = boosts?.get(item.id)
         const withBoost = boostedUntil ? { ...withFeedAuthor(finalized), boostedUntil } : withFeedAuthor(finalized)
-        return offerVerified ? { ...withBoost, offerVerified: offerVerified.has(item.id) } : withBoost
+        const shaped = withPollView(withBoost, listPolls)
+        return offerVerified ? { ...shaped, offerVerified: offerVerified.has(item.id) } : shaped
       }),
     })
   } catch (error) {
@@ -331,6 +339,8 @@ type CreateBody = {
   roommateBudgetMax?: number | null
   roommateMoveInDate?: string | null
   roommateMoveOutDate?: string | null
+  /** 피드 투표 (12-10): { options: string[], multi?: boolean, durationDays?: 1 | 3 | 7 } — 질문·자유 feed only */
+  poll?: unknown
 }
 
 export async function POST(request: Request) {
@@ -436,6 +446,7 @@ export async function POST(request: Request) {
       body?.cptOptTips,
       body?.jobReviewTimeline,
       body?.jobReviewTips,
+      pollOptionTexts(body?.poll),
     )
   ) {
     return NextResponse.json(
@@ -445,6 +456,16 @@ export async function POST(request: Request) {
   }
 
   const now = Date.now()
+  // 피드 투표 (owner 12-10): only on the 질문·자유 feed; 2–4 unique options ≤ 40 chars, 1 / 3 / 7 days. A poll post has
+  // no photos (the composer keeps them apart so cards stay clean).
+  const pollInput = isAnonymousBoard(categoryId) ? parsePollInput(body?.poll, now) : ({ ok: true, poll: null } as const)
+  if (!pollInput.ok) {
+    return NextResponse.json({ error: pollInput.reason, code: POLL_INVALID_CODE }, { status: 400 })
+  }
+  const poll = pollInput.poll
+  if (poll && Array.isArray(body?.galleryPhotos) && body.galleryPhotos.length > 0) {
+    return NextResponse.json({ error: 'A poll post cannot have photos.', code: POLL_INVALID_CODE }, { status: 400 })
+  }
   const id = `c_${now.toString(36)}_${Math.random().toString(36).slice(2, 8)}`
   const isFood = categoryId === 'food'
   const isCptOpt = categoryId === 'status' || categoryId === 'cpt-opt'
@@ -786,6 +807,7 @@ export async function POST(request: Request) {
     ...(isAnonymousBoard(categoryId) ? { showNickname } : {}),
     ...(isAnonymousBoard(categoryId) && showNickname ? { showAuthor: true } : {}),
     ...(space ? { space } : {}),
+    ...(poll ? { poll } : {}),
     ...(anonBadgeKind ? { anonBadgeKind } : {}),
     ...(held ? { pendingApproval: true } : {}),
     // 작성 화면 언어 = 원문 언어 (번역이 다르면 ERP 번역 단계에서 바로잡는다)
@@ -874,9 +896,11 @@ export async function POST(request: Request) {
         : undefined,
     )
     // 보류 글: 포인트·ERP 알림은 직장 인증이 승인되어 공개될 때 (src/lib/community/heldPosts.server.ts)
+    // 투표: the author sees the (empty) results right away
+    const createdPolls = await pollViewsFor([saved], user.uid)
     if (held) {
       return NextResponse.json({
-        post: withFeedAuthor(sanitizeAnonymousCommunityPost(saved, user.uid)),
+        post: withPollView(withFeedAuthor(sanitizeAnonymousCommunityPost(saved, user.uid)), createdPolls),
         pendingApproval: true,
       })
     }
@@ -896,7 +920,7 @@ export async function POST(request: Request) {
     // 새 글 알림: only users who turned this board on (default off, owner 11-23)
     after(() => notifyNewBoardPost(saved))
     return NextResponse.json({
-      post: withFeedAuthor(sanitizeAnonymousCommunityPost(saved, user.uid)),
+      post: withPollView(withFeedAuthor(sanitizeAnonymousCommunityPost(saved, user.uid)), createdPolls),
     })
   } catch (error) {
     console.error('Community create error:', error)
@@ -976,10 +1000,13 @@ async function communityListPage(input: {
   const matching = filtered.filter((post) => shownIds.has(post.id))
   const { page, nextCursor } = pageAfter(matching, cursor, limit)
   const enriched = status ? page : await enrichCommunityListPosts(page, board)
-  const offerVerified = board === 'job-review' ? await getOfferVerifiedPostIds(enriched) : null
+  const [offerVerified, pagePolls] = await Promise.all([
+    board === 'job-review' ? getOfferVerifiedPostIds(enriched) : null,
+    pollViewsFor(enriched, user?.uid),
+  ])
   const posts = localizePosts(board === 'job-review' ? await withCompanyLogos(enriched) : enriched, locale).map((item) => {
     const finalized = finalizePost(applyReviewBodyAccess(sanitizeAnonymousCommunityPost(item, user?.uid), user))
-    const shaped = withFeedAuthor(light ? toListPost(finalized) : finalized)
+    const shaped = withPollView(withFeedAuthor(light ? toListPost(finalized) : finalized), pagePolls)
     const boostedUntil = boosts?.get(item.id)
     const withBoost = boostedUntil ? { ...shaped, boostedUntil } : shaped
     return offerVerified ? { ...withBoost, offerVerified: offerVerified.has(item.id) } : withBoost
