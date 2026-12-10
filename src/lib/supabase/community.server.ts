@@ -488,12 +488,16 @@ export async function listStoredCommunityPostsRaw(
 export async function enrichCommunityListPosts(
   posts: CommunityPost[],
   boardId?: string,
+  options: { counts?: boolean } = {},
 ): Promise<CommunityPost[]> {
-  // 맛집·면접 후기·비자 목록은 추천 수를 보여 준다 (추천은 글 JSON 이 아니라 따로 저장된다)
+  // 추천·댓글은 글 JSON 이 아니라 따로 저장된다 (글 JSON 의 commentCount 는 늘 0) — 맛집·면접 후기·비자·질문·자유 목록과
+  // 한 페이지 목록(options.counts)은 저장된 댓글·추천에서 센다 (60초 캐시, 댓글/추천 저장 시 바로 비움)
+  const countBoard =
+    boardId === 'food' ||
+    boardId === 'job-review' ||
+    (boardId != null && (isStatusCommunityBoard(boardId) || isAnonymousBoard(boardId)))
   const withCounts =
-    boardId === 'food' || boardId === 'job-review' || (boardId != null && isStatusCommunityBoard(boardId))
-      ? await Promise.all(posts.map(enrichStoredCommunityPostCounts))
-      : posts
+    options.counts || countBoard ? await Promise.all(posts.map(enrichStoredCommunityPostCounts)) : posts
   return Promise.all(
     withCounts.map((item) => enrichCommunityPostAuthor(item, { persist: false, cachedProfile: true })),
   )

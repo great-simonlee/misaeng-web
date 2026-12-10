@@ -80,6 +80,7 @@ import { syncAutoMentor } from '@lib/points/coffeeChatMentors.server'
 import { COFFEE_CHAT_MENTOR_CONSENT_VERSION } from '@lib/points/defaults'
 import {
   deleteStoredCommunityPost,
+  enrichStoredCommunityPostCounts,
   getStoredCommunityPost,
   getStoredJobReviewSource,
   isCommunityStorageConfigured,
@@ -157,10 +158,12 @@ async function withPrivateJobReviewSource<T extends object>(post: T, id: string)
 export async function GET(request: Request, context: RouteContext) {
   try {
     const { id } = await context.params
-    const post = await getStoredCommunityPost(id)
-    if (!post) {
+    const stored = await getStoredCommunityPost(id)
+    if (!stored) {
       return NextResponse.json({ error: 'Not found' }, { status: 404 })
     }
+    // 댓글·추천 수는 글 JSON 이 아니라 따로 저장된 댓글·추천에서 센다
+    const post = await enrichStoredCommunityPostCounts(stored)
     if (post.status === 'closed') {
       const user = await resolveAuthenticatedUser()
       if (!user?.uid || user.uid !== post.authorUid) {
