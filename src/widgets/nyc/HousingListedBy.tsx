@@ -114,15 +114,15 @@ function LicensedAgentCard({ listing, by, className }: { listing: HousingListing
         {fee > 0 ? (
           <p className='mt-1.5 text-[13px] text-[var(--foreground)]'>{t('listedBy.brokerFee', { amount: `$${fee.toLocaleString('en-US')}` })}</p>
         ) : null}
-        <p className='mt-3 border-t border-black/[0.05] pt-2 text-[11px] text-[var(--muted-foreground)]'>
-          <a className='hover:underline' href={FAIR_HOUSING_NOTICE_URL} target='_blank' rel='noreferrer'>
+        {/* One notice per line (owner 2026-12-10) */}
+        <div className='mt-3 flex flex-col gap-0.5 border-t border-black/[0.05] pt-2 text-[11px] text-[var(--muted-foreground)]'>
+          <a className='w-fit hover:underline' href={FAIR_HOUSING_NOTICE_URL} target='_blank' rel='noreferrer'>
             {t('listedBy.fairHousing')}
           </a>
-          <span aria-hidden className='px-1.5'>·</span>
-          <a className='hover:underline' href={HOUSING_DISCLOSURE_URL} target='_blank' rel='noreferrer'>
+          <a className='w-fit hover:underline' href={HOUSING_DISCLOSURE_URL} target='_blank' rel='noreferrer'>
             {t('listedBy.disclosure')}
           </a>
-        </p>
+        </div>
         {by.source === 'agent' && listing.agentListing?.id ? <HousingReportListing agentListingId={listing.agentListing.id} /> : null}
       </div>
     </section>
