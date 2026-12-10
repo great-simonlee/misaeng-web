@@ -460,10 +460,10 @@ export async function POST(request: Request) {
   // 서버 상한: 새 형식 12/6 (예전 앱·웹은 8/4로 스스로 제한)
   const menuItems = isFood ? normalizeFoodMenuItems(body?.menuItems).slice(0, FOOD_PHOTOS_MAX) : []
   const galleryPhotos =
-    isFood || isRoommate || isMarket
+    isFood || isRoommate || isMarket || isAnonymousBoard(categoryId)
       ? normalizeFoodGalleryPhotos(body?.galleryPhotos).slice(
           0,
-          isMarket ? MARKET_PHOTO_MAX : isFood ? FOOD_INTERIOR_MAX : undefined,
+          isMarket ? MARKET_PHOTO_MAX : isFood ? FOOD_INTERIOR_MAX : isAnonymousBoard(categoryId) ? 4 : undefined,
         )
       : []
   // 중고거래: 위치는 ZIP 코드만 (정확한 주소는 받지 않는다)
@@ -816,7 +816,7 @@ export async function POST(request: Request) {
     recommendCount: 0,
     commentCount: 0,
     beenThereCount: 0,
-    thumbnailUrl: isFood || isRoommate || isMarket ? thumbnailUrl : null,
+    thumbnailUrl: isFood || isRoommate || isMarket || isAnonymousBoard(categoryId) ? thumbnailUrl : null,
     partySize: isFood ? partySize : null,
     totalSpend: isFood ? totalSpend : null,
     tipIncluded: isFood ? tipIncluded : null,
