@@ -11,7 +11,8 @@
  *   node scripts/feed-translation-seed.mjs --self-check          # sourceHash / segments match src/lib/translations/content.ts
  *
  * Data: scripts/data/feed-seed-2026-12-11.json = { snapshot: [posts as the public API returned them],
- *   translations: { <postId>: { en|vi|zh-Hans|zh-Hant|ja: { title, contentHtml, pollOptions?: { <optionId>: text } } } } }
+ *   translations: { <postId>: { en|vi|zh-Hans|zh-Hant|ja: { title, contentHtml, pollOptions?: { <optionId>: text } },
+ *                                en@<locale>?: same shape — the English of a copy localized for its community } } }
  *
  * What --apply does (idempotent):
  *   1. each source post that exists in Storage: testData: true + translations.en (fresh sourceHash). Nothing else changes.
@@ -345,7 +346,8 @@ const DROP_ON_COPY = [
 
 function buildCopy(source, { space, locale }, translations) {
   const native = translations[locale]
-  const english = translations.en
+  // A copy localized for its community (e.g. "going home to Japan") has its own English: en@<locale>, else the shared en
+  const english = translations[`en@${locale}`] ?? translations.en
   const createdAt = Number(source.createdAt) + 1000
   const copy = { ...source }
   for (const key of DROP_ON_COPY) delete copy[key]

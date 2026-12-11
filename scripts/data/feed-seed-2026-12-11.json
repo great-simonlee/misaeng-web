@@ -3266,6 +3266,46 @@
           "o3": "日本に帰国",
           "o4": "大学院進学"
         }
+      },
+      "en@vi": {
+        "title": "Plans after OPT",
+        "contentHtml": "<p>What are your plans after OPT ends?</p>",
+        "pollOptions": {
+          "o1": "Try for H-1B",
+          "o2": "STEM OPT extension",
+          "o3": "Move back to Vietnam",
+          "o4": "Grad school"
+        }
+      },
+      "en@zh-Hans": {
+        "title": "Plans after OPT",
+        "contentHtml": "<p>What are your plans after OPT ends?</p>",
+        "pollOptions": {
+          "o1": "Try for H-1B",
+          "o2": "STEM OPT extension",
+          "o3": "Move back to China",
+          "o4": "Grad school"
+        }
+      },
+      "en@zh-Hant": {
+        "title": "Plans after OPT",
+        "contentHtml": "<p>What are your plans after OPT ends?</p>",
+        "pollOptions": {
+          "o1": "Try for H-1B",
+          "o2": "STEM OPT extension",
+          "o3": "Move back to Taiwan",
+          "o4": "Grad school"
+        }
+      },
+      "en@ja": {
+        "title": "Plans after OPT",
+        "contentHtml": "<p>What are your plans after OPT ends?</p>",
+        "pollOptions": {
+          "o1": "Try for H-1B",
+          "o2": "STEM OPT extension",
+          "o3": "Move back to Japan",
+          "o4": "Grad school"
+        }
       }
     },
     "c_mxiebw90_mq8qtm": {
@@ -3538,6 +3578,22 @@
       "ja": {
         "title": "ビザ面接の体験談",
         "contentHtml": "<p>今日、在日米国大使館でF-1ビザの面接を受けてきました。質問はたった3つで、5分で終わりました。書類はI-20と財政証明だけ確認されました。</p>"
+      },
+      "en@vi": {
+        "title": "Visa interview review",
+        "contentHtml": "<p>I had my F-1 visa interview at the U.S. Embassy in Hanoi today. Just 3 questions and it was over in 5 minutes. They only checked my I-20 and proof of funds.</p>"
+      },
+      "en@zh-Hans": {
+        "title": "Visa interview review",
+        "contentHtml": "<p>I had my F-1 visa interview at the U.S. Embassy in China today. Just 3 questions and it was over in 5 minutes. They only checked my I-20 and proof of funds.</p>"
+      },
+      "en@zh-Hant": {
+        "title": "Visa interview review",
+        "contentHtml": "<p>I had my F-1 visa interview at AIT (American Institute in Taiwan) today. Just 3 questions and it was over in 5 minutes. They only checked my I-20 and proof of funds.</p>"
+      },
+      "en@ja": {
+        "title": "Visa interview review",
+        "contentHtml": "<p>I had my F-1 visa interview at the U.S. Embassy in Japan today. Just 3 questions and it was over in 5 minutes. They only checked my I-20 and proof of funds.</p>"
       }
     },
     "c_mxie8whu_koiqh9": {
@@ -3856,6 +3912,42 @@
           "o1": "はい、日本に帰ります",
           "o2": "NYに残ります",
           "o3": "別の場所に旅行します"
+        }
+      },
+      "en@vi": {
+        "title": "Going to Vietnam for winter break?",
+        "contentHtml": "<p>Are you going back to Vietnam this winter break? 🎄</p>",
+        "pollOptions": {
+          "o1": "Yes, going to Vietnam",
+          "o2": "Staying in NYC",
+          "o3": "Traveling somewhere else"
+        }
+      },
+      "en@zh-Hans": {
+        "title": "Going back to China for winter break?",
+        "contentHtml": "<p>Are you going back to China this winter break? 🎄</p>",
+        "pollOptions": {
+          "o1": "Yes, going back to China",
+          "o2": "Staying in NYC",
+          "o3": "Traveling somewhere else"
+        }
+      },
+      "en@zh-Hant": {
+        "title": "Going back to Taiwan for winter break?",
+        "contentHtml": "<p>Are you going back to Taiwan this winter break? 🎄</p>",
+        "pollOptions": {
+          "o1": "Yes, going back to Taiwan",
+          "o2": "Staying in NYC",
+          "o3": "Traveling somewhere else"
+        }
+      },
+      "en@ja": {
+        "title": "Going back to Japan for winter break?",
+        "contentHtml": "<p>Are you going back to Japan this winter break? 🎄</p>",
+        "pollOptions": {
+          "o1": "Yes, going back to Japan",
+          "o2": "Staying in NYC",
+          "o3": "Traveling somewhere else"
         }
       }
     },
