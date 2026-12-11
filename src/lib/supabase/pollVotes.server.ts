@@ -142,13 +142,24 @@ export async function pollViewsFor(
   return views
 }
 
-/** Puts the viewer's poll view on a shaped post (or drops a stored poll that has no view — never sent raw). */
+/**
+ * Puts the viewer's poll view on a shaped post (or drops a stored poll that has no view — never sent raw).
+ * Option texts come from the shaped post's own poll: after localizePosts it holds the translated texts
+ * (`poll.options.<id>.text` translation segments, src/lib/translations/content.ts), so every list / detail path shows
+ * the viewer's language even when the view was tallied from the stored (untranslated) post.
+ */
 export function withPollView<T extends { id: string; poll?: unknown }>(
   post: T,
   views: Map<string, PollView>,
 ): WithPollView<T> {
-  const { poll: _stored, ...rest } = post
-  void _stored
+  const { poll: stored, ...rest } = post
   const view = views.get(post.id)
-  return view ? { ...rest, poll: view } : rest
+  if (!view) return rest
+  const texts = new Map((normalizeStoredPoll(stored)?.options ?? []).map((option) => [option.id, option.text]))
+  return {
+    ...rest,
+    poll: texts.size
+      ? { ...view, options: view.options.map((option) => ({ ...option, text: texts.get(option.id) ?? option.text })) }
+      : view,
+  }
 }

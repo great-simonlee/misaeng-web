@@ -5,7 +5,7 @@ import { finalizePost, localizePost } from '@lib/translations/localize.server'
 
 import { apiErrorMessage } from '@lib/i18n/apiError'
 import { formatNumber } from '@lib/i18n/format'
-import { getRequestLocale, getRequestT, getT } from '@lib/i18n/server'
+import { getRequestContentLocale, getRequestLocale, getRequestT, getT } from '@lib/i18n/server'
 
 import { BRAND_CONFIG } from '@lib/brand'
 import { parseContactSourceInput } from '@lib/community/contactSources'
@@ -222,7 +222,10 @@ export async function GET(request: Request, context: RouteContext) {
         withFeedAuthor(
           finalizePost(
             applyReviewBodyAccess(
-              sanitizeAnonymousCommunityPost(localizePost(post, locale, { viewerUid: user?.uid }), user?.uid),
+              sanitizeAnonymousCommunityPost(
+                localizePost(post, await getRequestContentLocale(request), { viewerUid: user?.uid }),
+                user?.uid,
+              ),
               user,
               { verificationLocked },
             ),

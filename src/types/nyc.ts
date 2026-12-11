@@ -383,6 +383,10 @@ export interface CommunityPost extends TranslationFields {
   sharedFeedPostId?: string | null
   /** "피드에도 공유": on the feed post, the original it shares (its attachment is { kind: 'post', id }) */
   sharedFromPostId?: string | null
+  /** Seed / test post (owner 12-11): marks posts to clean up later (scripts/feed-translation-seed.mjs). No behaviour */
+  testData?: boolean
+  /** Seed copy (scripts/feed-translation-seed.mjs): the post this translated copy was made from (one per space) */
+  seedCopyOf?: string | null
   /** 질문·자유 feed question (owner 12-10): the author can adopt one top-level answer (src/lib/community/answers.ts) */
   isQuestion?: boolean
   /** Adopted answer (comment id) of a question; null / missing = unresolved */

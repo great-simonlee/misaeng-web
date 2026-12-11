@@ -3,7 +3,7 @@ import { finalizePost, localizePosts } from '@lib/translations/localize.server'
 
 import { apiErrorMessage } from '@lib/i18n/apiError'
 import { formatNumber } from '@lib/i18n/format'
-import { getRequestLocale, getRequestT, getT } from '@lib/i18n/server'
+import { getRequestContentLocale, getRequestLocale, getRequestT, getT } from '@lib/i18n/server'
 
 import { BRAND_CONFIG } from '@lib/brand'
 import { parseContactSourceInput } from '@lib/community/contactSources'
@@ -224,6 +224,8 @@ export async function GET(request: Request) {
         console.error('Held post cleanup error:', cleanupError)
       }
       const locale = await getRequestLocale(request)
+      // Community content in the app's own language (zh-Hans / zh-Hant / ja too); UI labels stay in `locale`
+      const contentLocale = await getRequestContentLocale(request)
       // 내 글 목록도 지금 프로필 사진으로 (사진을 바꾼 뒤 예전 글에 옛 사진이 남지 않게)
       // 피드 글의 댓글·추천 수는 따로 저장된 댓글·추천에서 센다 (글 JSON 에는 없다). Other boards answer as before.
       const minePosts = await withFeedSaveShareCounts(
@@ -233,7 +235,7 @@ export async function GET(request: Request) {
           ),
         ),
       )
-      const posts = localizePosts(await withLiveAuthors(minePosts), locale, {
+      const posts = localizePosts(await withLiveAuthors(minePosts), contentLocale, {
         hidePending: false,
       })
       const [minePolls, mineAttachments] = await Promise.all([
@@ -256,6 +258,7 @@ export async function GET(request: Request) {
     const user = await resolveAuthenticatedUser()
     const city = resolveCityId(searchParams.get('city'))
     const locale = await getRequestLocale(request)
+    const contentLocale = await getRequestContentLocale(request)
     // 인증 게이트 (owner 12-11): 앱 요청 + 미인증 → 면접·취업 / 비자 후기 본문을 잠근다 (src/lib/verification/memberGate.server.ts)
     const reviewAccess: ReviewAccessOptions = {
       verificationLocked: !board || isGatedReviewBoard(board) ? await reviewBodiesLockedFor(request, user) : false,
@@ -271,6 +274,7 @@ export async function GET(request: Request) {
           board,
           city,
           locale,
+          contentLocale,
           user,
           limit,
           cursor: searchParams.get('cursor'),
@@ -315,7 +319,7 @@ export async function GET(request: Request) {
     // 면접·취업 후기: 작성자가 그 글로 합격 인증을 받았는지 (authorUid는 익명 정리 전 원본으로 확인)
     const offerVerified =
       board === 'job-review' ? await getOfferVerifiedPostIds(ordered) : null
-    const posts = localizePosts(board === 'job-review' ? await withCompanyLogos(ordered) : ordered, locale)
+    const posts = localizePosts(board === 'job-review' ? await withCompanyLogos(ordered) : ordered, contentLocale)
     const [listPolls, listAttachments] = await Promise.all([
       pollViewsFor(posts, user?.uid),
       attachmentViewsFor(posts, locale, user?.uid),
@@ -896,8 +900,8 @@ export async function POST(request: Request) {
     ...(isQuestion ? { isQuestion: true, adoptedCommentId: null, adoptedAt: null } : {}),
     ...(anonBadgeKind ? { anonBadgeKind } : {}),
     ...(held ? { pendingApproval: true } : {}),
-    // 작성 화면 언어 = 원문 언어 (번역이 다르면 ERP 번역 단계에서 바로잡는다)
-    sourceLocale: locale,
+    // 작성 화면 언어 = 원문 언어 (번역이 다르면 ERP 번역 단계에서 바로잡는다). 앱의 zh-Hans / zh-Hant / ja 그대로
+    sourceLocale: await getRequestContentLocale(request),
     categoryId,
     city,
     title,
@@ -1074,6 +1078,8 @@ async function communityListPage(input: {
   board: string | undefined
   city: CityId | undefined
   locale: Awaited<ReturnType<typeof getRequestLocale>>
+  /** Community content language (the app's zh-Hans / zh-Hant / ja too) */
+  contentLocale: Awaited<ReturnType<typeof getRequestContentLocale>>
   user: Awaited<ReturnType<typeof resolveAuthenticatedUser>>
   limit: number
   cursor: string | null
@@ -1088,7 +1094,7 @@ async function communityListPage(input: {
   /** verification gate: lock review bodies for this viewer */
   reviewAccess?: ReviewAccessOptions
 }) {
-  const { board, city, locale, user, limit, cursor, filters, light, roommate, space, feed, reviewAccess } = input
+  const { board, city, locale, contentLocale, user, limit, cursor, filters, light, roommate, space, feed, reviewAccess } = input
   const status = board != null && isStatusCommunityBoard(board)
   const [raw, blocked, reported] = await Promise.all([
     listStoredCommunityPostsRaw(board, city),
@@ -1149,7 +1155,7 @@ async function communityListPage(input: {
   }
   // Posts still waiting for a translation into this locale are dropped by localizePosts below — drop them before
   // paging too, so total and the page sizes match what is actually shown
-  const shownIds = new Set(localizePosts(filtered, locale).map((post) => post.id))
+  const shownIds = new Set(localizePosts(filtered, contentLocale).map((post) => post.id))
   const matching = filtered.filter((post) => shownIds.has(post.id))
   const { page, nextCursor } = pageAfter(matching, cursor, limit)
   const listed = status ? page : await enrichCommunityListPosts(page, board, { counts: isFeedBoard(board) })
@@ -1160,7 +1166,7 @@ async function communityListPage(input: {
     pollViewsFor(enriched, user?.uid),
     attachmentViewsFor(enriched, locale, user?.uid),
   ])
-  const posts = localizePosts(board === 'job-review' ? await withCompanyLogos(enriched) : enriched, locale).map((item) => {
+  const posts = localizePosts(board === 'job-review' ? await withCompanyLogos(enriched) : enriched, contentLocale).map((item) => {
     const finalized = finalizePost(applyReviewBodyAccess(sanitizeAnonymousCommunityPost(item, user?.uid), user, reviewAccess))
     const shaped = withAttachmentView(
       withPollView(withFeedAuthor(light ? toListPost(finalized) : finalized), pagePolls),

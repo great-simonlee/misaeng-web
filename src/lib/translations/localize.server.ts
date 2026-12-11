@@ -4,7 +4,7 @@ import { isAnonymousBoard } from '@lib/constants/nyc'
 import type { Locale } from '@lib/i18n/locales'
 import type { CommunityComment, CommunityPost, HousingListing } from '@/types/nyc'
 
-import { localizeContent, sourceLocaleOf, type ContentI18n, type ContentKind } from './content'
+import { localizeContent, sourceLocaleOf, type ContentI18n, type ContentKind, type ContentLocale } from './content'
 
 /**
  * API 응답 직전에 보는 언어로 바꾼다. 저장된 전체 번역(translations)은 응답에서 빠진다.
@@ -40,18 +40,31 @@ const DELETED_USER_LABEL: Record<Locale, string> = {
   vi: 'Người dùng đã xóa tài khoản',
 }
 
-export function deletedUserLabel(locale: Locale) {
-  return DELETED_USER_LABEL[locale] ?? DELETED_USER_LABEL.en
+export function deletedUserLabel(locale: ContentLocale) {
+  return DELETED_USER_LABEL[locale as Locale] ?? DELETED_USER_LABEL.en
+}
+
+/**
+ * 그 언어 번역이 없을 때 대신 보여 줄 언어: 앱 전용 언어(zh-Hans·zh-Hant·ja)는 영어. misaeng의 vi는 서비스 언어가
+ * 아니라서 (웹 화면은 en/ko) 앱의 베트남 커뮤니티 요청만 vi로 온다 — 예전처럼 영어를 대신 보여 준다.
+ */
+function fallbackLocaleFor(locale: ContentLocale): ContentLocale | null {
+  if (locale === 'zh-Hans' || locale === 'zh-Hant' || locale === 'ja') return 'en'
+  if (locale === 'vi' && BRAND === 'misaeng') return 'en'
+  return null
 }
 
 function localize<T extends object>(
   item: T,
   kind: ContentKind,
-  locale: Locale,
+  locale: ContentLocale,
   includeOriginal: boolean,
   anonymous = false,
 ): WithI18n<T> {
-  const localized = localizeContent(item as T & Record<string, unknown>, kind, locale, { includeOriginal }) as WithI18n<T>
+  const localized = localizeContent(item as T & Record<string, unknown>, kind, locale, {
+    includeOriginal,
+    fallbackLocale: fallbackLocaleFor(locale),
+  }) as WithI18n<T>
   if ((item as { authorDeleted?: boolean }).authorDeleted === true) {
     return { ...localized, authorNickname: deletedUserLabel(locale), authorPhotoURL: null }
   }
@@ -75,7 +88,7 @@ export function hiddenUntilTranslated(item: { i18n: ContentI18n }): boolean {
 
 export function localizePosts<T extends CommunityPost>(
   posts: T[],
-  locale: Locale,
+  locale: ContentLocale,
   { hidePending = true }: { hidePending?: boolean } = {},
 ): WithI18n<T>[] {
   const out = posts.map((post) => localize(post, 'post', locale, false, isAnonymousPost(post)))
@@ -85,7 +98,7 @@ export function localizePosts<T extends CommunityPost>(
 /** 작성자 본인에게는 원문을 준다 (수정 화면이 같은 API로 글을 읽으므로 번역문이 원문을 덮지 않게) */
 export function localizePost<T extends CommunityPost>(
   post: T,
-  locale: Locale,
+  locale: ContentLocale,
   { viewerUid }: { viewerUid?: string | null } = {},
 ): WithI18n<T> {
   const anonymous = isAnonymousPost(post)
@@ -105,7 +118,7 @@ export function finalizePost<T extends object>(post: T): T {
  */
 export function localizeComments<T extends CommunityComment>(
   comments: T[],
-  locale: Locale,
+  locale: ContentLocale,
   { viewerUid, anonymous = false }: { viewerUid?: string | null; anonymous?: boolean } = {},
 ): WithI18n<T>[] {
   return comments.map((comment) =>
@@ -115,11 +128,11 @@ export function localizeComments<T extends CommunityComment>(
   )
 }
 
-export function localizeListings<T extends HousingListing>(listings: T[], locale: Locale): WithI18n<T>[] {
+export function localizeListings<T extends HousingListing>(listings: T[], locale: ContentLocale): WithI18n<T>[] {
   return listings.map((listing) => localize(listing, 'listing', locale, false))
 }
 
-export function localizeListing<T extends HousingListing>(listing: T, locale: Locale): WithI18n<T> {
+export function localizeListing<T extends HousingListing>(listing: T, locale: ContentLocale): WithI18n<T> {
   return localize(listing, 'listing', locale, true)
 }
 

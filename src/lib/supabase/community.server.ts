@@ -295,6 +295,9 @@ function normalizeCommunityPost(raw: unknown): CommunityPost | null {
     ...(isFeedBoard(categoryId) && typeof data.sharedFromPostId === 'string' && data.sharedFromPostId.trim()
       ? { sharedFromPostId: data.sharedFromPostId.trim() }
       : {}),
+    // Seed / test marks (owner 12-11, scripts/feed-translation-seed.mjs) — read back so edits keep them
+    ...(data.testData === true ? { testData: true } : {}),
+    ...(typeof data.seedCopyOf === 'string' && data.seedCopyOf.trim() ? { seedCopyOf: data.seedCopyOf.trim() } : {}),
     // 질문 + 답변 채택 (12-10): every feed post says whether it is a question and which answer was adopted
     ...(isFeedBoard(categoryId) ? normalizeQuestionFields(data) : {}),
     // 중고거래: 가격·카테고리·거래 상태·결제 방법 (목록 필터, 문의, 부분 수정이 이 값을 쓴다)

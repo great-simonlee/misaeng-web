@@ -1,4 +1,4 @@
-import { isLocale, type Locale } from '@lib/i18n/locales'
+import { isAppLocale, isAppOnlyLocale, type AppLocale, type Locale } from '@lib/i18n/locales'
 
 /**
  * 사용자 콘텐츠(글·댓글·매물) 번역 규칙. ellieo-erp `src/app/util/contentTranslations.mjs`와 쌍둥이다 —
@@ -8,6 +8,12 @@ import { isLocale, type Locale } from '@lib/i18n/locales'
  *   sourceLocale: 'ko'   (없으면 ko — 2026-10 이전 글은 모두 한국어)
  *   translations: { en: { segments: { title: '…' }, sourceHash, by, at }, … }
  *   translationReview: { status: 'flagged', … }  (ERP가 번역하지 않기로 한 글)
+ *
+ * 콘텐츠 언어 (owner 2026-12-11): 웹 언어(en·ko·vi) + 앱 전용 언어(zh-Hans·zh-Hant·ja). 원문·번역 키 모두 이 중 하나.
+ * 앱 전용 언어로 볼 때: 원문이 그 언어 → 원문, 그 언어 번역 → 번역, 없으면 영어 번역(또는 영어 원문), 그것도 없으면 원문.
+ *
+ * 투표 선택지 번역: `poll.options.<optionId>.text` segment를 번역에만 둔다. 원문 segments(해시)에는 넣지 않는다 —
+ * 투표는 만든 뒤 바뀌지 않고, 넣으면 ERP와 해시가 달라진다.
  */
 
 export type ContentKind = 'post' | 'comment' | 'listing'
@@ -21,9 +27,12 @@ export type StoredTranslation = {
   at?: string
 }
 
+/** 콘텐츠 원문·번역 언어 (웹 언어 + 앱 전용 언어) */
+export type ContentLocale = AppLocale
+
 export type TranslationFields = {
-  sourceLocale?: Locale
-  translations?: Partial<Record<Locale, StoredTranslation>>
+  sourceLocale?: ContentLocale
+  translations?: Partial<Record<ContentLocale, StoredTranslation>>
   translationReview?: { status: 'flagged'; reason?: string; sourceHash: string } | null
 }
 
@@ -111,12 +120,12 @@ export function pickTranslationFields(raw: unknown): TranslationFields {
   if (!raw || typeof raw !== 'object') return {}
   const row = raw as Row
   const out: TranslationFields = {}
-  if (isLocale(row.sourceLocale)) out.sourceLocale = row.sourceLocale
+  if (isAppLocale(row.sourceLocale)) out.sourceLocale = row.sourceLocale
   if (row.translations && typeof row.translations === 'object') {
-    const translations: Partial<Record<Locale, StoredTranslation>> = {}
+    const translations: Partial<Record<ContentLocale, StoredTranslation>> = {}
     for (const [code, value] of Object.entries(row.translations as Row)) {
       const entry = value as Row | null
-      if (!isLocale(code) || !entry || typeof entry.segments !== 'object' || !entry.segments) continue
+      if (!isAppLocale(code) || !entry || typeof entry.segments !== 'object' || !entry.segments) continue
       const segments: Segments = {}
       for (const [key, segment] of Object.entries(entry.segments as Row)) {
         if (typeof segment === 'string') segments[key] = segment
@@ -141,7 +150,7 @@ export function pickTranslationFields(raw: unknown): TranslationFields {
   return out
 }
 
-export function sourceLocaleOf(object: TranslationFields): Locale {
+export function sourceLocaleOf(object: TranslationFields): ContentLocale {
   return object.sourceLocale ?? DEFAULT_SOURCE_LOCALE
 }
 
@@ -155,8 +164,9 @@ export type DisplayState = 'original' | 'translated' | 'pending'
 
 /** 화면에 내려 줄 번역 정보. `original`은 "원문 보기"용 (상세 화면에서만 채운다) */
 export type ContentI18n = {
-  sourceLocale: Locale
-  displayLocale: Locale
+  sourceLocale: ContentLocale
+  /** 실제로 보여 주는 언어. 앱 전용 언어로 요청했는데 영어로 대신 보여 주면 'en' */
+  displayLocale: ContentLocale
   state: DisplayState
   original?: Segments
 }
@@ -210,32 +220,45 @@ function stripHtml(html: string) {
 export function localizeContent<T extends TranslationFields & object>(
   object: T,
   kind: ContentKind,
-  displayLocale: Locale,
-  { includeOriginal = false }: { includeOriginal?: boolean } = {},
+  displayLocale: ContentLocale,
+  {
+    includeOriginal = false,
+    fallbackLocale = isAppOnlyLocale(displayLocale) ? 'en' : null,
+  }: {
+    includeOriginal?: boolean
+    /** 그 언어 번역이 없을 때 대신 보여 줄 언어. 기본: 앱 전용 언어 → 'en', 웹 언어(en·ko·vi) → 없음 (그 언어만) */
+    fallbackLocale?: ContentLocale | null
+  } = {},
 ): T & { i18n: ContentI18n } {
   const sourceLocale = sourceLocaleOf(object)
   const base = stripTranslationFields(object)
-  if (sourceLocale === displayLocale) {
-    return { ...base, i18n: { sourceLocale, displayLocale, state: 'original' } } as T & { i18n: ContentI18n }
+  const candidates: ContentLocale[] =
+    fallbackLocale && fallbackLocale !== displayLocale ? [displayLocale, fallbackLocale] : [displayLocale]
+  let source: Segments | null = null
+  for (const candidate of candidates) {
+    if (sourceLocale === candidate) {
+      return { ...base, i18n: { sourceLocale, displayLocale: candidate, state: 'original' } } as T & {
+        i18n: ContentI18n
+      }
+    }
+    source ??= SEGMENTS_BY_KIND[kind](object)
+    const translation = object.translations?.[candidate]
+    const fresh = Boolean(
+      translation && Object.keys(source).length && translation.sourceHash === segmentsHash(source),
+    )
+    if (!fresh || !translation) continue
+    const localized = applySegments(base, kind, translation.segments)
+    return {
+      ...localized,
+      i18n: {
+        sourceLocale,
+        displayLocale: candidate,
+        state: 'translated',
+        ...(includeOriginal ? { original: source } : {}),
+      },
+    } as T & { i18n: ContentI18n }
   }
-  const source = SEGMENTS_BY_KIND[kind](object)
-  const translation = object.translations?.[displayLocale]
-  const fresh = Boolean(
-    translation && Object.keys(source).length && translation.sourceHash === segmentsHash(source),
-  )
-  if (!fresh || !translation) {
-    return { ...base, i18n: { sourceLocale, displayLocale, state: 'pending' } } as T & { i18n: ContentI18n }
-  }
-  const localized = applySegments(base, kind, translation.segments)
-  return {
-    ...localized,
-    i18n: {
-      sourceLocale,
-      displayLocale,
-      state: 'translated',
-      ...(includeOriginal ? { original: source } : {}),
-    },
-  } as T & { i18n: ContentI18n }
+  return { ...base, i18n: { sourceLocale, displayLocale, state: 'pending' } } as T & { i18n: ContentI18n }
 }
 
 /** 공개 응답에서는 모든 언어 번역을 통째로 보내지 않는다. */

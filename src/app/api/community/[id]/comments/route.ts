@@ -2,7 +2,7 @@ import { NextResponse } from 'next/server'
 
 import { apiErrorMessage } from '@lib/i18n/apiError'
 import { formatNumber } from '@lib/i18n/format'
-import { getRequestLocale, getRequestT, getT } from '@lib/i18n/server'
+import { getRequestContentLocale, getRequestLocale, getRequestT, getT } from '@lib/i18n/server'
 
 import { resolveAuthenticatedUser } from '../../../agent-auth/lib/authHelpers'
 import {
@@ -112,7 +112,8 @@ export async function GET(request: Request, context: RouteContext) {
       )
     }
 
-    const locale = await getRequestLocale(request)
+    // Comment text in the app's own language (zh-Hans / zh-Hant / ja too)
+    const locale = await getRequestContentLocale(request)
     // isMine: 앱이 내 댓글(수정·삭제)과 남의 댓글(신고·차단)을 구분하는 값. 익명 댓글의 작성자 uid는 내보내지 않는다
     // 질문·자유 and the other boards: the same response as before the feed
     if (!isFeed) {
@@ -415,7 +416,7 @@ export async function POST(request: Request, context: RouteContext) {
     postId,
     parentId,
     body,
-    sourceLocale: locale,
+    sourceLocale: await getRequestContentLocale(request),
     authorUid: user.uid,
     authorEmail: user.email,
     authorNickname,

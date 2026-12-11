@@ -33,6 +33,17 @@ export type AppOnlyLocale = (typeof APP_ONLY_LOCALES)[number]
 /** 앱 언어 = 웹 언어 + 앱 전용 언어 */
 export type AppLocale = Locale | AppOnlyLocale
 
+export const APP_LOCALES = [...LOCALES, ...APP_ONLY_LOCALES] as const
+
+export function isAppOnlyLocale(value: unknown): value is AppOnlyLocale {
+  return typeof value === 'string' && (APP_ONLY_LOCALES as readonly string[]).includes(value)
+}
+
+/** 정확한 코드만 (`zh-Hans`, `ja`, `ko` …). 저장된 sourceLocale·번역 키를 읽을 때 쓴다 */
+export function isAppLocale(value: unknown): value is AppLocale {
+  return isLocale(value) || isAppOnlyLocale(value)
+}
+
 /** `zh-Hans`·`zh-CN`·`zh_SG` → zh-Hans, `zh-Hant`·`zh-TW`·`zh-HK`·`zh-MO` → zh-Hant, `ja`·`ja-JP` → ja, 그 밖은 parseLocale */
 export function parseAppLocale(value: string | null | undefined): AppLocale | null {
   const raw = String(value || '').trim().replace(/_/g, '-').toLowerCase()
@@ -99,13 +110,21 @@ const DISPLAY_CODES: Record<Locale, string> = {
   vi: 'vi',
 }
 
-/** `localeDisplayName('vi', 'ko')` → `베트남어` */
-export function localeDisplayName(locale: Locale, inLocale: Locale): string {
+/** 앱 전용 언어의 이름 (콘텐츠 원문 언어 표시용 — 웹 언어 메뉴에는 없다) */
+const APP_ONLY_NATIVE_NAMES: Record<AppOnlyLocale, string> = {
+  'zh-Hans': '简体中文',
+  'zh-Hant': '繁體中文',
+  ja: '日本語',
+}
+
+/** `localeDisplayName('vi', 'ko')` → `베트남어`. 원문 언어가 앱 전용(zh-Hans·zh-Hant·ja)이어도 이름을 준다 */
+export function localeDisplayName(locale: AppLocale, inLocale: Locale): string {
+  const fallback = isAppOnlyLocale(locale) ? APP_ONLY_NATIVE_NAMES[locale] : LOCALE_NATIVE_NAMES[locale]
   try {
     const names = new Intl.DisplayNames([inLocale], { type: 'language' })
-    return names.of(DISPLAY_CODES[locale]) || LOCALE_NATIVE_NAMES[locale]
+    return names.of(isAppOnlyLocale(locale) ? locale : DISPLAY_CODES[locale]) || fallback
   } catch {
-    return LOCALE_NATIVE_NAMES[locale]
+    return fallback
   }
 }
 

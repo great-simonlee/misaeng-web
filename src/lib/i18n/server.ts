@@ -1,8 +1,17 @@
 import { cookies, headers } from 'next/headers'
 
-import { BRAND_CONFIG, resolveServiceLocale } from '@lib/brand'
+import { BRAND, BRAND_CONFIG, resolveServiceLocale } from '@lib/brand'
 
-import { isLocale, LOCALE_COOKIE, parseLocale, textLocale, type Locale } from './locales'
+import {
+  isAppOnlyLocale,
+  isLocale,
+  LOCALE_COOKIE,
+  parseAppLocale,
+  parseLocale,
+  textLocale,
+  type AppLocale,
+  type Locale,
+} from './locales'
 import { getMessages } from './messages.server'
 import { createTranslator, type Translate } from './translate'
 
@@ -53,6 +62,21 @@ export async function getRequestLocale(request?: Request): Promise<Locale> {
   if (fromCookie) return resolveServiceLocale(fromCookie)
 
   return BRAND_CONFIG.serviceDefaultLocale
+}
+
+/**
+ * 커뮤니티 콘텐츠(글·댓글 본문)를 보여 줄 언어 (owner 2026-12-11). misaeng 앱이 보낸 `x-locale`을 그대로 쓴다:
+ * zh-Hans · zh-Hant · ja · vi (misaeng 서비스 언어가 아니어서 getRequestLocale은 영어로 바꾼다) 포함.
+ * localize.server가 그 언어 → 영어 → 원문 순서로 고른다. 그 밖은 getRequestLocale과 같다.
+ * UI 문구·API 오류는 계속 getRequestLocale (앱 전용 언어·misaeng vi → 영어).
+ */
+export async function getRequestContentLocale(request?: Request): Promise<AppLocale> {
+  if (BRAND === 'misaeng') {
+    const list = request ? request.headers : await headers()
+    const explicit = parseAppLocale(list.get('x-locale'))
+    if (explicit && (isAppOnlyLocale(explicit) || explicit === 'vi')) return explicit
+  }
+  return getRequestLocale(request)
 }
 
 export async function getRequestT(request?: Request, namespace?: string): Promise<Translate> {
