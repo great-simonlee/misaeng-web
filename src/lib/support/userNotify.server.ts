@@ -7,6 +7,7 @@ import { getSupabaseProfile } from '@lib/supabase/profile.server'
 
 import { brandProductionUrl, supportBrand } from './brand'
 import { eq, supportRest } from './rest.server'
+import { SUPER_ADMIN_EMAIL } from './staffPush.server'
 import { staffAvatars } from './staffAvatars.server'
 import type { ConversationRow } from './types'
 
@@ -128,8 +129,13 @@ export async function notifyTeamOfNewConversation(row: ConversationRow, firstMes
     quote: previewText(firstMessage, 1000),
     footer: 'Reply in the Misaeng ERP app. Do not reply to this email.',
   })
-  await sendEmail({ to: teamEmail(), subject: `[Misaeng] New ${kind.toLowerCase()} — ${row.user_name || row.user_email || ''}`, ...mail }).catch(
-    (error) => console.error('Team inquiry mail failed:', error),
+  const subject = `[Misaeng] New ${kind.toLowerCase()} — ${row.user_name || row.user_email || ''}`
+  // Owner 12-11: the team inbox and always the Super Admin (one mail each, never twice to the same address)
+  const recipients = [...new Set([teamEmail(), SUPER_ADMIN_EMAIL].map((email) => email.toLowerCase()))]
+  await Promise.all(
+    recipients.map((to) =>
+      sendEmail({ to, subject, ...mail }).catch((error) => console.error(`Team inquiry mail to ${to} failed:`, error)),
+    ),
   )
 }
 

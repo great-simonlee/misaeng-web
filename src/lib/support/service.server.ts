@@ -334,7 +334,8 @@ export async function startHousingConversation(input: {
   runAfter(async () => {
     await Promise.all([
       signalConversation(conversation, 'message'),
-      sendStaffPush([assignee.email], {
+      // Owner 12-11: every new housing lead also alerts the support admins and always the Super Admin (ERP app push)
+      sendStaffPush([assignee.email, ...(settings.admins ?? []), SUPER_ADMIN_EMAIL], {
         ...housingLeadPush({ userName, listingTitle: conversation.listing_snapshot?.title, profile: input.profile, message: text }),
         data: { type: 'support', conversationId: conversation.id },
         threadId: `support-${conversation.id}`,
