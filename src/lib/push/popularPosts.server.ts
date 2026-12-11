@@ -73,9 +73,9 @@ function config() {
   return url && key ? { url, key } : null
 }
 
-class MissingTable extends Error {}
+export class MissingTable extends Error {}
 
-async function rest<T>(path: string, init: RequestInit & { prefer?: string } = {}): Promise<T> {
+export async function rest<T>(path: string, init: RequestInit & { prefer?: string } = {}): Promise<T> {
   const c = config()
   if (!c) throw new PopularPushError('Supabase is not configured.', 503)
   const res = await fetch(`${c.url}/rest/v1/${path}`, {
@@ -100,7 +100,7 @@ async function rest<T>(path: string, init: RequestInit & { prefer?: string } = {
 }
 
 /** Pages through a select (1000 rows at a time, up to `max`). */
-async function restAll<T>(path: string, max = 50_000): Promise<T[]> {
+export async function restAll<T>(path: string, max = 50_000): Promise<T[]> {
   const out: T[] = []
   const page = 1000
   for (let offset = 0; offset < max; offset += page) {
@@ -237,7 +237,7 @@ async function recentSends(limit: number): Promise<SendRow[]> {
 }
 
 /** Eligibility checks shared by the list and the send. Returns a reason when the post must not be pushed. */
-async function ineligibleReason(post: CommunityPost, now = Date.now(), minAuthorAgeMs = MIN_AUTHOR_AGE_MS): Promise<string | null> {
+export async function ineligibleReason(post: CommunityPost, now = Date.now(), minAuthorAgeMs = MIN_AUTHOR_AGE_MS): Promise<string | null> {
   if (post.categoryId !== 'feed') return 'Not a feed post.'
   if (post.status !== 'open' || isModerationHidden(post) || isHeldPost(post)) return 'The post is hidden, deleted or pending.'
   if ((post.moderation?.reportCount ?? 0) > 0) return 'The post has been reported.'
@@ -415,7 +415,11 @@ export type AudienceResult = {
   userIds: string[]
 }
 
-export async function computeAudience(post: CommunityPost): Promise<AudienceResult> {
+/** Which push this audience is for: its kind (cooldown + history), the member switch, and the cooldown (0 = none). */
+export type AudienceKind = { kind: string; pref: 'popular_post' | 'feed_question'; cooldownMs: number }
+const POPULAR_AUDIENCE: AudienceKind = { kind: POPULAR_PUSH_KIND, pref: 'popular_post', cooldownMs: COOLDOWN_MS }
+
+export async function computeAudience(post: CommunityPost, audienceKind: AudienceKind = POPULAR_AUDIENCE): Promise<AudienceResult> {
   const space = postCommunitySpace(post)
   const author = post.authorUid?.trim() || ''
   const notes: string[] = []
@@ -426,9 +430,12 @@ export async function computeAudience(post: CommunityPost): Promise<AudienceResu
     `analytics_events?event=eq.post_viewed&props->>post_id=eq.${encodeURIComponent(post.id)}&ts=gte.${encodeURIComponent(new Date(Math.max(0, (post.createdAt || 0) - HOUR)).toISOString())}&user_id=not.is.null&select=user_id&order=ts.asc`,
     20_000,
   )
-  const recentRows = restAll<{ user_id: string }>(
-    `push_send_recipients?kind=eq.${POPULAR_PUSH_KIND}&created_at=gte.${encodeURIComponent(new Date(Date.now() - COOLDOWN_MS).toISOString())}&select=user_id&order=created_at.asc`,
-  )
+  const recentRows =
+    audienceKind.cooldownMs > 0
+      ? restAll<{ user_id: string }>(
+          `push_send_recipients?kind=eq.${audienceKind.kind}&created_at=gte.${encodeURIComponent(new Date(Date.now() - audienceKind.cooldownMs).toISOString())}&select=user_id&order=created_at.asc`,
+        )
+      : Promise.resolve([] as { user_id: string }[])
   viewedRows.catch(() => null)
   recentRows.catch(() => null)
 
@@ -457,7 +464,7 @@ export async function computeAudience(post: CommunityPost): Promise<AudienceResu
   drop('author', new Set([author]))
 
   const off = new Set(
-    (await chunked(pool, 100, async (ids) => [...(await usersWithTypeOff(ids, 'popular_post'))])) as string[],
+    (await chunked(pool, 100, async (ids) => [...(await usersWithTypeOff(ids, audienceKind.pref))])) as string[],
   )
   drop('prefOff', off)
 

@@ -143,6 +143,13 @@ import {
 import { getSupabaseProfile } from '@lib/supabase/profile.server'
 import { notifyJobReviewCreated } from '@lib/erp/notifyJobReview'
 import { notifyNewBoardPost } from '@lib/push/boardAlerts.server'
+import {
+  cancelFeedQuestion,
+  commitFeedQuestion,
+  holdFeedQuestion,
+  type FeedQuestionHold,
+} from '@lib/community/feedQuestionCharge.server'
+import { PointsError } from '@lib/points/errors'
 import { syncAutoMentor } from '@lib/points/coffeeChatMentors.server'
 import { COFFEE_CHAT_MENTOR_CONSENT_VERSION } from '@lib/points/defaults'
 import { notifyBoardPostCreated } from '@lib/erp/notifyBoardPost'
@@ -954,6 +961,23 @@ export async function POST(request: Request) {
     guestAuthor: null,
   }
 
+  // 피드 질문 = 5P after the monthly free ones (owner 12-11): held now, captured once the post is saved
+  let questionHold: FeedQuestionHold = null
+  if (isQuestion && !held) {
+    try {
+      questionHold = await holdFeedQuestion(user.uid, id)
+    } catch (error) {
+      if (error instanceof PointsError) {
+        return NextResponse.json(
+          { error: apiErrorMessage(t, error, 'points.insufficient'), code: 'QUESTION_POINTS_NEEDED', ...(error.params ?? {}) },
+          { status: 409 },
+        )
+      }
+      // Points down: the question still goes up, free
+      console.error('Feed question hold error:', error)
+    }
+  }
+
   try {
     const saved = await saveStoredCommunityPost(
       post,
@@ -981,6 +1005,11 @@ export async function POST(request: Request) {
         pendingApproval: true,
         ...(shareInput ? { shared: false, shareSkippedReason: 'held' } : {}),
       })
+    }
+    if (questionHold) {
+      const hold = questionHold
+      questionHold = null
+      after(() => commitFeedQuestion(hold).catch((e) => console.error('Feed question charge error:', e)))
     }
     try {
       // 포인트: 전환(cutover) 전에는 기존 크레딧 적립, 후에는 검수 대기 claim (src/lib/points/WIRING.md)
@@ -1012,6 +1041,7 @@ export async function POST(request: Request) {
         : {}),
     })
   } catch (error) {
+    await cancelFeedQuestion(questionHold)
     console.error('Community create error:', error)
     return NextResponse.json(
       {

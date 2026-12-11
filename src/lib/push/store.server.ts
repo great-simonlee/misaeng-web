@@ -11,6 +11,7 @@ import type { ApnsEnvironment } from './apns.server'
  * posting: new job postings — since 2026-11-17 the Mon / Wed / Fri digest to every app user (was: followed companies)
  * visa_news: visa news digest + Visa Bulletin — to every app user (supabase/push_visa_news.sql)
  * popular_post: 오늘의 인기 글 — an operator-approved popular feed post (ERP Feed picks, supabase/push_popular.sql)
+ * feed_question: 오늘의 질문·투표 — one question (or poll) per day picked in ERP, sent 8–9 PM ET (supabase/feed_questions.sql)
  */
 export const PUSH_TYPES = [
   'comment',
@@ -22,7 +23,10 @@ export const PUSH_TYPES = [
   'job_review',
   'visa_news',
   'popular_post',
+  'feed_question',
 ] as const
+/** Columns before feed_questions.sql, for databases where it has not run yet */
+const PRE_FEED_QUESTION_TYPES: readonly PushType[] = ['comment', 'reply', 'posting', 'credit', 'post_recommend', 'post_save', 'job_review', 'visa_news', 'popular_post']
 /** Columns before push_popular.sql, for databases where it has not run yet */
 const PRE_POPULAR_TYPES: readonly PushType[] = ['comment', 'reply', 'posting', 'credit', 'post_recommend', 'post_save', 'job_review', 'visa_news']
 /** Columns before push_visa_news.sql, for databases where it has not run yet */
@@ -52,6 +56,7 @@ const ALL_ON: PushPreferences = {
   job_review: true,
   visa_news: true,
   popular_post: true,
+  feed_question: true,
 }
 
 function config() {
@@ -203,11 +208,11 @@ export async function savePushPreferences(userId: string, patch: Partial<PushPre
   try {
     await save(next)
   } catch (error) {
-    // Unknown column (push_popular.sql / push_visa_news.sql / push_job_review.sql / post_saves.sql not run yet): save the switches the
+    // Unknown column (feed_questions.sql / push_popular.sql / push_visa_news.sql / push_job_review.sql / post_saves.sql not run yet): save the switches the
     // table has.
     if (!unknownColumn(error)) throw error
     let saved = false
-    for (const types of [PRE_POPULAR_TYPES, PRE_VISA_NEWS_TYPES, PRE_JOB_REVIEW_TYPES]) {
+    for (const types of [PRE_FEED_QUESTION_TYPES, PRE_POPULAR_TYPES, PRE_VISA_NEWS_TYPES, PRE_JOB_REVIEW_TYPES]) {
       try {
         await save(Object.fromEntries(types.map((type) => [type, next[type]])))
         saved = true

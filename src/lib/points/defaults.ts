@@ -76,6 +76,9 @@ export const POINT_RULE_DEFAULTS = {
   'cap.review_questions_per_send': { value: 3, enabled: true, public: true, description: 'Questions one send can carry (each is its own hold)' },
   'earn.review_answer': { value: 10, enabled: true, public: true, description: 'Review author, per answered question' },
   'cap.review_question_monthly': { value: 3, enabled: true, public: true, description: 'Questions one person can send about the same review per 30 days' },
+  // 피드 질문 (owner 12-11): charged when the post is saved, never refunded (deleting the question keeps the charge)
+  'spend.feed_question': { value: 5, enabled: true, public: true, description: 'Per feed post tagged 질문, after the monthly free ones' },
+  'quota.feed_question_free_monthly': { value: 2, enabled: true, public: true, description: 'Free feed questions per New York calendar month' },
   'spend.housing_post_boost': { value: 50, enabled: true, public: true, description: 'Roommate/sublet post pinned to the top for rule.housing_boost_days' },
   'rule.housing_boost_days': { value: 7, enabled: true, public: true, description: '' },
   'rule.housing_boost_cooldown_days': { value: 7, enabled: true, public: true, description: 'Days after a boost ends before the same post can be boosted again' },
