@@ -10,6 +10,7 @@ import type { ApnsEnvironment } from './apns.server'
  * job_review: a new interview / job review was posted — to every app user (supabase/push_job_review.sql)
  * posting: new job postings — since 2026-11-17 the Mon / Wed / Fri digest to every app user (was: followed companies)
  * visa_news: visa news digest + Visa Bulletin — to every app user (supabase/push_visa_news.sql)
+ * popular_post: 오늘의 인기 글 — an operator-approved popular feed post (ERP Feed picks, supabase/push_popular.sql)
  */
 export const PUSH_TYPES = [
   'comment',
@@ -20,7 +21,10 @@ export const PUSH_TYPES = [
   'post_save',
   'job_review',
   'visa_news',
+  'popular_post',
 ] as const
+/** Columns before push_popular.sql, for databases where it has not run yet */
+const PRE_POPULAR_TYPES: readonly PushType[] = ['comment', 'reply', 'posting', 'credit', 'post_recommend', 'post_save', 'job_review', 'visa_news']
 /** Columns before push_visa_news.sql, for databases where it has not run yet */
 const PRE_VISA_NEWS_TYPES: readonly PushType[] = ['comment', 'reply', 'posting', 'credit', 'post_recommend', 'post_save', 'job_review']
 /** Columns before push_job_review.sql, for databases where it has not run yet */
@@ -47,6 +51,7 @@ const ALL_ON: PushPreferences = {
   post_save: true,
   job_review: true,
   visa_news: true,
+  popular_post: true,
 }
 
 function config() {
@@ -101,19 +106,34 @@ export async function savePushDevice(input: {
   platform: 'ios' | 'android'
   environment: ApnsEnvironment
   locale: string
+  /** OS notification permission the app reported (supabase/push_permission.sql); undefined = not sent (older apps) */
+  notificationsEnabled?: boolean
 }) {
-  await rest('push_devices?on_conflict=token', {
-    method: 'POST',
-    prefer: 'resolution=merge-duplicates,return=minimal',
-    body: JSON.stringify({
-      token: input.token,
-      user_id: input.userId,
-      platform: input.platform,
-      environment: input.environment,
-      locale: input.locale,
-      updated_at: new Date().toISOString(),
-    }),
-  })
+  const row = {
+    token: input.token,
+    user_id: input.userId,
+    platform: input.platform,
+    environment: input.environment,
+    locale: input.locale,
+    updated_at: new Date().toISOString(),
+  }
+  const save = (body: Record<string, unknown>) =>
+    rest('push_devices?on_conflict=token', {
+      method: 'POST',
+      prefer: 'resolution=merge-duplicates,return=minimal',
+      body: JSON.stringify(body),
+    })
+  if (typeof input.notificationsEnabled !== 'boolean') {
+    await save(row)
+    return
+  }
+  try {
+    await save({ ...row, notifications_enabled: input.notificationsEnabled, permission_checked_at: row.updated_at })
+  } catch (error) {
+    // push_permission.sql not run yet: keep the registration, drop the permission columns
+    if (!(error instanceof PushStoreError && (error.code === 'PGRST204' || error.code === '42703'))) throw error
+    await save(row)
+  }
 }
 
 export async function deletePushDevice(token: string, userId?: string) {
@@ -183,11 +203,11 @@ export async function savePushPreferences(userId: string, patch: Partial<PushPre
   try {
     await save(next)
   } catch (error) {
-    // Unknown column (push_visa_news.sql / push_job_review.sql / post_saves.sql not run yet): save the switches the
+    // Unknown column (push_popular.sql / push_visa_news.sql / push_job_review.sql / post_saves.sql not run yet): save the switches the
     // table has.
     if (!unknownColumn(error)) throw error
     let saved = false
-    for (const types of [PRE_VISA_NEWS_TYPES, PRE_JOB_REVIEW_TYPES]) {
+    for (const types of [PRE_POPULAR_TYPES, PRE_VISA_NEWS_TYPES, PRE_JOB_REVIEW_TYPES]) {
       try {
         await save(Object.fromEntries(types.map((type) => [type, next[type]])))
         saved = true

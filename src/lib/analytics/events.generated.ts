@@ -100,6 +100,10 @@ export const ANALYTICS_EVENTS = {
     "push_type": "string",
     "target_id": "string?"
   },
+  "push_permission": {
+    "status": "authorized|denied|provisional|not_determined",
+    "changed": "boolean"
+  },
   "purchase_completed": {
     "product": "string",
     "plan": "string?",

@@ -18,8 +18,12 @@ function storeError(error: unknown) {
 }
 
 /**
- * POST { token, environment: 'sandbox' | 'production', locale, platform?: 'ios' | 'android' } — the signed-in user's
- * device token: an APNs token (iOS, default) or an FCM registration token (Android).
+ * POST { token, environment: 'sandbox' | 'production', locale, platform?: 'ios' | 'android', notificationsEnabled?,
+ * permissionStatus? } — the signed-in user's device token: an APNs token (iOS, default) or an FCM registration token
+ * (Android). Since 2026-12-10 the apps also send the OS notification permission (at launch / foreground, at most every
+ * 12 h unless it changed): permissionStatus 'authorized' | 'denied' | 'provisional' | 'not_determined' and
+ * notificationsEnabled (authorized / provisional). Stored as push_devices.notifications_enabled + permission_checked_at
+ * (supabase/push_permission.sql; ignored until it runs).
  */
 export async function POST(request: Request) {
   const t = await getRequestT(request, 'api')
@@ -38,11 +42,22 @@ export async function POST(request: Request) {
       platform,
       environment: body.environment === 'sandbox' ? 'sandbox' : 'production',
       locale: parseLocale(String(body.locale || '')) ?? 'ko',
+      notificationsEnabled: notificationsEnabledFrom(body),
     })
     return NextResponse.json({ ok: true })
   } catch (error) {
     return storeError(error)
   }
+}
+
+const ENABLED_STATUSES = new Set(['authorized', 'provisional', 'ephemeral'])
+const KNOWN_STATUSES = new Set([...ENABLED_STATUSES, 'denied', 'not_determined'])
+
+/** The reported permission as a boolean; undefined when the app sent nothing (older versions keep the stored value). */
+function notificationsEnabledFrom(body: Record<string, unknown>): boolean | undefined {
+  if (typeof body.notificationsEnabled === 'boolean') return body.notificationsEnabled
+  const status = typeof body.permissionStatus === 'string' ? body.permissionStatus.trim().toLowerCase() : ''
+  return KNOWN_STATUSES.has(status) ? ENABLED_STATUSES.has(status) : undefined
 }
 
 /** DELETE { token } — on logout, so the next person on this phone does not get these notifications. */

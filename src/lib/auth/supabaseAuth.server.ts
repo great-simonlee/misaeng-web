@@ -24,6 +24,8 @@ export type AuthUser = {
    * user whose `identities` is empty (and sends nothing), so 0 here means "already a member".
    */
   identityCount?: number | null
+  /** Account creation time (ISO) */
+  createdAt?: string | null
 }
 
 export class AuthApiError extends Error {
@@ -97,6 +99,7 @@ function toUser(raw: Record<string, unknown> | null | undefined): AuthUser {
     providers: appMeta.providers ?? (appMeta.provider ? [appMeta.provider] : []),
     metadata: (r.user_metadata ?? {}) as Record<string, unknown>,
     identityCount: Array.isArray(r.identities) ? r.identities.length : null,
+    createdAt: typeof r.created_at === 'string' ? r.created_at : null,
   }
 }
 

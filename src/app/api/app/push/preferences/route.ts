@@ -8,7 +8,8 @@ export const runtime = 'nodejs'
 export const dynamic = 'force-dynamic'
 
 /**
- * GET → { comment, reply, posting, credit, post_recommend, post_save, job_review, visa_news } (missing = on)
+ * GET → { comment, reply, posting, credit, post_recommend, post_save, job_review, visa_news, popular_post } (missing = on;
+ *       popular_post = 인기 글 알림, ERP Feed picks, supabase/push_popular.sql)
  *       + boards: { food, roommate, status, 'job-review', anonymous } — 새 글 알림, default off (owner 11-23).
  * job_review is kept for old apps but no longer sends anything (the new-post alert moved to boards['job-review']).
  */
