@@ -78,11 +78,12 @@ import {
 } from '@lib/community/space'
 import { getViewerCommunitySpace } from '@lib/community/space.server'
 import { getViewerBlockedUids, withoutBlockedAuthors } from '@lib/community/blocks.server'
+import { matchesFeedFilters, readFeedFilters, sortFeedPopular, type FeedFilters } from '@lib/community/feedFilters'
 import { CONTENT_BLOCKED_CODE, findBlockedContent } from '@lib/community/contentFilter'
 import { withoutModeratedPosts } from '@lib/community/moderation'
 import { getViewerReportedKeys } from '@lib/community/reports.server'
 import { parsePollInput, pollOptionTexts, POLL_INVALID_CODE } from '@lib/community/poll'
-import { pollViewsFor, withPollView } from '@lib/supabase/pollVotes.server'
+import { pollViewsFor, tallyPolls, withPollView } from '@lib/supabase/pollVotes.server'
 import { ATTACHMENT_INVALID_CODE } from '@lib/community/attachment'
 import { attachmentViewsFor, parseAttachmentInput, withAttachmentView } from '@lib/community/attachment.server'
 import {
@@ -246,8 +247,12 @@ export async function GET(request: Request) {
           user,
           limit,
           cursor: searchParams.get('cursor'),
-          filters: space ? { ...readListFilters(searchParams), topic: undefined, sort: undefined } : readListFilters(searchParams),
+          filters: space
+            ? { ...readListFilters(searchParams), topic: undefined, type: undefined, sort: undefined }
+            : readListFilters(searchParams),
           space,
+          // 피드 필터 (12-10): topic / topics / type / sort=popular — src/lib/community/feedFilters.ts
+          feed: isFeedBoard(board) ? readFeedFilters(searchParams) : null,
           light: searchParams.get('view') === 'list',
           roommate: board === 'roommate' ? readRoommateFilters(searchParams) : null,
         }),
@@ -1005,8 +1010,10 @@ async function communityListPage(input: {
   roommate?: RoommateFilters | null
   /** 질문·자유 feed: the viewer's community space (null on other boards) */
   space?: CommunitySpace | null
+  /** board=feed: topic / type / popular filters (null on other boards) */
+  feed?: FeedFilters | null
 }) {
-  const { board, city, locale, user, limit, cursor, filters, light, roommate, space } = input
+  const { board, city, locale, user, limit, cursor, filters, light, roommate, space, feed } = input
   const status = board != null && isStatusCommunityBoard(board)
   const [raw, blocked, reported] = await Promise.all([
     listStoredCommunityPostsRaw(board, city),
@@ -1048,6 +1055,18 @@ async function communityListPage(input: {
     )
   } else {
     filtered = sortForList(ordered.filter((post) => matchesListFilters(post, board, filters)), board, filters.sort)
+    if (feed) {
+      filtered = filtered.filter((post) => matchesFeedFilters(post, feed))
+      if (feed.sort === 'popular') {
+        // 인기순: 자르기 전에 모든 후보 글의 댓글·추천 수(60초 캐시)와 투표 수가 필요하다
+        const [counted, tallies] = await Promise.all([
+          Promise.all(filtered.map((post) => enrichStoredCommunityPostCounts(post).catch(() => post))),
+          tallyPolls(filtered.filter((post) => post.poll).map((post) => post.id)),
+        ])
+        const voters = new Map([...tallies].map(([id, tally]) => [id, tally.voters]))
+        filtered = sortFeedPopular(counted, voters)
+      }
+    }
   }
   // Posts still waiting for a translation into this locale are dropped by localizePosts below — drop them before
   // paging too, so total and the page sizes match what is actually shown
