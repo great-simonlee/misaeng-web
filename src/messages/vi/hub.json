@@ -24,11 +24,11 @@
       "mag-1": {
         "tag": "Ăn uống",
         "title": "Quán kalguksu ở Flushing lúc nào cũng xếp hàng dài",
-        "excerpt": "Bữa ăn chắc bụng hơn brunch cuối tuần, nơi người Hàn địa phương hay lui tới."
+        "excerpt": "Một bữa no hơn cả brunch cuối tuần, nơi người dân địa phương hay đến."
       },
       "mag-2": {
         "tag": "Sự kiện",
-        "title": "Buổi networking của cộng đồng Hàn Quốc ở Manhattan tuần này",
+        "title": "Networking cho du học sinh và người trẻ đi làm ở Manhattan tuần này",
         "excerpt": "Buổi gặp gỡ buổi tối thoải mái dành cho sinh viên và người mới đi làm."
       },
       "mag-3": {
@@ -104,13 +104,13 @@
   "introCarousel": {
     "intro": {
       "kicker": "{brand}",
-      "headline": "Nơi mọi sinh viên ở New York nên biết",
-      "body": "Chúng tôi hợp tác với hội sinh viên Hàn Quốc ở từng trường để tập hợp thông tin visa, việc làm, ăn uống và sự kiện vào một nơi. Kèm theo kết nối với chuyên gia."
+      "headline": "Nơi mọi du học sinh và người trẻ đi làm ở New York nên biết",
+      "body": "Visa, việc làm, nhà ở, ăn uống và sự kiện dành cho du học sinh và người trẻ đi làm — tất cả ở một nơi, có cả chuyên gia hỗ trợ."
     },
     "introBoston": {
       "kicker": "{brand}",
-      "headline": "Nơi mọi sinh viên ở Boston nên biết",
-      "body": "Chúng tôi hợp tác với hội sinh viên Hàn Quốc ở từng trường để tập hợp thông tin visa, việc làm, ăn uống và sự kiện vào một nơi. Kèm theo kết nối với chuyên gia."
+      "headline": "Nơi mọi du học sinh và người trẻ đi làm ở Boston nên biết",
+      "body": "Visa, việc làm, nhà ở, ăn uống và sự kiện dành cho du học sinh và người trẻ đi làm — tất cả ở một nơi, có cả chuyên gia hỗ trợ."
     },
     "status": {
       "kicker": "Visa · Tình trạng",
