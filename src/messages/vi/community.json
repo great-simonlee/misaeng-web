@@ -902,7 +902,23 @@
       "job": "Việc làm trên Misaeng",
       "food": "Quán ăn trên Misaeng",
       "company": "Công ty trên Misaeng",
-      "missing": "Mục này không còn nữa"
+      "missing": "Mục này không còn nữa",
+      "post": "Bài viết Misaeng"
+    },
+    "share": {
+      "toggle": "Chia sẻ lên bảng tin",
+      "hint": "Một dòng ngắn và thẻ bài viết này sẽ hiện trên bảng tin",
+      "anonymousNotice": "Trên bảng tin, bài sẽ hiện biệt danh của bạn",
+      "textPlaceholder": "Một dòng cho bảng tin",
+      "shared": "Đã chia sẻ lên bảng tin",
+      "open": "Xem",
+      "skipped": "Chưa chia sẻ được lên bảng tin",
+      "defaults": {
+        "food": "Mình vừa viết review quán ăn — {title}",
+        "marketplace": "Mình vừa đăng bán đồ — {title}",
+        "job-review": "Mình vừa viết review phỏng vấn — {title}",
+        "status": "Mình vừa chia sẻ review visa — {title}"
+      }
     }
   }
 }

@@ -11,8 +11,22 @@
  * item is gone (closed, removed, hidden) — the apps then show a muted "더 이상 볼 수 없는 항목이에요" card.
  */
 
-export const ATTACHMENT_KINDS = ['housing', 'job', 'food', 'company'] as const
+export const ATTACHMENT_KINDS = ['housing', 'job', 'food', 'company', 'post'] as const
 export type AttachmentKind = (typeof ATTACHMENT_KINDS)[number]
+
+/** Kinds the composer's "미생에서 첨부" sheet searches (`post` is only made by "피드에도 공유", server side). */
+export const PICKABLE_ATTACHMENT_KINDS = ['housing', 'job', 'food', 'company'] as const
+
+/**
+ * "피드에도 공유" (owner 12-10): after a 맛집 후기 / 중고거래 / 면접·취업 후기 / 비자 후기 is written, the server can post a
+ * feed post with `attachment: { kind: 'post', id: <that post> }` (src/lib/community/shareToFeed.server.ts).
+ */
+export const SHARE_TO_FEED_BOARDS = ['food', 'marketplace', 'job-review', 'status', 'cpt-opt'] as const
+export type ShareToFeedBoard = (typeof SHARE_TO_FEED_BOARDS)[number]
+
+export function isShareToFeedBoard(value: unknown): value is ShareToFeedBoard {
+  return typeof value === 'string' && (SHARE_TO_FEED_BOARDS as readonly string[]).includes(value)
+}
 
 export const ATTACHMENT_INVALID_CODE = 'ATTACHMENT_INVALID'
 
@@ -25,8 +39,15 @@ export type AttachmentView =
       title: string
       subtitle: string
       imageUrl: string | null
-      /** misaeng://housing/<id> · misaeng://posting/<id> · misaeng://food/<id> · misaeng://company/<slug> */
+      /**
+       * misaeng://housing/<id> · misaeng://posting/<id> · misaeng://food/<id> · misaeng://company/<slug>;
+       * kind post: misaeng://food/<id> · misaeng://market/<id> · misaeng://review/<id> · misaeng://visa/<id>
+       */
       deepLink: string
+      /** kind post only: the original post's board (food / marketplace / job-review / status / cpt-opt) */
+      board?: ShareToFeedBoard
+      /** kind post only: the card's small label, localized ("미생 맛집 후기", "미생 중고거래" …) */
+      label?: string
     }
   | { kind: AttachmentKind; id: string; missing: true }
 
@@ -46,8 +67,16 @@ export function normalizeStoredAttachment(raw: unknown): StoredAttachment | null
   return { kind: data.kind, id: data.kind === 'company' ? id.toLowerCase() : id }
 }
 
-/** Where the apps open the item (same links as share links / pushes). */
-export function attachmentDeepLink(kind: AttachmentKind, id: string): string {
-  const host = kind === 'job' ? 'posting' : kind
+const POST_LINK_HOST: Record<ShareToFeedBoard, string> = {
+  food: 'food',
+  marketplace: 'market',
+  'job-review': 'review',
+  status: 'visa',
+  'cpt-opt': 'visa',
+}
+
+/** Where the apps open the item (same links as share links / pushes). Kind post needs the original's board. */
+export function attachmentDeepLink(kind: AttachmentKind, id: string, board?: ShareToFeedBoard): string {
+  const host = kind === 'job' ? 'posting' : kind === 'post' ? POST_LINK_HOST[board ?? 'food'] : kind
   return `misaeng://${host}/${encodeURIComponent(id)}`
 }

@@ -379,6 +379,10 @@ export interface CommunityPost extends TranslationFields {
   poll?: import('@lib/community/poll').StoredPoll | null
   /** 질문·자유 feed attachment (src/lib/community/attachment.ts): stored { kind, id }; reads expand it to a snapshot */
   attachment?: import('@lib/community/attachment').StoredAttachment | import('@lib/community/attachment').AttachmentView | null
+  /** "피드에도 공유" (owner 12-10): on a 맛집 / 중고거래 / 면접 / 비자 post, the feed post made for it (one per post) */
+  sharedFeedPostId?: string | null
+  /** "피드에도 공유": on the feed post, the original it shares (its attachment is { kind: 'post', id }) */
+  sharedFromPostId?: string | null
   /** 질문·자유 feed question (owner 12-10): the author can adopt one top-level answer (src/lib/community/answers.ts) */
   isQuestion?: boolean
   /** Adopted answer (comment id) of a question; null / missing = unresolved */

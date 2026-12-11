@@ -288,6 +288,13 @@ function normalizeCommunityPost(raw: unknown): CommunityPost | null {
     ...(isFeedBoard(categoryId) && normalizeStoredAttachment(data.attachment)
       ? { attachment: normalizeStoredAttachment(data.attachment) }
       : {}),
+    // 피드에도 공유 (12-10): the feed post made for this post / the post a feed post shares — read back so saves keep it
+    ...(typeof data.sharedFeedPostId === 'string' && data.sharedFeedPostId.trim()
+      ? { sharedFeedPostId: data.sharedFeedPostId.trim() }
+      : {}),
+    ...(isFeedBoard(categoryId) && typeof data.sharedFromPostId === 'string' && data.sharedFromPostId.trim()
+      ? { sharedFromPostId: data.sharedFromPostId.trim() }
+      : {}),
     // 질문 + 답변 채택 (12-10): every feed post says whether it is a question and which answer was adopted
     ...(isFeedBoard(categoryId) ? normalizeQuestionFields(data) : {}),
     // 중고거래: 가격·카테고리·거래 상태·결제 방법 (목록 필터, 문의, 부분 수정이 이 값을 쓴다)

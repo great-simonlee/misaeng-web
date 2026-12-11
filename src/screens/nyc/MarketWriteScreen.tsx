@@ -30,6 +30,7 @@ import { BoardBackLink, BoardPageShell } from '@widgets/nyc/BoardPageShell'
 import { CommunityWritingGuidelines } from '@widgets/nyc/CommunityWritingGuidelines'
 import { MarketZipMap } from '@widgets/nyc/MarketZipMap'
 import { SchoolVerificationRequired } from '@widgets/nyc/SchoolVerificationRequired'
+import { ShareToFeedRow, useShareToFeed } from '@widgets/nyc/feed/ShareToFeedRow'
 
 /**
  * 중고거래 물건 올리기 / 수정 on the web (owner 11-23) — the same fields and rules as the app's MarketWriteView:
@@ -78,6 +79,8 @@ export function MarketWriteScreen({ editPostId }: { editPostId?: string }) {
   const [photos, setPhotos] = useState<string[]>([])
   const [pending, setPending] = useState(0)
   const [title, setTitle] = useState('')
+  // 피드에도 공유 (owner 12-10): new posts only; the text follows the title until edited
+  const share = useShareToFeed('marketplace', title)
   const [price, setPrice] = useState('')
   const [free, setFree] = useState(false)
   const [payments, setPayments] = useState<MarketPayment[]>([])
@@ -196,6 +199,7 @@ export function MarketWriteScreen({ editPostId }: { editPostId?: string }) {
       ...(isEdit ? { marketStatus: status } : {}),
       thumbnailUrl: photos[0] ?? null,
       galleryPhotos: photos.map((imageUrl, index) => ({ id: `gallery_${index + 1}`, imageUrl, caption: '' })),
+      ...(!isEdit && share.payload ? { shareToFeed: share.payload } : {}),
     }
     try {
       const res = await fetch(isEdit ? `/api/community/${editPostId}` : '/api/community', {
@@ -203,9 +207,17 @@ export function MarketWriteScreen({ editPostId }: { editPostId?: string }) {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(payload),
       })
-      const data = (await res.json().catch(() => null)) as { post?: CommunityPost; error?: string } | null
+      const data = (await res.json().catch(() => null)) as { post?: CommunityPost; error?: string; shared?: boolean } | null
       if (!res.ok || !data?.post) throw new Error(data?.error || t('market.createFailed'))
-      success(isEdit ? t('market.updated') : data.post.pendingApproval ? t('market.heldCreated') : t('market.created'))
+      success(
+        isEdit
+          ? t('market.updated')
+          : data.post.pendingApproval
+            ? t('market.heldCreated')
+            : data.shared
+              ? t('feed.share.shared')
+              : t('market.created'),
+      )
       router.replace(hrefForCommunityPost(data.post, city))
     } catch (error) {
       toastError(getErrorMessage(error, t('market.createFailed')))
@@ -463,6 +475,7 @@ export function MarketWriteScreen({ editPostId }: { editPostId?: string }) {
 
             {/* Submit (desktop) + the rules again; the agreement itself is the modal on open */}
             <section className='rounded-[1.375rem] bg-white p-5 ring-1 ring-[var(--card-ring)] sm:p-6'>
+              {!isEdit ? <ShareToFeedRow state={share} className='mb-4 lg:mb-3' /> : null}
               <div className='hidden lg:block'>{submitButton}</div>
               <button
                 type='button'

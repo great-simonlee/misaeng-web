@@ -1,5 +1,6 @@
 'use client'
 
+import { ShareToFeedRow } from '@widgets/nyc/feed/ShareToFeedRow'
 import { PhotoUploadZone, TipTapEditor } from '@components'
 import { getCity } from '@lib/constants/cities'
 import {
@@ -109,6 +110,7 @@ export function FoodWriteFormMisaeng({
     handleGalleryFilesSelected,
     handleSubmit,
     handleSaveDraft,
+    share,
   } = form
   // 물건 올리기 layout (owner 11-23): the same sections as numbered cards on the left, guidelines + submit on the right
   const missing = [
@@ -134,6 +136,8 @@ export function FoodWriteFormMisaeng({
               {submitting ? t('comments.saving') : t('comments.saveEdit')}
             </button>
   ) : (
+            <>
+              <ShareToFeedRow state={share} className='mb-3' />
               <button
                 type='submit'
                 disabled={
@@ -162,6 +166,7 @@ export function FoodWriteFormMisaeng({
                             ? t('write.food.selectCuisine')
                             : t('write.food.submit')}
               </button>
+            </>
   )
   return (
     <BoardPageShell width='wide' rail={null}>

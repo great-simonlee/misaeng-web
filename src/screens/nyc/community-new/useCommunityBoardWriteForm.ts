@@ -8,11 +8,13 @@ import { getErrorMessage, useToast } from '@hooks/useToast'
 import { cityLoginPath, hrefForCommunityPost } from '@lib/constants/cities'
 import {
   createCommunityPostRequest,
+  shareResultOf,
   fetchCommunityPost,
   localizeCommunityError,
   updateCommunityPostRequest,
 } from '@lib/community/client'
 import { clearWriteDraft, loadWriteDraft, saveWriteDraft } from '@lib/community/writeDraft'
+import { useShareToFeed } from '@widgets/nyc/feed/ShareToFeedRow'
 import {
   COMMUNITY_BODY_MAX,
   FOOD_GALLERY_MAX,
@@ -79,6 +81,8 @@ export function useCommunityBoardWriteForm({
   const isFood = boardId === 'food'
 
   const [postTitle, setPostTitle] = useState('')
+  // 피드에도 공유 (owner 12-10): new 맛집 posts only; the text follows the place name until edited
+  const share = useShareToFeed('food', postTitle)
   const [contentHtml, setContentHtml] = useState('')
   const [location, setLocation] = useState('')
   const [detail, setDetail] = useState('')
@@ -637,6 +641,7 @@ export function useCommunityBoardWriteForm({
             city,
             ...payload,
             ...(isFood && photosLayout ? { foodLayout: 'photos' as const } : {}),
+            ...(isFood && share.payload ? { shareToFeed: share.payload } : {}),
             authorNickname: anonymousBoard
               ? null
               : profile?.nickname?.trim() || null,
@@ -653,7 +658,8 @@ export function useCommunityBoardWriteForm({
       if (!isEdit && isFood && user.uid) {
         clearWriteDraft('food', city, user.uid)
       }
-      success(isEdit ? t('write.updated') : t('write.created'))
+      const shareResult = shareResultOf(post)
+      success(isEdit ? t('write.updated') : shareResult?.shared ? t('feed.share.shared') : t('write.created'))
       router.push(hrefForCommunityPost(post, city))
     } catch (err) {
       toastError(
@@ -708,6 +714,7 @@ export function useCommunityBoardWriteForm({
   }
 
   return {
+    share,
     t,
     tFood,
     tCommon,

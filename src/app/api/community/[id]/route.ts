@@ -205,7 +205,7 @@ export async function GET(request: Request, context: RouteContext) {
     }
     const [detailPolls, detailAttachments] = await Promise.all([
       pollViewsFor([post], user?.uid),
-      attachmentViewsFor([post], locale),
+      attachmentViewsFor([post], locale, user?.uid),
     ])
     const visible = withAttachmentView(
       withPollView(
@@ -778,7 +778,7 @@ export async function PATCH(request: Request, context: RouteContext) {
           withFeedAuthor(sanitizeAnonymousCommunityPost(saved, user.uid)),
           await pollViewsFor([saved], user.uid),
         ),
-        await attachmentViewsFor([saved], locale),
+        await attachmentViewsFor([saved], locale, user.uid),
       ),
     })
   } catch (error) {

@@ -145,11 +145,14 @@ const ATTACHMENT_LABEL_KEYS: Record<AttachmentKind, string> = {
   job: 'feed.attachment.job',
   food: 'feed.attachment.food',
   company: 'feed.attachment.company',
+  post: 'feed.attachment.post',
 }
 
 /** Web page of an attached Misaeng item (the apps use the snapshot's misaeng:// deepLink) */
-function attachmentPath(kind: AttachmentKind, id: string): string {
+function attachmentPath(kind: AttachmentKind, id: string, board?: string): string {
   const safe = encodeURIComponent(id)
+  // 피드에도 공유: the original post on its board (/food/<id>, /marketplace/<id>, /job-review/<id>, /status/<id>)
+  if (kind === 'post') return `/${board === 'cpt-opt' ? 'status' : board || 'food'}/${safe}`
   if (kind === 'housing') return `/housing/${safe}`
   if (kind === 'job') return `/companies/postings/${safe}`
   if (kind === 'food') return `/food/${safe}`
@@ -166,7 +169,7 @@ export function FeedAttachmentCard({ attachment, className }: { attachment: Atta
   const label = (
     <span className='flex items-center gap-1 text-[11px] font-semibold text-[var(--brand)]'>
       <Image src='/img/app_icon.png' alt='' width={14} height={14} className='rounded-[4px]' />
-      {t(ATTACHMENT_LABEL_KEYS[attachment.kind])}
+      {'label' in attachment && attachment.label ? attachment.label : t(ATTACHMENT_LABEL_KEYS[attachment.kind])}
     </span>
   )
   if ('missing' in attachment) {
@@ -179,7 +182,7 @@ export function FeedAttachmentCard({ attachment, className }: { attachment: Atta
   }
   return (
     <Link
-      href={href(attachmentPath(attachment.kind, attachment.id))}
+      href={href(attachmentPath(attachment.kind, attachment.id, attachment.board))}
       onClick={(event) => event.stopPropagation()}
       className={cn(
         'flex items-center gap-3 rounded-2xl bg-white p-2.5 pr-3.5 ring-1 ring-inset ring-black/[0.08] transition hover:bg-[#fafbfc]',

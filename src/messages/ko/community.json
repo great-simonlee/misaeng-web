@@ -892,7 +892,23 @@
       "job": "미생 채용",
       "food": "미생 맛집",
       "company": "미생 회사",
-      "missing": "더 이상 볼 수 없는 항목이에요"
+      "missing": "더 이상 볼 수 없는 항목이에요",
+      "post": "미생 게시글"
+    },
+    "share": {
+      "toggle": "피드에도 공유",
+      "hint": "피드에 짧은 글과 이 글 카드가 함께 올라가요",
+      "anonymousNotice": "피드에는 닉네임으로 올라가요",
+      "textPlaceholder": "피드에 남길 한마디",
+      "shared": "피드에도 공유했어요",
+      "open": "보기",
+      "skipped": "피드에는 공유하지 못했어요",
+      "defaults": {
+        "food": "맛집 후기 남겼어요 — {title}",
+        "marketplace": "중고거래 올렸어요 — {title}",
+        "job-review": "면접 후기 남겼어요 — {title}",
+        "status": "비자 후기 남겼어요 — {title}"
+      }
     }
   }
 }

@@ -3,6 +3,7 @@
 import Link from 'next/link'
 import { useRouter } from 'next/navigation'
 import type { FormEvent } from 'react'
+import { ShareToFeedRow, useShareToFeed } from '@widgets/nyc/feed/ShareToFeedRow'
 import {
   useEffect,
   useEffectEvent,
@@ -17,6 +18,7 @@ import { getErrorMessage, useToast } from '@hooks/useToast'
 import { hrefForCommunityPost } from '@lib/constants/cities'
 import {
   createCommunityPostRequest,
+  shareResultOf,
   fetchCommunityPost,
   updateCommunityPostRequest,
   localizeCommunityError,
@@ -107,6 +109,8 @@ export function JobReviewWriteScreen({
   const [postTitle, setPostTitle] = useState('')
   const [contentHtml, setContentHtml] = useState('')
   const [location, setLocation] = useState('')
+  // 피드에도 공유 (owner 12-10): new reviews only; the text follows the title until edited
+  const share = useShareToFeed('job-review', postTitle)
   const [industry, setIndustry] = useState('')
   const [jobReviewType, setJobReviewType] = useState<JobReviewTypeId | null>(null)
   const [jobReviewSource, setJobReviewSource] = useState<string | null>(null)
@@ -390,15 +394,19 @@ export function JobReviewWriteScreen({
               authorPhotoURL: profile?.photoURL?.trim() || null,
               authorSchoolId: profile?.verifiedSchoolId ?? null,
               authorSchoolName: profile?.verifiedSchoolName ?? null,
+              ...(share.payload ? { shareToFeed: share.payload } : {}),
             })
 
       submittedRef.current = true
       setSubmitted(true)
       if (draftKeyUid) clearWriteDraft('job-review', city, draftKeyUid)
+      const shareResult = shareResultOf(post)
       success(
         isEdit
           ? t('jobReview.write.updated')
-          : t('jobReview.write.created'),
+          : shareResult?.shared
+            ? tCommunity('feed.share.shared')
+            : t('jobReview.write.created'),
       )
       router.push(hrefForCommunityPost(post, city))
     } catch (err) {
@@ -695,6 +703,8 @@ export function JobReviewWriteScreen({
                       : t('jobReview.write.updateSubmit')}
               </button>
     ) : (
+              <>
+                <ShareToFeedRow state={share} className='mb-3' />
                 <button
                   type='submit'
                   disabled={
@@ -712,6 +722,7 @@ export function JobReviewWriteScreen({
                           ? t('jobReview.write.selectSourceFirst')
                           : t('write.submit')}
                 </button>
+              </>
     )
     return (
       <BoardPageShell width='wide' rail={null}>

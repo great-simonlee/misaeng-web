@@ -86,6 +86,8 @@ import { parsePollInput, pollOptionTexts, POLL_INVALID_CODE } from '@lib/communi
 import { pollViewsFor, tallyPolls, withPollView } from '@lib/supabase/pollVotes.server'
 import { ATTACHMENT_INVALID_CODE } from '@lib/community/attachment'
 import { attachmentViewsFor, parseAttachmentInput, withAttachmentView } from '@lib/community/attachment.server'
+import { isShareToFeedBoard } from '@lib/community/attachment'
+import { parseShareToFeedInput, shareCommunityPostToFeed, type ShareToFeedResult } from '@lib/community/shareToFeed.server'
 import {
   canWriteOnBoard,
   canWritePosts,
@@ -216,7 +218,7 @@ export async function GET(request: Request) {
       })
       const [minePolls, mineAttachments] = await Promise.all([
         pollViewsFor(posts, user.uid),
-        attachmentViewsFor(posts, locale),
+        attachmentViewsFor(posts, locale, user.uid),
       ])
       const mineList = posts.map((item) =>
         withAttachmentView(
@@ -290,7 +292,7 @@ export async function GET(request: Request) {
     const posts = localizePosts(board === 'job-review' ? await withCompanyLogos(ordered) : ordered, locale)
     const [listPolls, listAttachments] = await Promise.all([
       pollViewsFor(posts, user?.uid),
-      attachmentViewsFor(posts, locale),
+      attachmentViewsFor(posts, locale, user?.uid),
     ])
     return NextResponse.json({
       posts: posts.map((item) => {
@@ -313,6 +315,8 @@ export async function GET(request: Request) {
 }
 
 type CreateBody = {
+  /** 피드에도 공유 (owner 12-10): 맛집 / 중고거래 / 면접·취업 / 비자 only — also post it on the feed (shareToFeed.server.ts) */
+  shareToFeed?: { text?: string } | boolean | null
   price?: number | string | null
   marketCategory?: string
   marketPayments?: unknown
@@ -950,8 +954,10 @@ export async function POST(request: Request) {
     // 투표: the author sees the (empty) results right away
     const [createdPolls, createdAttachments] = await Promise.all([
       pollViewsFor([saved], user.uid),
-      attachmentViewsFor([saved], locale),
+      attachmentViewsFor([saved], locale, user.uid),
     ])
+    // 피드에도 공유: asked on a share board → the feed post (never for held posts; no points for it)
+    const shareInput = isShareToFeedBoard(categoryId) ? parseShareToFeedInput(body?.shareToFeed) : undefined
     if (held) {
       return NextResponse.json({
         post: withAttachmentView(
@@ -959,6 +965,7 @@ export async function POST(request: Request) {
           createdAttachments,
         ),
         pendingApproval: true,
+        ...(shareInput ? { shared: false, shareSkippedReason: 'held' } : {}),
       })
     }
     try {
@@ -976,11 +983,19 @@ export async function POST(request: Request) {
     after(() => notifyBoardPostCreated(saved))
     // 새 글 알림: only users who turned this board on (default off, owner 11-23)
     after(() => notifyNewBoardPost(saved))
+    const share: ShareToFeedResult | null = shareInput
+      ? await shareCommunityPostToFeed({ original: saved, profile, text: shareInput.text, locale })
+      : null
     return NextResponse.json({
       post: withAttachmentView(
           withPollView(withFeedAuthor(sanitizeAnonymousCommunityPost(saved, user.uid)), createdPolls),
           createdAttachments,
         ),
+      ...(share
+        ? share.shared
+          ? { shared: true, feedPostId: share.feedPostId }
+          : { shared: false, shareSkippedReason: share.shareSkippedReason }
+        : {}),
     })
   } catch (error) {
     console.error('Community create error:', error)
@@ -1077,7 +1092,7 @@ async function communityListPage(input: {
   const [offerVerified, pagePolls, pageAttachments] = await Promise.all([
     board === 'job-review' ? getOfferVerifiedPostIds(enriched) : null,
     pollViewsFor(enriched, user?.uid),
-    attachmentViewsFor(enriched, locale),
+    attachmentViewsFor(enriched, locale, user?.uid),
   ])
   const posts = localizePosts(board === 'job-review' ? await withCompanyLogos(enriched) : enriched, locale).map((item) => {
     const finalized = finalizePost(applyReviewBodyAccess(sanitizeAnonymousCommunityPost(item, user?.uid), user))

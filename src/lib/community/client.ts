@@ -255,20 +255,29 @@ export async function createCommunityPostRequest(input: {
   roommateBudgetMax?: CommunityPost['roommateBudgetMax'] | null
   roommateMoveInDate?: CommunityPost['roommateMoveInDate'] | null
   roommateMoveOutDate?: CommunityPost['roommateMoveOutDate'] | null
-}): Promise<CommunityPost> {
+  /** 피드에도 공유 (맛집 / 중고거래 / 면접·취업 / 비자): also post it on the feed with this text */
+  shareToFeed?: { text?: string }
+}): Promise<CommunityPost & { shareResult?: ShareToFeedResponse }> {
   const res = await fetch('/api/community', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify(input),
   })
   const data = (await res.json().catch(() => null)) as
-    | { post?: CommunityPost; error?: string }
+    | ({ post?: CommunityPost; error?: string } & Partial<ShareToFeedResponse>)
     | null
   if (!res.ok || !data?.post) {
     throwCommunityRequestError(data?.error, 'errors.createFailed')
   }
-  return data.post
+  if (typeof data.shared !== 'boolean') return data.post
+  return {
+    ...data.post,
+    shareResult: { shared: data.shared, feedPostId: data.feedPostId, shareSkippedReason: data.shareSkippedReason },
+  }
 }
+
+/** POST /api/community answer to `shareToFeed` (shared → the feed post's id; else why it was skipped) */
+export type ShareToFeedResponse = { shared: boolean; feedPostId?: string; shareSkippedReason?: string }
 
 export type GuestJobReviewCreditInfo = {
   estimated: number
@@ -459,4 +468,10 @@ export async function deleteCommunityPostRequest(id: string): Promise<void> {
   if (!res.ok || !data?.ok) {
     throwCommunityRequestError(data?.error, 'errors.deleteFailed')
   }
+}
+
+/** The share-to-feed answer attached by createCommunityPostRequest (undefined when none was asked) */
+export function shareResultOf(post: unknown): ShareToFeedResponse | undefined {
+  if (!post || typeof post !== 'object' || !('shareResult' in post)) return undefined
+  return (post as { shareResult?: ShareToFeedResponse }).shareResult
 }

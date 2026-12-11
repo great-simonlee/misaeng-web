@@ -904,7 +904,23 @@
       "job": "Misaeng job",
       "food": "Misaeng food spot",
       "company": "Misaeng company",
-      "missing": "This item is no longer available"
+      "missing": "This item is no longer available",
+      "post": "Misaeng post"
+    },
+    "share": {
+      "toggle": "Also share to the feed",
+      "hint": "A short note and a card for this post go up on the feed",
+      "anonymousNotice": "On the feed, it shows your nickname",
+      "textPlaceholder": "A line for the feed",
+      "shared": "Shared to the feed too",
+      "open": "View",
+      "skipped": "Couldn't share it to the feed",
+      "defaults": {
+        "food": "I left a food review — {title}",
+        "marketplace": "I posted on the marketplace — {title}",
+        "job-review": "I shared an interview review — {title}",
+        "status": "I shared a visa review — {title}"
+      }
     }
   }
 }

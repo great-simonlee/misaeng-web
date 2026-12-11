@@ -10,7 +10,12 @@ import { isModerationHidden } from '@lib/community/moderation'
 import { getCommunityPostsByIds, listStoredOpenBoardPosts } from '@lib/supabase/community.server'
 import { listAllStoredHousingListings, getStoredHousingListing } from '@lib/supabase/housing.server'
 import { getPublicPosting, listPublicPostings, type StoredPosting } from '@lib/supabase/jobPostings.server'
+import { getViewerBlockedUids } from '@lib/community/blocks.server'
+import { getViewerReportedKeys } from '@lib/community/reports.server'
+import { reportKey } from '@lib/community/moderation'
+import { CPT_OPT_TYPES } from '@lib/community/cptOpt'
 import {
+  getActiveCompanyById,
   industryLabelFrom,
   listActiveCompanies,
   listIndustries,
@@ -20,7 +25,9 @@ import {
 import type { CommunityPost, HousingListing } from '@/types/nyc'
 import {
   attachmentDeepLink,
+  isShareToFeedBoard,
   normalizeStoredAttachment,
+  type ShareToFeedBoard,
   type AttachmentKind,
   type AttachmentView,
   type StoredAttachment,
@@ -98,6 +105,92 @@ function foodView(post: CommunityPost, labels: FoodLabels): AttachmentView {
   }
 }
 
+// MARK: kind post ("피드에도 공유", owner 12-10)
+
+const POST_LABELS: Record<ShareToFeedBoard, Record<Locale, string>> = {
+  food: { ko: '미생 맛집 후기', en: 'Misaeng food review', vi: 'Review quán ăn Misaeng' },
+  marketplace: { ko: '미생 중고거래', en: 'Misaeng marketplace', vi: 'Chợ đồ cũ Misaeng' },
+  'job-review': { ko: '미생 면접 후기', en: 'Misaeng interview review', vi: 'Review phỏng vấn Misaeng' },
+  status: { ko: '미생 비자 후기', en: 'Misaeng visa review', vi: 'Review visa Misaeng' },
+  'cpt-opt': { ko: '미생 비자 후기', en: 'Misaeng visa review', vi: 'Review visa Misaeng' },
+}
+const FREE_ITEM: Record<Locale, string> = { ko: '나눔', en: 'Free', vi: 'Miễn phí' }
+const CASE_TYPE_LABELS: Record<string, Record<Locale, string>> = {
+  visa: { ko: '비자', en: 'Visa', vi: 'Visa' },
+  'green-card': { ko: '영주권', en: 'Green card', vi: 'Thẻ xanh' },
+}
+const JOB_TYPE_LABELS: Record<string, Record<Locale, string>> = {
+  intern: { ko: '인턴', en: 'Intern', vi: 'Thực tập' },
+  'new-grad': { ko: '신입', en: 'New grad', vi: 'Mới tốt nghiệp' },
+  experienced: { ko: '경력', en: 'Experienced', vi: 'Có kinh nghiệm' },
+  'job-change': { ko: '이직', en: 'Job change', vi: 'Chuyển việc' },
+  contract: { ko: '계약', en: 'Contract', vi: 'Hợp đồng' },
+}
+
+function daysLabel(days: number, locale: Locale): string {
+  if (locale === 'ko') return `${days}일`
+  if (locale === 'vi') return `${days} ngày`
+  return days === 1 ? '1 day' : `${days} days`
+}
+
+/** Days from the first to the last dated step of a visa timeline (null with fewer than 2 dates). */
+function timelineDays(entries: Array<{ date?: string | null }> | null | undefined): number | null {
+  const times = (entries ?? [])
+    .map((entry) => Date.parse(String(entry.date || '').trim()))
+    .filter((time) => Number.isFinite(time))
+    .sort((a, b) => a - b)
+  if (times.length < 2) return null
+  return Math.max(0, Math.round((times[times.length - 1] - times[0]) / 86_400_000))
+}
+
+/** The original's board (null when it isn't one of the share boards). */
+function postShareBoard(post: CommunityPost): ShareToFeedBoard | null {
+  return isShareToFeedBoard(post.categoryId) ? post.categoryId : null
+}
+
+/** A shared post is visible while it is open, not hidden by reports / ERP and not a held (pending approval) post. */
+export function isVisibleSharedPost(post: CommunityPost | null | undefined): post is CommunityPost {
+  return Boolean(post && postShareBoard(post) && post.status === 'open' && !isModerationHidden(post) && !isHeldPost(post))
+}
+
+async function postView(post: CommunityPost, locale: Locale): Promise<AttachmentView> {
+  const board = postShareBoard(post) ?? 'food'
+  let subtitle = ''
+  let imageUrl: string | null = null
+  if (board === 'food') {
+    const food = foodView(post, await foodLabels(locale))
+    subtitle = 'subtitle' in food ? food.subtitle : ''
+    imageUrl = resolveCommunityThumbnail(post)
+  } else if (board === 'marketplace') {
+    const price =
+      post.price == null ? '' : post.price <= 0 ? FREE_ITEM[locale] : `$${Math.round(post.price).toLocaleString('en-US')}`
+    subtitle = [price, post.location?.trim()].filter(Boolean).join(' · ')
+    imageUrl = resolveCommunityThumbnail(post) ?? post.galleryPhotos?.find((photo) => photo.imageUrl)?.imageUrl ?? null
+  } else if (board === 'job-review') {
+    const steps = [...(post.jobReviewTimeline ?? [])].sort((a, b) => String(a.date).localeCompare(String(b.date)))
+    const stage = steps[steps.length - 1]?.stageLabel?.trim() || (post.jobReviewType ? JOB_TYPE_LABELS[post.jobReviewType]?.[locale] : '')
+    subtitle = [post.location?.trim(), stage].filter(Boolean).join(' · ')
+    const company = post.companyId ? await getActiveCompanyById(post.companyId).catch(() => null) : null
+    imageUrl = company?.logoUrl ?? null
+  } else {
+    const type = post.cptOptType
+      ? CASE_TYPE_LABELS[post.cptOptType]?.[locale] ?? CPT_OPT_TYPES.find((item) => item.id === post.cptOptType)?.label ?? ''
+      : ''
+    const days = timelineDays(post.cptOptTimeline)
+    subtitle = [type, days != null ? daysLabel(days, locale) : ''].filter(Boolean).join(' · ')
+  }
+  return {
+    kind: 'post',
+    id: post.id,
+    title: post.title || post.placeName || post.location || '',
+    subtitle,
+    imageUrl,
+    deepLink: attachmentDeepLink('post', post.id, board),
+    board,
+    label: POST_LABELS[board][locale] ?? POST_LABELS[board].ko,
+  }
+}
+
 function isVisibleFoodPost(post: CommunityPost | null | undefined): post is CommunityPost {
   return Boolean(post && post.categoryId === 'food' && post.status === 'open' && !isModerationHidden(post) && !isHeldPost(post))
 }
@@ -134,6 +227,10 @@ export async function resolveOne(item: StoredAttachment, locale: Locale): Promis
       const post = (await getCommunityPostsByIds([item.id])).get(item.id)
       return isVisibleFoodPost(post) ? foodView(post, await foodLabels(locale)) : null
     }
+    case 'post': {
+      const post = (await getCommunityPostsByIds([item.id])).get(item.id)
+      return isVisibleSharedPost(post) ? postView(post, locale) : null
+    }
   }
 }
 
@@ -145,15 +242,22 @@ export async function parseAttachmentInput(
   if (raw == null) return { ok: true, attachment: null }
   const attachment = normalizeStoredAttachment(raw)
   if (!attachment) return { ok: false, reason: 'Invalid attachment.' }
+  // kind post is only made by "피드에도 공유" on the server (shareToFeed.server.ts)
+  if (attachment.kind === 'post') return { ok: false, reason: 'Invalid attachment.' }
   const view = await resolveOne(attachment, locale).catch(() => null)
   if (!view) return { ok: false, reason: 'The attached item could not be found.' }
   return { ok: true, attachment }
 }
 
-/** Snapshots for every post that has a stored attachment (by post id). Lookups run once per item. */
+/**
+ * Snapshots for every post that has a stored attachment (by post id). Lookups run once per item.
+ * `viewerUid`: a shared community post (kind post) whose writer the viewer blocked, or that the viewer reported, reads
+ * as missing for them (the same rules as the boards' own lists).
+ */
 export async function attachmentViewsFor(
   posts: Array<{ id: string; attachment?: unknown }>,
   locale: Locale,
+  viewerUid?: string | null,
 ): Promise<Map<string, AttachmentView>> {
   const views = new Map<string, AttachmentView>()
   const withAttachment = posts
@@ -161,13 +265,30 @@ export async function attachmentViewsFor(
     .filter((entry): entry is { post: (typeof posts)[number]; item: StoredAttachment } => entry.item != null)
   if (withAttachment.length === 0) return views
   const resolved = new Map<string, AttachmentView | null>()
+  const sharedIds = withAttachment.filter(({ item }) => item.kind === 'post').map(({ item }) => item.id)
+  const [blocked, reported, sharedPosts] =
+    sharedIds.length > 0
+      ? await Promise.all([
+          getViewerBlockedUids(viewerUid),
+          getViewerReportedKeys(viewerUid),
+          getCommunityPostsByIds(sharedIds),
+        ])
+      : [new Set<string>(), new Set<string>(), new Map<string, CommunityPost>()]
+  const hiddenForViewer = (item: StoredAttachment) => {
+    if (item.kind !== 'post') return false
+    const original = sharedPosts.get(item.id)
+    return Boolean(
+      reported.has(reportKey('post', item.id)) || (original?.authorUid && blocked.has(original.authorUid)),
+    )
+  }
   await Promise.all(
     [...new Map(withAttachment.map(({ item }) => [`${item.kind}:${item.id}`, item])).entries()].map(async ([key, item]) => {
       resolved.set(key, await resolveOne(item, locale).catch(() => null))
     }),
   )
   for (const { post, item } of withAttachment) {
-    views.set(post.id, resolved.get(`${item.kind}:${item.id}`) ?? { kind: item.kind, id: item.id, missing: true })
+    const view = hiddenForViewer(item) ? null : resolved.get(`${item.kind}:${item.id}`)
+    views.set(post.id, view ?? { kind: item.kind, id: item.id, missing: true })
   }
   return views
 }
@@ -201,6 +322,7 @@ export async function searchAttachables(input: {
   city?: CityId
 }): Promise<Extract<AttachmentView, { title: string }>[]> {
   const { kind, locale, city } = input
+  if (kind === 'post') return []
   const q = input.q.trim().slice(0, 80)
   const out: AttachmentView[] = []
   if (kind === 'housing') {
@@ -235,7 +357,7 @@ export async function searchAttachables(input: {
       if (companyMatchesQuery(company, q)) out.push(companyView(company, industries))
       if (out.length >= SEARCH_LIMIT) break
     }
-  } else {
+  } else if (kind === 'food') {
     const [posts, labels] = await Promise.all([listStoredOpenBoardPosts('food', city), foodLabels(locale)])
     const visible = posts
       .filter((post) => isVisibleFoodPost(post))

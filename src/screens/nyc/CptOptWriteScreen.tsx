@@ -10,8 +10,10 @@ import { useCity, useCityPath } from '@hooks/useCity'
 import { useRequireAuth } from '@hooks/useRequireAuth'
 import { getErrorMessage, useToast } from '@hooks/useToast'
 import { hrefForCommunityPost } from '@lib/constants/cities'
+import { ShareToFeedRow, useShareToFeed } from '@widgets/nyc/feed/ShareToFeedRow'
 import {
   createCommunityPostRequest,
+  shareResultOf,
   fetchCommunityPost,
   updateCommunityPostRequest,
   localizeCommunityError,
@@ -99,6 +101,8 @@ export function CptOptWriteScreen({
   const [submitting, setSubmitting] = useState(false)
   const [loadingEdit, setLoadingEdit] = useState(Boolean(editPostId))
   const [postTitle, setPostTitle] = useState('')
+  // 피드에도 공유 (owner 12-10): new posts only; the text follows the title until edited
+  const share = useShareToFeed('status', postTitle)
   const [contentHtml, setContentHtml] = useState('')
   const [location, setLocation] = useState('')
   const [cptOptType, setCptOptType] = useState<CptOptTypeId | null>(null)
@@ -263,15 +267,19 @@ export function CptOptWriteScreen({
               authorPhotoURL: profile?.photoURL?.trim() || null,
               authorSchoolId: profile?.verifiedSchoolId ?? null,
               authorSchoolName: profile?.verifiedSchoolName ?? null,
+              ...(share.payload ? { shareToFeed: share.payload } : {}),
             })
 
       if (!isEdit && user.uid) {
         clearWriteDraft('status', city, user.uid)
       }
+      const shareResult = shareResultOf(post)
       success(
         isEdit
           ? t('cptOpt.write.updated')
-          : t('cptOpt.write.created'),
+          : shareResult?.shared
+            ? tCommunity('feed.share.shared')
+            : t('cptOpt.write.created'),
       )
       router.push(hrefForCommunityPost(post, city))
     } catch (err) {
@@ -498,6 +506,8 @@ export function CptOptWriteScreen({
                 {submitting ? t('write.updating') : t('cptOpt.write.updateSubmit')}
               </button>
     ) : (
+              <>
+                <ShareToFeedRow state={share} className='mb-3' />
                 <button
                   type='submit'
                   disabled={submitting || !postTitle.trim() || !cptOptType || !sourceComplete}
@@ -511,6 +521,7 @@ export function CptOptWriteScreen({
                         ? t('jobReview.write.selectSourceFirst')
                         : t('write.submit')}
                 </button>
+              </>
     )
     return (
       <BoardPageShell width='wide' rail={null}>
