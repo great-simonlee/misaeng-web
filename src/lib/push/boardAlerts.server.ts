@@ -1,3 +1,5 @@
+import { adminFindUserByEmail } from '@lib/auth/supabaseAuth.server'
+import { SUPER_ADMIN_EMAIL } from '@lib/support/staffPush.server'
 import { BRAND_CONFIG } from '@lib/brand'
 import {
   isSpaceScopedBoard,
@@ -56,6 +58,15 @@ async function run(
   post: Pick<CommunityPost, 'id' | 'authorUid'> & { city?: CommunityPost['city']; space?: CommunityPost['space'] },
 ) {
   const author = post.authorUid?.trim() || ''
+  // 피드 (owner 12-10): new-post alerts go ONLY to the Super Admin's account for now (his own posts too, to check
+  // them), whoever subscribed — until the owner opens feed alerts to members.
+  if (board === 'feed') {
+    const admin = await adminFindUserByEmail(SUPER_ADMIN_EMAIL).catch(() => null)
+    if (!admin?.id) return
+    if (!(await claimFirstTime(`broadcast:board_post:${post.id}`))) return
+    send(board, post, [admin.id])
+    return
+  }
   const subscribers = (await boardAlertSubscribers(board)).filter((uid) => uid !== author)
   // 피드 (12-10): only members of the post's community space can see it, so only they get the alert
   const userIds = isSpaceScopedBoard(board) ? await inSpace(subscribers, postCommunitySpace(post)) : subscribers
@@ -64,6 +75,14 @@ async function run(
   const day = new Date().toISOString().slice(0, 10)
   if (author && !(await claimFirstTime(`broadcast:board_post_author:${board}:${author}:${day}`))) return
   if (!(await claimFirstTime(`broadcast:board_post:${post.id}`))) return
+  send(board, post, userIds)
+}
+
+function send(
+  board: BoardAlertBoard,
+  post: Pick<CommunityPost, 'id'> & { city?: CommunityPost['city'] },
+  userIds: string[],
+) {
   const key = TEXT_KEY[board]
   const city = post.city ? resolvePostCity(post.city) : null
   notifyUsersInChunks({

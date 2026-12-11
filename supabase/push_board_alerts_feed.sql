@@ -9,6 +9,7 @@ begin
   for c in
     select conname from pg_constraint
     where conrelid = 'public.push_board_alerts'::regclass and contype = 'c'
+      and pg_get_constraintdef(oid) ilike '%board%'   -- only the board list rule; other checks stay
   loop
     execute format('alter table public.push_board_alerts drop constraint %I', c.conname);
   end loop;
