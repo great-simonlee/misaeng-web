@@ -2,12 +2,12 @@ export const MIN_NICKNAME_LEN = 3
 export const MAX_NICKNAME_LEN = 20
 
 /**
- * Misaeng and Ellieo share member profiles, so one rule for both (owner 2026-11-25):
- * English letters and "." only, 3–20, no "." at the start or end, no "..".
+ * Misaeng and Ellieo share member profiles, so one rule for both (owner 2026-11-25; digits allowed since 2026-12-11):
+ * English letters, digits and "." only, 3–20, no "." at the start or end, no "..".
  * Older nicknames (e.g. Hangul) stay until the member picks a new one in the reset modal.
  */
-export const NICKNAME_ALLOWED_PATTERN = /^[A-Za-z.]+$/
-export const NICKNAME_CHAR_FILTER = /[^A-Za-z.]/g
+export const NICKNAME_ALLOWED_PATTERN = /^[A-Za-z0-9.]+$/
+export const NICKNAME_CHAR_FILTER = /[^A-Za-z0-9.]/g
 
 export function sanitizeNicknameInput(value: string): string {
   return value.replace(NICKNAME_CHAR_FILTER, '').slice(0, MAX_NICKNAME_LEN)

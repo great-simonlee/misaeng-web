@@ -20,8 +20,8 @@ const BACKFILL_MARKER_PATH = `${INDEX_PREFIX}/_backfill-v2.json`
 const LIST_PAGE_SIZE = 1000
 const BACKFILL_CONCURRENCY = 8
 
-/** 멤버 닉네임 규칙(한글·영문·점)을 통과한 소문자 키만 색인 대상 */
-const INDEX_KEY_PATTERN = /^[a-z.가-힣]+$/
+/** 멤버 닉네임 규칙(한글·영문·숫자·점)을 통과한 소문자 키만 색인 대상 (숫자: 2026-12-11부터) */
+const INDEX_KEY_PATTERN = /^[a-z0-9.가-힣]+$/
 
 export class NicknameTakenError extends ApiMessageError {
   constructor() {
@@ -43,9 +43,9 @@ export function toNicknameKey(value: string | null | undefined): string | null {
   return INDEX_KEY_PATTERN.test(key) ? key : null
 }
 
-/** Storage 파일 이름은 ASCII만 되므로 한글 키는 16진수로 (`u_<hex>.json`). 영문 키는 예전 그대로 */
+/** Storage 파일 이름은 ASCII만 되므로 한글 키는 16진수로 (`u_<hex>.json`). 영문·숫자 키는 그대로 */
 function indexObjectPath(key: string) {
-  const name = /^[a-z.]+$/.test(key) ? key : `u_${Buffer.from(key, 'utf8').toString('hex')}`
+  const name = /^[a-z0-9.]+$/.test(key) ? key : `u_${Buffer.from(key, 'utf8').toString('hex')}`
   return `${INDEX_PREFIX}/${name}.json`
 }
 
