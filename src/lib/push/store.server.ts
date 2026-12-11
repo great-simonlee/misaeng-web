@@ -25,14 +25,6 @@ export const PUSH_TYPES = [
   'popular_post',
   'feed_question',
 ] as const
-/** Columns before feed_questions.sql, for databases where it has not run yet */
-const PRE_FEED_QUESTION_TYPES: readonly PushType[] = ['comment', 'reply', 'posting', 'credit', 'post_recommend', 'post_save', 'job_review', 'visa_news', 'popular_post']
-/** Columns before push_popular.sql, for databases where it has not run yet */
-const PRE_POPULAR_TYPES: readonly PushType[] = ['comment', 'reply', 'posting', 'credit', 'post_recommend', 'post_save', 'job_review', 'visa_news']
-/** Columns before push_visa_news.sql, for databases where it has not run yet */
-const PRE_VISA_NEWS_TYPES: readonly PushType[] = ['comment', 'reply', 'posting', 'credit', 'post_recommend', 'post_save', 'job_review']
-/** Columns before push_job_review.sql, for databases where it has not run yet */
-const PRE_JOB_REVIEW_TYPES: readonly PushType[] = ['comment', 'reply', 'posting', 'credit', 'post_recommend', 'post_save']
 /** The columns of the original push.sql, for databases where post_saves.sql has not run yet */
 const LEGACY_PUSH_TYPES: readonly PushType[] = ['comment', 'reply', 'posting', 'credit']
 export type PushType = (typeof PUSH_TYPES)[number]
@@ -70,6 +62,8 @@ export class PushStoreError extends Error {
     message: string,
     readonly setupRequired = false,
     readonly code?: string,
+    /** The unknown column of a PGRST204 error */
+    readonly missingColumn?: string,
   ) {
     super(message)
   }
@@ -96,7 +90,9 @@ async function rest<T>(path: string, init: RequestInit & { prefer?: string } = {
     if (code === 'PGRST205' || code === '42P01' || code === '42501') {
       throw new PushStoreError('Run supabase/push.sql in the Supabase SQL Editor.', true)
     }
-    throw new PushStoreError(`Push store request failed (${res.status}).`, false, code)
+    // PGRST204 names the missing column ("Could not find the 'visa_news' column …"): keep it for the fallback save
+    const missing = /'([a-z_]+)' column/.exec((data as { message?: string } | null)?.message || '')?.[1]
+    throw new PushStoreError(`Push store request failed (${res.status}).`, false, code, missing)
   }
   return data as T
 }
@@ -205,23 +201,24 @@ export async function savePushPreferences(userId: string, patch: Partial<PushPre
     })
   const unknownColumn = (error: unknown) =>
     error instanceof PushStoreError && (error.code === 'PGRST204' || error.code === '42703')
-  try {
-    await save(next)
-  } catch (error) {
-    // Unknown column (feed_questions.sql / push_popular.sql / push_visa_news.sql / push_job_review.sql / post_saves.sql not run yet): save the switches the
-    // table has.
-    if (!unknownColumn(error)) throw error
-    let saved = false
-    for (const types of [PRE_FEED_QUESTION_TYPES, PRE_POPULAR_TYPES, PRE_VISA_NEWS_TYPES, PRE_JOB_REVIEW_TYPES]) {
-      try {
-        await save(Object.fromEntries(types.map((type) => [type, next[type]])))
-        saved = true
-        break
-      } catch (again) {
-        if (!unknownColumn(again)) throw again
+  // A database missing some switch columns (one of the push_*.sql / post_saves.sql / feed_questions.sql files not run):
+  // drop each column PostgREST says is unknown and save the rest, so one old column never loses the other switches.
+  const payload: Partial<PushPreferences> = { ...next }
+  for (let attempt = 0; ; attempt += 1) {
+    try {
+      await save(payload)
+      break
+    } catch (error) {
+      if (!unknownColumn(error) || attempt >= PUSH_TYPES.length) throw error
+      const column = (error as PushStoreError).missingColumn as PushType | undefined
+      if (column && column in payload) {
+        delete payload[column]
+        continue
       }
+      // Column not named: fall back to the switches of the original push.sql
+      await save(Object.fromEntries(LEGACY_PUSH_TYPES.map((type) => [type, next[type]])))
+      break
     }
-    if (!saved) await save(Object.fromEntries(LEGACY_PUSH_TYPES.map((type) => [type, next[type]])))
   }
   return next
 }

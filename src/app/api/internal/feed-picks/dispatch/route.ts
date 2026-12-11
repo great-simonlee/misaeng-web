@@ -14,7 +14,9 @@ export async function POST(request: Request) {
   const auth = feedPicksAuth(request)
   if (auth instanceof NextResponse) return auth
   try {
-    return NextResponse.json(await dispatchQuestionPicks())
+    // Local testing only: `?at=<ISO time>` pretends it is that time (ignored in production builds)
+    const at = process.env.NODE_ENV !== 'production' ? new URL(request.url).searchParams.get('at') : null
+    return NextResponse.json(await dispatchQuestionPicks(at ? new Date(at) : undefined))
   } catch (error) {
     return feedPicksError(error)
   }
