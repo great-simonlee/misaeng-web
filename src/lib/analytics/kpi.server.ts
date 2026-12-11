@@ -52,13 +52,40 @@ const ACTION_EVENTS: Record<string, string> = {
   purchase_completed: 'purchases',
 }
 
-const cache = new Map<string, { at: number; data: unknown }>()
-async function cached<T>(key: string, ttlMs: number, load: () => Promise<T>): Promise<T> {
+/*
+ * In-memory cache per query key, stale-while-revalidate: a fresh hit (< ttl) is returned as is; a stale one (< 1 hour)
+ * is returned at once and reloaded in the background, so after the first load the page never waits for the database.
+ * Concurrent misses share one load.
+ */
+type Entry = { at: number; data: unknown }
+const cache = new Map<string, Entry>()
+const inflight = new Map<string, Promise<unknown>>()
+const STALE_MAX_MS = 60 * 60_000
+
+function load<T>(key: string, fn: () => Promise<T>): Promise<T> {
+  let run = inflight.get(key) as Promise<T> | undefined
+  if (!run) {
+    run = fn()
+      .then((data) => {
+        cache.set(key, { at: Date.now(), data })
+        if (cache.size > 200) cache.delete(cache.keys().next().value as string)
+        return data
+      })
+      .finally(() => inflight.delete(key))
+    inflight.set(key, run)
+  }
+  return run
+}
+
+async function cached<T>(key: string, ttlMs: number, fn: () => Promise<T>): Promise<T> {
   const hit = cache.get(key)
-  if (hit && Date.now() - hit.at < ttlMs) return hit.data as T
-  const data = await load()
-  cache.set(key, { at: Date.now(), data })
-  return data
+  const age = hit ? Date.now() - hit.at : Infinity
+  if (hit && age < ttlMs) return hit.data as T
+  if (hit && age < STALE_MAX_MS) {
+    load(key, fn).catch((error) => console.error(`[analytics] background reload ${key}`, error))
+    return hit.data as T
+  }
+  return load(key, fn)
 }
 
 const isMissingFunction = (error: unknown) => error instanceof PointsStoreError && error.setupRequired
@@ -92,7 +119,18 @@ type RawEvent = {
 
 const RAW_SELECT = 'user_id,anonymous_id,event,platform,session_id,ts,screen,pscreen:props->>screen'
 const RAW_PAGE = 5000
-const RAW_MAX = 50000
+/** Fallback only (SQL functions missing): at most 20k newest rows of at most 7 days, so the page stays usable. */
+const RAW_MAX = 20000
+const RAW_MAX_DAYS = 7
+
+const warned = new Set<string>()
+function warnFallback(fn: string) {
+  if (warned.has(fn)) return
+  warned.add(fn)
+  console.warn(
+    `[analytics] SQL function ${fn} is missing — using a capped raw-event sample (${RAW_MAX_DAYS} days, ${RAW_MAX} rows); numbers may be partial. Run supabase/analytics_users_summary.sql.`,
+  )
+}
 
 async function rawEvents(filter: string) {
   const out: RawEvent[] = []
@@ -122,31 +160,51 @@ function nyOffset(day: string) {
 }
 
 const windowStart = (days: number) => {
-  const day = addDays(nyToday(), -(days - 1))
+  const day = addDays(nyToday(), -(Math.min(days, RAW_MAX_DAYS) - 1))
   return `${day}T00:00:00${nyOffset(day)}`
 }
 const rowScreen = (e: RawEvent) => screenKey(e.pscreen || e.screen)
 
 // MARK: KPI summary
 
-export async function kpiSummary() {
-  return cached('kpi', 5 * 60_000, async () => {
-    await refreshToday()
-    const today = nyToday()
-    const from = addDays(today, -60)
-    const [rows, cohorts, screens] = await Promise.all([
-      pointsRest<MetricRow[]>(
-        `metrics_daily?brand=eq.${BRAND}&platform=eq.all&day=gte.${from}&metric=in.(dau,wau,signups,push_opens,purchases)&select=day,metric,value&order=day.asc&limit=5000`,
-      ),
-      pointsRest<{ cohort_week: string; week_n: number; users: number; retained: number }[]>(
-        `cohort_retention?brand=eq.${BRAND}&week_n=in.(0,1)&cohort_week=gte.${addDays(today, -7 * 14)}&select=cohort_week,week_n,users,retained&order=cohort_week.asc&limit=200`,
-      ),
-      topScreens(7, 8),
-    ])
-    const value = (metric: string, day: string) => {
-      const row = rows.find((r) => r.metric === metric && r.day === day)
-      return row ? Number(row.value) : 0
+type CohortRow = { cohort_week: string; week_n: number; users: number; retained: number }
+
+/** One RPC (analytics_kpi_page): nightly rows + today counted live + cohorts + top screens. */
+async function kpiInputs(): Promise<{ today: string; rows: MetricRow[]; cohorts: CohortRow[]; screens: ScreenRow[] }> {
+  try {
+    const r = await pointsRpc<{ today: string; metrics: MetricRow[]; cohorts: CohortRow[]; top_screens: ScreenRow[] }>('analytics_kpi_page', {
+      p_brand: BRAND,
+    })
+    return {
+      today: String(r.today).slice(0, 10),
+      rows: r.metrics ?? [],
+      cohorts: (r.cohorts ?? []).map((c) => ({ ...c, cohort_week: String(c.cohort_week).slice(0, 10) })),
+      screens: (r.top_screens ?? []).map((x) => ({ screen: x.screen, people: Number(x.people), views: Number(x.views) })),
     }
+  } catch (error) {
+    if (!isMissingFunction(error)) throw error
+    warnFallback('analytics_kpi_page')
+  }
+  // Fallback: today's row from the (background) on-demand rollup, never awaited.
+  void refreshToday()
+  const today = nyToday()
+  const [rows, cohorts, screens] = await Promise.all([
+    pointsRest<MetricRow[]>(
+      `metrics_daily?brand=eq.${BRAND}&platform=eq.all&day=gte.${addDays(today, -60)}&metric=in.(dau,wau,signups,push_opens,purchases)&select=day,metric,value&order=day.asc&limit=5000`,
+    ),
+    pointsRest<CohortRow[]>(
+      `cohort_retention?brand=eq.${BRAND}&week_n=in.(0,1)&cohort_week=gte.${addDays(today, -7 * 14)}&select=cohort_week,week_n,users,retained&order=cohort_week.asc&limit=200`,
+    ),
+    topScreens(7, 8),
+  ])
+  return { today, rows, cohorts, screens }
+}
+
+export async function kpiSummary() {
+  return cached('kpi', 3 * 60_000, async () => {
+    const { today, rows, cohorts, screens } = await kpiInputs()
+    const byKey = new Map(rows.map((r) => [`${r.metric}|${String(r.day).slice(0, 10)}`, Number(r.value)]))
+    const value = (metric: string, day: string) => byKey.get(`${metric}|${day}`) ?? 0
     const daily = (metric: string, n = 30) => Array.from({ length: n }, (_, i) => value(metric, addDays(today, -(n - 1) + i)))
     const sum = (metric: string, endOffset: number) =>
       Array.from({ length: 7 }, (_, i) => value(metric, addDays(today, -endOffset - i))).reduce((a, b) => a + b, 0)
@@ -202,6 +260,7 @@ export async function topScreens(days: number, limit: number): Promise<ScreenRow
     return rows.map((r) => ({ screen: r.screen, people: Number(r.people), views: Number(r.views) }))
   } catch (error) {
     if (!isMissingFunction(error)) throw error
+    warnFallback('analytics_top_screens')
   }
   const [events, internal] = await Promise.all([
     rawEvents(`event=eq.screen_viewed&ts=gte.${encodeURIComponent(windowStart(days))}`),
@@ -288,23 +347,44 @@ async function membersFromRaw(days: number): Promise<SqlMember[]> {
 }
 
 const loadMembers = (days: number) =>
-  cached(`members:${days}`, 2 * 60_000, async () => {
+  cached(`members:${days}`, 3 * 60_000, async () => {
     try {
       return await pointsRpc<SqlMember[]>('analytics_users_summary', { p_days: days, p_brand: BRAND })
     } catch (error) {
       if (!isMissingFunction(error)) throw error
+      warnFallback('analytics_users_summary')
       return membersFromRaw(days)
     }
   })
 
+// Nicknames live in one storage object per member (no table to join), so they are cached: fresh 30 minutes, then
+// served stale for up to a day while one background fetch refreshes them.
 const nicknames = new Map<string, { at: number; nickname: string | null }>()
+const nicknameRuns = new Map<string, Promise<string | null>>()
+function fetchNickname(uid: string) {
+  let run = nicknameRuns.get(uid)
+  if (!run) {
+    run = getSupabaseProfile(uid)
+      .catch(() => null)
+      .then((profile) => {
+        const nickname = profile?.nickname?.trim() || null
+        nicknames.set(uid, { at: Date.now(), nickname })
+        return nickname
+      })
+      .finally(() => nicknameRuns.delete(uid))
+    nicknameRuns.set(uid, run)
+  }
+  return run
+}
 async function nicknameOf(uid: string) {
   const hit = nicknames.get(uid)
-  if (hit && Date.now() - hit.at < 30 * 60_000) return hit.nickname
-  const profile = await getSupabaseProfile(uid).catch(() => null)
-  const nickname = profile?.nickname?.trim() || null
-  nicknames.set(uid, { at: Date.now(), nickname })
-  return nickname
+  const age = hit ? Date.now() - hit.at : Infinity
+  if (hit && age < 30 * 60_000) return hit.nickname
+  if (hit && age < 24 * 60 * 60_000) {
+    void fetchNickname(uid)
+    return hit.nickname
+  }
+  return fetchNickname(uid)
 }
 
 async function mapLimit<T, R>(items: T[], limit: number, fn: (item: T) => Promise<R>) {
@@ -324,13 +404,12 @@ async function mapLimit<T, R>(items: T[], limit: number, fn: (item: T) => Promis
 export type MembersSort = 'last_seen' | 'sessions' | 'screens'
 
 export async function membersSummary(input: { days: number; sort: MembersSort; q: string; offset: number; limit: number }) {
-  await refreshToday()
   const all = await loadMembers(input.days)
   let rows = all
   const q = input.q.trim().toLowerCase()
   if (q) {
     // nickname search needs every active member's nickname (cached 30 minutes)
-    const names = await mapLimit(all, 16, (m) => nicknameOf(m.user_id))
+    const names = await mapLimit(all, 25, (m) => nicknameOf(m.user_id))
     rows = all.filter((m, i) => m.user_id.toLowerCase() === q || (m.email ?? '').toLowerCase().includes(q) || (names[i] ?? '').toLowerCase().includes(q))
   }
   const sorted = [...rows].sort((a, b) => {
@@ -339,7 +418,7 @@ export async function membersSummary(input: { days: number; sort: MembersSort; q
     return a.last_seen < b.last_seen ? 1 : -1
   })
   const page = sorted.slice(input.offset, input.offset + input.limit)
-  const names = await mapLimit(page, 16, (m) => nicknameOf(m.user_id))
+  const names = await mapLimit(page, 25, (m) => nicknameOf(m.user_id))
   const members: MemberRow[] = page.map((m, i) => ({
     uid: m.user_id,
     nickname: names[i],
@@ -410,19 +489,23 @@ async function memberDetailFromRaw(uid: string, days: number): Promise<SqlMember
 
 /** One member's summary (Super Admin only; every view is logged like the timeline). */
 export async function memberSummary(uid: string, viewer: string, days: number) {
-  await pointsRest('analytics_timeline_views', {
-    method: 'POST',
-    body: JSON.stringify({ viewer_email: viewer.toLowerCase(), target_uid: uid }),
-    prefer: 'return=minimal',
-  })
-  let detail: SqlMemberDetail
-  try {
-    detail = await pointsRpc<SqlMemberDetail>('analytics_user_summary', { p_uid: uid, p_days: days, p_brand: BRAND })
-  } catch (error) {
-    if (!isMissingFunction(error)) throw error
-    detail = await memberDetailFromRaw(uid, days)
+  const loadDetail = async (): Promise<SqlMemberDetail> => {
+    try {
+      return await pointsRpc<SqlMemberDetail>('analytics_user_summary', { p_uid: uid, p_days: days, p_brand: BRAND })
+    } catch (error) {
+      if (!isMissingFunction(error)) throw error
+      warnFallback('analytics_user_summary')
+      return memberDetailFromRaw(uid, days)
+    }
   }
-  const [nickname, account] = await Promise.all([
+  // all at once; the view log is still required (a failed log fails the request)
+  const [, detail, nickname, account] = await Promise.all([
+    pointsRest('analytics_timeline_views', {
+      method: 'POST',
+      body: JSON.stringify({ viewer_email: viewer.toLowerCase(), target_uid: uid }),
+      prefer: 'return=minimal',
+    }),
+    loadDetail(),
     nicknameOf(uid),
     pointsRest<{ email: string | null }[]>(`auth_accounts?uid=eq.${encodeURIComponent(uid)}&select=email&limit=1`).catch(() => []),
   ])

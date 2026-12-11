@@ -45,7 +45,7 @@ export async function breakdown(from: string, to: string, platform: Platform) {
   const key = `${from}|${to}|${platform}`
   const hit = cache.get(key)
   if (hit && Date.now() - hit.at < 5 * 60_000) return hit.data
-  await refreshToday()
+  void refreshToday()
   const days = Math.round((Date.parse(to) - Date.parse(from)) / 86_400_000) + 1
   const prevTo = addDays(from, -1)
   const prevFrom = addDays(prevTo, -(days - 1))

@@ -24,10 +24,15 @@ export const addDays = (day: string, n: number) => {
 let liveAt = 0
 let liveRun: Promise<void> | null = null
 
-/** Recomputes today's (partial) row so the ERP shows today's numbers; at most every 10 minutes. */
-export async function refreshToday() {
-  if (Date.now() - liveAt < 10 * 60_000) return
-  liveRun ??= pointsRpc('analytics_rollup', { p_day: nyToday() })
+/**
+ * Recomputes today's (partial) row in the background, at most every 10 minutes. Never awaited by a request:
+ * analytics_rollup re-reads 30 days of raw events (seconds on prod), so the ERP shows the last finished rollup instead
+ * of waiting for it (12-10: this wait was what made the Analytics page slow).
+ */
+export function refreshToday(): Promise<void> {
+  if (Date.now() - liveAt < 10 * 60_000 || liveRun) return Promise.resolve()
+  liveAt = Date.now()
+  liveRun = pointsRpc('analytics_rollup', { p_day: nyToday() })
     .then(() => {
       liveAt = Date.now()
     })
@@ -35,11 +40,27 @@ export async function refreshToday() {
     .finally(() => {
       liveRun = null
     })
-  await liveRun
+  return Promise.resolve()
 }
 
-export async function summary(days: number) {
-  await refreshToday()
+// Short in-memory cache for the old Analytics sections (2 minutes per query key).
+const memoStore = new Map<string, { at: number; data: Promise<unknown> }>()
+function memo<T>(key: string, fn: () => Promise<T>, ttlMs = 2 * 60_000): Promise<T> {
+  const hit = memoStore.get(key)
+  if (hit && Date.now() - hit.at < ttlMs) return hit.data as Promise<T>
+  const data = fn()
+  memoStore.set(key, { at: Date.now(), data })
+  data.catch(() => memoStore.delete(key))
+  if (memoStore.size > 200) memoStore.delete(memoStore.keys().next().value as string)
+  return data
+}
+
+export function summary(days: number) {
+  return memo(`summary:${days}`, () => summaryUncached(days))
+}
+
+async function summaryUncached(days: number) {
+  void refreshToday()
   const today = nyToday()
   const from = addDays(today, -(days + 7))
   const rows = await pointsRest<MetricRow[]>(
@@ -75,7 +96,11 @@ export async function summary(days: number) {
   }
 }
 
-export async function funnel(kind: 'signup' | 'housing', from: string, to: string) {
+export function funnel(kind: 'signup' | 'housing', from: string, to: string) {
+  return memo(`funnel:${kind}:${from}:${to}`, () => funnelUncached(kind, from, to))
+}
+
+async function funnelUncached(kind: 'signup' | 'housing', from: string, to: string) {
   const steps = await pointsRpc<{ step: string; users: number }[]>('analytics_funnel', { p_kind: kind, p_from: from, p_to: to, p_brand: BRAND })
   if (kind === 'housing') {
     // Tours and contracts live in the ERP deals; the ERP adds them to this list.
@@ -87,7 +112,11 @@ export async function funnel(kind: 'signup' | 'housing', from: string, to: strin
   return { kind, from, to, steps: steps.map((s) => ({ name: s.step, count: Number(s.users) })) }
 }
 
-export async function cohorts(weeks: number) {
+export function cohorts(weeks: number) {
+  return memo(`cohorts:${weeks}`, () => cohortsUncached(weeks))
+}
+
+async function cohortsUncached(weeks: number) {
   const since = addDays(nyToday(), -7 * weeks)
   const rows = await pointsRest<{ cohort_week: string; week_n: number; users: number; retained: number }[]>(
     `cohort_retention?brand=eq.${BRAND}&cohort_week=gte.${since}&select=cohort_week,week_n,users,retained&order=cohort_week.desc,week_n.asc&limit=5000`,
@@ -102,7 +131,11 @@ export async function cohorts(weeks: number) {
   return { rows: [...byWeek.values()] }
 }
 
-export async function content(type: string, days: number, limit: number) {
+export function content(type: string, days: number, limit: number) {
+  return memo(`content:${type}:${days}:${limit}`, () => contentUncached(type, days, limit))
+}
+
+async function contentUncached(type: string, days: number, limit: number) {
   if (type === 'search') {
     const rows = await pointsRpc<{ board: string; query: string; searches: number; zero_results: number }[]>(
       'analytics_top_searches', { p_days: days, p_limit: limit, p_brand: BRAND },
