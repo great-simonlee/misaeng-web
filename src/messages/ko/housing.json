@@ -228,7 +228,7 @@
     "orKakao": "앱 설치가 어렵다면 카카오톡이나 이메일로 문의해 주세요.",
     "emailInquiryShort": "이메일 문의",
     "close": "닫기",
-    "photosComing": "실제 사진은 준비 중이에요. 문의하시면 사진·영상을 보내드려요."
+    "photosComing": "실제 사진은 준비 중이에요. 문의하시면 사진 · 영상을 보내드려요."
   },
   "listingKinds": {
     "unit": {
@@ -336,7 +336,7 @@
       "sublet": {
         "label": "제 방에 잠깐 지내실 서블렛 올려요",
         "shortLabel": "서블렛",
-        "description": "단기 임대·서블렛으로 방을 빌려드려요"
+        "description": "단기 임대 · 서블렛으로 방을 빌려드려요"
       },
       "together": {
         "label": "같이 입주할 방 찾을 룸메 구해요",
@@ -346,7 +346,7 @@
       "room": {
         "label": "입주할 수 있는 방만 구해요",
         "shortLabel": "방 구함",
-        "description": "룸메 없이 들어갈 방·집만 찾아요"
+        "description": "룸메 없이 들어갈 방 · 집만 찾아요"
       }
     },
     "form": {
@@ -357,9 +357,9 @@
         "budgetPlaceholder": "예: 1400",
         "moveInStartLabel": "입주 가능일",
         "moveInEndLabel": "이사 나가는 날",
-        "photosHint": "방·집 사진 권장 · 최대 6장 · 첫 장이 대표",
+        "photosHint": "방 · 집 사진 권장 · 최대 6장 · 첫 장이 대표",
         "titlePlaceholder": "예: Bushwick 2bed 룸메이트 구해요",
-        "bodyPlaceholder": "방 구조, 생활 패턴, 유틸·보증금을 적어 주세요. 연락은 카카오톡 1:1 오픈채팅 링크를 남겨 주세요."
+        "bodyPlaceholder": "방 구조, 생활 패턴, 유틸 · 보증금을 적어 주세요. 연락은 카카오톡 1:1 오픈채팅 링크를 남겨 주세요."
       },
       "together": {
         "locationLabel": "희망 동네",
@@ -390,9 +390,9 @@
         "budgetPlaceholder": "예: 2200",
         "moveInStartLabel": "서블렛 시작일",
         "moveInEndLabel": "서블렛 종료일",
-        "photosHint": "방·집 사진 권장 · 최대 6장 · 첫 장이 대표",
+        "photosHint": "방 · 집 사진 권장 · 최대 6장 · 첫 장이 대표",
         "titlePlaceholder": "예: UES 스튜디오 9~11월 서블렛",
-        "bodyPlaceholder": "기간, 가구 포함 여부, 교통, 유틸·보증금을 적어 주세요. 연락은 카카오톡 1:1 오픈채팅 링크를 남겨 주세요."
+        "bodyPlaceholder": "기간, 가구 포함 여부, 교통, 유틸 · 보증금을 적어 주세요. 연락은 카카오톡 1:1 오픈채팅 링크를 남겨 주세요."
       }
     },
     "card": {
@@ -423,7 +423,7 @@
       "suspended": "이용 정지",
       "breadcrumb": "룸메이트 · 서블렛",
       "empty": {
-        "noPostsTitle": "아직 룸메이트·서블렛 글이 없습니다",
+        "noPostsTitle": "아직 룸메이트 · 서블렛 글이 없습니다",
         "noMatchTitle": "조건에 맞는 글이 없어요",
         "firstPost": "첫 글을 올려 커뮤니티를 시작해 보세요.",
         "verifyToPost": "학생 또는 직장인 인증 후 글을 올릴 수 있어요.",
@@ -445,7 +445,7 @@
     },
     "write": {
       "errors": {
-        "alreadyPosted": "이미 올린 룸메이트·서블렛 글이 있어요. 수정 화면으로 이동합니다.",
+        "alreadyPosted": "이미 올린 룸메이트 · 서블렛 글이 있어요. 수정 화면으로 이동합니다.",
         "notFound": "글을 찾을 수 없어요",
         "noPermission": "수정 권한이 없어요",
         "loadFailed": "글을 불러오지 못했어요",
@@ -468,12 +468,12 @@
       "checkingExisting": "기존 글 확인 중…",
       "backToPost": "글로 돌아가기",
       "backToList": "{board} 목록",
-      "onePostNotice": "룸메이트·서블렛 글은 {limit}만 올릴 수 있어요. 상황 바뀌면 기존 글을 수정하거나 삭제한 뒤 다시 올려 주세요.",
+      "onePostNotice": "룸메이트 · 서블렛 글은 {limit}만 올릴 수 있어요. 상황 바뀌면 기존 글을 수정하거나 삭제한 뒤 다시 올려 주세요.",
       "onePostLimit": "계정당 1개",
       "steps": {
         "type": "어떤 유형인가요?",
         "basics": "기본 정보",
-        "basicsDescription": "제목과 위치·예산·기간을 입력해 주세요",
+        "basicsDescription": "제목과 위치 · 예산 · 기간을 입력해 주세요",
         "photos": "사진",
         "photosDescription": "{hint} · 눌러 끌어 순서 변경 · {current}/{max}",
         "details": "상세 내용",
@@ -483,7 +483,7 @@
       "fields": {
         "title": "제목"
       },
-      "pickSubtypeHint": "세부 유형을 선택하면 위치·예산·입주 기간 입력란이 나타나요.",
+      "pickSubtypeHint": "세부 유형을 선택하면 위치 · 예산 · 입주 기간 입력란이 나타나요.",
       "pickIntentHint": "방 올리기 / 룸메 찾기를 선택해 주세요.",
       "photosDefaultHint": "최대 {max}장 · 첫 장이 대표 사진",
       "addPhoto": "추가",
@@ -493,13 +493,13 @@
       "backToListShort": "목록으로 돌아가기",
       "createHero": {
         "title": "룸메이트 · 서블렛 글 올리기",
-        "description": "방 올리기 또는 룸메 찾기를 고르고, 위치·기간을 남겨 주세요.",
+        "description": "방 올리기 또는 룸메 찾기를 고르고, 위치 · 기간을 남겨 주세요.",
         "photoTip": "사진은 가로 4:3으로 찍은 걸 추천해요."
       },
       "updateHero": {
         "eyebrow": "글 수정",
         "title": "올린 글 수정하기",
-        "description": "상황 바뀌면 유형·위치·기간을 업데이트해 주세요."
+        "description": "상황 바뀌면 유형 · 위치 · 기간을 업데이트해 주세요."
       },
       "untitled": "제목 없음",
       "perMonth": "/월",
@@ -536,15 +536,15 @@
     },
     "safety": {
       "title": "보증금 보내기 전에 꼭 확인하세요",
-      "item1": "방을 직접 보거나 영상 통화로 확인하기 전에는 보증금·월세를 보내지 마세요.",
-      "item2": "Zelle·Venmo·기프트카드로 먼저 돈을 보내 달라고 하면 사기일 가능성이 높아요.",
-      "item3": "리스 계약서를 보고, 서블렛·룸메 입주를 집주인이 허락했는지 확인하세요.",
+      "item1": "방을 직접 보거나 영상 통화로 확인하기 전에는 보증금 · 월세를 보내지 마세요.",
+      "item2": "Zelle · Venmo · 기프트카드로 먼저 돈을 보내 달라고 하면 사기일 가능성이 높아요.",
+      "item3": "리스 계약서를 보고, 서블렛 · 룸메 입주를 집주인이 허락했는지 확인하세요.",
       "item4": "시세보다 지나치게 싸거나 결정을 재촉하면 한 번 더 의심해 보세요.",
       "report": "수상한 글은 아래 신고 버튼으로 알려 주세요."
     },
     "boost": {
       "title": "상단에 올리기",
-      "description": "{days}일 동안 룸메이트·서블렛 목록 맨 위에 보여요.",
+      "description": "{days}일 동안 룸메이트 · 서블렛 목록 맨 위에 보여요.",
       "cta": "상단에 올리기",
       "activeTitle": "상단 노출 중 · {date}까지",
       "activeBody": "목록 맨 위에 보이고 있어요. 기간이 끝나면 원래 순서로 돌아가요.",
@@ -576,7 +576,7 @@
   },
   "segments": {
     "rent": "렌트",
-    "roommate": "룸메이트·서블렛",
+    "roommate": "룸메이트 · 서블렛",
     "aria": "하우징 종류"
   },
   "listedBy": {

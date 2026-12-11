@@ -2,7 +2,7 @@ import type { Metadata } from 'next'
 
 export const metadata: Metadata = {
   title: '미생 계정 삭제 안내 · Misaeng account deletion',
-  description: '미생(Misaeng) 앱·웹 계정과 데이터를 삭제하는 방법, 삭제되는 정보와 보관되는 정보 안내.',
+  description: '미생(Misaeng) 앱 · 웹 계정과 데이터를 삭제하는 방법, 삭제되는 정보와 보관되는 정보 안내.',
   alternates: { canonical: 'https://misaeng.com/account-deletion' },
 }
 
@@ -53,18 +53,18 @@ export default function AccountDeletionPage() {
       <Section title="바로 삭제되는 정보">
         <ul className="list-disc space-y-1.5 pl-5">
           <li>프로필(닉네임, 이름, 사진, MBTI, 성별, 직업)과 로그인 정보</li>
-          <li>학교·직장·인스타그램 인증 정보, 제출한 인증 서류</li>
+          <li>학교 · 직장 · 인스타그램 인증 정보, 제출한 인증 서류</li>
           <li>알림 내역, 푸시 알림 기기 정보, 저장(찜) 목록</li>
-          <li>룸메이트·서블렛 글, 커피챗 멘토 등록 정보</li>
+          <li>룸메이트 · 서블렛 글, 커피챗 멘토 등록 정보</li>
         </ul>
       </Section>
 
       <Section title="남거나 일정 기간 보관되는 정보">
         <ul className="list-disc space-y-1.5 pl-5">
           <li>다른 게시판 글과 댓글은 작성자가 “탈퇴한 회원”으로 바뀌어 남아요(탈퇴 전에 직접 삭제할 수 있어요).</li>
-          <li>신고·제재 기록과 부정 이용 방지 기록: 분쟁·보안 대응에 필요한 기간</li>
-          <li>뉴욕주 면허 중개 활동 관련 기록(문의·쇼잉·신청 기록 등): 법에 따라 최소 3년</li>
-          <li>포인트 거래 기록 등 회계·법적 보관이 필요한 기록: 관련 법령이 정한 기간</li>
+          <li>신고 · 제재 기록과 부정 이용 방지 기록: 분쟁 · 보안 대응에 필요한 기간</li>
+          <li>뉴욕주 면허 중개 활동 관련 기록(문의 · 쇼잉 · 신청 기록 등): 법에 따라 최소 3년</li>
+          <li>포인트 거래 기록 등 회계 · 법적 보관이 필요한 기록: 관련 법령이 정한 기간</li>
           <li>백업 데이터: 정해진 백업 주기에 따라 순차적으로 삭제</li>
         </ul>
         <p className="mt-3 text-[13px] text-slate-500">
@@ -78,9 +78,9 @@ export default function AccountDeletionPage() {
 
       <Section title="계정은 두고 일부 데이터만 삭제하려면">
         <ul className="list-disc space-y-1.5 pl-5">
-          <li>내 글·댓글: 각 글의 ··· 메뉴에서 수정·삭제</li>
+          <li>내 글 · 댓글: 각 글의 ··· 메뉴에서 수정 · 삭제</li>
           <li>인증 서류: 마이페이지 → 인증 내역 → 지금 삭제</li>
-          <li>프로필 정보: 마이페이지 → 개인 정보에서 수정·삭제</li>
+          <li>프로필 정보: 마이페이지 → 개인 정보에서 수정 · 삭제</li>
           <li>그 밖의 요청: info@misaeng.com</li>
         </ul>
       </Section>

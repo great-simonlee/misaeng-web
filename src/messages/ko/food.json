@@ -10,7 +10,7 @@
     "restaurant": "꼭 가볼 만한 맛집",
     "value": "가격 대비 만족",
     "vibe": "분위기 좋은 곳",
-    "study": "공부·작업하기 좋은 카페",
+    "study": "공부 · 작업하기 좋은 카페",
     "honest": "장단점까지 솔직하게"
   },
   "cuisines": {
@@ -58,7 +58,7 @@
   "map": {
     "postsMapLabel": "맛집 지도",
     "emptyTitle": "지도에 표시할 위치가 없어요",
-    "emptyDescription": "주소·위치가 저장된 맛집 후기만 핀으로 보여 줍니다",
+    "emptyDescription": "주소 · 위치가 저장된 맛집 후기만 핀으로 보여 줍니다",
     "unnamedPlace": "맛집",
     "reviewCount_other": "후기 {count}개",
     "close": "닫기",
@@ -106,7 +106,7 @@
     "placeHint": "목록에서 장소를 선택해야 글을 올릴 수 있어요.",
     "foodPlaceholder": "식당 이름이나 주소로 검색 (예: Joe's Pizza)",
     "foodHint": "식당을 고르면 이름이 자동으로 채워져요. 주소로 골라도 돼요.",
-    "foodPick": "식당·주소 검색하기"
+    "foodPick": "식당 · 주소 검색하기"
   },
   "restaurantName": {
     "placeholder": "음식점 이름",
@@ -114,7 +114,7 @@
     "checking": "이 위치의 기존 음식점을 확인하는 중…",
     "existing_other": "이 위치에서 등록된 음식점 {count}곳 · 아래에서 고르거나 새로 입력하세요",
     "none": "이 위치에 등록된 음식점이 없어요. 새 이름을 입력해 주세요",
-    "hint": "목록·상세 페이지에 표시되는 이름이에요"
+    "hint": "목록 · 상세 페이지에 표시되는 이름이에요"
   },
   "card": {
     "comments": "댓글",

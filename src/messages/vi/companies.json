@@ -263,7 +263,7 @@
     "sourceBody": "Dữ liệu công khai của Bộ Lao động Hoa Kỳ (DOL), Văn phòng Chứng nhận Lao động Nước ngoài (OFLC) · {coverage} · quyết định đến {through}",
     "sourceCaveat": "Số liệu là số hồ sơ công ty đã nộp (LCA cho H-1B, PERM cho thẻ xanh), không phải số người được tuyển hay visa được duyệt. Lương cơ bản là mức ghi trên hồ sơ, không gồm thưởng và cổ phiếu.",
     "sheetTitle": "Thông tin visa & bảo lãnh dành cho Premium",
-    "sheetVisa": "Thông tin bảo lãnh H-1B, E-Verify, OPT·CPT của từng công ty",
+    "sheetVisa": "Thông tin bảo lãnh H-1B, E-Verify, OPT · CPT của từng công ty",
     "sheetFilings": "Số hồ sơ H-1B và thẻ xanh trong 3 năm gần đây",
     "sheetSalary": "Lương cơ bản theo vị trí và khu vực (từ hồ sơ H-1B)",
     "sheetSource": "Tổng hợp từ dữ liệu công khai chính thức của Bộ Lao động Hoa Kỳ (DOL).",

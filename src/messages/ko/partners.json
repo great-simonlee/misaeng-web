@@ -22,11 +22,11 @@
   "influencerPlatforms": {
     "instagram": {
       "title": "인스타그램",
-      "description": "라이프·로컬 인스타그램"
+      "description": "라이프 · 로컬 인스타그램"
     },
     "youtube": {
       "title": "유튜버",
-      "description": "브이로그·정보 유튜브"
+      "description": "브이로그 · 정보 유튜브"
     },
     "tiktok": {
       "title": "틱토커",

@@ -1,7 +1,7 @@
 {
   "meta": {
-    "title": "{brand} | 뉴욕 유학생·직장인 커뮤니티",
-    "description": "뉴욕에서 공부하고 일하는 사람들을 위한 하우징·맛집·CPT/OPT·비자·취업 후기 커뮤니티예요.",
+    "title": "{brand} | 뉴욕 유학생 · 직장인 커뮤니티",
+    "description": "뉴욕에서 공부하고 일하는 사람들을 위한 하우징 · 맛집 · CPT/OPT · 비자 · 취업 후기 커뮤니티예요.",
     "cities": {
       "nyc": "뉴욕",
       "boston": "보스턴",
@@ -9,13 +9,13 @@
     },
     "page": "{page} · {city} | {brand}",
     "pageOnly": "{page} | {brand}",
-    "hubTitle": "{brand} {city} | {city} 유학생·직장인 커뮤니티",
+    "hubTitle": "{brand} {city} | {city} 유학생 · 직장인 커뮤니티",
     "pages": {
       "housing": "하우징",
       "housingNew": "매물 올리기",
       "companies": "회사별 채용 페이지",
       "postings": "채용 공고",
-      "companyVisa": "{company} 비자·스폰서 정보",
+      "companyVisa": "{company} 비자 · 스폰서 정보",
       "credit": "미생 포인트",
       "influencers": "협력 인플루언서",
       "partners": "파트너 학생회",
@@ -33,8 +33,8 @@
     },
     "descriptions": {
       "housing": "{city} 하우징 매물을 지도와 사진으로 확인해 보세요.",
-      "companies": "{city} 유학생·직장인이 많이 찾는 회사의 채용 페이지와 비자 정보를 모았어요.",
-      "postings": "{city} 신입·인턴 채용 공고를 매일 모아서 보여드려요.",
+      "companies": "{city} 유학생 · 직장인이 많이 찾는 회사의 채용 페이지와 비자 정보를 모았어요.",
+      "postings": "{city} 신입 · 인턴 채용 공고를 매일 모아서 보여드려요.",
       "influencers": "미생과 함께하는 인플루언서를 소개해요.",
       "partners": "미생과 함께하는 한인 학생회와 동아리를 소개해요."
     }
@@ -204,7 +204,7 @@
       "body": "AppConnect API가 아직 설정되지 않았습니다. ellieo-erp AppConnect와 동일하게 {baseUrl}과 Google Identity Services용 {clientId}를 환경 변수에 넣어 주세요. Google idToken은 Ellieo {endpoint}로 전달됩니다 ({envExample} 참고)."
     },
     "supabaseConfigBanner": {
-      "body": "Supabase 연동 환경 변수가 아직 설정되지 않았습니다. {envLocal}에 Supabase 값을 넣어 주세요 ({envExample} 참고). 설정 전에는 화면은 볼 수 있지만 데이터 저장·프로필 사진 업로드는 동작하지 않습니다."
+      "body": "Supabase 연동 환경 변수가 아직 설정되지 않았습니다. {envLocal}에 Supabase 값을 넣어 주세요 ({envExample} 참고). 설정 전에는 화면은 볼 수 있지만 데이터 저장 · 프로필 사진 업로드는 동작하지 않습니다."
     },
     "chipScroll": {
       "previous": "이전 보기",
@@ -239,7 +239,7 @@
   "share": {
     "housing": "미생에서 방을 공유했어요! 🏠",
     "visa": "미생에서 비자 글을 공유했어요! 🛂",
-    "review": "미생에서 면접·취업 후기를 공유했어요! 💼",
+    "review": "미생에서 면접 · 취업 후기를 공유했어요! 💼",
     "company": "미생에서 회사를 공유했어요! 🏢",
     "postings": "미생에서 채용 공고를 공유했어요! 📋",
     "posting": "미생에서 채용 공고를 공유했어요! 📋",

@@ -2,7 +2,7 @@ import type { Metadata } from 'next'
 
 export const metadata: Metadata = {
   title: '미생 아동 안전 정책 · Misaeng child safety standards',
-  description: '미생(Misaeng)의 아동 성착취·학대(CSAE) 금지 정책, 신고 방법과 대응 절차, 아동 안전 담당 연락처.',
+  description: '미생(Misaeng)의 아동 성착취 · 학대(CSAE) 금지 정책, 신고 방법과 대응 절차, 아동 안전 담당 연락처.',
   alternates: { canonical: 'https://misaeng.com/child-safety' },
 }
 
@@ -17,16 +17,16 @@ export default function ChildSafetyPage() {
       <p className="text-xs font-semibold tracking-[0.2em] text-[#F64310]">MISAENG</p>
       <h1 className="mt-2 text-3xl font-bold tracking-tight text-slate-900">미생 아동 안전 정책</h1>
       <p className="mt-3 text-[15px] leading-7 text-slate-600">
-        미생(Misaeng) 앱과 misaeng.com은 아동 성착취·학대(CSAE)를 절대 허용하지 않아요. 이 정책은 미생의 모든 게시판,
+        미생(Misaeng) 앱과 misaeng.com은 아동 성착취 · 학대(CSAE)를 절대 허용하지 않아요. 이 정책은 미생의 모든 게시판,
         댓글, 프로필, 사진, 커피챗과 커리어 질문 메시지에 적용돼요.
       </p>
 
       <Section title="금지하는 행위">
         <ul className="list-disc space-y-1.5 pl-5">
           <li>아동 성착취물(CSAM)을 올리거나, 공유하거나, 요청하거나, 링크하는 행위</li>
-          <li>아동을 성적으로 묘사하거나 대상화하는 글·사진·메시지</li>
-          <li>아동에게 접근해 성적 목적으로 관계를 만드는 행위(그루밍), 성적 착취를 위한 유인·거래</li>
-          <li>아동을 대상으로 한 성적 협박(sextortion), 인신매매, 그 밖의 학대·착취를 돕거나 홍보하는 행위</li>
+          <li>아동을 성적으로 묘사하거나 대상화하는 글 · 사진 · 메시지</li>
+          <li>아동에게 접근해 성적 목적으로 관계를 만드는 행위(그루밍), 성적 착취를 위한 유인 · 거래</li>
+          <li>아동을 대상으로 한 성적 협박(sextortion), 인신매매, 그 밖의 학대 · 착취를 돕거나 홍보하는 행위</li>
         </ul>
       </Section>
 
@@ -40,7 +40,7 @@ export default function ChildSafetyPage() {
       <Section title="신고하는 방법">
         <ul className="list-disc space-y-1.5 pl-5">
           <li>
-            <b>앱·웹에서</b>: 글·댓글의 ··· 메뉴, 커피챗·질문 화면의 신고 버튼에서 <b>신고</b>를 눌러요. 상대를 차단할 수도
+            <b>앱 · 웹에서</b>: 글 · 댓글의 ··· 메뉴, 커피챗 · 질문 화면의 신고 버튼에서 <b>신고</b>를 눌러요. 상대를 차단할 수도
             있어요.
           </li>
           <li>
@@ -57,7 +57,7 @@ export default function ChildSafetyPage() {
       <Section title="미생의 대응">
         <ul className="list-disc space-y-1.5 pl-5">
           <li>신고된 콘텐츠는 운영팀에 바로 알림이 가고, 여러 번 신고되면 검토 전에 자동으로 숨겨져요.</li>
-          <li>CSAE·CSAM으로 확인되면 콘텐츠를 즉시 삭제하고, 관련 계정을 사전 통지 없이 영구 정지해요.</li>
+          <li>CSAE · CSAM으로 확인되면 콘텐츠를 즉시 삭제하고, 관련 계정을 사전 통지 없이 영구 정지해요.</li>
           <li>
             미국 법(18 U.S.C. § 2258A)에 따라 NCMEC(National Center for Missing &amp; Exploited Children)
             CyberTipline에 신고하고, 그 밖의 관할 수사기관에도 신고하며 수사에 협조해요.

@@ -29,6 +29,6 @@ export async function GET(request: Request) {
   }
   return page(
     '자녀 소식 알림을 껐어요 · Unsubscribed',
-    '더 이상 미생 학부모 소식 메일·알림을 보내지 않아요. 자녀의 프리미엄과 알림은 그대로예요. · You will no longer get the Misaeng parent digest. Your child’s Premium and alerts are not affected.',
+    '더 이상 미생 학부모 소식 메일 · 알림을 보내지 않아요. 자녀의 프리미엄과 알림은 그대로예요. · You will no longer get the Misaeng parent digest. Your child’s Premium and alerts are not affected.',
   )
 }

@@ -342,7 +342,7 @@ export const COMMUNITY_MOCK_POSTS: CommunityPost[] = [
     categoryId: 'food',
     title: '퀸즈 분식',
     description:
-      '학생 예산에 딱. 김밥·라면 세트가 가성비 최고입니다.',
+      '학생 예산에 딱. 김밥 · 라면 세트가 가성비 최고입니다.',
     contentHtml: `
       <p>배고플 때 부담 없이 가기 좋은 분식집이에요.</p>
       <p>김밥 두 줄이랑 라면 세트면 충분하고, 양도 푸짐합니다.</p>
@@ -439,7 +439,7 @@ export const COMMUNITY_MOCK_POSTS: CommunityPost[] = [
     id: 'mock-food-2b',
     categoryId: 'food',
     title: '코리아타운 카페 — 아침 공부',
-    description: '오픈 직후가 제일 한산해요. 콘센트·와이파이 모두 좋음.',
+    description: '오픈 직후가 제일 한산해요. 콘센트 · 와이파이 모두 좋음.',
     contentHtml: `<p>아침 9시쯤 가면 창가 거의 비어 있습니다.</p>`,
     location: '코리아타운',
     detail: '기타',
@@ -524,7 +524,7 @@ export const COMMUNITY_MOCK_POSTS: CommunityPost[] = [
     categoryId: 'food',
     title: '미드타운 비빔밥',
     description:
-      '57번가 근처. 점심 특선이 빠르고 양도 괜찮아요. 회사원·학생 모두 많음.',
+      '57번가 근처. 점심 특선이 빠르고 양도 괜찮아요. 회사원 · 학생 모두 많음.',
     contentHtml: `<p>미팅 전후로 가기 좋은 한식 런치 스팟입니다.</p>`,
     location: '미드타운',
     detail: '한식',

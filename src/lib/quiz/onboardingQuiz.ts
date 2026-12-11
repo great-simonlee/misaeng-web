@@ -42,7 +42,7 @@ export const ONBOARDING_QUIZ_QUESTIONS: readonly OnboardingQuizQuestion[] = [
     ],
     answer: 'b',
     explanation: {
-      ko: '모르는 사람에게 선입금·보증금을 보내지 마세요. 직접 보고 거래하는 게 가장 안전해요.',
+      ko: '모르는 사람에게 선입금 · 보증금을 보내지 마세요. 직접 보고 거래하는 게 가장 안전해요.',
       en: 'Never prepay or send deposits to strangers. Seeing the item in person is safest.',
       vi: 'Đừng trả trước hay đặt cọc cho người lạ. Xem hàng trực tiếp là an toàn nhất.',
     },
@@ -66,7 +66,7 @@ export const ONBOARDING_QUIZ_QUESTIONS: readonly OnboardingQuizQuestion[] = [
       {
         id: 'c',
         text: {
-          ko: '카페·역 앞처럼 사람이 많은 공공장소',
+          ko: '카페 · 역 앞처럼 사람이 많은 공공장소',
           en: 'A busy public place like a café or station',
           vi: 'Nơi công cộng đông người như quán cà phê hay nhà ga',
         },
@@ -107,7 +107,7 @@ export const ONBOARDING_QUIZ_QUESTIONS: readonly OnboardingQuizQuestion[] = [
   {
     id: 'q04',
     question: {
-      ko: '중고거래·하우징 글에 대해 궁금한 게 있으면 어떻게 물어볼 수 있나요?',
+      ko: '중고거래 · 하우징 글에 대해 궁금한 게 있으면 어떻게 물어볼 수 있나요?',
       en: 'How can you ask about a marketplace or housing post?',
       vi: 'Bạn có thể hỏi về một bài mua bán hoặc nhà ở bằng cách nào?',
     },
@@ -139,7 +139,7 @@ export const ONBOARDING_QUIZ_QUESTIONS: readonly OnboardingQuizQuestion[] = [
   {
     id: 'q05',
     question: {
-      ko: '질문·자유 게시판의 익명 글에는 작성자 정보가 어떻게 보이나요?',
+      ko: '질문 · 자유 게시판의 익명 글에는 작성자 정보가 어떻게 보이나요?',
       en: 'What do anonymous posts on the Q&A · Free board show about the author?',
       vi: 'Bài ẩn danh trên bảng Hỏi đáp · Tự do hiển thị gì về người viết?',
     },
@@ -152,7 +152,7 @@ export const ONBOARDING_QUIZ_QUESTIONS: readonly OnboardingQuizQuestion[] = [
       {
         id: 'c',
         text: {
-          ko: '인증 종류(학생·직장인 인증·학부모)만',
+          ko: '인증 종류(학생 · 직장인 인증 · 학부모)만',
           en: 'Only the badge kind (Student, Verified worker, Parent)',
           vi: 'Chỉ loại huy hiệu (Sinh viên, Đã xác minh đi làm, Phụ huynh)',
         },
@@ -160,7 +160,7 @@ export const ONBOARDING_QUIZ_QUESTIONS: readonly OnboardingQuizQuestion[] = [
     ],
     answer: 'c',
     explanation: {
-      ko: '익명 글은 닉네임·학교 이름 없이 인증 종류만 보여요.',
+      ko: '익명 글은 닉네임 · 학교 이름 없이 인증 종류만 보여요.',
       en: 'Anonymous posts show only the badge kind — never the nickname or school.',
       vi: 'Bài ẩn danh chỉ hiện loại huy hiệu, không bao giờ hiện biệt danh hay tên trường.',
     },
@@ -168,7 +168,7 @@ export const ONBOARDING_QUIZ_QUESTIONS: readonly OnboardingQuizQuestion[] = [
   {
     id: 'q06',
     question: {
-      ko: '면접·취업 후기를 쓸 때 해도 괜찮은 것은?',
+      ko: '면접 · 취업 후기를 쓸 때 해도 괜찮은 것은?',
       en: 'When writing an interview or job review, which is okay?',
       vi: 'Khi viết review phỏng vấn hoặc việc làm, điều nào là được?',
     },
@@ -254,7 +254,7 @@ export const ONBOARDING_QUIZ_QUESTIONS: readonly OnboardingQuizQuestion[] = [
     ],
     answer: 'b',
     explanation: {
-      ko: '포인트는 커피챗·커리어 질문 같은 미생 기능에 써요.',
+      ko: '포인트는 커피챗 · 커리어 질문 같은 미생 기능에 써요.',
       en: 'Points are for Misaeng features like coffee chats and career questions.',
       vi: 'Điểm dùng cho các tính năng của Misaeng như coffee chat và câu hỏi nghề nghiệp.',
     },
@@ -486,12 +486,12 @@ export const ONBOARDING_QUIZ_QUESTIONS: readonly OnboardingQuizQuestion[] = [
     },
     options: [
       { id: 'a', text: { ko: '중고거래 (판매)', en: 'Marketplace (selling)', vi: 'Mua bán (đăng bán)' } },
-      { id: 'b', text: { ko: '면접·취업 후기', en: 'Interview & job reviews', vi: 'Review phỏng vấn & việc làm' } },
-      { id: 'c', text: { ko: '질문·자유', en: 'Q&A · Free', vi: 'Hỏi đáp · Tự do' } },
+      { id: 'b', text: { ko: '면접 · 취업 후기', en: 'Interview & job reviews', vi: 'Review phỏng vấn & việc làm' } },
+      { id: 'c', text: { ko: '질문 · 자유', en: 'Q&A · Free', vi: 'Hỏi đáp · Tự do' } },
     ],
     answer: 'c',
     explanation: {
-      ko: '학부모는 질문·자유에 글을 쓰고, 모든 게시판에 댓글을 달 수 있어요.',
+      ko: '학부모는 질문 · 자유에 글을 쓰고, 모든 게시판에 댓글을 달 수 있어요.',
       en: 'Parents can post on Q&A · Free and comment on every board.',
       vi: 'Phụ huynh có thể đăng bài ở Hỏi đáp · Tự do và bình luận ở mọi bảng.',
     },
@@ -513,7 +513,7 @@ export const ONBOARDING_QUIZ_QUESTIONS: readonly OnboardingQuizQuestion[] = [
     ],
     answer: 'a',
     explanation: {
-      ko: '한 사람은 한 계정만! 가짜·중복 계정은 제재될 수 있어요.',
+      ko: '한 사람은 한 계정만! 가짜 · 중복 계정은 제재될 수 있어요.',
       en: 'One person, one account — fake or duplicate accounts can be suspended.',
       vi: 'Mỗi người một tài khoản — tài khoản giả hoặc trùng lặp có thể bị khoá.',
     },

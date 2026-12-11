@@ -83,7 +83,7 @@
     "title": "요청을 보냈어요!",
     "body": "곧 이메일로 확정해 드릴게요.",
     "requested": "요청한 시간: {time}",
-    "emailNote": "자세한 내용과 취소·시간 변경 링크를 메일로 보냈어요. 확정 메일에 Google Meet 링크가 들어 있어요."
+    "emailNote": "자세한 내용과 취소 · 시간 변경 링크를 메일로 보냈어요. 확정 메일에 Google Meet 링크가 들어 있어요."
   },
   "manage": {
     "eyebrow": "내 인터뷰",

@@ -15,7 +15,7 @@ const ANDROID = /Android/i
 const LINK_PREVIEW_BOT =
   /kakaotalk-scrap|facebookexternalhit|facebot|meta-externalagent|twitterbot|slackbot|discordbot|linkedinbot|whatsapp|telegrambot|yeti|daumoa|applebot|googlebot|bingbot|pinterest|skypeuripreview|embedly|redditbot|crawler|spider/i
 
-const TITLE = '미생 — 미국 유학생·직장인의 생활 앱'
+const TITLE = '미생 — 미국 유학생 · 직장인의 생활 앱'
 const DESCRIPTION = '하우징 · 채용 공고 · 비자 · 커뮤니티를 앱 하나로. Get the Misaeng app on the App Store and Google Play.'
 
 /**
@@ -88,7 +88,7 @@ function fallbackPage() {
 <main>
   <img src="/img/logo_square.png" alt="">
   <h1>미생 앱 받기</h1>
-  <p>미국 유학생·직장인 커뮤니티 미생<br>Get the Misaeng app</p>
+  <p>미국 유학생 · 직장인 커뮤니티 미생<br>Get the Misaeng app</p>
   <a class="ios" href="${MISAENG_APP_STORE_URL}">App Store</a>
   <a class="android" href="${MISAENG_PLAY_STORE_URL}">Google Play</a>
 </main>

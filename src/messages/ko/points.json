@@ -3,7 +3,7 @@
   "nameEllieo": "Ellieo Points",
   "sharedNotice": "미생 포인트는 Ellieo와 공유됩니다.",
   "reasons": {
-    "welcome": "웰컴 포인트 (첫 학교·직장 인증)",
+    "welcome": "웰컴 포인트 (첫 학교 · 직장 인증)",
     "verify_instagram": "인스타그램 인증",
     "profile_complete": "프로필 완성",
     "checkin": "출석",
@@ -21,7 +21,7 @@
     "review_unlock": "후기 열람",
     "coffee_chat": "1:1 커피챗",
     "coffee_chat_no_show": "커피챗 불참",
-    "housing_post_boost": "룸메이트·서블렛 글 상단 노출",
+    "housing_post_boost": "룸메이트 · 서블렛 글 상단 노출",
     "clawback": {
       "post": "후기 포인트 회수",
       "comment": "댓글 포인트 회수",

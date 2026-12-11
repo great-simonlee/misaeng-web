@@ -8,7 +8,7 @@
     "types": {
       "cpt": {
         "label": "CPT",
-        "description": "재학 중 인턴·취업 허가",
+        "description": "재학 중 인턴 · 취업 허가",
         "summary": "OGS에 신청하고 새 I-20을 받는 과정"
       },
       "opt": {
@@ -19,7 +19,7 @@
       "stem-opt": {
         "label": "STEM OPT",
         "description": "STEM OPT 연장",
-        "summary": "I-983·OGS 확인 후 SEVP 검증 보고"
+        "summary": "I-983 · OGS 확인 후 SEVP 검증 보고"
       },
       "visa": {
         "label": "비자",
@@ -29,7 +29,7 @@
       "green-card": {
         "label": "영주권",
         "description": "EB · 결혼 · 기타 경로",
-        "summary": "청원, 인터뷰, 승인·카드 수령 과정"
+        "summary": "청원, 인터뷰, 승인 · 카드 수령 과정"
       }
     },
     "fields": {
@@ -40,7 +40,7 @@
       "prepared": {
         "label": "뭘 준비했는지",
         "shortLabel": "준비",
-        "hint": "그날까지 모은 서류·체크한 요건"
+        "hint": "그날까지 모은 서류 · 체크한 요건"
       },
       "submitted": {
         "label": "어떻게 제출했는지",
@@ -50,44 +50,44 @@
       "resultReceived": {
         "label": "결과를 어떻게 받았는지",
         "shortLabel": "결과",
-        "hint": "이메일·우편·포털 등 수령 방법과 내용"
+        "hint": "이메일 · 우편 · 포털 등 수령 방법과 내용"
       },
       "nextStep": {
         "label": "다음 스텝은 뭔지",
         "shortLabel": "다음 스텝",
-        "hint": "앞으로 해야 할 일·기다리는 일정"
+        "hint": "앞으로 해야 할 일 · 기다리는 일정"
       }
     },
     "placeholders": {
       "cpt": {
         "prepared": "예: CPT 모듈 수료, 오퍼레터, OGS 체크리스트",
-        "submitted": "예: OGS 포털에 CPT 신청서·오퍼레터 업로드",
+        "submitted": "예: OGS 포털에 CPT 신청서 · 오퍼레터 업로드",
         "resultReceived": "예: 학교 이메일로 새 I-20 PDF 수령",
-        "nextStep": "예: I-20 출력·서명 후 근무 시작일 맞추기"
+        "nextStep": "예: I-20 출력 · 서명 후 근무 시작일 맞추기"
       },
       "opt": {
         "prepared": "예: OGS OPT 워크숍, I-765, 여권 사진, 졸업 증명",
-        "submitted": "예: OGS 추천 후 USCIS 온라인 I-765 제출·수수료 결제",
+        "submitted": "예: OGS 추천 후 USCIS 온라인 I-765 제출 · 수수료 결제",
         "resultReceived": "예: EAD 카드 우편 수령, 계정에서 승인 확인",
-        "nextStep": "예: EAD 유효기간·STEM 연장 요건 캘린더에 넣기"
+        "nextStep": "예: EAD 유효기간 · STEM 연장 요건 캘린더에 넣기"
       },
       "stem-opt": {
         "prepared": "예: I-983, 회사 정보, OGS/DSO 연락",
         "submitted": "예: OGS 확인 후 STEM OPT 연장 신청서 제출",
         "resultReceived": "예: I-797 승인 통지 이메일/우편 수령",
-        "nextStep": "예: 6·12·18개월 validation report 일정 잡기"
+        "nextStep": "예: 6 · 12 · 18개월 validation report 일정 잡기"
       },
       "visa": {
         "prepared": "예: DS-160, 재정 증빙, 면접 질문 정리",
-        "submitted": "예: 대사관 면접 예약·서류 제출",
+        "submitted": "예: 대사관 면접 예약 · 서류 제출",
         "resultReceived": "예: 비자 승인 후 여권 수령",
-        "nextStep": "예: 입국·I-94 확인, SEVIS/학교 등록"
+        "nextStep": "예: 입국 · I-94 확인, SEVIS/학교 등록"
       },
       "green-card": {
         "prepared": "예: I-140/I-485 서류, 의료검사, 변호사 미팅",
         "submitted": "예: USCIS 청원 온라인/우편 제출, 인터뷰 출석",
         "resultReceived": "예: 승인 통지 후 영주권 카드 우편 수령",
-        "nextStep": "예: 카드 수령 확인, 재입국·갱신 일정 체크"
+        "nextStep": "예: 카드 수령 확인, 재입국 · 갱신 일정 체크"
       }
     },
     "quickSteps": {
@@ -95,7 +95,7 @@
         "module": {
           "label": "CPT 모듈 수료",
           "prepared": "CPT 모듈(오리엔테이션) 완료",
-          "nextStep": "오퍼레터 대기·체크리스트 확인"
+          "nextStep": "오퍼레터 대기 · 체크리스트 확인"
         },
         "offerLetter": {
           "label": "Job offer letter 수령",
@@ -117,7 +117,7 @@
       "opt": {
         "recommendation": {
           "label": "OGS 추천",
-          "prepared": "OPT 서류·졸업 요건 확인",
+          "prepared": "OPT 서류 · 졸업 요건 확인",
           "submitted": "OGS에 OPT 추천 요청",
           "nextStep": "I-765 제출 준비"
         },
@@ -130,7 +130,7 @@
         "ead": {
           "label": "EAD 수령",
           "resultReceived": "EAD 카드 우편 수령",
-          "nextStep": "근무 시작·STEM 연장 요건 확인"
+          "nextStep": "근무 시작 · STEM 연장 요건 확인"
         }
       },
       "stem-opt": {
@@ -138,7 +138,7 @@
           "label": "I-983 제출",
           "prepared": "I-983, 회사 정보",
           "submitted": "OGS에 I-983 제출",
-          "nextStep": "승인·validation report 일정 확인"
+          "nextStep": "승인 · validation report 일정 확인"
         },
         "approved": {
           "label": "연장 승인",
@@ -151,12 +151,12 @@
           "label": "면접 예약",
           "prepared": "DS-160, 서류 묶음",
           "submitted": "대사관 면접 예약",
-          "nextStep": "면접 준비·서류 최종 점검"
+          "nextStep": "면접 준비 · 서류 최종 점검"
         },
         "approved": {
           "label": "비자 승인",
-          "resultReceived": "비자 승인·여권 수령",
-          "nextStep": "입국·학교/회사 등록"
+          "resultReceived": "비자 승인 · 여권 수령",
+          "nextStep": "입국 · 학교/회사 등록"
         }
       },
       "green-card": {
@@ -164,12 +164,12 @@
           "label": "청원 제출",
           "prepared": "청원 서류 패키지",
           "submitted": "USCIS 청원 제출",
-          "nextStep": "영수증·인터뷰 일정 대기"
+          "nextStep": "영수증 · 인터뷰 일정 대기"
         },
         "card": {
           "label": "카드 수령",
           "resultReceived": "영주권 카드 수령",
-          "nextStep": "갱신·재입국 서류 확인"
+          "nextStep": "갱신 · 재입국 서류 확인"
         }
       }
     },
@@ -192,22 +192,22 @@
       "updated": "진행 기록을 업데이트했어요. 목록 맨 위로 올라갔습니다",
       "created": "후기를 등록했어요. 나중에 진행 상황을 이어서 추가할 수 있어요",
       "moreSettingsTitle": "글 정보 수정",
-      "moreSettingsHint": "제목·위치·조심해야 할 점을 바꾸고 싶을 때만 열어 주세요",
+      "moreSettingsHint": "제목 · 위치 · 조심해야 할 점을 바꾸고 싶을 때만 열어 주세요",
       "tipsTitle": "조심해야 할 점",
       "tipsDescription": "다음 사람이 실수하지 않도록 꼭 알려주고 싶은 팁",
       "tipsPlaceholder": "예: 회사 시작일 2–3주 전에 OGS에 서류를 넣으세요. 학교마다 포털이 달라 OGS 체크리스트를 먼저 확인하세요.",
       "updateSubmit": "진행 기록 업데이트",
       "typeSection": "어떤 유형인가요?",
       "basicSection": "기본 정보",
-      "basicSectionDescription": "제목과 회사·기관을 입력해 주세요",
+      "basicSectionDescription": "제목과 회사 · 기관을 입력해 주세요",
       "timelineSection": "진행 기록",
-      "createFootnote": "등록 후에도 진행 기록을 이어서 추가·수정할 수 있어요.",
+      "createFootnote": "등록 후에도 진행 기록을 이어서 추가 · 수정할 수 있어요.",
       "createIntro": "유형을 고르고 날짜별 진행 기록을 남겨 주세요. 등록 후에도 이어서 추가할 수 있어요.",
       "updateEyebrow": "진행 업데이트",
       "updateTitle": "새 진행 기록 추가"
     },
     "timeline": {
-      "editingDescription": "준비·제출·결과 수령·다음 스텝을 고친 뒤 「수정 완료」를 눌러 주세요.",
+      "editingDescription": "준비 · 제출 · 결과 수령 · 다음 스텝을 고친 뒤 「수정 완료」를 눌러 주세요.",
       "stageReviewHint": "그날에 겪은 일, 대기 시간, 팁, 실수 등 자유롭게 적어 주세요.",
       "stageReviewPlaceholder": "예: OGS 포털 업로드가 잘 안 돼서 PDF를 다시 압축해 올렸어요. 오퍼레터 날짜 맞추는 데 하루 걸렸습니다."
     }
@@ -222,7 +222,7 @@
       "new-grad": {
         "label": "신입",
         "description": "졸업 후 풀타임",
-        "summary": "캠퍼스 리크루팅·온라인 지원 후기"
+        "summary": "캠퍼스 리크루팅 · 온라인 지원 후기"
       },
       "experienced": {
         "label": "경력",
@@ -232,12 +232,12 @@
       "job-change": {
         "label": "이직",
         "description": "재직 중 · 퇴사 후 이직",
-        "summary": "현직 병행 지원·오퍼 협상까지의 과정"
+        "summary": "현직 병행 지원 · 오퍼 협상까지의 과정"
       },
       "contract": {
         "label": "계약",
         "description": "계약직 · 프리랜스",
-        "summary": "단기·프로젝트 기반 채용 과정"
+        "summary": "단기 · 프로젝트 기반 채용 과정"
       }
     },
     "fields": {
@@ -260,7 +260,7 @@
         "label": "몇 차 인터뷰인지",
         "shortLabel": "인터뷰",
         "hint": "1차 Recruiter, 2차 Tech, Panel, HM 등",
-        "guide": "인터뷰 후기: 몇 차였는지와 함께, 어떤 질문을 받았고 어떻게 대답했는지도 적어 주세요. 기억나는 질문·답변을 구체적으로 남기면 다음 사람에게 도움이 돼요.",
+        "guide": "인터뷰 후기: 몇 차였는지와 함께, 어떤 질문을 받았고 어떻게 대답했는지도 적어 주세요. 기억나는 질문 · 답변을 구체적으로 남기면 다음 사람에게 도움이 돼요.",
         "rounds": {
           "first": "1차",
           "second": "2차",
@@ -403,7 +403,7 @@
     "outcomes": {
       "offer": {
         "label": "오퍼 받음",
-        "description": "최종 합격·오퍼를 받았어요"
+        "description": "최종 합격 · 오퍼를 받았어요"
       },
       "rejected": {
         "label": "불합격",
@@ -425,7 +425,7 @@
       "timelineTitle_other": "채용 단계 {count}건",
       "emptySection": "채용 단계",
       "emptyTitle": "아직 등록된 채용 단계가 없어요",
-      "emptyBody": "서류·인터뷰·결과처럼 날짜별 진행 기록이 여기에 1단계, 2단계로 쌓여요.",
+      "emptyBody": "서류 · 인터뷰 · 결과처럼 날짜별 진행 기록이 여기에 1단계, 2단계로 쌓여요.",
       "emptyCta": "채용 단계 추가하기",
       "tipsTitle": "다음 지원자에게",
       "askEyebrow": "이 후기를 쓴 선배에게",
@@ -436,10 +436,10 @@
       "askCta": "물어보기"
     },
     "timeline": {
-      "editingDescription": "단계·플랫폼·서류·인터뷰·결과를 고친 뒤 「수정 완료」를 눌러 주세요.",
+      "editingDescription": "단계 · 플랫폼 · 서류 · 인터뷰 · 결과를 고친 뒤 「수정 완료」를 눌러 주세요.",
       "stageReviewHint": "다음 지원자에게 큰 도움이 돼요. 질문, 분위기, 준비한 것까지 최대한 자세히 적어 주세요.",
       "stageReviewPlaceholder": "예: Phone은 30분 정도였고, resume deep dive + behavioral 위주였습니다.",
-      "autoCommitHint": "날짜와 내용을 적고 다음 칸으로 넘어가면, 버튼을 누르지 않아도 기록이 자동으로 추가·저장돼요."
+      "autoCommitHint": "날짜와 내용을 적고 다음 칸으로 넘어가면, 버튼을 누르지 않아도 기록이 자동으로 추가 · 저장돼요."
     },
     "write": {
       "errors": {
@@ -458,7 +458,7 @@
       "updated": "진행 기록을 업데이트했어요. 목록 맨 위로 올라갔습니다",
       "created": "후기를 등록했어요. 나중에 진행 상황을 이어서 추가할 수 있어요",
       "moreSettingsTitle": "글 정보 수정",
-      "moreSettingsHint": "제목·회사·조심해야 할 점을 바꾸고 싶을 때만 열어 주세요",
+      "moreSettingsHint": "제목 · 회사 · 조심해야 할 점을 바꾸고 싶을 때만 열어 주세요",
       "tipsTitle": "조심해야 할 점",
       "tipsDescription": "다음 사람이 실수하지 않도록 꼭 알려주고 싶은 팁을 최대한 자세히 적어 주세요. 다음 지원자에게 큰 도움이 돼요.",
       "tipsPlaceholder": "예: 인터뷰 전에 팀의 최근 프로젝트를 꼭 찾아보세요. Handshake보다 LinkedIn referral 응답률이 높았습니다.",
@@ -473,7 +473,7 @@
       "basicSection": "기본 정보",
       "basicSectionDescription": "제목과 회사를 입력해 주세요",
       "timelineSection": "진행 기록",
-      "createFootnote": "등록 후에도 진행 기록을 이어서 추가·수정할 수 있어요.",
+      "createFootnote": "등록 후에도 진행 기록을 이어서 추가 · 수정할 수 있어요.",
       "createIntro": "유형을 고르고 날짜별 진행 기록을 남겨 주세요. 등록 후에도 이어서 추가할 수 있어요.",
       "updateEyebrow": "진행 업데이트",
       "updateTitle": "새 진행 기록 추가",
@@ -505,7 +505,7 @@
     "backToList": "목록으로 돌아가기",
     "saveFailed": "동의 기록 저장에 실패했어요. 다시 시도해 주세요.",
     "roommateEyebrow": "룸메이트 · 서블렛",
-    "anonymousEyebrow": "질문·자유",
+    "anonymousEyebrow": "질문 · 자유",
     "cptOpt": {
       "step1": {
         "title": "날짜별로 기록해요",
@@ -543,19 +543,19 @@
       "close": "닫기",
       "s1": {
         "title": "① 날짜로 정리한 타임라인",
-        "p1": "메일함·LinkedIn·지원 사이트를 다시 찾아보고 지원한 날, 연락 받은 날, OA·인터뷰 날짜, 결과·오퍼 받은 날을 적어요.",
+        "p1": "메일함 · LinkedIn · 지원 사이트를 다시 찾아보고 지원한 날, 연락 받은 날, OA · 인터뷰 날짜, 결과 · 오퍼 받은 날을 적어요.",
         "p2": "날짜가 정확할수록 후배들이 \"언제쯤 연락이 오는지\" 가늠할 수 있어요.",
         "p3": "단계 이름은 짧고 분명하게: Online Assessment, Interview, Offer, 인턴십 시작"
       },
       "s2": {
         "title": "② 단계마다 남기면 좋은 정보",
         "p1": "어디로 연락이 왔는지(이메일, LinkedIn, 지원 사이트)와 제출한 서류를 적어요.",
-        "p2": "인터뷰 횟수와 방식(전화·화상·대면), 걸린 시간, 결과를 남겨요.",
+        "p2": "인터뷰 횟수와 방식(전화 · 화상 · 대면), 걸린 시간, 결과를 남겨요.",
         "p3": "다음 연락까지 걸린 기간도 큰 도움이 돼요. 예: 인터뷰 2주 뒤 오퍼 메일"
       },
       "s3": {
         "title": "③ 최종 결과와 그 이후",
-        "p1": "오퍼·불합격·대기 같은 최종 결과와 받은 날짜를 남겨요.",
+        "p1": "오퍼 · 불합격 · 대기 같은 최종 결과와 받은 날짜를 남겨요.",
         "p2": "결과가 무슨 뜻이고 다음에 어떻게 되는지 들은 대로 적어요. 예: Inclined = 자리가 나면 채용",
         "p3": "기억나는 만큼 최대한 자세히 남겨 주세요. 작은 정보도 다음 지원자에게는 큰 도움이 돼요."
       }
@@ -580,7 +580,7 @@
     "titleLabel": "제목",
     "updating": "업데이트 중…",
     "updateFootnote": "저장하면 목록 맨 위로 올라가고, 다른 사람에게도 최신 진행 상황이 보입니다.",
-    "timelineSectionDescription": "날짜별로 여러 건을 추가·수정·삭제할 수 있어요",
+    "timelineSectionDescription": "날짜별로 여러 건을 추가 · 수정 · 삭제할 수 있어요",
     "submitting": "등록 중…",
     "selectTypeFirst": "유형을 선택해 주세요",
     "submit": "후기 등록하기",
@@ -595,7 +595,7 @@
   "timeline": {
     "addedTitle_other": "추가된 기록 {count}건",
     "savedTitle_other": "저장된 기록 {count}건",
-    "savedDescription": "작성칸 위에 쌓여요. 수정·삭제로 날짜별 내용을 관리하세요",
+    "savedDescription": "작성칸 위에 쌓여요. 수정 · 삭제로 날짜별 내용을 관리하세요",
     "editingSelected": "선택한 기록 수정",
     "cancel": "취소",
     "finishEdit": "수정 완료",
@@ -639,17 +639,17 @@
     },
     "created": "후기를 등록했어요. 감사합니다!",
     "createFailed": "등록에 실패했어요",
-    "backToList": "면접·취업 목록",
+    "backToList": "면접 · 취업 목록",
     "checkingDraft": "작성 중이던 내용을 확인하는 중…",
     "authorSection": "작성자 정보",
     "authorSectionMember": "닉네임은 공개, LinkedIn은 재직 확인용으로만 사용해요",
-    "authorSectionGuest": "닉네임만 공개돼요. 이메일·LinkedIn은 운영팀만 보고 게시되지 않아요",
+    "authorSectionGuest": "닉네임만 공개돼요. 이메일 · LinkedIn은 운영팀만 보고 게시되지 않아요",
     "nicknameLabel": "닉네임",
     "nicknameHint": "게시용 · 공개",
     "nicknamePlaceholder": "예: 뉴욕직장인",
     "emailLabel": "이메일",
     "emailHintMember": "계정 이메일 · 비공개",
-    "emailHintGuest": "기프트카드·포인트 안내 발송용 · 비공개",
+    "emailHintGuest": "기프트카드 · 포인트 안내 발송용 · 비공개",
     "linkedinLabel": "LinkedIn 프로필 주소",
     "linkedinHint": "실제 재직 확인용 · 비공개",
     "coffeeChatLabel": "후배들의 커피챗 요청을 받아도 괜찮아요",
@@ -660,7 +660,7 @@
     "footnoteBefore": "가입은 필요 없어요.",
     "footnoteLink": "Google로 가입하고 남기기",
     "footnoteAfter": "를 고르면 미생 포인트가 계정에 바로 적립돼요.",
-    "footnoteMember": "등록 후에는 내 글에서 진행 기록을 이어서 추가·수정할 수 있어요.",
+    "footnoteMember": "등록 후에는 내 글에서 진행 기록을 이어서 추가 · 수정할 수 있어요.",
     "choose": {
       "eyebrow": "현직자 후기 남기기",
       "title": "가입 없이도 후기를 남길 수 있어요",
@@ -670,7 +670,7 @@
       "googlePitch1": "미생 포인트가 내 계정에 바로 적립돼요",
       "googlePitch2": "등록 후에도 진행 기록을 이어서 추가할 수 있어요",
       "guestTitle": "가입 없이 남기기",
-      "guestPitch1": "닉네임·이메일·LinkedIn 주소만 적으면 돼요",
+      "guestPitch1": "닉네임 · 이메일 · LinkedIn 주소만 적으면 돼요",
       "guestPitch2": "미생 포인트는 보관해 두었다가, 나중에 같은 이메일로 가입하면 자동으로 적립돼요",
       "guestCta": "가입 없이 후기 남기기"
     },
@@ -679,7 +679,7 @@
       "perStep": "채용 단계 1개당 {perStep} 포인트 (글당 최대 {max})",
       "perStepWithBonus": "채용 단계 1개당 {perStep} 포인트 (글당 최대 {max}) · 첫 글 +{bonus}",
       "review": "자세히 남겨 주신 후기는 미생팀 리뷰 후 추가 포인트를 드려요",
-      "coffeeChat": "모은 미생 포인트({cost})로 같은 업계·회사는 물론 다른 업계 현직자와의 1:1 커피챗에 쓸 수 있어요",
+      "coffeeChat": "모은 미생 포인트({cost})로 같은 업계 · 회사는 물론 다른 업계 현직자와의 1:1 커피챗에 쓸 수 있어요",
       "optionalSignup": "가입은 선택이에요. 가입하면 미생 포인트 사용과 후배들의 커피챗 요청 수신이 가능해져요"
     },
     "hero": {
@@ -697,10 +697,10 @@
     "done": {
       "eyebrow": "등록 완료",
       "title": "후기를 남겨 주셔서 감사해요",
-      "body_other": "「{title}」이(가) 면접·취업 게시판에 올라갔어요. 채용 단계 {count}건이 후배들에게 공유돼요.",
+      "body_other": "「{title}」이(가) 면접 · 취업 게시판에 올라갔어요. 채용 단계 {count}건이 후배들에게 공유돼요.",
       "awarded": "{credit} 포인트가 계정에 적립됐어요",
       "linked": "후기가 계정에 연결됐어요",
-      "coffeeChat": "미생 포인트는 같은 업계·회사는 물론 다른 업계 현직자와의 커피챗 ({cost} 포인트)에 쓸 수 있어요.",
+      "coffeeChat": "미생 포인트는 같은 업계 · 회사는 물론 다른 업계 현직자와의 커피챗 ({cost} 포인트)에 쓸 수 있어요.",
       "pending": "가입하시면 {credit} 포인트가 바로 적립돼요",
       "breakdown_other": "채용 단계 {count}건 = {credit} 포인트. 후기에 적은 이메일과 같은 Google 계정으로 가입하면 자동으로 연결돼요.",
       "breakdownWithBonus_other": "채용 단계 {count}건 = {credit} 포인트 + 첫 글 보너스 {bonus}. 후기에 적은 이메일과 같은 Google 계정으로 가입하면 자동으로 연결돼요.",
@@ -710,9 +710,9 @@
       "optional": "선택 사항",
       "signupTitle": "{brand}에 가입하시면 후배들의 커피챗 요청을 받아보실 수 있어요",
       "signupPitch1": "방금 남긴 후기와 {credit} 포인트가 계정에 바로 연결돼요",
-      "signupPitch2": "미생 포인트로 같은 업계·회사, 혹은 다른 업계 현직자와 1:1 커피챗을 할 수 있어요",
-      "signupPitch3": "진행 기록을 이어서 추가·수정할 수 있어요",
-      "emailMismatch": "가입한 계정 이메일이 후기에 적은 이메일과 달라 자동으로 연결되지 않았어요. 운영팀이 LinkedIn·이메일을 확인한 뒤 계정에 연결해 드릴게요.",
+      "signupPitch2": "미생 포인트로 같은 업계 · 회사, 혹은 다른 업계 현직자와 1:1 커피챗을 할 수 있어요",
+      "signupPitch3": "진행 기록을 이어서 추가 · 수정할 수 있어요",
+      "emailMismatch": "가입한 계정 이메일이 후기에 적은 이메일과 달라 자동으로 연결되지 않았어요. 운영팀이 LinkedIn · 이메일을 확인한 뒤 계정에 연결해 드릴게요.",
       "skipNote": "지금 가입하지 않아도 후기는 그대로 게시돼요.",
       "skip": "나중에 할게요",
       "linkedReviewPending": "후기가 계정에 연결됐어요. 운영팀 검수 후 포인트가 지급돼요",

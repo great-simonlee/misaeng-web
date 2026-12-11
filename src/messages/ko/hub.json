@@ -19,7 +19,7 @@
   "magazine": {
     "kicker": "NYC 매거진",
     "title": "에디터가 고른 뉴욕 라이프",
-    "description": "게시판과 별개로, 맛집·이벤트·놀거리를 짧게 소개하는 콘텐츠예요.",
+    "description": "게시판과 별개로, 맛집 · 이벤트 · 놀거리를 짧게 소개하는 콘텐츠예요.",
     "items": {
       "mag-1": {
         "tag": "맛집",
@@ -29,7 +29,7 @@
       "mag-2": {
         "tag": "이벤트",
         "title": "이번 주 맨해튼 한인 네트워킹",
-        "excerpt": "유학생·주니어가 모이는 가벼운 저녁 모임 소식."
+        "excerpt": "유학생 · 주니어가 모이는 가벼운 저녁 모임 소식."
       },
       "mag-3": {
         "tag": "놀거리",
@@ -51,19 +51,19 @@
     "categories": {
       "real-estate": {
         "title": "부동산",
-        "description": "임대·매매·브로커 상담"
+        "description": "임대 · 매매 · 브로커 상담"
       },
       "lawyer": {
         "title": "변호사",
-        "description": "비자·이민·계약 법률"
+        "description": "비자 · 이민 · 계약 법률"
       },
       "moving": {
         "title": "이사업체",
-        "description": "NYC 이사·운반"
+        "description": "NYC 이사 · 운반"
       },
       "accountant": {
         "title": "회계사",
-        "description": "세금·세무·CPA"
+        "description": "세금 · 세무 · CPA"
       }
     },
     "items": {
@@ -73,7 +73,7 @@
       },
       "re-2": {
         "name": "예시 브로커",
-        "specialty": "학생·직장인 하우징"
+        "specialty": "학생 · 직장인 하우징"
       },
       "law-1": {
         "name": "예시 법률사무소",
@@ -128,7 +128,7 @@
       "body": "검증된 매물과 생활 패턴이 잘 맞는 룸메이트를 한 곳에서 비교하고 편하게 연결해보세요."
     },
     "anonymous": {
-      "kicker": "질문·자유",
+      "kicker": "질문 · 자유",
       "headline": "이름을 걸고 묻기엔 애매한 질문들",
       "body": "비자든 인간관계든 이름을 걸고 묻기 애매한 질문도, 익명이라 더 솔직하게 나눌 수 있어요."
     },
@@ -152,7 +152,7 @@
     "kicker": "{brand} · 캐러셀 시안",
     "title": "소개 캐러셀",
     "description": "사진 전체 배경 · 1080×1080 기준 · 좌우 스크롤. 슬라이드마다 주제별 분위기 오버레이를 다르게 적용했습니다.",
-    "photoNote": "배경은 Unsplash 뉴욕·라이프스타일 실사이며, 발행 전 고해상도 브랜드 사진으로 교체를 권장합니다.",
+    "photoNote": "배경은 Unsplash 뉴욕 · 라이프스타일 실사이며, 발행 전 고해상도 브랜드 사진으로 교체를 권장합니다.",
     "backHome": "커뮤니티 홈으로"
   },
   "instagramDm": {
@@ -161,11 +161,11 @@
   },
   "appPrompt": {
     "title": "미생은 앱에서 더 편해요",
-    "subtitle": "미국 유학생·직장인 커뮤니티 미생",
+    "subtitle": "미국 유학생 · 직장인 커뮤니티 미생",
     "perks": {
-      "alerts": "관심 회사 새 공고, 댓글·메시지 알림을 바로 받아요",
+      "alerts": "관심 회사 새 공고, 댓글 · 메시지 알림을 바로 받아요",
       "chat": "하우징 매물 문의를 앱에서 바로 채팅으로 해요",
-      "full": "면접 후기·채용 공고를 더 빠르고 편하게 봐요"
+      "full": "면접 후기 · 채용 공고를 더 빠르고 편하게 봐요"
     },
     "downloadIos": "App Store에서 무료로 받기",
     "downloadAndroid": "Google Play에서 무료로 받기",
@@ -174,18 +174,18 @@
   "heroCta": "매물 둘러보기",
   "live": {
     "title": "지금 올라온 소식",
-    "jobReviews": "최신 면접·취업 후기",
+    "jobReviews": "최신 면접 · 취업 후기",
     "postings": "새 채용 공고",
     "housing": "하우징",
     "seeAll": "전체 보기",
     "premiumEyebrow": "미생 Premium",
     "premiumTitle": "비자 스폰서 이력과 기본급을 한눈에",
-    "premiumBody": "회사별 H-1B·그린카드 신청 추이, 직무별 기본급, 매일 새 공고 알림까지.",
+    "premiumBody": "회사별 H-1B · 그린카드 신청 추이, 직무별 기본급, 매일 새 공고 알림까지.",
     "premiumCta": "Premium 알아보기",
     "emptyHousing": "아직 이 도시에 올라온 매물이 없어요.",
     "emptyReviews": "아직 후기가 없어요. 첫 후기를 남겨 주세요.",
     "write": "글쓰기",
-    "reviewsLogin": "면접·취업 후기는 로그인하면 볼 수 있어요.",
+    "reviewsLogin": "면접 · 취업 후기는 로그인하면 볼 수 있어요.",
     "login": "로그인",
     "kickerCareer": "CAREER",
     "kickerJobs": "JOBS",
@@ -197,9 +197,9 @@
     "housingTitle": "새로 올라온 매물",
     "launchBadge": "런칭 기념",
     "launchTitle": "12월 31일까지 미생 Premium 무료",
-    "launchBody": "12월 31일까지 학교 인증을 마치면 2027년 3월 31일까지 무료로 연장돼요. 회사별 비자·스폰서 이력, 직무별 기본급을 지금 바로 확인해 보세요.",
+    "launchBody": "12월 31일까지 학교 인증을 마치면 2027년 3월 31일까지 무료로 연장돼요. 회사별 비자 · 스폰서 이력, 직무별 기본급을 지금 바로 확인해 보세요.",
     "launchCta": "Premium 보기",
-    "reviewsLockedTitle": "선배들의 면접·취업 후기",
+    "reviewsLockedTitle": "선배들의 면접 · 취업 후기",
     "views": "조회 {count}"
   }
 }

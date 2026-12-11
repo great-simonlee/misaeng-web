@@ -263,7 +263,7 @@
     "sourceBody": "U.S. Department of Labor (DOL) Office of Foreign Labor Certification (OFLC) public data · {coverage} · decisions through {through}",
     "sourceCaveat": "Counts are applications the company filed (LCA for H-1B, PERM for green cards), not hires or approved visas. Base salary is the amount stated on the filing and excludes bonus and stock.",
     "sheetTitle": "Visa & sponsorship is part of Premium",
-    "sheetVisa": "Each company's H-1B sponsorship, E-Verify and OPT·CPT",
+    "sheetVisa": "Each company's H-1B sponsorship, E-Verify and OPT · CPT",
     "sheetFilings": "H-1B and green card filings over the last 3 years",
     "sheetSalary": "Base salary by role and area (from H-1B filings)",
     "sheetSource": "Compiled from official U.S. Department of Labor (DOL) public data.",

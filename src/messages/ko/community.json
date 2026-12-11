@@ -6,11 +6,11 @@
     },
     "events": {
       "title": "이벤트",
-      "description": "모임·공연·행사 공유"
+      "description": "모임 · 공연 · 행사 공유"
     },
     "food": {
       "title": "맛집",
-      "description": "맛집·카페 추천"
+      "description": "맛집 · 카페 추천"
     },
     "marketplace": {
       "title": "중고거래",
@@ -18,18 +18,18 @@
     },
     "status": {
       "title": "OPT · 비자 · 영주권",
-      "description": "비자·CPT/OPT·영주권 후기"
+      "description": "비자 · CPT/OPT · 영주권 후기"
     },
     "job-review": {
       "title": "면접 · 취업 후기",
-      "description": "면접·취업·직장 경험"
+      "description": "면접 · 취업 · 직장 경험"
     },
     "roommate": {
       "title": "룸메이트 · 서블렛",
-      "description": "룸메이트·방·서블렛 구하기"
+      "description": "룸메이트 · 방 · 서블렛 구하기"
     },
     "anonymous": {
-      "title": "질문·자유",
+      "title": "질문 · 자유",
       "description": "궁금한 건 묻고, 편하게 이야기 나누기"
     },
     "feed": {
@@ -41,7 +41,7 @@
   "boards": {
     "events": {
       "writeLabel": "이벤트 올리기",
-      "listIntro": "{city}에서 열리는 모임·공연·행사를 공유해 보세요.",
+      "listIntro": "{city}에서 열리는 모임 · 공연 · 행사를 공유해 보세요.",
       "locationLabel": "장소",
       "locationPlaceholder": "맨해튼 / 온라인",
       "detailLabel": "일시",
@@ -50,7 +50,7 @@
     },
     "food": {
       "writeLabel": "맛집 추천하기",
-      "listIntro": "가본 맛집·카페를 남겨 주세요. 사진과 후기를 자유롭게 적어 보세요.",
+      "listIntro": "가본 맛집 · 카페를 남겨 주세요. 사진과 후기를 자유롭게 적어 보세요.",
       "locationLabel": "동네",
       "locationPlaceholder": "플러싱 / 코리아타운",
       "detailLabel": "음식",
@@ -69,25 +69,25 @@
     },
     "status": {
       "writeLabel": "후기 올리기",
-      "listIntro": "날짜별로 뭘 준비·제출했는지, 결과는 어떻게 받았는지, 다음 스텝은 뭔지를 남겨 보세요.",
+      "listIntro": "날짜별로 뭘 준비 · 제출했는지, 결과는 어떻게 받았는지, 다음 스텝은 뭔지를 남겨 보세요.",
       "locationLabel": "학교 / 회사 / 관련 기관 (선택)",
-      "locationPlaceholder": "예: 한국계 IT·소프트웨어 회사",
+      "locationPlaceholder": "예: 한국계 IT · 소프트웨어 회사",
       "detailLabel": "유형",
       "titlePlaceholder": "금융 회사 OPT 신청 타임라인",
       "descriptionPlaceholder": "다음 사람이 실수하지 않도록 조심해야 할 점을 적어 주세요."
     },
     "cpt-opt": {
       "writeLabel": "후기 올리기",
-      "listIntro": "날짜별로 뭘 준비·제출했는지, 결과는 어떻게 받았는지, 다음 스텝은 뭔지를 남겨 보세요.",
+      "listIntro": "날짜별로 뭘 준비 · 제출했는지, 결과는 어떻게 받았는지, 다음 스텝은 뭔지를 남겨 보세요.",
       "locationLabel": "학교 / 회사 / 관련 기관 (선택)",
-      "locationPlaceholder": "예: 한국계 IT·소프트웨어 회사",
+      "locationPlaceholder": "예: 한국계 IT · 소프트웨어 회사",
       "detailLabel": "유형",
       "titlePlaceholder": "금융 회사 OPT 신청 타임라인",
       "descriptionPlaceholder": "다음 사람이 실수하지 않도록 조심해야 할 점을 적어 주세요."
     },
     "visa": {
       "writeLabel": "후기 남기기",
-      "listIntro": "비자 준비·인터뷰 경험을 공유해 주세요.",
+      "listIntro": "비자 준비 · 인터뷰 경험을 공유해 주세요.",
       "locationLabel": "관련 지역 (선택)",
       "locationPlaceholder": "NY / 대사관 등",
       "detailLabel": "비자 종류",
@@ -97,7 +97,7 @@
     },
     "job-review": {
       "writeLabel": "후기 올리기",
-      "listIntro": "날짜별로 서류·인터뷰·결과를 남겨 보세요. 등록 후에도 이어서 추가할 수 있어요.",
+      "listIntro": "날짜별로 서류 · 인터뷰 · 결과를 남겨 보세요. 등록 후에도 이어서 추가할 수 있어요.",
       "locationLabel": "회사 (선택)",
       "locationPlaceholder": "회사명을 입력해 주세요",
       "detailLabel": "유형",
@@ -106,10 +106,10 @@
     },
     "roommate": {
       "writeLabel": "글 올리기",
-      "listIntro": "방 올리기(룸메·서블렛)와 룸메 찾기를 나눠 올려 주세요. 계정당 1개만 등록할 수 있어요.",
+      "listIntro": "방 올리기(룸메 · 서블렛)와 룸메 찾기를 나눠 올려 주세요. 계정당 1개만 등록할 수 있어요.",
       "locationLabel": "동네 / 위치",
       "locationPlaceholder": "플러싱 / 브루클린 / 맨해튼",
-      "detailLabel": "월 예산·월세 ($)",
+      "detailLabel": "월 예산 · 월세 ($)",
       "detailPlaceholder": "1500",
       "titlePlaceholder": "브루클린에서 룸메이트 구해요",
       "descriptionPlaceholder": "생활 패턴, 예산, 입주 시기를 적어 주세요. 연락은 카카오톡 1:1 오픈채팅 링크를 남겨 주세요."
@@ -126,7 +126,7 @@
     },
     "anonymous": {
       "writeLabel": "익명으로 글 남기기",
-      "listIntro": "궁금한 건 묻고 편하게 이야기 나누는 {city} 질문·자유 게시판이에요.",
+      "listIntro": "궁금한 건 묻고 편하게 이야기 나누는 {city} 질문 · 자유 게시판이에요.",
       "locationLabel": "주제 (선택)",
       "locationPlaceholder": "주제를 선택해 주세요",
       "titlePlaceholder": "오늘 하루 한 줄",
@@ -173,35 +173,35 @@
   },
   "guidelines": {
     "common": {
-      "noPersonalInfo": "타인의 실명·연락처는 올리지 마세요.",
-      "noAbuse": "비방·혐오·차별·허위 사실은 금지예요.",
-      "noPrivacyViolation": "사생활 침해·무단 촬영물 공유는 금지예요.",
+      "noPersonalInfo": "타인의 실명 · 연락처는 올리지 마세요.",
+      "noAbuse": "비방 · 혐오 · 차별 · 허위 사실은 금지예요.",
+      "noPrivacyViolation": "사생활 침해 · 무단 촬영물 공유는 금지예요.",
       "violationPenalty": "위반 시 글 삭제 또는 이용 제한될 수 있어요."
     },
     "anonymous": {
-      "noTargeting": "익명이어도 특정인을 지칭·암시하는 글이나 뒷담화성 비방은 금지입니다.",
-      "stillResponsible": "익명으로 쓰면 이름·학교·사진이 보이지 않지만, 법적·운영상 책임은 그대로예요.",
-      "loginRequired": "로그인은 글 관리(수정·삭제)를 위해 필요하며, 운영팀이 신고 대응을 위해 확인할 수 있어요."
+      "noTargeting": "익명이어도 특정인을 지칭 · 암시하는 글이나 뒷담화성 비방은 금지입니다.",
+      "stillResponsible": "익명으로 쓰면 이름 · 학교 · 사진이 보이지 않지만, 법적 · 운영상 책임은 그대로예요.",
+      "loginRequired": "로그인은 글 관리(수정 · 삭제)를 위해 필요하며, 운영팀이 신고 대응을 위해 확인할 수 있어요."
     },
     "commonTitle": "커뮤니티 규칙",
-    "anonymousTitle": "질문·자유 작성 안내"
+    "anonymousTitle": "질문 · 자유 작성 안내"
   },
   "anonymousTopics": {
-    "opt": "OPT·CPT·STEM OPT",
-    "visa": "비자·신분",
-    "jobs": "취업·인턴",
-    "housing": "주거·룸메",
+    "opt": "OPT · CPT · STEM OPT",
+    "visa": "비자 · 신분",
+    "jobs": "취업 · 인턴",
+    "housing": "주거 · 룸메",
     "campusLife": "학교생활",
-    "classes": "학업·수업",
-    "finance": "재정·세금·보험",
-    "investing": "금융·투자",
+    "classes": "학업 · 수업",
+    "finance": "재정 · 세금 · 보험",
+    "investing": "금융 · 투자",
     "bank": "은행",
     "hospital": "병원",
     "relationships": "인간관계",
-    "mentalHealth": "멘탈·고민",
-    "transportation": "운전·교통",
+    "mentalHealth": "멘탈 · 고민",
+    "transportation": "운전 · 교통",
     "lifeTips": "생활팁",
-    "secondhand": "중고·나눔",
+    "secondhand": "중고 · 나눔",
     "daily": "일상",
     "other": "기타"
   },
@@ -217,15 +217,15 @@
       },
       "inappropriate": {
         "label": "부적절한 내용",
-        "description": "선정적·폭력적·커뮤니티 가이드 위반"
+        "description": "선정적 · 폭력적 · 커뮤니티 가이드 위반"
       },
       "misinformation": {
         "label": "허위 · 사기 의심",
-        "description": "거짓 정보, 사기·피싱 의심"
+        "description": "거짓 정보, 사기 · 피싱 의심"
       },
       "privacy": {
         "label": "개인정보 노출",
-        "description": "동의 없는 연락처·사진·신상 공개"
+        "description": "동의 없는 연락처 · 사진 · 신상 공개"
       },
       "other": {
         "label": "기타",
@@ -250,9 +250,9 @@
   "anonymousNotice": {
     "close": "닫기",
     "eyebrow": "이용 주의사항",
-    "board": "질문·자유",
-    "title": "함께 지키는 질문·자유 공간",
-    "body": "{brand}의 건강하고 생산적인 커뮤니티의 발전을 위해, 질문·자유에서도 서로를 존중하는 이용 규칙을 지켜 주세요!",
+    "board": "질문 · 자유",
+    "title": "함께 지키는 질문 · 자유 공간",
+    "body": "{brand}의 건강하고 생산적인 커뮤니티의 발전을 위해, 질문 · 자유에서도 서로를 존중하는 이용 규칙을 지켜 주세요!",
     "confirm": "확인했어요",
     "snooze24h": "24시간 동안 보지 않기"
   },
@@ -271,9 +271,9 @@
     "backToListAction": "{board} 목록으로",
     "backToList": "{board} 목록",
     "roommateType": "유형",
-    "roommateBudget": "월 예산·월세",
+    "roommateBudget": "월 예산 · 월세",
     "perMonthValue": "{value}/월",
-    "roommateMoveIn": "입주·이사",
+    "roommateMoveIn": "입주 · 이사",
     "views": "조회 {n}",
     "ownerPanelTitle": "내 후기 관리"
   },
@@ -340,7 +340,7 @@
     "reply": "답글 달기"
   },
   "share": {
-    "metaDescription": "가입 없이도 서류·인터뷰·결과를 단계별로 남길 수 있어요. 후기를 남기면 미생 포인트가 쌓이고, 현직자 커피챗에 사용할 수 있습니다."
+    "metaDescription": "가입 없이도 서류 · 인터뷰 · 결과를 단계별로 남길 수 있어요. 후기를 남기면 미생 포인트가 쌓이고, 현직자 커피챗에 사용할 수 있습니다."
   },
   "wip": {
     "title": "준비 중이에요",
@@ -377,7 +377,7 @@
     "cptOptTypeAria": "CPT OPT 유형",
     "filterCity": "도시",
     "filterSchool": "학교",
-    "jobReviewTypeAria": "면접·취업 유형",
+    "jobReviewTypeAria": "면접 · 취업 유형",
     "search": "검색",
     "searchPlaceholder": "제목, 내용, 지역으로 검색",
     "sort": "정렬",
@@ -432,7 +432,7 @@
       "photosTitle": "음식 사진",
       "photosDescription": "먹은 음식 사진을 한 번에 골라 올려 주세요. 첫 사진이 대표 사진이 돼요.",
       "photosPick": "음식 사진 고르기",
-      "interiorTitle": "가게 내부·분위기",
+      "interiorTitle": "가게 내부 · 분위기",
       "interiorDescription": "가게 안 모습이나 분위기 사진을 올려 주세요.",
       "interiorPick": "분위기 사진 고르기",
       "reviewTitle": "후기",
@@ -450,7 +450,7 @@
         "spendRange": "총 금액을 $0~{max} 정수로 입력해 주세요",
         "tipRequired": "팁 포함 / 팁 제외 중 하나를 선택해 주세요",
         "waitRange": "웨이팅을 0~{max}분 정수로 입력해 주세요",
-        "menuIncomplete": "메뉴는 사진·메뉴 이름·한 줄 평을 모두 입력해야 등록할 수 있어요"
+        "menuIncomplete": "메뉴는 사진 · 메뉴 이름 · 한 줄 평을 모두 입력해야 등록할 수 있어요"
       },
       "whereTitle": "어디서 먹었어요?",
       "whereDescription": "정확한 주소를 선택하면 위치가 저장돼요",
@@ -482,13 +482,13 @@
       "coverNoticeTitle": "첫 번째 메뉴 사진이 대표 사진으로 등록돼요",
       "coverNoticeBody": "목록 카드와 상세 상단에 첫 번째 메뉴 사진이 크게 보여요.",
       "menuPick": "메뉴 사진 여러 장 선택",
-      "menuPickHint": "최대 {max}장 · 첫 장이 대표 사진 · 이름·한 줄 평 필수",
+      "menuPickHint": "최대 {max}장 · 첫 장이 대표 사진 · 이름 · 한 줄 평 필수",
       "menuNumber": "메뉴 {n}",
       "coverPhoto": "대표 사진",
       "photo": "사진",
       "cover": "대표",
       "reorderHint": "손잡이(⋮⋮)를 끌거나 화살표로 순서를 바꿀 수 있어요. 맨 위 사진이 대표 사진이에요.",
-      "reorderHandleAria": "메뉴 {n} 순서 바꾸기 (끌거나 위·아래 화살표 키)",
+      "reorderHandleAria": "메뉴 {n} 순서 바꾸기 (끌거나 위 · 아래 화살표 키)",
       "moveUp": "위로",
       "moveDown": "아래로",
       "moveUpAria": "메뉴 {n} 위로 옮기기",
@@ -516,10 +516,10 @@
   "anonymousWrite": {
     "topicTitle": "어떤 주제인가요?",
     "topicDescription": "선택하지 않아도 괜찮아요",
-    "topicAria": "질문·자유 주제",
+    "topicAria": "질문 · 자유 주제",
     "titleDescription": "한눈에 보이는 짧은 제목을 적어 주세요",
     "bodyDescription": "부담 없이 남겨 보세요. 작성자는 익명으로 표시돼요.",
-    "createTitle": "질문·자유 글 올리기",
+    "createTitle": "질문 · 자유 글 올리기",
     "createDescription": "익명이나 닉네임 중 골라서 부담 없이 물어보고 이야기해 주세요.",
     "editTitle": "익명 글 수정하기",
     "authorLabel": "글쓴이 표시",
@@ -560,7 +560,7 @@
   "verifyChoice": {
     "description": "글을 쓰려면 인증이 필요해요. 학교 이메일이 가장 빨라요.",
     "fastest": "가장 빨라요",
-    "heldNote": "회사 이메일·서류로 인증하면 승인 전까지 글이 나에게만 보이고(최대 3개), 승인되면 공개돼요. 댓글은 승인 후에 쓸 수 있어요.",
+    "heldNote": "회사 이메일 · 서류로 인증하면 승인 전까지 글이 나에게만 보이고(최대 3개), 승인되면 공개돼요. 댓글은 승인 후에 쓸 수 있어요.",
     "school": {
       "title": "학교 이메일",
       "hint": "코드 확인 즉시 · 글이 바로 공개"
@@ -570,14 +570,14 @@
       "hint": "미생 팀 승인 후 공개"
     },
     "documents": {
-      "title": "재직·전 직장 서류",
-      "hint": "재직증명서·오퍼 레터·W-2 등 · 승인 후 공개"
+      "title": "재직 · 전 직장 서류",
+      "hint": "재직증명서 · 오퍼 레터 · W-2 등 · 승인 후 공개"
     }
   },
   "parent": {
-    "writeOnlyAnonymous": "학부모 계정은 질문·자유에 글을 쓸 수 있어요",
-    "writeOnlyAnonymousHint": "다른 게시판은 둘러보고 댓글을 달 수 있어요. 궁금한 건 질문·자유에 남겨 주세요.",
-    "toAnonymousComposer": "질문·자유에 글쓰기",
+    "writeOnlyAnonymous": "학부모 계정은 질문 · 자유에 글을 쓸 수 있어요",
+    "writeOnlyAnonymousHint": "다른 게시판은 둘러보고 댓글을 달 수 있어요. 궁금한 건 질문 · 자유에 남겨 주세요.",
+    "toAnonymousComposer": "질문 · 자유에 글쓰기",
     "anonymousBanner": "부모님도 여기서 질문할 수 있어요",
     "anonymousBannerCta": "초대하기"
   },
@@ -589,10 +589,10 @@
   },
   "rail": {
     "writeTitle": "{board}에 글 남기기",
-    "writeBody": "경험을 나누면 다음 사람에게 큰 도움이 돼요. 학생·직장인 인증 후 쓸 수 있어요.",
+    "writeBody": "경험을 나누면 다음 사람에게 큰 도움이 돼요. 학생 · 직장인 인증 후 쓸 수 있어요.",
     "otherBoards": "다른 게시판",
     "appTitle": "앱에서 더 편하게",
-    "appBody": "새 글·댓글 알림을 받고, 커피챗과 커리어 질문은 앱에서 할 수 있어요.",
+    "appBody": "새 글 · 댓글 알림을 받고, 커피챗과 커리어 질문은 앱에서 할 수 있어요.",
     "appStore": "App Store",
     "googlePlay": "Google Play",
     "emptyOtherBoards": "다른 게시판도 둘러보세요",
@@ -602,7 +602,7 @@
     "vibe": "분위기",
     "cuisine": "음식 종류",
     "price": "가격",
-    "perks": "혜택·옵션",
+    "perks": "혜택 · 옵션",
     "boardFilterTitle": "글 찾기",
     "search": "검색",
     "sort": "정렬"
@@ -640,39 +640,39 @@
       "furniture": "가구",
       "electronics": "전자기기",
       "home": "생활용품",
-      "clothing": "의류·잡화",
-      "books": "책·교재",
-      "tickets": "티켓·기프트",
+      "clothing": "의류 · 잡화",
+      "books": "책 · 교재",
+      "tickets": "티켓 · 기프트",
       "other": "기타"
     },
     "zip": "거래 지역 ZIP 코드",
     "zipPlaceholder": "예: 10025",
     "zipHint": "정확한 주소 대신 ZIP 코드만 보여요. 만날 장소는 문의 대화에서 정하세요.",
-    "contactWarning": "전화번호·이메일·메신저 ID 같은 연락처는 적지 마세요. 스팸과 사기의 표적이 될 수 있어요. 대화는 미생 앱 문의로만 하세요.",
+    "contactWarning": "전화번호 · 이메일 · 메신저 ID 같은 연락처는 적지 마세요. 스팸과 사기의 표적이 될 수 있어요. 대화는 미생 앱 문의로만 하세요.",
     "safetyTitle": "안전 거래 수칙",
     "safetyRules": {
-      "r1": "물건을 보기 전에 돈을 달라고 하면 거의 다 사기예요. Zelle·Venmo·Cash App 송금은 되돌릴 수 없어요.",
+      "r1": "물건을 보기 전에 돈을 달라고 하면 거의 다 사기예요. Zelle · Venmo · Cash App 송금은 되돌릴 수 없어요.",
       "r1Title": "선입금은 절대 보내지 마세요",
-      "r2": "전화번호·이메일·카톡 ID·SNS·집 주소는 스팸과 사기의 표적이 돼요.",
+      "r2": "전화번호 · 이메일 · 카톡 ID · SNS · 집 주소는 스팸과 사기의 표적이 돼요.",
       "r2Title": "연락처는 공개하지 마세요",
-      "r3": "문자·카톡·WhatsApp으로 옮기자고 하거나 외부 링크·결제 페이지를 보내면 의심하세요.",
+      "r3": "문자 · 카톡 · WhatsApp으로 옮기자고 하거나 외부 링크 · 결제 페이지를 보내면 의심하세요.",
       "r3Title": "대화는 미생 앱 안에서만",
-      "r4": "Google Voice·은행·이메일 인증번호를 달라는 건 100% 사기예요.",
+      "r4": "Google Voice · 은행 · 이메일 인증번호를 달라는 건 100% 사기예요.",
       "r4Title": "인증번호는 누구에게도 알려 주지 마세요",
       "r5": "카페, 지하철역, 경찰서 앞 Safe Exchange Zone을 권해요. 집에서 거래하면 지인과 함께하세요.",
       "r5Title": "밝은 시간, 사람 많은 곳에서 만나세요",
-      "r6": "전원·작동, 시리얼 번호, iCloud/Find My 잠금 해제를 확인한 뒤 결제하세요.",
+      "r6": "전원 · 작동, 시리얼 번호, iCloud/Find My 잠금 해제를 확인한 뒤 결제하세요.",
       "r6Title": "전자기기는 현장에서 확인하세요",
-      "r7": "시세보다 지나치게 싼 물건, 급한 결정 요구, 배송·대리 수령 요청은 사기일 수 있어요.",
+      "r7": "시세보다 지나치게 싼 물건, 급한 결정 요구, 배송 · 대리 수령 요청은 사기일 수 있어요.",
       "r7Title": "너무 싸거나 재촉하면 의심하세요",
       "r8": "위조 수표, Money order, 기프트카드 결제, \"더 보냈으니 돌려 달라\"는 요청은 거절하세요.",
-      "r8Title": "수표·기프트카드·차액 환불은 사기",
+      "r8Title": "수표 · 기프트카드 · 차액 환불은 사기",
       "r9": "⋯ 메뉴에서 신고할 수 있어요. 피해를 입었다면 경찰(비긴급 311)과 FTC(reportfraud.ftc.gov)에도 신고하세요.",
       "r9Title": "수상하면 바로 신고하세요"
     },
     "agree": "위 수칙을 확인했고 동의해요",
     "agreeIntro": "중고거래를 하기 전에 아래 수칙을 꼭 읽어 주세요.",
-    "disclaimer": "미생은 이웃끼리 물건을 사고팔 수 있도록 연결해 주는 플랫폼일 뿐, 거래 당사자가 아니에요. 물건의 상태·진위, 결제, 전달 등 거래 과정과 그로 인해 생긴 분쟁이나 손해에 대해 미생은 책임을 지지 않아요. 모든 거래는 판매자와 구매자 본인의 판단과 책임으로 진행해 주세요.",
+    "disclaimer": "미생은 이웃끼리 물건을 사고팔 수 있도록 연결해 주는 플랫폼일 뿐, 거래 당사자가 아니에요. 물건의 상태 · 진위, 결제, 전달 등 거래 과정과 그로 인해 생긴 분쟁이나 손해에 대해 미생은 책임을 지지 않아요. 모든 거래는 판매자와 구매자 본인의 판단과 책임으로 진행해 주세요.",
     "disclaimerTitle": "미생의 책임 범위",
     "submit": "올리기",
     "saving": "저장 중…",
@@ -698,7 +698,7 @@
     "inquiryInApp": "문의 답장은 미생 앱에서 할 수 있어요.",
     "bodyPlaceholder": "상태, 사용 기간, 구매 시기, 거래 방법을 적어 주세요.",
     "removePhoto": "사진 삭제",
-    "titlePriceLabel": "제목·가격",
+    "titlePriceLabel": "제목 · 가격",
     "inquire": "판매자에게 문의하기",
     "safety": "선입금 요구는 사기예요. 연락처는 공개하지 말고 미생 앱 문의로만 대화하세요.",
     "cover": "대표 사진",
@@ -778,7 +778,7 @@
     "discardTitle": "작성 중인 글을 지울까요?",
     "needSpace": "먼저 커뮤니티를 골라 주세요",
     "ruleNickname": "피드 글에는 내 닉네임과 프로필 사진이 보여요.",
-    "ruleNoTargeting": "특정인을 지칭·암시하거나 뒷담화하는 글은 삭제될 수 있어요.",
+    "ruleNoTargeting": "특정인을 지칭 · 암시하거나 뒷담화하는 글은 삭제될 수 있어요.",
     "addTopic": "주제",
     "topicTitle": "어떤 이야기인가요?",
     "topicHint": "주제를 고르면 관심 있는 사람들이 더 쉽게 찾아요",
@@ -796,7 +796,7 @@
       }
     },
     "topicNames": {
-      "investing": "금융·투자"
+      "investing": "금융 · 투자"
     },
     "poll": {
       "add": "투표",
