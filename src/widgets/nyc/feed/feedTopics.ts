@@ -30,6 +30,8 @@ export const FEED_TOPIC_COLORS: Record<string, string> = {
   classes: '#9C52E0',
   finance: '#12A68C',
   investing: '#E6474D',
+  bank: '#1C789E',
+  hospital: '#0A9BD6',
   relationships: '#E84A80',
   mentalHealth: '#5C6BF0',
   transportation: '#F2612E',

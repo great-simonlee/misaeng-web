@@ -54,6 +54,13 @@ const TOPIC_PATHS: Record<string, ReactNode> = {
     </>
   ),
   investing: <path d='m3 17 6-6 4 4 8-8M15 7h6v6' />,
+  bank: <path d='M3 21h18M4 10h16M12 3 3 8h18zM6 10v8M10 10v8M14 10v8M18 10v8' />,
+  hospital: (
+    <>
+      <rect x='3' y='3' width='18' height='18' rx='4' />
+      <path d='M12 8v8M8 12h8' />
+    </>
+  ),
   relationships: (
     <>
       <circle cx='9' cy='8' r='3' />

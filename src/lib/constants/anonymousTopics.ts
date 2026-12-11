@@ -21,7 +21,7 @@ export const ANONYMOUS_TOPICS = [
 
 export type AnonymousTopic = (typeof ANONYMOUS_TOPICS)[number]
 
-/** 피드 ('feed') 주제 (owner 12-10): 질문·자유 주제에서 학교생활을 빼고 금융·투자를 넣은 목록 */
+/** 피드 ('feed') 주제 (owner 12-10): 질문·자유 주제에서 학교생활을 빼고 금융·투자를 넣은 목록 (+ 은행·병원, 12-11) */
 export const FEED_TOPICS = [
   'OPT·CPT·STEM OPT',
   '비자·신분',
@@ -30,6 +30,8 @@ export const FEED_TOPICS = [
   '학업·수업',
   '재정·세금·보험',
   '금융·투자',
+  '은행',
+  '병원',
   '인간관계',
   '멘탈·고민',
   '운전·교통',
@@ -53,6 +55,8 @@ const ANONYMOUS_TOPIC_KEYS: Record<AnonymousTopic | FeedTopic, string> = {
   '학업·수업': 'classes',
   '재정·세금·보험': 'finance',
   '금융·투자': 'investing',
+  은행: 'bank',
+  병원: 'hospital',
   인간관계: 'relationships',
   '멘탈·고민': 'mentalHealth',
   '운전·교통': 'transportation',
