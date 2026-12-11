@@ -59,6 +59,11 @@ export function matchesFeedFilters(post: CommunityPost, filters: FeedFilters): b
   return true
 }
 
+/** Written in the last 7 days (the only posts 인기순 scores; older ones follow newest first). */
+export function isInFeedPopularWindow(post: Pick<CommunityPost, 'createdAt'>, now = Date.now()): boolean {
+  return (post.createdAt || 0) >= now - POPULAR_WINDOW_MS
+}
+
 /**
  * 인기순: 최근 7일 안에 쓴 글은 (댓글 + 추천 + 투표한 사람) 많은 순, 같으면 최신 글 먼저.
  * 7일보다 오래된 글은 그 뒤에 최신순. posts 는 counts 가 채워져 있어야 한다 (enrichStoredCommunityPostCounts).

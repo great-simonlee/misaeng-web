@@ -70,4 +70,11 @@ export const listProfileCache = new TtlCache<SupabaseProfileRecord | null>(LIST_
 /** 프로필을 이 서버에서 저장하면 목록의 작성자 사진·닉네임이 바로 바뀐다 */
 export function invalidateListProfile(uid: string) {
   listProfileCache.delete(String(uid || '').trim())
+  viewerSpaceCache.delete(String(uid || '').trim())
 }
+
+/**
+ * 피드: the viewer's community space (space.server.ts getViewerCommunitySpace). Short TTL so a space switch saved on
+ * another server instance shows within seconds; a save on this instance clears it at once (invalidateListProfile).
+ */
+export const viewerSpaceCache = new TtlCache<string | null>(15_000, 5000)

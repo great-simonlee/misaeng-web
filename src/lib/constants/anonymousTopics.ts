@@ -76,6 +76,12 @@ export function feedTopicKey(topic: string): string | null {
     : null
 }
 
+/** 피드 글의 주제 (location): a known topic (피드 + legacy 질문·자유 topics) or '' */
+export function feedTopicOrEmpty(value: unknown): string {
+  const topic = typeof value === 'string' ? value.trim() : ''
+  return topic && feedTopicKey(topic) ? topic : ''
+}
+
 export function isAnonymousTopic(value: string): value is AnonymousTopic {
   return (ANONYMOUS_TOPICS as readonly string[]).includes(value)
 }

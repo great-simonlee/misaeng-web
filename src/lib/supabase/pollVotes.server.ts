@@ -4,6 +4,7 @@
  * A missing table / function (SQL not run yet) reads as "no votes"; writes throw PollVotesMissing (→ 503).
  */
 import type { CommunityPost } from '@/types/nyc'
+import { TtlCache } from '@lib/supabase/listCache.server'
 import {
   normalizeStoredPoll,
   toPollView,
@@ -53,11 +54,23 @@ async function rpc<T>(fn: string, args: Record<string, unknown>): Promise<T | nu
 
 type TallyRow = { post_id: string; option_id: string; votes: number; voters: number; mine: boolean }
 
+/**
+ * Tally results per (viewer, post ids) for a few seconds: every feed page / detail with a poll otherwise waits on a
+ * Postgres round trip (~130 ms). A vote on this server clears it at once (setPollVotes); votes elsewhere show within
+ * TALLY_TTL_MS. Failed calls are not cached.
+ */
+const TALLY_TTL_MS = 10_000
+const tallyCache = new TtlCache<Map<string, PollTally>>(TALLY_TTL_MS, 2000)
+
 /** Vote counts of these posts' polls (+ the viewer's choices). Missing table → empty map (0 votes). */
 export async function tallyPolls(postIds: string[], viewerUid?: string | null): Promise<Map<string, PollTally>> {
+  const ids = [...new Set(postIds.filter(Boolean))].sort()
+  if (ids.length === 0) return new Map()
+  return tallyCache.get(`${viewerUid || ''}|${ids.join(',')}`, () => loadTally(ids, viewerUid))
+}
+
+async function loadTally(ids: string[], viewerUid?: string | null): Promise<Map<string, PollTally>> {
   const out = new Map<string, PollTally>()
-  const ids = [...new Set(postIds.filter(Boolean))]
-  if (ids.length === 0) return out
   try {
     const rows = (await rpc<TallyRow[]>('community_poll_tally', { p_post_ids: ids, p_user_id: viewerUid || null })) ?? []
     for (const row of rows) {
@@ -76,6 +89,8 @@ export async function tallyPolls(postIds: string[], viewerUid?: string | null): 
 /** Replaces the member's choice on a poll (an empty list retracts it). */
 export async function setPollVotes(postId: string, uid: string, optionIds: string[]): Promise<void> {
   await rpc('community_poll_vote', { p_post_id: postId, p_user_id: uid, p_option_ids: optionIds })
+  // counts changed for everyone (keys hold several posts, so clear all — votes are rare next to reads)
+  tallyCache.clear()
 }
 
 /**

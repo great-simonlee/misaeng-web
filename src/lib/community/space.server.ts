@@ -1,4 +1,5 @@
 import { getSupabaseProfile } from '@lib/supabase/profile.server'
+import { viewerSpaceCache } from '@lib/supabase/listCache.server'
 import {
   DEFAULT_COMMUNITY_SPACE,
   isPostVisibleInSpace,
@@ -8,14 +9,18 @@ import {
 } from '@lib/community/space'
 
 /**
- * The 질문·자유 feed the viewer sees (guests → ko). Reads the profile fresh (not the 5-minute list cache, which is per
- * server instance) so switching spaces shows the new feed at once.
+ * The feed space the viewer sees (guests → ko). Not the 5-minute list profile cache: a 15-second cache of just the
+ * space (cleared at once when the profile is saved on this server, e.g. a space switch), so a feed request doesn't
+ * download the whole profile JSON every time.
  */
 export async function getViewerCommunitySpace(uid: string | null | undefined): Promise<CommunitySpace> {
   const id = String(uid || '').trim()
   if (!id) return DEFAULT_COMMUNITY_SPACE
-  const profile = await getSupabaseProfile(id).catch(() => null)
-  return viewerCommunitySpace(profile)
+  const space = await viewerSpaceCache.get(id, async () => {
+    const profile = await getSupabaseProfile(id).catch(() => null)
+    return profile ? viewerCommunitySpace(profile) : null
+  })
+  return viewerCommunitySpace({ communitySpace: space })
 }
 
 /**

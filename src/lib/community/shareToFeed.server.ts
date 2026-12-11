@@ -4,6 +4,7 @@ import type { getSupabaseProfile } from '@lib/supabase/profile.server'
 import { isShareToFeedBoard, type ShareToFeedBoard } from '@lib/community/attachment'
 import { findBlockedContent } from '@lib/community/contentFilter'
 import { isHeldPost } from '@lib/community/heldPosts'
+import { isModerationHidden } from '@lib/community/moderation'
 import { profileCommunitySpace } from '@lib/community/space'
 import { getStoredCommunityPost, patchStoredCommunityPost, saveStoredCommunityPost } from '@lib/supabase/community.server'
 import { notifyNewBoardPost } from '@lib/push/boardAlerts.server'
@@ -105,7 +106,8 @@ export async function shareCommunityPostToFeed(input: {
   const { original, profile, locale } = input
   if (!isShareToFeedBoard(original.categoryId)) return { shared: false, shareSkippedReason: 'not_shareable' }
   if (isHeldPost(original)) return { shared: false, shareSkippedReason: 'held' }
-  if (original.status !== 'open') return { shared: false, shareSkippedReason: 'not_shareable' }
+  // A hidden original (reports / ERP) would only show a "missing" card on the feed
+  if (original.status !== 'open' || isModerationHidden(original)) return { shared: false, shareSkippedReason: 'not_shareable' }
 
   const feedPostId = shareFeedPostId(original.id)
   // Idempotent: already shared (stored on the original, or the derived post exists from an interrupted run)

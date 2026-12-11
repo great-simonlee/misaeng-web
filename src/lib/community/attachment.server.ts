@@ -23,6 +23,7 @@ import {
   type PublicCompany,
 } from '@lib/supabase/companies.server'
 import type { CommunityPost, HousingListing } from '@/types/nyc'
+import { TtlCache } from '@lib/supabase/listCache.server'
 import {
   attachmentDeepLink,
   isShareToFeedBoard,
@@ -207,8 +208,21 @@ async function findHousing(id: string): Promise<HousingListing | null> {
   return listing && listing.status !== 'closed' ? listing : null
 }
 
+/**
+ * Card snapshots of public items (매물 / 채용 / 회사 / 맛집) for 60 s per server: an agent listing alone is 3 Supabase
+ * queries (~0.8 s), and every feed page / detail with that card asked again. Shared community posts (kind post) are
+ * not cached here: they come from the 60-second post list cache already and must disappear as soon as they are hidden.
+ */
+const ATTACHMENT_VIEW_TTL_MS = 60_000
+const attachmentViewCache = new TtlCache<AttachmentView | null>(ATTACHMENT_VIEW_TTL_MS, 2000)
+
 /** The snapshot of one item, or null when it doesn't exist / isn't public any more. */
 export async function resolveOne(item: StoredAttachment, locale: Locale): Promise<AttachmentView | null> {
+  if (item.kind === 'post') return resolveOneFresh(item, locale)
+  return attachmentViewCache.get(`${item.kind}:${item.id}:${locale}`, () => resolveOneFresh(item, locale))
+}
+
+async function resolveOneFresh(item: StoredAttachment, locale: Locale): Promise<AttachmentView | null> {
   switch (item.kind) {
     case 'housing': {
       const listing = await findHousing(item.id)

@@ -421,12 +421,23 @@ export async function computeAudience(post: CommunityPost): Promise<AudienceResu
   const notes: string[] = []
   const excluded = { author: 0, prefOff: 0, viewed: 0, blocked: 0, recentPopular: 0, dailyCap: 0 }
 
-  // Members of the space with an app device; profiles also give who blocked the author
+  // Post viewers and the 3-day cooldown don't depend on the members: read them while the profiles load
+  const viewedRows = restAll<{ user_id: string | null }>(
+    `analytics_events?event=eq.post_viewed&props->>post_id=eq.${encodeURIComponent(post.id)}&ts=gte.${encodeURIComponent(new Date(Math.max(0, (post.createdAt || 0) - HOUR)).toISOString())}&user_id=not.is.null&select=user_id&order=ts.asc`,
+    20_000,
+  )
+  const recentRows = restAll<{ user_id: string }>(
+    `push_send_recipients?kind=eq.${POPULAR_PUSH_KIND}&created_at=gte.${encodeURIComponent(new Date(Date.now() - COOLDOWN_MS).toISOString())}&select=user_id&order=created_at.asc`,
+  )
+  viewedRows.catch(() => null)
+  recentRows.catch(() => null)
+
+  // Members of the space with an app device; profiles also give who blocked the author (5-minute profile cache)
   const deviceUsers = await listPushUserIds()
   const members: string[] = []
   const blockedAuthor = new Set<string>()
-  for (let i = 0; i < deviceUsers.length; i += 20) {
-    const chunk = deviceUsers.slice(i, i + 20)
+  for (let i = 0; i < deviceUsers.length; i += 50) {
+    const chunk = deviceUsers.slice(i, i + 50)
     const profiles = await Promise.all(chunk.map(profileOf))
     chunk.forEach((uid, index) => {
       const profile = profiles[index]
@@ -452,11 +463,7 @@ export async function computeAudience(post: CommunityPost): Promise<AudienceResu
 
   const viewed = new Set<string>()
   try {
-    const since = new Date(Math.max(0, (post.createdAt || 0) - HOUR)).toISOString()
-    const rows = await restAll<{ user_id: string | null }>(
-      `analytics_events?event=eq.post_viewed&props->>post_id=eq.${encodeURIComponent(post.id)}&ts=gte.${encodeURIComponent(since)}&user_id=not.is.null&select=user_id&order=ts.asc`,
-      20_000,
-    )
+    const rows = await viewedRows
     for (const r of rows) if (r.user_id) viewed.add(r.user_id)
   } catch {
     notes.push('Post views could not be read (analytics tables missing); viewers were not excluded.')
@@ -467,10 +474,7 @@ export async function computeAudience(post: CommunityPost): Promise<AudienceResu
 
   const recent = new Set<string>()
   try {
-    const since = new Date(Date.now() - COOLDOWN_MS).toISOString()
-    const rows = await restAll<{ user_id: string }>(
-      `push_send_recipients?kind=eq.${POPULAR_PUSH_KIND}&created_at=gte.${encodeURIComponent(since)}&select=user_id&order=created_at.asc`,
-    )
+    const rows = await recentRows
     for (const r of rows) recent.add(r.user_id)
   } catch {
     notes.push('push_popular.sql has not run: the 3-day cooldown is not applied.')

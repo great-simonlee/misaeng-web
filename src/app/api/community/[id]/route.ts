@@ -57,6 +57,7 @@ import {
 } from '@lib/community/food'
 import { parseCityId } from '@lib/constants/cities'
 import { htmlToPlainText, sanitizeCommunityHtml } from '@lib/community/html'
+import { feedTopicOrEmpty } from '@lib/constants/anonymousTopics'
 import { sanitizeAnonymousCommunityPost, withFeedAuthor } from '@lib/community/anonymous'
 import { isPostInViewerSpace } from '@lib/community/space.server'
 import { BLOCKED_USER_CODE, getViewerBlockedUids } from '@lib/community/blocks.server'
@@ -332,8 +333,8 @@ export async function PATCH(request: Request, context: RouteContext) {
     : []
   // foodLayout은 body에서 받지 않는다 — ...existing으로 기존 값 유지
   const galleryPhotos =
-    // a feed post with a Misaeng attachment never gets photos (one card per post)
-    isFood || isRoommate || isMarket || (isFeed && !existing.attachment)
+    // a feed post with a Misaeng attachment or a poll never gets photos (same rule as POST /api/community)
+    isFood || isRoommate || isMarket || (isFeed && !existing.attachment && !existing.poll)
       ? normalizeFoodGalleryPhotos(body.galleryPhotos ?? existing.galleryPhotos).slice(
           0,
           isMarket ? MARKET_PHOTO_MAX : isFood ? FOOD_INTERIOR_MAX : isFeed ? 4 : undefined,
@@ -669,7 +670,11 @@ export async function PATCH(request: Request, context: RouteContext) {
     title,
     contentHtml,
     description: htmlToPlainText(contentHtml).slice(0, 240),
-    location: marketZip ?? (String(body.location ?? existing.location).trim() || (placeName ?? '')),
+    location: isFeed
+      ? body.location !== undefined
+        ? feedTopicOrEmpty(body.location)
+        : existing.location
+      : marketZip ?? (String(body.location ?? existing.location).trim() || (placeName ?? '')),
     detail: isCptOpt
       ? getCptOptTypeLabel(cptOptType)
       : isJobReview
@@ -680,7 +685,7 @@ export async function PATCH(request: Request, context: RouteContext) {
     updatedAt: Date.now(),
     // A step that wasn't there before (new interview, new result) moves the review up in 최신순; edits don't
     ...(isJobReview || isCptOpt ? { timelineBumpedAt: nextTimelineBump(existing, isJobReview ? jobReviewTimeline : cptOptTimeline) } : {}),
-    thumbnailUrl: isFood || isRoommate || isMarket || isFeed ? thumbnailUrl : null,
+    thumbnailUrl: isFood || isRoommate || isMarket || (isFeed && !existing.attachment && !existing.poll) ? thumbnailUrl : null,
     partySize: isFood ? partySize : null,
     totalSpend: isFood ? totalSpend : null,
     tipIncluded: isFood ? tipIncluded : null,

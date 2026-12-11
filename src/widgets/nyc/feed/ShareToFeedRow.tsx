@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from 'react'
 
 import { MISAENG_DESIGN } from '@lib/brand/design'
+import { FEED_WEB } from '@lib/community/feedWeb'
 import { useT } from '@lib/i18n/client'
 import { cn } from '@lib/utils'
 import { FeedSprout } from './FeedIcons'
@@ -15,12 +16,15 @@ const SHARE_TEXT_MAX = 200
 /**
  * State of the composer's "피드에도 공유" row: on by default unless the post is anonymous (then off, with a notice).
  * The text follows the title (default "맛집 후기 남겼어요 — {title}") until the writer edits it.
- * `payload` goes into POST /api/community as `shareToFeed` (undefined when off). Misaeng only (Ellieo has no feed):
- * elsewhere the row renders nothing and the payload stays undefined.
+ * `payload` goes into POST /api/community as `shareToFeed` (undefined when off). Misaeng only (Ellieo has no feed) and
+ * only with the website feed on (NEXT_PUBLIC_FEED_WEB=1): elsewhere the row renders nothing and the payload stays
+ * undefined, so misaeng.com composers are unchanged until the feed launches on the web.
  */
+const SHARE_ROW_ON = MISAENG_DESIGN && FEED_WEB
+
 export function useShareToFeed(board: ShareToFeedComposerBoard, title: string, anonymous = false) {
   const t = useT('community')
-  const [enabled, setEnabled] = useState(!anonymous && MISAENG_DESIGN)
+  const [enabled, setEnabled] = useState(!anonymous && SHARE_ROW_ON)
   const [edited, setEdited] = useState(false)
   const defaultText = t(`feed.share.defaults.${board}`, { title: title.trim() }).slice(0, SHARE_TEXT_MAX)
   const [text, setTextState] = useState(defaultText)
@@ -37,7 +41,7 @@ export function useShareToFeed(board: ShareToFeedComposerBoard, title: string, a
     text,
     setText,
     anonymous,
-    payload: enabled && MISAENG_DESIGN ? { text: text.trim() } : undefined,
+    payload: enabled && SHARE_ROW_ON ? { text: text.trim() } : undefined,
   }
 }
 
@@ -47,7 +51,7 @@ export type ShareToFeedState = ReturnType<typeof useShareToFeed>
 export function ShareToFeedRow({ state, className }: { state: ShareToFeedState; className?: string }) {
   const t = useT('community')
   const inputRef = useRef<HTMLInputElement>(null)
-  if (!MISAENG_DESIGN) return null
+  if (!SHARE_ROW_ON) return null
   return (
     <div className={cn('rounded-2xl bg-[#f6f8f7] px-3.5 py-3 ring-1 ring-inset ring-black/[0.05]', className)} data-testid='share-to-feed'>
       <label className='flex cursor-pointer items-center gap-2.5'>

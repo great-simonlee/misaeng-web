@@ -78,11 +78,18 @@ import {
 } from '@lib/community/space'
 import { getViewerCommunitySpace } from '@lib/community/space.server'
 import { getViewerBlockedUids, withoutBlockedAuthors } from '@lib/community/blocks.server'
-import { matchesFeedFilters, readFeedFilters, sortFeedPopular, type FeedFilters } from '@lib/community/feedFilters'
+import {
+  isInFeedPopularWindow,
+  matchesFeedFilters,
+  readFeedFilters,
+  sortFeedPopular,
+  type FeedFilters,
+} from '@lib/community/feedFilters'
 import { CONTENT_BLOCKED_CODE, findBlockedContent } from '@lib/community/contentFilter'
 import { withoutModeratedPosts } from '@lib/community/moderation'
 import { getViewerReportedKeys } from '@lib/community/reports.server'
 import { parsePollInput, pollOptionTexts, POLL_INVALID_CODE } from '@lib/community/poll'
+import { feedTopicOrEmpty } from '@lib/constants/anonymousTopics'
 import { pollViewsFor, tallyPolls, withPollView } from '@lib/supabase/pollVotes.server'
 import { ATTACHMENT_INVALID_CODE } from '@lib/community/attachment'
 import { attachmentViewsFor, parseAttachmentInput, withAttachmentView } from '@lib/community/attachment.server'
@@ -872,7 +879,11 @@ export async function POST(request: Request) {
     title,
     contentHtml,
     description: htmlToPlainText(contentHtml).slice(0, 240),
-    location: marketZip ?? (String(body?.location || '').trim() || (placeName ?? '')),
+    // 피드: the topic tag (stored in location) must be one of the topics (금융·투자, legacy 학교생활 …) or none — it is
+    // shown as is, so free text would be an unfiltered label on every card
+    location: isFeedBoard(categoryId)
+      ? feedTopicOrEmpty(body?.location)
+      : marketZip ?? (String(body?.location || '').trim() || (placeName ?? '')),
     detail: isCptOpt
       ? getCptOptTypeLabel(cptOptType)
       : isJobReview
@@ -893,7 +904,7 @@ export async function POST(request: Request) {
     recommendCount: 0,
     commentCount: 0,
     beenThereCount: 0,
-    thumbnailUrl: isFood || isRoommate || isMarket || isFeedBoard(categoryId) ? thumbnailUrl : null,
+    thumbnailUrl: isFood || isRoommate || isMarket || (isFeedBoard(categoryId) && !poll && !attachment) ? thumbnailUrl : null,
     partySize: isFood ? partySize : null,
     totalSpend: isFood ? totalSpend : null,
     tipIncluded: isFood ? tipIncluded : null,
@@ -1073,10 +1084,14 @@ async function communityListPage(input: {
     if (feed) {
       filtered = filtered.filter((post) => matchesFeedFilters(post, feed))
       if (feed.sort === 'popular') {
-        // 인기순: 자르기 전에 모든 후보 글의 댓글·추천 수(60초 캐시)와 투표 수가 필요하다
+        // 인기순: 자르기 전에 최근 7일 글의 댓글·추천 수(60초 캐시)와 투표 수가 필요하다. 더 오래된 글은 점수 없이
+        // 최신순이라 세지 않는다 (글마다 Storage 2번 — 피드가 커져도 7일치만 읽는다)
+        const recent = (post: CommunityPost) => isInFeedPopularWindow(post)
         const [counted, tallies] = await Promise.all([
-          Promise.all(filtered.map((post) => enrichStoredCommunityPostCounts(post).catch(() => post))),
-          tallyPolls(filtered.filter((post) => post.poll).map((post) => post.id)),
+          Promise.all(
+            filtered.map((post) => (recent(post) ? enrichStoredCommunityPostCounts(post).catch(() => post) : post)),
+          ),
+          tallyPolls(filtered.filter((post) => post.poll && recent(post)).map((post) => post.id)),
         ])
         const voters = new Map([...tallies].map(([id, tally]) => [id, tally.voters]))
         filtered = sortFeedPopular(counted, voters)

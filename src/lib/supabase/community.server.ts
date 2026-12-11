@@ -471,7 +471,8 @@ export async function listStoredCommunityPostsRaw(
   const filtered = posts
     .filter((post) => post.status === 'open' && !isModerationHidden(post) && !isHeldPost(post))
     .filter((post) => {
-      if (!boardId) return true
+      // No board = every board as before the feed: 피드 posts are space-scoped and never in this list (live apps)
+      if (!boardId) return !isFeedBoard(post.categoryId)
       const boardMatch = isStatusCommunityBoard(boardId)
         ? isStatusCommunityBoard(post.categoryId)
         : post.categoryId === boardId

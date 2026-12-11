@@ -13,7 +13,7 @@ import {
 } from '@lib/supabase/communityEngagement.server'
 import type { CommunityRecommend } from '@/types/nyc'
 import { isPostInViewerSpace } from '@lib/community/space.server'
-import { getStoredCommunityPost } from '@lib/supabase/community.server'
+import { getCommunityPostsByIds } from '@lib/supabase/community.server'
 
 export const runtime = 'nodejs'
 export const dynamic = 'force-dynamic'
@@ -90,7 +90,8 @@ export async function POST(request: Request, context: RouteContext) {
   const boardId = String(payload?.boardId || '').trim()
   // 질문·자유 feed (12-10): a post of another community space → not found
   if (!postId.startsWith('mock-')) {
-    const post = await getStoredCommunityPost(postId).catch(() => null)
+    // board + space never change: the 60-second post list cache (falls back to Storage for a post not in it yet)
+    const post = (await getCommunityPostsByIds([postId]).catch(() => new Map())).get(postId)
     if (post && !(await isPostInViewerSpace(post, user.uid))) {
       return NextResponse.json({ error: t('common.postNotFound') }, { status: 404 })
     }
