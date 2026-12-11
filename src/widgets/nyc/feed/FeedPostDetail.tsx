@@ -3,6 +3,8 @@
 import Link from 'next/link'
 import { useState, type ReactNode } from 'react'
 
+import { AppHandoffSheet } from '@components/AppHandoff'
+
 import { useCity } from '@hooks/useCity'
 import { hrefForCommunityPost } from '@lib/constants/cities'
 import { useT } from '@lib/i18n/client'
@@ -29,7 +31,13 @@ export function FeedPostDetail({
   onDelete,
   translationNotice,
   contentLang,
+  readOnly = false,
 }: {
+  /**
+   * Shared link while the website feed is off (NEXT_PUBLIC_FEED_WEB unset): the post, poll results and attachment
+   * only — no edit / like / report / comments here, an "앱에서 보기" button instead (the app has the full post).
+   */
+  readOnly?: boolean
   post: CommunityPost
   isAuthor: boolean
   onDelete: () => void
@@ -37,6 +45,8 @@ export function FeedPostDetail({
   contentLang?: string
 }) {
   const t = useT('community')
+  const tCommon = useT('common')
+  const [handoff, setHandoff] = useState(false)
   const city = useCity()
   const post = storedPost as unknown as FeedPost
   const [adoption, setAdoption] = useState<{ id: string | null; at: number | null } | null>(null)
@@ -63,7 +73,7 @@ export function FeedPostDetail({
           <div className='min-w-0 flex-1'>
             <FeedAuthorLine post={post} />
           </div>
-          {isAuthor ? (
+          {isAuthor && !readOnly ? (
             <div className='flex shrink-0 items-center gap-0.5 text-[12px]'>
               <Link
                 href={hrefForCommunityPost(post, city, 'edit')}
@@ -98,13 +108,26 @@ export function FeedPostDetail({
         </div>
 
         {post.poll ? (
-          <div className='mt-4'>
+          // read-only: options (and results once public) without voting — voting is in the app
+          <div className={readOnly ? 'pointer-events-none mt-4' : 'mt-4'} inert={readOnly || undefined}>
             <FeedPoll post={post} />
           </div>
         ) : null}
         {post.attachment ? <FeedAttachmentCard attachment={post.attachment} className='mt-4' /> : null}
         {photos.length > 0 ? <FeedPhotoStrip photos={photos} className='mt-4' /> : null}
 
+        {readOnly ? (
+          <div className='mt-4 border-t border-black/[0.05] pt-3.5'>
+            <button
+              type='button'
+              onClick={() => setHandoff(true)}
+              className='w-full rounded-full bg-[var(--brand)] px-5 py-3 text-sm font-bold text-white shadow-sm touch-manipulation'
+            >
+              {tCommon('share.openInApp')}
+            </button>
+            <AppHandoffSheet open={handoff} onClose={() => setHandoff(false)} appPath={`feed/${post.id}`} />
+          </div>
+        ) : (
         <div className='mt-4 flex flex-wrap items-center gap-2 border-t border-black/[0.05] pt-3.5'>
           <PostLikeButton kind='community' id={post.id} boardId='feed' variant='pill' />
           <CopyLinkButton variant='pill' />
@@ -116,8 +139,10 @@ export function FeedPostDetail({
             </div>
           ) : null}
         </div>
+        )}
       </article>
 
+      {readOnly ? null : (
       <CommunityCommentsSection
         postId={post.id}
         boardId='feed'
@@ -134,6 +159,7 @@ export function FeedPostDetail({
             : undefined
         }
       />
+      )}
     </>
   )
 }

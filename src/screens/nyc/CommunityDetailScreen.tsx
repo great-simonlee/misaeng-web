@@ -57,12 +57,15 @@ interface CommunityDetailScreenProps {
   boardId: NycCommunityBoardId
   title: string
   postId: string
+  /** 피드 post opened from a shared link while the website feed is off: read-only, no list link, "앱에서 보기" CTA */
+  feedReadOnly?: boolean
 }
 
 export function CommunityDetailScreen({
   boardId,
   title,
   postId,
+  feedReadOnly = false,
 }: CommunityDetailScreenProps) {
   const t = useT('community')
   const tRoot = useT()
@@ -282,7 +285,8 @@ export function CommunityDetailScreen({
           }
         >
           {/* 맛집은 히어로 위 뒤로가기가 있어 상단 링크는 생략 */}
-          {!isFood ? (
+          {/* 피드 shared link with the web feed off: there is no list page to go back to */}
+          {!isFood && !(isFeed && feedReadOnly) ? (
             <BoardBackLink
               href={
                 fromCompany
@@ -310,6 +314,7 @@ export function CommunityDetailScreen({
 
           {isFeed ? (
             <FeedPostDetail
+              readOnly={feedReadOnly}
               post={post}
               isAuthor={isAuthor}
               onDelete={() => void handleDelete()}

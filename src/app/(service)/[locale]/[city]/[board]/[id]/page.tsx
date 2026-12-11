@@ -47,6 +47,12 @@ export async function generateMetadata({ params }: CommunityDetailPageProps): Pr
       title: await cityPageTitle(locale, city, boardName),
     }
   }
+  // 피드: never the post text in the title (posts are per community space and the title is rendered for anyone); not
+  // indexed while the website feed is off (only shared links reach these pages)
+  if (board === 'feed') {
+    const meta = await cityPageMetadata({ locale, city, page: boardName })
+    return FEED_WEB ? meta : { ...meta, robots: { index: false, follow: false } }
+  }
   const stored = await getStoredCommunityPost(id).catch(() => null)
   const visible =
     stored && stored.categoryId === board && stored.status !== 'closed' && !isModerationHidden(stored) && !isHeldPost(stored)
@@ -87,8 +93,11 @@ export default async function CommunityDetailPage({
 }: CommunityDetailPageProps) {
   const { locale, city, board, id } = await params
   if (!isLocale(locale) || !isCityId(city) || !isCommunityBoardId(board)) notFound()
-  // 피드 board: website UI only with NEXT_PUBLIC_FEED_WEB=1
-  if (board === 'feed' && (!FEED_WEB || BRAND_CONFIG.id !== 'misaeng')) notFound()
+  // 피드 board: Misaeng only. With NEXT_PUBLIC_FEED_WEB off the list / nav / composer stay hidden, but a single post
+  // opened from the apps' share link (misaeng.com/nyc/feed/<id>) is shown read-only with "앱에서 보기". The API applies
+  // the same space / hidden / held / blocked rules as the apps (guests see Korean-space posts only).
+  if (board === 'feed' && BRAND_CONFIG.id !== 'misaeng') notFound()
+  const feedReadOnly = board === 'feed' && !FEED_WEB
 
   const redirectTo = getCommunityBoardRedirect(board, city)
   if (redirectTo) redirect(localePath(locale, `${redirectTo}/${id}`))
@@ -111,7 +120,7 @@ export default async function CommunityDetailPage({
     )
   }
 
-  const detail = <CommunityDetailScreen boardId={board} title={title} postId={id} />
+  const detail = <CommunityDetailScreen boardId={board} title={title} postId={id} feedReadOnly={feedReadOnly} />
   // Same screen in the app (misaeng-app AppRouter: review/, status/, food/, anonymous/, roommate/)
   const appBoard = board === 'job-review' ? 'review' : isMemberOnlyBoard(board) ? 'status' : board
   const openInApp = APP_BOARDS.has(appBoard) ? <OpenInApp appPath={`${appBoard}/${id}`} /> : null
