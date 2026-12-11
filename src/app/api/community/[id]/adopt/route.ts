@@ -12,7 +12,7 @@ import { isHeldPost } from '@lib/community/heldPosts'
 import { isModerationHidden } from '@lib/community/moderation'
 import { isFeedBoard } from '@lib/constants/nyc'
 import { ADOPT_ERROR_CODES, ADOPT_UNDO_MS, canUndoAdoption } from '@lib/community/answers'
-import { cancelAnswerAdoption, notifyAnswerAdopted, recordAnswerAdoption } from '@lib/community/answers.server'
+import { notifyAnswerAdopted } from '@lib/community/answers.server'
 import type { CommunityPost } from '@/types/nyc'
 
 export const runtime = 'nodejs'
@@ -28,7 +28,7 @@ interface RouteContext {
  *   DELETE /api/community/{id}/adopt               → { adoptedCommentId: null } — only within 10 minutes
  * Only the question's author; one adopted answer per question; top-level comments of someone else only.
  * A post the caller can't see is 404 (same rules as reading it); a hidden / held / closed question can't be changed.
- * Points for the answerer are decided on the server (src/lib/community/answers.server.ts) and never reported here.
+ * No points: the feed is separate from points (owner 2026-12-11).
  */
 export async function POST(request: Request, context: RouteContext) {
   const t = await getRequestT(request, 'api')
@@ -80,7 +80,6 @@ export async function POST(request: Request, context: RouteContext) {
   if (!ok) return NextResponse.json({ error: t('community.updateFailed') }, { status: 500 })
   const adopted: CommunityPost = { ...post, adoptedCommentId: comment.id, adoptedAt }
 
-  await recordAnswerAdoption({ post: adopted, comment })
   await notifyAnswerAdopted(adopted, comment)
   return NextResponse.json(adoptionBody(adopted))
 }
@@ -108,7 +107,6 @@ export async function DELETE(request: Request, context: RouteContext) {
   }
   const ok = await patchStoredCommunityPost(post.id, { adoptedCommentId: null, adoptedAt: null })
   if (!ok) return NextResponse.json({ error: t('community.updateFailed') }, { status: 500 })
-  await cancelAnswerAdoption(post.id, 'undone')
   return NextResponse.json({ adoptedCommentId: null, adoptedAt: null, undoUntil: null })
 }
 

@@ -3,7 +3,7 @@
  *
  * Stored on the post JSON: `isQuestion` (set once at creation, never with a poll), `adoptedCommentId`, `adoptedAt`.
  * One adopted answer per question, top-level comments only, never the asker's own comment. Undo only within
- * ADOPT_UNDO_MS of adopting; after that the adoption is final. Points: src/lib/community/answers.server.ts.
+ * ADOPT_UNDO_MS of adopting; after that the adoption is final. No points (owner 2026-12-11: the feed is separate).
  */
 
 export const ADOPT_UNDO_MS = 10 * 60 * 1000

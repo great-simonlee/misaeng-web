@@ -1,5 +1,5 @@
 import type { CommunityCreditEntry } from '@lib/constants/communityCredit'
-import { isStatusCommunityBoard } from '@lib/constants/nyc'
+import { isFeedBoard, isStatusCommunityBoard } from '@lib/constants/nyc'
 import type { CommunityPost } from '@/types/nyc'
 
 import { awardComment, awardProfileComplete, awardReferral, clawbackComment, handleVerificationCompleted, type VerificationKind } from './bonuses.server'
@@ -50,10 +50,14 @@ function legacyTimelineCount(post: CommunityPost): number | undefined {
   return undefined
 }
 
+/** 피드는 포인트와 무관 (owner 12-11): feed posts, edits and comments never touch points. */
+const FEED_NO_POINTS = { ok: false, engine: null, error: 'feed' } as const
+
 // MARK: posts
 
 /** After a community post is saved for the first time (POST /api/community). */
-export function onPostCreated(input: { uid: string; post: CommunityPost }) {
+export async function onPostCreated(input: { uid: string; post: CommunityPost }) {
+  if (isFeedBoard(input.post.categoryId)) return FEED_NO_POINTS
   return hook(
     'onPostCreated',
     async () =>
@@ -68,7 +72,8 @@ export function onPostCreated(input: { uid: string; post: CommunityPost }) {
 }
 
 /** After a post edit is saved (PATCH /api/community/[id]): legacy tops up timeline credit, ledger refreshes a pending claim. */
-export function onPostUpdated(input: { uid: string; post: CommunityPost }) {
+export async function onPostUpdated(input: { uid: string; post: CommunityPost }) {
+  if (isFeedBoard(input.post.categoryId)) return FEED_NO_POINTS
   return hook(
     'onPostUpdated',
     async () =>
@@ -183,6 +188,7 @@ export function onCommentCreated(input: {
   parentAuthorUid: string | null
   body: string
 }) {
+  if (input.boardId && isFeedBoard(input.boardId)) return FEED_NO_POINTS
   return hook(
     'onCommentCreated',
     async () =>

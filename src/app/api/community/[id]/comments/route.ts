@@ -24,7 +24,6 @@ import {
   isCommunityStorageConfigured,
   patchStoredCommunityPost,
 } from '@lib/supabase/community.server'
-import { cancelAnswerAdoption } from '@lib/community/answers.server'
 import {
   isCommunityCommentStorageConfigured,
   listStoredCommunityComments,
@@ -635,12 +634,11 @@ export async function DELETE(request: Request, context: RouteContext) {
     } catch (creditError) {
       console.error('Community credit revoke (comment) error:', creditError)
     }
-    // 채택된 답변이 지워지면 질문은 다시 미해결, 대기 중인 채택 포인트는 취소 (owner 12-10)
+    // 채택된 답변이 지워지면 질문은 다시 미해결 (owner 12-10)
     try {
       const post = await resolvePost(postId)
       if (post?.adoptedCommentId === commentId) {
         await patchStoredCommunityPost(postId, { adoptedCommentId: null, adoptedAt: null })
-        await cancelAnswerAdoption(postId, 'comment_deleted', commentId)
       }
     } catch (adoptError) {
       console.error('Community adopted answer delete error:', adoptError)
