@@ -62,6 +62,7 @@ import {
   type Filters as RoommateFilters,
 } from '@lib/community/roommateList'
 import { getRoommateAreaGroups, roommateLocationInArea, roommateToday } from '@lib/community/roommate'
+import { withFeedSaveShareCounts } from '@lib/community/feedCounts.server'
 import {
   isAnonymousBoard,
   isFeedBoard,
@@ -215,9 +216,11 @@ export async function GET(request: Request) {
       const locale = await getRequestLocale(request)
       // 내 글 목록도 지금 프로필 사진으로 (사진을 바꾼 뒤 예전 글에 옛 사진이 남지 않게)
       // 피드 글의 댓글·추천 수는 따로 저장된 댓글·추천에서 센다 (글 JSON 에는 없다). Other boards answer as before.
-      const minePosts = await Promise.all(
-        (await listStoredCommunityPostsByAuthor(user.uid)).map((post) =>
-          isFeedBoard(post.categoryId) ? enrichStoredCommunityPostCounts(post) : post,
+      const minePosts = await withFeedSaveShareCounts(
+        await Promise.all(
+          (await listStoredCommunityPostsByAuthor(user.uid)).map((post) =>
+            isFeedBoard(post.categoryId) ? enrichStoredCommunityPostCounts(post) : post,
+          ),
         ),
       )
       const posts = localizePosts(await withLiveAuthors(minePosts), locale, {
@@ -1103,7 +1106,9 @@ async function communityListPage(input: {
   const shownIds = new Set(localizePosts(filtered, locale).map((post) => post.id))
   const matching = filtered.filter((post) => shownIds.has(post.id))
   const { page, nextCursor } = pageAfter(matching, cursor, limit)
-  const enriched = status ? page : await enrichCommunityListPosts(page, board, { counts: isFeedBoard(board) })
+  const listed = status ? page : await enrichCommunityListPosts(page, board, { counts: isFeedBoard(board) })
+  // 피드: 공유 · 저장 수 (한 페이지를 RPC 한 번에, 60초 캐시)
+  const enriched = isFeedBoard(board) ? await withFeedSaveShareCounts(listed) : listed
   const [offerVerified, pagePolls, pageAttachments] = await Promise.all([
     board === 'job-review' ? getOfferVerifiedPostIds(enriched) : null,
     pollViewsFor(enriched, user?.uid),

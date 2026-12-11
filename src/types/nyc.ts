@@ -441,6 +441,9 @@ export interface CommunityPost extends TranslationFields {
   recommendCount: number
   /** 댓글 수 (목록 카드용) */
   commentCount: number
+  /** 피드: 저장한 사람 수 / 공유한 사람 수 (src/lib/community/feedCounts.server.ts; 없으면 아직 집계 안 됨) */
+  saveCount?: number
+  shareCount?: number
   /** 맛집 보드: 나도 가봤어요 수 */
   beenThereCount: number
   /** 목록 썸네일 (맛집 등) */

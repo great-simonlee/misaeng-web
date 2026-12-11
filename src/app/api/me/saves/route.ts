@@ -2,6 +2,7 @@ import { NextResponse } from 'next/server'
 
 import { resolveAuthenticatedUser } from '@/app/api/agent-auth/lib/authHelpers'
 import { getRequestT } from '@lib/i18n/server'
+import { invalidateFeedCounts } from '@lib/community/feedCounts.server'
 import { notifyPostEngagement } from '@lib/push/postEngagementNotify.server'
 import {
   addPostSaves,
@@ -40,6 +41,7 @@ export async function PUT(request: Request) {
   if (!target) return NextResponse.json({ error: t('saves.invalidTarget') }, { status: 400 })
   try {
     const inserted = await addPostSaves(user.uid, [target])
+    if (target.kind === 'community') invalidateFeedCounts(target.targetId)
     if (inserted?.length && target.kind === 'community') {
       notifyPostEngagement({ type: 'post_save', postId: target.targetId, actorUid: user.uid })
     }
@@ -60,6 +62,7 @@ export async function DELETE(request: Request) {
   if (!target) return NextResponse.json({ error: t('saves.invalidTarget') }, { status: 400 })
   try {
     const stored = await removePostSave(user.uid, target.kind, target.targetId)
+    if (target.kind === 'community') invalidateFeedCounts(target.targetId)
     return NextResponse.json({ ok: true, saved: false, stored })
   } catch (error) {
     console.error('Post unsave error:', error)

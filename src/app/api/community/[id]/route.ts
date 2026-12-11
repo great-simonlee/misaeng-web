@@ -67,6 +67,7 @@ import { isHeldPost } from '@lib/community/heldPosts'
 import { pollViewsFor, withPollView } from '@lib/supabase/pollVotes.server'
 import { attachmentViewsFor, withAttachmentView } from '@lib/community/attachment.server'
 import { getViewerReportedKeys } from '@lib/community/reports.server'
+import { withFeedSaveShareCounts } from '@lib/community/feedCounts.server'
 import { isAnonymousBoard, isFeedBoard, isMisaengEmail, isStatusCommunityBoard } from '@lib/constants/nyc'
 import {
   MARKET_PHOTO_MAX,
@@ -164,7 +165,9 @@ export async function GET(request: Request, context: RouteContext) {
       return NextResponse.json({ error: 'Not found' }, { status: 404 })
     }
     // 피드 글: 댓글·추천 수는 글 JSON 이 아니라 따로 저장된 댓글·추천에서 센다 (other boards as before)
-    const post = isFeedBoard(stored.categoryId) ? await enrichStoredCommunityPostCounts(stored) : stored
+    const post = isFeedBoard(stored.categoryId)
+      ? (await withFeedSaveShareCounts([await enrichStoredCommunityPostCounts(stored)]))[0]
+      : stored
     if (post.status === 'closed') {
       const user = await resolveAuthenticatedUser()
       if (!user?.uid || user.uid !== post.authorUid) {
