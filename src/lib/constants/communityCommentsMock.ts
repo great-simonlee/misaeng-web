@@ -99,11 +99,22 @@ export function buildCommentThreads(
     .sort((a, b) => a.createdAt - b.createdAt)
 
   const roots = open.filter((item) => !item.parentId)
+  const byId = new Map(open.map((item) => [item.id, item]))
+  // Feed replies can be nested (a reply to a reply): each one goes under its top-level comment, oldest first.
+  const rootOf = (item: CommunityComment) => {
+    let current = item
+    for (let i = 0; i < 20 && current.parentId; i += 1) {
+      const parent = byId.get(current.parentId)
+      if (!parent) return null
+      current = parent
+    }
+    return current.parentId ? null : current.id
+  }
   const replies = open.filter((item) => item.parentId)
 
   return roots.map((root) => ({
     ...root,
-    replies: replies.filter((item) => item.parentId === root.id),
+    replies: replies.filter((item) => rootOf(item) === root.id),
   }))
 }
 

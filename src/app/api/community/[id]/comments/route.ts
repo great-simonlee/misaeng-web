@@ -354,8 +354,13 @@ export async function POST(request: Request, context: RouteContext) {
         { status: 400 },
       )
     }
-    // 대댓글의 대댓글은 루트 댓글에 붙임 (1단만)
-    if (parent.parentId) parentId = parent.parentId
+    if (isFeedBoard(categoryId)) {
+      // 피드: 답글의 답글도 그 답글 밑에 (owner 12-11), 깊이 FEED_REPLY_MAX_DEPTH까지. 더 깊으면 부모 옆(형제)으로.
+      if (commentDepth(parent, existing) >= FEED_REPLY_MAX_DEPTH) parentId = parent.parentId
+    } else if (parent.parentId) {
+      // 대댓글의 대댓글은 루트 댓글에 붙임 (1단만)
+      parentId = parent.parentId
+    }
   }
 
   const now = Date.now()
@@ -604,10 +609,11 @@ export async function DELETE(request: Request, context: RouteContext) {
   }
 
   const now = Date.now()
+  // The comment and every open reply under it (feed replies can be nested)
+  const removed = descendantIds(commentId, existing)
   const next = existing.map((item) => {
     const shouldDelete =
-      item.id === commentId ||
-      (item.parentId === commentId && item.status === 'open')
+      item.id === commentId || (removed.has(item.id) && item.status === 'open')
     if (!shouldDelete) return item
     return {
       ...item,
@@ -624,7 +630,7 @@ export async function DELETE(request: Request, context: RouteContext) {
       // 함께 삭제된 대댓글 회수 (작성자 본인 것만 위에서 soft-delete됨 — 타인의 대댓글도 soft-delete될 수 있음)
       for (const item of next) {
         if (
-          item.parentId === commentId &&
+          removed.has(item.id) &&
           item.status === 'deleted' &&
           item.authorUid
         ) {
@@ -698,4 +704,31 @@ async function notifyCommentPush(input: {
       }),
     })
   }
+}
+
+/** 피드 답글 깊이 한도: 댓글(0) → 답글(1) → 답글(2) → 답글(3). Same number in the apps (FeedCommentTree). */
+const FEED_REPLY_MAX_DEPTH = 3
+
+/** 0 for a top-level comment, 1 for a reply, … (stops on a broken / looping chain). */
+function commentDepth(comment: CommunityComment, all: CommunityComment[]): number {
+  const byId = new Map(all.map((item) => [item.id, item]))
+  let depth = 0
+  let current: CommunityComment | undefined = comment
+  while (current?.parentId && depth < 20) {
+    depth += 1
+    current = byId.get(current.parentId)
+  }
+  return depth
+}
+
+/** Ids of all replies under a comment, at any depth. */
+function descendantIds(commentId: string, all: CommunityComment[]): Set<string> {
+  const out = new Set<string>()
+  let frontier = [commentId]
+  while (frontier.length) {
+    const parents = new Set(frontier)
+    frontier = all.filter((item) => item.parentId && parents.has(item.parentId) && !out.has(item.id)).map((item) => item.id)
+    frontier.forEach((id) => out.add(id))
+  }
+  return out
 }
