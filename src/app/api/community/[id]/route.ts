@@ -80,6 +80,7 @@ import {
 } from '@lib/community/marketplace'
 import { closeThreadsForPost, reopenThreadsForPost } from '@lib/marketplace/inquiries.server'
 import { syncAutoMentor } from '@lib/points/coffeeChatMentors.server'
+import { FEED_PHOTO_MAX } from '@lib/community/feedWeb'
 import { COFFEE_CHAT_MENTOR_CONSENT_VERSION } from '@lib/points/defaults'
 import {
   deleteStoredCommunityPost,
@@ -346,7 +347,7 @@ export async function PATCH(request: Request, context: RouteContext) {
     isFood || isRoommate || isMarket || (isFeed && !existing.attachment && !existing.poll)
       ? normalizeFoodGalleryPhotos(body.galleryPhotos ?? existing.galleryPhotos).slice(
           0,
-          isMarket ? MARKET_PHOTO_MAX : isFood ? FOOD_INTERIOR_MAX : isFeed ? 4 : undefined,
+          isMarket ? MARKET_PHOTO_MAX : isFood ? FOOD_INTERIOR_MAX : isFeed ? FEED_PHOTO_MAX : undefined,
         )
       : []
   // 중고거래: 위치는 ZIP 코드만. 예전 글의 동네 이름은 위치를 바꾸지 않으면 그대로 둔다

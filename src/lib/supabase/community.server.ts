@@ -447,19 +447,34 @@ export async function enrichStoredCommunityPostCounts(
   post: CommunityPost,
 ): Promise<CommunityPost> {
   // 댓글·추천을 이 서버에서 저장하면 invalidatePostCounts로 바로 비워진다
-  const counts = await postCountsCache.get(post.id, async () => {
+  const { recommendCount, commentCount } = await loadPostCounts(post.id)
+  return { ...post, recommendCount, commentCount }
+}
+
+function loadPostCounts(postId: string) {
+  return postCountsCache.get(postId, async () => {
     const [recommends, comments] = await Promise.all([
-      listStoredRecommends(post.id),
-      listStoredCommunityComments(post.id),
+      listStoredRecommends(postId),
+      listStoredCommunityComments(postId),
     ])
+    const postRecommends = recommends.filter((item) => item.targetType === 'post' && item.targetId === postId)
     return {
-      recommendCount: recommends.filter(
-        (item) => item.targetType === 'post' && item.targetId === post.id,
-      ).length,
+      recommendCount: postRecommends.length,
       commentCount: comments.filter((item) => item.status === 'open').length,
+      recommenderUids: postRecommends.map((item) => item.authorUid),
     }
   })
-  return { ...post, ...counts }
+}
+
+/** 피드 목록 (owner 12-11): 카드에서 바로 ♡ 를 누르려면 내가 이미 눌렀는지 알아야 한다 (같은 60초 캐시) */
+export async function withRecommendedByMe<T extends CommunityPost>(posts: T[], uid?: string | null): Promise<T[]> {
+  if (!uid) return posts
+  return Promise.all(
+    posts.map(async (post) => {
+      const { recommenderUids } = await loadPostCounts(post.id).catch(() => ({ recommenderUids: [] as string[] }))
+      return recommenderUids.includes(uid) ? { ...post, recommendedByMe: true } : post
+    }),
+  )
 }
 
 /** 한 게시판의 공개 글, 목록 순서대로 — 작성자 보강·추천/댓글 수 없이 (페이지를 자른 뒤 enrichCommunityListPosts) */

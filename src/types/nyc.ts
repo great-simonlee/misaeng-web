@@ -439,6 +439,8 @@ export interface CommunityPost extends TranslationFields {
   viewCount: number
   /** 추천 수 (목록 카드용) */
   recommendCount: number
+  /** 피드 목록만: 보는 사람이 ♡ 를 눌렀는지 */
+  recommendedByMe?: boolean
   /** 댓글 수 (목록 카드용) */
   commentCount: number
   /** 피드: 저장한 사람 수 / 공유한 사람 수 (src/lib/community/feedCounts.server.ts; 없으면 아직 집계 안 됨) */

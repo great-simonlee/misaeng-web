@@ -64,6 +64,7 @@ import {
 } from '@lib/community/roommateList'
 import { getRoommateAreaGroups, roommateLocationInArea, roommateToday } from '@lib/community/roommate'
 import { withFeedSaveShareCounts } from '@lib/community/feedCounts.server'
+import { FEED_PHOTO_MAX } from '@lib/community/feedWeb'
 import {
   isAnonymousBoard,
   isFeedBoard,
@@ -135,6 +136,7 @@ import {
   isCommunityStorageConfigured,
   enrichCommunityListPosts,
   enrichStoredCommunityPostCounts,
+  withRecommendedByMe,
   listStoredCommunityPosts,
   listStoredCommunityPostsByAuthor,
   listStoredCommunityPostsRaw,
@@ -566,7 +568,7 @@ export async function POST(request: Request) {
     isFood || isRoommate || isMarket || isFeedBoard(categoryId)
       ? normalizeFoodGalleryPhotos(body?.galleryPhotos).slice(
           0,
-          isMarket ? MARKET_PHOTO_MAX : isFood ? FOOD_INTERIOR_MAX : isFeedBoard(categoryId) ? 4 : undefined,
+          isMarket ? MARKET_PHOTO_MAX : isFood ? FOOD_INTERIOR_MAX : isFeedBoard(categoryId) ? FEED_PHOTO_MAX : undefined,
         )
       : []
   // 중고거래: 위치는 ZIP 코드만 (정확한 주소는 받지 않는다)
@@ -1152,7 +1154,7 @@ async function communityListPage(input: {
   const { page, nextCursor } = pageAfter(matching, cursor, limit)
   const listed = status ? page : await enrichCommunityListPosts(page, board, { counts: isFeedBoard(board) })
   // 피드: 공유 · 저장 수 (한 페이지를 RPC 한 번에, 60초 캐시)
-  const enriched = isFeedBoard(board) ? await withFeedSaveShareCounts(listed) : listed
+  const enriched = isFeedBoard(board) ? await withRecommendedByMe(await withFeedSaveShareCounts(listed), user?.uid) : listed
   const [offerVerified, pagePolls, pageAttachments] = await Promise.all([
     board === 'job-review' ? getOfferVerifiedPostIds(enriched) : null,
     pollViewsFor(enriched, user?.uid),

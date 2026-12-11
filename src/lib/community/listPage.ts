@@ -3,6 +3,7 @@ import { normalizeCptOptType } from '@lib/community/cptOpt'
 import { foodCategoriesOf } from '@lib/community/food'
 import { normalizeJobReviewType } from '@lib/community/jobReview'
 import { resolvePostCity } from '@lib/constants/cities'
+import { isFeedBoard } from '@lib/constants/nyc'
 import { matchesEmployerFilter, type EmployerFilter } from '@lib/constants/statusEmployer'
 
 /*
@@ -225,12 +226,14 @@ export function pageAfter<T extends { id: string }>(items: T[], cursor: string |
 
 /**
  * 목록 카드에 필요 없는 무거운 값을 뺀 글 (?view=list). 상세 화면은 /api/community/{id} 로 전체를 다시 받는다.
- * 카드가 쓰는 값은 남긴다: 타임라인 날짜·단계 수(기간, "N단계"), 대표 사진 한 장.
+ * 카드가 쓰는 값은 남긴다: 타임라인 날짜·단계 수(기간, "N단계"), 대표 사진 한 장 (피드는 본문과 사진 전부).
  */
 export function toListPost<T extends CommunityPost>(post: T): T {
+  // 피드 (owner 12-11): 카드가 줄바꿈 그대로 4줄 + "더 보기", 사진은 전부 (최대 6장) — 본문(최대 2000자)과 사진을 남긴다
+  const feed = isFeedBoard(post.categoryId)
   return {
     ...post,
-    contentHtml: '',
+    contentHtml: feed ? post.contentHtml : '',
     jobReviewTips: post.jobReviewTips ? '' : post.jobReviewTips,
     cptOptTips: post.cptOptTips ? '' : post.cptOptTips,
     jobReviewTimeline: (post.jobReviewTimeline || []).map((step) => ({ ...step, stageReviewHtml: '' })),
@@ -243,6 +246,6 @@ export function toListPost<T extends CommunityPost>(post: T): T {
       nextStep: '',
     })),
     menuItems: (post.menuItems || []).slice(0, 1),
-    galleryPhotos: (post.galleryPhotos || []).slice(0, 1),
+    galleryPhotos: feed ? post.galleryPhotos : (post.galleryPhotos || []).slice(0, 1),
   }
 }

@@ -57,7 +57,8 @@ export const OFFER_VERIFIED_TTL_MS = 60_000
 /** 맛집 목록의 댓글·추천 수 */
 export const POST_COUNTS_TTL_MS = 60_000
 
-export const postCountsCache = new TtlCache<{ recommendCount: number; commentCount: number }>(
+/** recommenderUids: 피드 목록의 내 ♡ 표시용 (응답에는 보내지 않는다) */
+export const postCountsCache = new TtlCache<{ recommendCount: number; commentCount: number; recommenderUids: string[] }>(
   POST_COUNTS_TTL_MS,
 )
 
