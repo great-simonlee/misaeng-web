@@ -85,6 +85,7 @@ export type SupabaseProfileRecord = {
     | 'job-review'
     | 'roommate'
     | 'anonymous'
+    | 'feed'
     | 'marketplace'
     | null
   /** deleted: the user deleted their account (src/lib/account/deleteAccount.server.ts). Sign-in is refused. */

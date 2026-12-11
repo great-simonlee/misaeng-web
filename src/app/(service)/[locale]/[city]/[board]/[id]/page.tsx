@@ -16,6 +16,7 @@ import {
   isMemberOnlyBoard,
 } from '@lib/constants/nyc'
 import { BRAND_CONFIG } from '@lib/brand'
+import { FEED_WEB } from '@lib/community/feedWeb'
 import { normalizeMarketZip } from '@lib/community/marketplace'
 import { isModerationHidden } from '@lib/community/moderation'
 import { isHeldPost } from '@lib/community/heldPosts'
@@ -79,13 +80,15 @@ async function marketplaceMetadata(locale: string, city: string, id: string): Pr
 }
 
 /** Boards the app opens by id */
-const APP_BOARDS = new Set(['review', 'status', 'food', 'anonymous', 'roommate'])
+const APP_BOARDS = new Set(['review', 'status', 'food', 'anonymous', 'feed', 'roommate'])
 
 export default async function CommunityDetailPage({
   params,
 }: CommunityDetailPageProps) {
   const { locale, city, board, id } = await params
   if (!isLocale(locale) || !isCityId(city) || !isCommunityBoardId(board)) notFound()
+  // 피드 board: website UI only with NEXT_PUBLIC_FEED_WEB=1
+  if (board === 'feed' && (!FEED_WEB || BRAND_CONFIG.id !== 'misaeng')) notFound()
 
   const redirectTo = getCommunityBoardRedirect(board, city)
   if (redirectTo) redirect(localePath(locale, `${redirectTo}/${id}`))

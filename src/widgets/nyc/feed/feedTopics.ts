@@ -1,22 +1,22 @@
-import { ANONYMOUS_TOPICS, anonymousTopicKey } from '@lib/constants/anonymousTopics'
+import { FEED_TOPICS as FEED_TOPIC_VALUES, feedTopicKey as storedFeedTopicKey } from '@lib/constants/anonymousTopics'
 import type { Translate } from '@lib/i18n/translate'
 
 /**
  * 피드 주제 (owner 12-10, same as the app's FeedTopics): one per post, stored in Korean in the post's `location`.
- * The picker offers ANONYMOUS_TOPICS (no 학교생활, with 금융·투자); old posts may still carry 학교생활 or a free value.
+ * The picker offers FEED_TOPICS (no 학교생활, with 금융·투자); a free / unknown value is shown as written.
  * Each topic has its own color (picker tile) and a line icon (`FeedTopicIcon`).
  */
-export const FEED_TOPICS = ANONYMOUS_TOPICS
+export const FEED_TOPICS = FEED_TOPIC_VALUES
 
 /** The topic key (`community.anonymousTopics.<key>`) of a stored value, or null for a free / unknown value */
 export function feedTopicKey(value: string): string | null {
-  const key = anonymousTopicKey(value)
+  const key = storedFeedTopicKey(value)
   return key ? key.replace(/^anonymousTopics\./, '') : null
 }
 
 /** Label in the UI language; unknown values are shown as written */
 export function feedTopicLabel(value: string, t: Translate): string {
-  const key = anonymousTopicKey(value)
+  const key = storedFeedTopicKey(value)
   return key ? t(key) : value
 }
 

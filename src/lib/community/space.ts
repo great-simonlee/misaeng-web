@@ -8,9 +8,9 @@
  *
  * Stored on the profile JSON as `communitySpace` (Storage {uid}/profile.json — profiles are not a SQL table) and on
  * 질문·자유 posts as `space`. Posts written before the split have no `space`: they are Korean-space posts.
- * Only the 질문·자유 board (categoryId 'anonymous') is split; the other boards stay shared.
+ * Only the 피드 board (categoryId 'feed') is split; 질문·자유 ('anonymous') and the other boards stay shared.
  */
-import { isAnonymousBoard } from '@lib/constants/nyc'
+import { isFeedBoard } from '@lib/constants/nyc'
 import type { Locale } from '@lib/i18n/locales'
 
 export const COMMUNITY_SPACES = ['ko', 'vi', 'ja'] as const
@@ -57,9 +57,9 @@ export function viewerCommunitySpace(profile: { communitySpace?: string | null }
   return profileCommunitySpace(profile) ?? DEFAULT_COMMUNITY_SPACE
 }
 
-/** Is this board split per space (only 질문·자유) */
+/** Is this board split per space (only the 피드 'feed') */
 export function isSpaceScopedBoard(boardId: string | null | undefined): boolean {
-  return Boolean(boardId) && isAnonymousBoard(String(boardId))
+  return isFeedBoard(boardId)
 }
 
 /** A post's space (posts from before the split → ko) */

@@ -241,8 +241,8 @@ export function CommunityDetailScreen({
   // 질문·자유: the writer may show their nickname (comments there stay anonymous)
   const anonymous = anonymousBoard && post.showNickname !== true
   const isFood = boardId === 'food'
-  // 피드 (owner 12-10): Misaeng's 질문·자유 post page is the feed post (like the app)
-  const isFeed = anonymousBoard && MISAENG_DESIGN
+  // 피드 (owner 12-10): a 'feed' post page is the feed post (like the app)
+  const isFeed = boardId === 'feed'
   const isCptOpt = boardId === 'status'
   const isJobReview = boardId === 'job-review'
   const isRoommate = boardId === 'roommate'

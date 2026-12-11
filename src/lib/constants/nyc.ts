@@ -80,6 +80,8 @@ export const NYC_COMMUNITY_BOARD_IDS = [
   'green-card',
   'anonymous',
   'roommate',
+  // 피드 (owner 12-10): its own board, separate from 질문·자유 ('anonymous') so live apps keep the old board as is
+  'feed',
 ] as const
 
 export type NycCommunityBoardId = (typeof NYC_COMMUNITY_BOARD_IDS)[number]
@@ -171,10 +173,26 @@ export const NYC_COMMUNITY_BOARD_META: Record<
     hasDetailPlaceholder: false,
     detailInput: null,
   },
+  feed: {
+    hasDetail: false,
+    hasDetailPlaceholder: false,
+    detailInput: null,
+  },
 }
 
+/**
+ * 피드 board (owner 12-10). Not in NYC_CATEGORIES (nav / hub lists): the website shows it only when
+ * NEXT_PUBLIC_FEED_WEB=1 (src/lib/community/feedWeb.ts), so misaeng.com keeps the old 질문·자유 board until then.
+ */
+export const FEED_CATEGORY = {
+  id: 'feed',
+  href: '/feed',
+  postHref: '/feed/new',
+  available: true,
+} as const
+
 export function getNycCategory(id: string) {
-  return NYC_CATEGORIES.find((c) => c.id === id)
+  return id === FEED_CATEGORY.id ? FEED_CATEGORY : NYC_CATEGORIES.find((c) => c.id === id)
 }
 
 export function isCommunityBoardId(id: string): id is NycCommunityBoardId {
@@ -233,8 +251,18 @@ export function isMemberOnlyBoard(id: string): boolean {
   return isStatusCommunityBoard(id) || id === 'job-review'
 }
 
+/**
+ * Boards whose posts can be anonymous: 질문·자유 ('anonymous') and the 피드 ('feed', posts show the nickname unless
+ * written anonymously). Both share the anonymity, points and translation rules. New feed-only behavior (spaces,
+ * polls, questions, attachments, nickname comments) checks isFeedBoard instead.
+ */
 export function isAnonymousBoard(id: string): boolean {
-  return id === 'anonymous'
+  return id === 'anonymous' || id === 'feed'
+}
+
+/** 피드 board (owner 12-10): community spaces, polls, questions, attachments, nickname posts + comments */
+export function isFeedBoard(id: string | null | undefined): boolean {
+  return id === 'feed'
 }
 
 export function isMisaengEmail(email: string | null | undefined): boolean {

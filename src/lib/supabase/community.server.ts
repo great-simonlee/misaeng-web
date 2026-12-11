@@ -49,7 +49,7 @@ import {
   normalizeMarketStatus,
 } from '@lib/community/marketplace'
 import { normalizeProxyAuthor } from '@lib/community/proxyAuthor'
-import { isAnonymousBoard, isCommunityBoardId, isStatusCommunityBoard } from '@lib/constants/nyc'
+import { isAnonymousBoard, isCommunityBoardId, isFeedBoard, isStatusCommunityBoard } from '@lib/constants/nyc'
 import { getSupabaseProfile, type SupabaseProfileRecord } from '@lib/supabase/profile.server'
 import { isModerationHidden, normalizeModeration } from '@lib/community/moderation'
 import { isAnonBadgeKind, isHeldPost } from '@lib/community/heldPosts'
@@ -279,17 +279,17 @@ function normalizeCommunityPost(raw: unknown): CommunityPost | null {
         : resolveCityId(typeof data.city === 'string' ? data.city : null),
     // 질문·자유: 닉네임 공개 여부 — 다시 저장할 때 익명으로 돌아가지 않도록 읽는다
     ...(isAnonymousBoard(categoryId) ? { showNickname: data.showNickname === true } : {}),
-    // 질문·자유 feed (12-10): the post's space (missing = 'ko') and the "always shows the author" mark of feed posts
-    ...(isAnonymousBoard(categoryId) && isCommunitySpace(data.space) ? { space: data.space } : {}),
-    ...(isAnonymousBoard(categoryId) && data.showAuthor === true ? { showAuthor: true, showNickname: true } : {}),
+    // 피드 board (12-10): the post's space (missing = 'ko') and the "always shows the author" mark of feed posts
+    ...(isFeedBoard(categoryId) && isCommunitySpace(data.space) ? { space: data.space } : {}),
+    ...(isFeedBoard(categoryId) && data.showAuthor === true ? { showAuthor: true, showNickname: true } : {}),
     // 피드 투표 (12-10): options / multi / endsAt — fixed once created, read back so saves never drop it
-    ...(isAnonymousBoard(categoryId) && normalizeStoredPoll(data.poll) ? { poll: normalizeStoredPoll(data.poll) } : {}),
+    ...(isFeedBoard(categoryId) && normalizeStoredPoll(data.poll) ? { poll: normalizeStoredPoll(data.poll) } : {}),
     // 피드 첨부 (12-10): { kind, id } of a Misaeng item — fixed once created, read back so saves never drop it
-    ...(isAnonymousBoard(categoryId) && normalizeStoredAttachment(data.attachment)
+    ...(isFeedBoard(categoryId) && normalizeStoredAttachment(data.attachment)
       ? { attachment: normalizeStoredAttachment(data.attachment) }
       : {}),
     // 질문 + 답변 채택 (12-10): every feed post says whether it is a question and which answer was adopted
-    ...(isAnonymousBoard(categoryId) ? normalizeQuestionFields(data) : {}),
+    ...(isFeedBoard(categoryId) ? normalizeQuestionFields(data) : {}),
     // 중고거래: 가격·카테고리·거래 상태·결제 방법 (목록 필터, 문의, 부분 수정이 이 값을 쓴다)
     ...(categoryId === 'marketplace'
       ? {
@@ -473,10 +473,10 @@ export async function listStoredCommunityPostsRaw(
       return communityPostMatchesCity(post, city)
     })
 
-  // 맛집·질문·자유 feed (12-10)는 등록일 순으로만 — 글을 고쳐도(updatedAt) 위로 올라오지 않는다
-  if (boardId === 'food' || (boardId != null && isAnonymousBoard(boardId))) {
-    filtered.sort((a, b) => b.createdAt - a.createdAt || (a.id < b.id ? 1 : -1))
-  }
+  // 맛집은 등록일 순으로만 — 글을 고쳐도(updatedAt) 위로 올라오지 않는다
+  if (boardId === 'food') filtered.sort((a, b) => b.createdAt - a.createdAt)
+  // 피드 (12-10): newest first by creation, stable for the cursor
+  else if (isFeedBoard(boardId)) filtered.sort((a, b) => b.createdAt - a.createdAt || (a.id < b.id ? 1 : -1))
   // 면접 후기·비자: 작성일, 또는 새 단계가 추가된 시각 — 내용만 고쳐서는 위로 올라오지 않는다
   else if (boardId === 'job-review' || (boardId != null && isStatusCommunityBoard(boardId))) {
     filtered.sort((a, b) => reviewListedAt(b) - reviewListedAt(a))
@@ -490,12 +490,12 @@ export async function enrichCommunityListPosts(
   boardId?: string,
   options: { counts?: boolean } = {},
 ): Promise<CommunityPost[]> {
-  // 추천·댓글은 글 JSON 이 아니라 따로 저장된다 (글 JSON 의 commentCount 는 늘 0) — 맛집·면접 후기·비자·질문·자유 목록과
-  // 한 페이지 목록(options.counts)은 저장된 댓글·추천에서 센다 (60초 캐시, 댓글/추천 저장 시 바로 비움)
+  // 추천·댓글은 글 JSON 이 아니라 따로 저장된다 (글 JSON 의 commentCount 는 늘 0) — 맛집·면접 후기·비자·피드 목록과
+  // options.counts 목록은 저장된 댓글·추천에서 센다 (60초 캐시, 댓글/추천 저장 시 바로 비움)
   const countBoard =
     boardId === 'food' ||
     boardId === 'job-review' ||
-    (boardId != null && (isStatusCommunityBoard(boardId) || isAnonymousBoard(boardId)))
+    (boardId != null && (isStatusCommunityBoard(boardId) || isFeedBoard(boardId)))
   const withCounts =
     options.counts || countBoard ? await Promise.all(posts.map(enrichStoredCommunityPostCounts)) : posts
   return Promise.all(

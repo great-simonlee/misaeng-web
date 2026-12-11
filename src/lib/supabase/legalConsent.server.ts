@@ -394,6 +394,7 @@ export type WriteConsentSource =
   | 'job-review'
   | 'roommate'
   | 'anonymous'
+  | 'feed'
   | 'marketplace'
 
 export function normalizeWriteConsentSource(
@@ -403,6 +404,7 @@ export function normalizeWriteConsentSource(
     value === 'job-review' ||
     value === 'roommate' ||
     value === 'anonymous' ||
+    value === 'feed' ||
     value === 'marketplace'
   ) {
     return value

@@ -21,7 +21,7 @@ import { boardAlertSubscribers } from './store.server'
  * author. Tapping opens the post (data.type = new_board_post). Missing table → nobody subscribed → nothing is sent.
  */
 
-export const BOARD_ALERT_BOARDS = ['food', 'roommate', 'status', 'job-review', 'anonymous'] as const
+export const BOARD_ALERT_BOARDS = ['food', 'roommate', 'status', 'job-review', 'anonymous', 'feed'] as const
 export type BoardAlertBoard = (typeof BOARD_ALERT_BOARDS)[number]
 
 export const isBoardAlertBoard = (value: unknown): value is BoardAlertBoard =>
@@ -34,6 +34,7 @@ const TEXT_KEY: Record<BoardAlertBoard, string> = {
   status: 'status',
   'job-review': 'jobReview',
   anonymous: 'anonymous',
+  feed: 'feed',
 }
 
 export function notifyNewBoardPost(
@@ -56,7 +57,7 @@ async function run(
 ) {
   const author = post.authorUid?.trim() || ''
   const subscribers = (await boardAlertSubscribers(board)).filter((uid) => uid !== author)
-  // 질문·자유 feed (12-10): only members of the post's community space can see it, so only they get the alert
+  // 피드 (12-10): only members of the post's community space can see it, so only they get the alert
   const userIds = isSpaceScopedBoard(board) ? await inSpace(subscribers, postCommunitySpace(post)) : subscribers
   if (userIds.length === 0) return
   // One per author per board per day (posting, deleting and posting again must not push everyone each time)

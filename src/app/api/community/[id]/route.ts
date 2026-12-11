@@ -66,7 +66,7 @@ import { isHeldPost } from '@lib/community/heldPosts'
 import { pollViewsFor, withPollView } from '@lib/supabase/pollVotes.server'
 import { attachmentViewsFor, withAttachmentView } from '@lib/community/attachment.server'
 import { getViewerReportedKeys } from '@lib/community/reports.server'
-import { isAnonymousBoard, isMisaengEmail, isStatusCommunityBoard } from '@lib/constants/nyc'
+import { isAnonymousBoard, isFeedBoard, isMisaengEmail, isStatusCommunityBoard } from '@lib/constants/nyc'
 import {
   MARKET_PHOTO_MAX,
   normalizeMarketCategory,
@@ -162,8 +162,8 @@ export async function GET(request: Request, context: RouteContext) {
     if (!stored) {
       return NextResponse.json({ error: 'Not found' }, { status: 404 })
     }
-    // 댓글·추천 수는 글 JSON 이 아니라 따로 저장된 댓글·추천에서 센다
-    const post = await enrichStoredCommunityPostCounts(stored)
+    // 피드 글: 댓글·추천 수는 글 JSON 이 아니라 따로 저장된 댓글·추천에서 센다 (other boards as before)
+    const post = isFeedBoard(stored.categoryId) ? await enrichStoredCommunityPostCounts(stored) : stored
     if (post.status === 'closed') {
       const user = await resolveAuthenticatedUser()
       if (!user?.uid || user.uid !== post.authorUid) {
@@ -325,8 +325,8 @@ export async function PATCH(request: Request, context: RouteContext) {
   const isJobReview = existing.categoryId === 'job-review'
   const isRoommate = existing.categoryId === 'roommate'
   const isMarket = existing.categoryId === 'marketplace'
-  // 질문·자유 feed posts keep their photos (up to 4) + thumbnail on edit, same as POST /api/community
-  const isFeed = isAnonymousBoard(existing.categoryId)
+  // 피드 posts keep their photos (up to 4) + thumbnail on edit, same as POST /api/community
+  const isFeed = isFeedBoard(existing.categoryId)
   const menuItems = isFood
     ? normalizeFoodMenuItems(body.menuItems ?? existing.menuItems).slice(0, FOOD_PHOTOS_MAX)
     : []
@@ -661,7 +661,7 @@ export async function PATCH(request: Request, context: RouteContext) {
     // 피드 투표 stays as created: a PATCH never sends or changes `poll` (it is not read from the body)
     ...existing,
     // 질문·자유: 수정할 때 익명 / 닉네임 공개를 바꿀 수 있다 (안 보내면 그대로)
-    // (질문·자유 feed posts — showAuthor — always show the author: the switch only applies to older posts)
+    // (피드 posts — showAuthor — always show the author)
     ...(isAnonymousBoard(existing.categoryId) && existing.showAuthor !== true && typeof body.showNickname === 'boolean'
       ? { showNickname: body.showNickname }
       : {}),

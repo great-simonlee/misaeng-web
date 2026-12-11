@@ -64,6 +64,7 @@ import {
 import { getRoommateAreaGroups, roommateLocationInArea, roommateToday } from '@lib/community/roommate'
 import {
   isAnonymousBoard,
+  isFeedBoard,
   isCommunityBoardId,
   isStatusCommunityBoard,
 } from '@lib/constants/nyc'
@@ -203,9 +204,11 @@ export async function GET(request: Request) {
       }
       const locale = await getRequestLocale(request)
       // 내 글 목록도 지금 프로필 사진으로 (사진을 바꾼 뒤 예전 글에 옛 사진이 남지 않게)
-      // 댓글·추천 수는 따로 저장된 댓글·추천에서 센다 (글 JSON 에는 없다)
+      // 피드 글의 댓글·추천 수는 따로 저장된 댓글·추천에서 센다 (글 JSON 에는 없다). Other boards answer as before.
       const minePosts = await Promise.all(
-        (await listStoredCommunityPostsByAuthor(user.uid)).map(enrichStoredCommunityPostCounts),
+        (await listStoredCommunityPostsByAuthor(user.uid)).map((post) =>
+          isFeedBoard(post.categoryId) ? enrichStoredCommunityPostCounts(post) : post,
+        ),
       )
       const posts = localizePosts(await withLiveAuthors(minePosts), locale, {
         hidePending: false,
@@ -229,8 +232,8 @@ export async function GET(request: Request) {
     const user = await resolveAuthenticatedUser()
     const city = resolveCityId(searchParams.get('city'))
     const locale = await getRequestLocale(request)
-    // 질문·자유 feed (12-10): only the viewer's community space (guests / no space picked yet → ko), newest first,
-    // no topic filter (the 질문/자유 topic tabs are gone; old app builds that still send ?topic= get the whole feed)
+    // 피드 board (12-10): only the viewer's community space (guests / no space picked yet → ko), newest first,
+    // no topic filter. 질문·자유 ('anonymous') keeps its topic filter and has no spaces (live apps).
     const space = isSpaceScopedBoard(board) ? await getViewerCommunitySpace(user?.uid) : null
     // 앱이 ?limit= 을 보내면 페이지 단위로 (예전 앱은 지금처럼 전체 목록)
     const limit = pageLimit(searchParams.get('limit'))
@@ -465,7 +468,7 @@ export async function POST(request: Request) {
       body?.cptOptTips,
       body?.jobReviewTimeline,
       body?.jobReviewTips,
-      pollOptionTexts(body?.poll),
+      isFeedBoard(categoryId) ? pollOptionTexts(body?.poll) : undefined,
     )
   ) {
     return NextResponse.json(
@@ -475,15 +478,15 @@ export async function POST(request: Request) {
   }
 
   const now = Date.now()
-  // 피드 투표 (owner 12-10): only on the 질문·자유 feed; 2–4 unique options ≤ 40 chars, 1 / 3 / 7 days. A poll post has
-  // no photos (the composer keeps them apart so cards stay clean).
-  const pollInput = isAnonymousBoard(categoryId) ? parsePollInput(body?.poll, now) : ({ ok: true, poll: null } as const)
+  // 피드 투표 (owner 12-10): only on the 피드 board ('feed'); 2–4 unique options ≤ 40 chars, 1 / 3 / 7 days. A poll post
+  // has no photos (the composer keeps them apart so cards stay clean). Other boards ignore `poll` (as before).
+  const pollInput = isFeedBoard(categoryId) ? parsePollInput(body?.poll, now) : ({ ok: true, poll: null } as const)
   if (!pollInput.ok) {
     return NextResponse.json({ error: pollInput.reason, code: POLL_INVALID_CODE }, { status: 400 })
   }
   const poll = pollInput.poll
   // 질문 + 답변 채택 (owner 12-10): feed only, and a question is never a poll
-  const isQuestion = isAnonymousBoard(categoryId) && body?.isQuestion === true
+  const isQuestion = isFeedBoard(categoryId) && body?.isQuestion === true
   if (isQuestion && poll) {
     return NextResponse.json({ error: 'A question cannot have a poll.', code: POLL_INVALID_CODE }, { status: 400 })
   }
@@ -491,7 +494,7 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: 'A poll post cannot have photos.', code: POLL_INVALID_CODE }, { status: 400 })
   }
   // 피드 첨부 (owner 12-10): one Misaeng item (매물 / 채용 / 맛집 / 회사) that must exist now; no photos or poll with it
-  const attachmentInput = isAnonymousBoard(categoryId)
+  const attachmentInput = isFeedBoard(categoryId)
     ? await parseAttachmentInput(body?.attachment, locale)
     : ({ ok: true, attachment: null } as const)
   if (!attachmentInput.ok) {
@@ -513,16 +516,19 @@ export async function POST(request: Request) {
   // 질문·자유 feed (owner 2026-12-10): posts show the author's nickname, profile photo and badges by default
   // (showAuthor). Old app builds still have the 익명 / 닉네임 switch and always send showNickname: an explicit
   // `false` keeps that post anonymous, so nobody who picked 익명 on an old build is exposed.
-  const showNickname = isAnonymousBoard(categoryId) && body?.showNickname !== false
+  // 질문·자유 ('anonymous', live apps): anonymous unless the writer picked 닉네임 (showNickname: true), as before.
+  const showNickname = isFeedBoard(categoryId)
+    ? body?.showNickname !== false
+    : isAnonymousBoard(categoryId) && body?.showNickname === true
   const isAnonymous = isAnonymousBoard(categoryId) && !showNickname
   const foodLayout = isFood ? normalizeFoodLayout(body?.foodLayout) : undefined
   // 서버 상한: 새 형식 12/6 (예전 앱·웹은 8/4로 스스로 제한)
   const menuItems = isFood ? normalizeFoodMenuItems(body?.menuItems).slice(0, FOOD_PHOTOS_MAX) : []
   const galleryPhotos =
-    isFood || isRoommate || isMarket || isAnonymousBoard(categoryId)
+    isFood || isRoommate || isMarket || isFeedBoard(categoryId)
       ? normalizeFoodGalleryPhotos(body?.galleryPhotos).slice(
           0,
-          isMarket ? MARKET_PHOTO_MAX : isFood ? FOOD_INTERIOR_MAX : isAnonymousBoard(categoryId) ? 4 : undefined,
+          isMarket ? MARKET_PHOTO_MAX : isFood ? FOOD_INTERIOR_MAX : isFeedBoard(categoryId) ? 4 : undefined,
         )
       : []
   // 중고거래: 위치는 ZIP 코드만 (정확한 주소는 받지 않는다)
@@ -843,7 +849,7 @@ export async function POST(request: Request) {
   const post: CommunityPost = {
     id,
     ...(isAnonymousBoard(categoryId) ? { showNickname } : {}),
-    ...(isAnonymousBoard(categoryId) && showNickname ? { showAuthor: true } : {}),
+    ...(isFeedBoard(categoryId) && showNickname ? { showAuthor: true } : {}),
     ...(space ? { space } : {}),
     ...(poll ? { poll } : {}),
     ...(attachment ? { attachment } : {}),
@@ -878,7 +884,7 @@ export async function POST(request: Request) {
     recommendCount: 0,
     commentCount: 0,
     beenThereCount: 0,
-    thumbnailUrl: isFood || isRoommate || isMarket || isAnonymousBoard(categoryId) ? thumbnailUrl : null,
+    thumbnailUrl: isFood || isRoommate || isMarket || isFeedBoard(categoryId) ? thumbnailUrl : null,
     partySize: isFood ? partySize : null,
     totalSpend: isFood ? totalSpend : null,
     tipIncluded: isFood ? tipIncluded : null,
@@ -1048,7 +1054,7 @@ async function communityListPage(input: {
   const shownIds = new Set(localizePosts(filtered, locale).map((post) => post.id))
   const matching = filtered.filter((post) => shownIds.has(post.id))
   const { page, nextCursor } = pageAfter(matching, cursor, limit)
-  const enriched = status ? page : await enrichCommunityListPosts(page, board, { counts: true })
+  const enriched = status ? page : await enrichCommunityListPosts(page, board, { counts: isFeedBoard(board) })
   const [offerVerified, pagePolls, pageAttachments] = await Promise.all([
     board === 'job-review' ? getOfferVerifiedPostIds(enriched) : null,
     pollViewsFor(enriched, user?.uid),

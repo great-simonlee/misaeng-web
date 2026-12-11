@@ -19,6 +19,7 @@ import { CitySelectModal } from '@widgets/nyc/CitySelectModal'
 import { AppHandoffButton } from '@components/AppHandoff'
 import { marketUnreadCount } from '@lib/marketplace/inquiries.client'
 import { byBrand, MISAENG_DESIGN } from '@lib/brand/design'
+import { FEED_WEB } from '@lib/community/feedWeb'
 
 /** 문구: nav.links.<key> */
 const NAV_LINKS = [
@@ -29,7 +30,8 @@ const NAV_LINKS = [
   { path: '/status', key: 'status' },
   { path: '/job-review', key: 'jobReview' },
   { path: '/roommate', key: 'roommate', ellieoOnly: true },
-  { path: '/anonymous', key: 'anonymous' },
+  // 피드 (owner 12-10): NEXT_PUBLIC_FEED_WEB=1 → 피드 (/feed, board 'feed') instead of 질문·자유
+  FEED_WEB ? { path: '/feed', key: 'feed' } : { path: '/anonymous', key: 'anonymous' },
 ] as const
 
 /** 문구: nav.account.<key> */

@@ -14,10 +14,10 @@ import {
   SCHOOL_VERIFY_REQUIRED_CODE,
   WORKPLACE_PENDING_COMMENT_CODE,
 } from '@lib/community/schoolGate'
-import { isHeldPost } from '@lib/community/heldPosts'
+import { anonBadgeKindFor, isHeldPost } from '@lib/community/heldPosts'
 import { getMockCommunityPost } from '@lib/constants/communityMock'
 import { listMockCommunityComments } from '@lib/constants/communityCommentsMock'
-import { isAnonymousBoard } from '@lib/constants/nyc'
+import { isAnonymousBoard, isFeedBoard } from '@lib/constants/nyc'
 import { notifyUsers, previewText } from '@lib/push/notify.server'
 import {
   getStoredCommunityPost,
@@ -77,8 +77,9 @@ export async function GET(request: Request, context: RouteContext) {
       blocked,
     )
 
-    // 질문·자유 feed (12-10): comments with showAuthor show the writer like other boards; older ones stay anonymous
+    // 피드 (12-10): comments with showAuthor show the writer like other boards. 질문·자유 comments stay anonymous.
     const shows = (item: CommunityComment) => commentShowsAuthor(item, categoryId)
+    const isFeed = isFeedBoard(categoryId)
     if (stored.length > 0 && stored.some(shows)) {
       const enriched = await enrichCommentAuthors(stored, shows)
       const changed = enriched.some(
@@ -113,7 +114,16 @@ export async function GET(request: Request, context: RouteContext) {
 
     const locale = await getRequestLocale(request)
     // isMine: 앱이 내 댓글(수정·삭제)과 남의 댓글(신고·차단)을 구분하는 값. 익명 댓글의 작성자 uid는 내보내지 않는다
-    // author / isPostAuthor (12-10): see withCommentAuthor — null on anonymous comments
+    // 질문·자유 and the other boards: the same response as before the feed
+    if (!isFeed) {
+      return NextResponse.json({
+        comments: localizeComments(comments, locale, { viewerUid: user?.uid, anonymous: isAnonymous }).map((item) => ({
+          ...hideCommentAuthorEmail(item, user?.uid),
+          isMine: Boolean(user?.uid && item.authorUid === user.uid),
+        })),
+      })
+    }
+    // 피드: author / isPostAuthor (12-10): see withCommentAuthor — null on anonymous comments
     return NextResponse.json({
       comments: comments.map((raw) => {
         const [item] = localizeComments([raw], locale, {
@@ -326,9 +336,10 @@ export async function POST(request: Request, context: RouteContext) {
 
   const resolvedPost = await resolvePost(postId)
   const categoryId = resolvedPost?.categoryId ?? null
-  // 질문·자유 feed (owner 2026-12-10): new comments (and replies) show the writer's nickname + avatar (showAuthor).
-  // Comments written before stay anonymous. So no comment is written anonymously any more.
-  const showAuthor = categoryId ? isAnonymousBoard(categoryId) : false
+  // 피드 (owner 2026-12-10): comments (and replies) show the writer's nickname + avatar (showAuthor).
+  // 질문·자유 ('anonymous', live apps): comments are anonymous, as before.
+  const showAuthor = isFeedBoard(categoryId)
+  const isAnonymous = categoryId ? isAnonymousBoard(categoryId) && !showAuthor : false
 
   const existing = await listStoredCommunityComments(postId)
   let parentId =
@@ -349,8 +360,9 @@ export async function POST(request: Request, context: RouteContext) {
   }
 
   const now = Date.now()
-  const authorNickname =
-    resolveCommunityNickname(
+  const authorNickname = isAnonymous
+    ? null
+    : resolveCommunityNickname(
         profile
           ? {
               nickname:
@@ -372,19 +384,24 @@ export async function POST(request: Request, context: RouteContext) {
         user.email,
       ) ||
       null
-  const authorPhotoURL =
-    (typeof profile?.photoURL === 'string' && profile.photoURL.trim()) ||
+  const authorPhotoURL = isAnonymous
+    ? null
+    : (typeof profile?.photoURL === 'string' && profile.photoURL.trim()) ||
       (typeof payload?.authorPhotoURL === 'string'
         ? payload.authorPhotoURL.trim() || null
         : null) ||
       null
-  const authorSchoolId =
-    (typeof profile?.verifiedSchoolId === 'string' &&
+  const authorSchoolId = isAnonymous
+    ? null
+    : (typeof profile?.verifiedSchoolId === 'string' &&
         profile.verifiedSchoolId.trim()) ||
       null
 
-  // (익명 댓글의 anonBadgeKind는 예전 댓글에만 남아 있다 — 새 댓글은 작성자를 보인다)
+  // 익명 댓글: 배지 종류만 남긴다 (1.0.7부터 새 댓글만, 학교 이름은 없음)
+  const anonBadgeKind = isAnonymous ? anonBadgeKindFor(profile) : null
+
   const comment: CommunityComment = {
+    ...(anonBadgeKind ? { anonBadgeKind } : {}),
     ...(showAuthor ? { showAuthor: true } : {}),
     id: `cmt_${now.toString(36)}_${Math.random().toString(36).slice(2, 8)}`,
     postId,
@@ -423,8 +440,8 @@ export async function POST(request: Request, context: RouteContext) {
         parentAuthorUid: parent?.authorUid ?? null,
         body: comment.body,
       })
-      // 새 댓글은 작성자를 보이므로 푸시에도 닉네임
-      void notifyCommentPush({ comment, post, parent, isAnonymous: false }).catch((pushError) => {
+      // 피드 댓글은 작성자를 보이므로 푸시에도 닉네임 (질문·자유는 예전처럼 익명)
+      void notifyCommentPush({ comment, post, parent, isAnonymous }).catch((pushError) => {
         console.error('Community comment push error:', pushError)
       })
     } catch (creditError) {
@@ -432,10 +449,9 @@ export async function POST(request: Request, context: RouteContext) {
     }
 
     return NextResponse.json({
-      comment: {
-        ...withCommentAuthor(comment, { categoryId, post: resolvedPost }),
-        isMine: true,
-      },
+      comment: showAuthor
+        ? { ...withCommentAuthor(comment, { categoryId, post: resolvedPost }), isMine: true }
+        : sanitizeAnonymousCommunityComment(comment, user.uid),
     })
   } catch (error) {
     console.error('Community comment create error:', error)
@@ -527,10 +543,13 @@ export async function PATCH(request: Request, context: RouteContext) {
     await saveStoredCommunityComments(postId, next)
     const post = await resolvePost(postId)
     const categoryId = post?.categoryId ?? null
+    const isAnonymous = categoryId ? isAnonymousBoard(categoryId) : false
     return NextResponse.json({
-      comment: commentShowsAuthor(updated, categoryId)
+      comment: isFeedBoard(categoryId) && commentShowsAuthor(updated, categoryId)
         ? { ...withCommentAuthor(updated, { categoryId, post }), isMine: true }
-        : sanitizeAnonymousCommunityComment(updated, user.uid),
+        : isAnonymous
+          ? sanitizeAnonymousCommunityComment(updated, user.uid)
+          : updated,
     })
   } catch (error) {
     console.error('Community comment update error:', error)

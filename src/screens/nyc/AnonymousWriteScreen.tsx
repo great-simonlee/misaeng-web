@@ -87,12 +87,8 @@ export function AnonymousWriteScreen({
   const [postTitle, setPostTitle] = useState('')
   const [contentHtml, setContentHtml] = useState('')
   const [topic, setTopic] = useState('')
-  /**
-   * 질문·자유 feed (owner 2026-12-10): new posts always show the author's nickname, so the 익명 / 닉네임 switch is only
-   * shown when editing a post written before the feed (those keep their choice).
-   */
-  const [showNickname, setShowNickname] = useState(true)
-  const [authorSwitch, setAuthorSwitch] = useState(false)
+  /** 질문·자유: 기본 익명, 고르면 닉네임·프로필·인증 배지를 보인다 */
+  const [showNickname, setShowNickname] = useState(false)
   const [draftHydrated, setDraftHydrated] = useState(isEdit)
   const [draftSavedAt, setDraftSavedAt] = useState<number | null>(null)
   const orientation = useAnonymousWriteOrientation(!isEdit)
@@ -134,7 +130,6 @@ export function AnonymousWriteScreen({
         setContentHtml(post.contentHtml)
         setTopic(post.location)
         setShowNickname(post.showNickname === true)
-        setAuthorSwitch(post.showAuthor !== true)
       } catch (err) {
         if (!cancelled) {
           toastError(
@@ -338,7 +333,6 @@ export function AnonymousWriteScreen({
             }
             aside={
               <>
-                {authorSwitch && (
                 <WriteAsideCard title={t('anonymousWrite.authorLabel')}>
             {/* Who the post shows as: anonymous (default) or the writer's nickname with their verification marks */}
             <div className='mt-4 flex items-center gap-3'>
@@ -361,7 +355,6 @@ export function AnonymousWriteScreen({
               </div>
             </div>
                 </WriteAsideCard>
-                )}
                 <CommunityWritingGuidelines anonymous className='rounded-[1.375rem] p-5' />
                 <WriteSubmitCard
                   missing={missing}
@@ -464,8 +457,6 @@ export function AnonymousWriteScreen({
                 />
               ))}
             </div>
-            {authorSwitch && (
-              <>
             {/* Who the post shows as: anonymous (default) or the writer's nickname with their verification marks */}
             <div className='mt-4 flex items-center gap-3'>
               <span className='text-[13px] font-medium text-[var(--muted-foreground)]'>{t('anonymousWrite.authorLabel')}</span>
@@ -486,8 +477,6 @@ export function AnonymousWriteScreen({
                 ))}
               </div>
             </div>
-              </>
-            )}
           </CreateSection>
 
           <CreateSection

@@ -15,7 +15,7 @@ import { POLL_OPTION_TEXT_MAX, POLL_OPTIONS_MAX, POLL_OPTIONS_MIN } from '@lib/c
 import { canWriteOnBoard, isAccountSuspended } from '@lib/community/schoolGate'
 import { COMMUNITY_SPACE_REQUIRED_CODE } from '@lib/community/space'
 import { uploadCommunityImageFile } from '@lib/community/upload.client'
-import { isAnonymousBoard } from '@lib/constants/nyc'
+import { isFeedBoard } from '@lib/constants/nyc'
 import { useFormat, useT } from '@lib/i18n/client'
 import { cn } from '@lib'
 import { AccountSuspendedNotice } from '@widgets/nyc/AccountSuspendedNotice'
@@ -100,7 +100,7 @@ export function FeedComposerScreen({ editPostId }: { editPostId?: string }) {
   const href = useCityPath()
   const router = useRouter()
   const isEdit = Boolean(editPostId)
-  const loginNext = editPostId ? href(`/anonymous/${editPostId}/edit`) : href('/anonymous/new')
+  const loginNext = editPostId ? href(`/feed/${editPostId}/edit`) : href('/feed/new')
   const { user, profile, loading, isAuthenticated } = useRequireAuth(loginNext)
   const { avatarURL, avatarName, nickname } = useAuth()
   const { error: toastError, success } = useToast()
@@ -130,9 +130,9 @@ export function FeedComposerScreen({ editPostId }: { editPostId?: string }) {
       try {
         const post = await fetchCommunityPost(editPostId)
         if (cancelled) return
-        if (!post || !isAnonymousBoard(post.categoryId)) {
+        if (!post || !isFeedBoard(post.categoryId)) {
           toastError(t('write.errors.postNotFound'))
-          router.replace(href('/anonymous'))
+          router.replace(href('/feed'))
           return
         }
         if (post.authorUid !== user.uid) {
@@ -145,7 +145,7 @@ export function FeedComposerScreen({ editPostId }: { editPostId?: string }) {
       } catch (err) {
         if (cancelled) return
         toastError(getErrorMessage(localizeCommunityError(err, t), t('detail.loadFailed')))
-        router.replace(href('/anonymous'))
+        router.replace(href('/feed'))
       }
     })()
     return () => {
@@ -169,7 +169,7 @@ export function FeedComposerScreen({ editPostId }: { editPostId?: string }) {
     node.style.height = `${Math.max(node.scrollHeight, 96)}px`
   }, [draft.text, hydrated])
 
-  const backHref = isEdit && editPostId ? href(`/anonymous/${editPostId}`) : href('/anonymous')
+  const backHref = isEdit && editPostId ? href(`/feed/${editPostId}`) : href('/feed')
   const textLength = draft.text.trim().length
   const pollValid =
     !draft.poll ||
@@ -240,7 +240,7 @@ export function FeedComposerScreen({ editPostId }: { editPostId?: string }) {
       })
       writeDraft(user.uid, null)
       success(t('write.created'))
-      router.push(href('/anonymous'))
+      router.push(href('/feed'))
     } catch (err) {
       if (err instanceof FeedRequestError && err.code === COMMUNITY_SPACE_REQUIRED_CODE) {
         toastError(t('feed.needSpace'))
@@ -260,7 +260,7 @@ export function FeedComposerScreen({ editPostId }: { editPostId?: string }) {
     )
   }
   if (isAccountSuspended(profile)) return <AccountSuspendedNotice />
-  if (!canWriteOnBoard(profile, 'anonymous')) return <SchoolVerificationRequired nextPath={loginNext} boardId='anonymous' />
+  if (!canWriteOnBoard(profile, 'feed')) return <SchoolVerificationRequired nextPath={loginNext} boardId='feed' />
 
   const topicColor = draft.topic ? feedTopicColor(draft.topic) : null
   const showStarters = !isEdit && !draft.text.trim() && !draft.poll
@@ -473,7 +473,7 @@ export function FeedComposerScreen({ editPostId }: { editPostId?: string }) {
           agreeing={orientation.agreeing}
           error={orientation.error}
           onAgree={() => void orientation.agree()}
-          onLeave={() => router.push(href('/anonymous'))}
+          onLeave={() => router.push(href('/feed'))}
           title={tReviews('orientation.title')}
           agreeLabel={orientation.agreeing ? tReviews('orientation.saving') : tReviews('orientation.agree')}
           leaveLabel={tReviews('orientation.backToList')}

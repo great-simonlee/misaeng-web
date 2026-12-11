@@ -29,6 +29,10 @@
       "description": "Find roommates, rooms, and sublets"
     },
     "anonymous": {
+      "title": "Ask & Talk",
+      "description": "Ask anything, talk freely"
+    },
+    "feed": {
       "title": "Feed",
       "description": "Ask anything, talk freely"
     },

@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import { notFound, redirect } from 'next/navigation'
 
 import { BRAND_CONFIG } from '@lib/brand'
+import { FEED_WEB } from '@lib/community/feedWeb'
 import { isCityId } from '@lib/constants/cities'
 import { isLocale } from '@lib/i18n/locales'
 import { cityPageMetadata, metadataLocale, pageName } from '@lib/i18n/cityMetadata.server'
@@ -35,6 +36,8 @@ export default async function CommunityNewPage({
 }: CommunityNewPageProps) {
   const { locale, city, board } = await params
   if (!isLocale(locale) || !isCityId(city) || !isCommunityBoardId(board)) notFound()
+  // 피드 board: website UI only with NEXT_PUBLIC_FEED_WEB=1
+  if (board === 'feed' && (!FEED_WEB || BRAND_CONFIG.id !== 'misaeng')) notFound()
 
   const redirectTo = getCommunityBoardRedirect(board, city)
   if (redirectTo) redirect(localePath(locale, `${redirectTo}/new`))

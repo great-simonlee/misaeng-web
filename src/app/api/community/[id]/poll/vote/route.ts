@@ -9,7 +9,7 @@ import { isPostInViewerSpace } from '@lib/community/space.server'
 import { getViewerBlockedUids } from '@lib/community/blocks.server'
 import { isHeldPost } from '@lib/community/heldPosts'
 import { isModerationHidden } from '@lib/community/moderation'
-import { isAnonymousBoard } from '@lib/constants/nyc'
+import { isFeedBoard } from '@lib/constants/nyc'
 import {
   isPollClosed,
   normalizeStoredPoll,
@@ -105,7 +105,7 @@ async function loadVisiblePoll(
   uid: string,
 ): Promise<{ post: CommunityPost; poll: StoredPoll } | null> {
   const post = await getStoredCommunityPost(id)
-  if (!post || !isAnonymousBoard(post.categoryId)) return null
+  if (!post || !isFeedBoard(post.categoryId)) return null
   const poll = normalizeStoredPoll(post.poll)
   if (!poll) return null
   const isAuthor = post.authorUid === uid

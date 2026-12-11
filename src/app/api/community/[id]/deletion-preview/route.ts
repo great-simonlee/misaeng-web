@@ -26,7 +26,7 @@ export async function GET(request: Request, context: RouteContext) {
     const post = await getStoredCommunityPost(id)
     if (!post) return pointsJson({ error: t('common.postNotFound') }, 404)
     if (post.authorUid !== user.uid) return pointsJson({ error: t('common.forbidden') }, 403)
-    if (post.categoryId === 'anonymous') return pointsJson(none)
+    if (post.categoryId === 'anonymous' || post.categoryId === 'feed') return pointsJson(none)
 
     const { previewPostDeletion } = await import('@lib/points/facade.server')
     const { clawback, pendingCancel } = await previewPostDeletion({ uid: user.uid, postId: id })

@@ -28,7 +28,7 @@ export async function fetchFeedPage(
   cursor: string | null,
   signal?: AbortSignal,
 ): Promise<FeedPage> {
-  const params = new URLSearchParams({ board: 'anonymous', city, limit: String(FEED_PAGE_SIZE) })
+  const params = new URLSearchParams({ board: 'feed', city, limit: String(FEED_PAGE_SIZE) })
   if (cursor) params.set('cursor', cursor)
   const res = await fetch(`/api/community?${params.toString()}`, { cache: 'no-store', signal })
   if (!res.ok) throw new Error('feed page failed')
@@ -124,7 +124,7 @@ export function feedTextToHtml(text: string): string {
 export async function createFeedPost(input: FeedCreateInput): Promise<FeedPost> {
   const text = input.text.trim()
   const body: Record<string, unknown> = {
-    categoryId: 'anonymous',
+    categoryId: 'feed',
     city: input.city,
     title: feedTitleFromText(text),
     contentHtml: feedTextToHtml(text),

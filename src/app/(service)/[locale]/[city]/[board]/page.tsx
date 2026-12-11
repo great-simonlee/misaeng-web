@@ -18,6 +18,7 @@ import {
 import { CommunityBoardWipScreen } from '@screens/nyc/CommunityBoardWipScreen'
 import { CommunityListScreen } from '@screens/nyc/CommunityListScreen'
 import { FeedScreen } from '@screens/nyc/FeedScreen'
+import { FEED_WEB } from '@lib/community/feedWeb'
 
 interface CommunityBoardPageProps {
   params: Promise<{ locale: string; city: string; board: string }>
@@ -42,6 +43,8 @@ export default async function CommunityBoardPage({
 }: CommunityBoardPageProps) {
   const { locale, city, board } = await params
   if (!isLocale(locale) || !isCityId(city) || !isCommunityBoardId(board)) notFound()
+  // 피드 board: website UI only with NEXT_PUBLIC_FEED_WEB=1 (misaeng.com keeps 질문·자유 until then)
+  if (board === 'feed' && (!FEED_WEB || BRAND_CONFIG.id !== 'misaeng')) notFound()
 
   const redirectTo = getCommunityBoardRedirect(board, city)
   if (redirectTo) redirect(localePath(locale, redirectTo))
@@ -57,8 +60,8 @@ export default async function CommunityBoardPage({
     return <CommunityBoardWipScreen boardId={board} title={title} />
   }
 
-  // 피드 (owner 12-10): Misaeng's 질문·자유 is one newest-first feed per community space, like the app
-  if (board === 'anonymous' && BRAND_CONFIG.id === 'misaeng') return <FeedScreen />
+  // 피드 (owner 12-10): one newest-first feed per community space, like the app (board 'feed')
+  if (board === 'feed') return <FeedScreen />
 
   const list = <CommunityListScreen boardId={board} title={title} />
   return isMemberOnlyBoard(board) ? <MemberGate>{list}</MemberGate> : list

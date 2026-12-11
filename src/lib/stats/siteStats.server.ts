@@ -56,7 +56,7 @@ async function loadSiteStats(): Promise<SiteStats> {
     if (board === 'food') posts.food += 1
     else if (board === 'roommate') posts.roommate += 1
     else if (board === 'job-review') posts.jobReview += 1
-    else if (board === 'anonymous') posts.anonymous += 1
+    else if (board === 'anonymous' || board === 'feed') posts.anonymous += 1
     // 비자·OPT·영주권 통합 게시판 (status + 레거시 cpt-opt / visa / green-card)
     else if (isStatusCommunityBoard(board)) posts.visa += 1
   }

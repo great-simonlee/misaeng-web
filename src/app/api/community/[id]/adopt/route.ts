@@ -10,7 +10,7 @@ import { isPostInViewerSpace } from '@lib/community/space.server'
 import { getViewerBlockedUids } from '@lib/community/blocks.server'
 import { isHeldPost } from '@lib/community/heldPosts'
 import { isModerationHidden } from '@lib/community/moderation'
-import { isAnonymousBoard } from '@lib/constants/nyc'
+import { isFeedBoard } from '@lib/constants/nyc'
 import { ADOPT_ERROR_CODES, ADOPT_UNDO_MS, canUndoAdoption } from '@lib/community/answers'
 import { cancelAnswerAdoption, notifyAnswerAdopted, recordAnswerAdoption } from '@lib/community/answers.server'
 import type { CommunityPost } from '@/types/nyc'
@@ -127,7 +127,7 @@ async function loadQuestion(
   uid: string,
 ): Promise<{ post: CommunityPost } | { response: NextResponse }> {
   const post = await getStoredCommunityPost(id)
-  if (!post || !isAnonymousBoard(post.categoryId) || !(await isPostInViewerSpace(post, uid))) {
+  if (!post || !isFeedBoard(post.categoryId) || !(await isPostInViewerSpace(post, uid))) {
     return { response: NextResponse.json({ error: 'Not found' }, { status: 404 }) }
   }
   if (post.authorUid !== uid) {

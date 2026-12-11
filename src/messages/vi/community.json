@@ -29,6 +29,10 @@
       "description": "Tìm roommate, phòng và sublet"
     },
     "anonymous": {
+      "title": "Hỏi đáp & Tự do",
+      "description": "Hỏi bất cứ điều gì, trò chuyện thoải mái"
+    },
+    "feed": {
       "title": "Bảng tin",
       "description": "Hỏi bất cứ điều gì, trò chuyện thoải mái"
     },

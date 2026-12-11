@@ -1,5 +1,5 @@
 import { sanitizeGuestAuthorForViewer } from '@lib/community/guest'
-import { isAnonymousBoard } from '@lib/constants/nyc'
+import { isAnonymousBoard, isFeedBoard } from '@lib/constants/nyc'
 import { postCommunitySpace, type CommunitySpace } from '@lib/community/space'
 import type { CommunityComment, CommunityPost } from '@/types/nyc'
 
@@ -90,24 +90,25 @@ export function hideCommentAuthorEmail(
  */
 export function withFeedAuthor<T extends CommunityPost>(
   post: T,
-): T & { author: { nickname: string; avatarUrl: string | null } | null; space?: CommunitySpace; showAuthor?: boolean } {
-  const anonymous = isAnonymousBoard(post.categoryId) && post.showNickname !== true
+): T & { author?: { nickname: string; avatarUrl: string | null } | null; space?: CommunitySpace; showAuthor?: boolean } {
+  // 피드 board only — 질문·자유 and the other boards answer exactly as before the feed
+  if (!isFeedBoard(post.categoryId)) return post
+  const anonymous = post.showNickname !== true
   const nickname = anonymous ? '' : post.authorNickname?.trim() || ''
   const author = nickname ? { nickname, avatarUrl: post.authorPhotoURL?.trim() || null } : null
-  if (!isAnonymousBoard(post.categoryId)) return { ...post, author }
   return { ...post, author, space: postCommunitySpace(post), showAuthor: post.showAuthor === true }
 }
 
 /**
- * 질문·자유 feed comments (owner 2026-12-10): new comments store `showAuthor: true` and show the writer's nickname
- * + avatar. Comments on the 'anonymous' board written before that have no flag and stay anonymous (privacy).
- * Other boards always show the commenter.
+ * 피드 comments (owner 2026-12-10): comments on board 'feed' store `showAuthor: true` and show the writer's nickname
+ * + avatar. 질문·자유 ('anonymous') comments are always anonymous, as before. Other boards always show the commenter.
  */
 export function commentShowsAuthor(
   comment: Pick<CommunityComment, 'showAuthor'>,
   categoryId: string | null | undefined,
 ): boolean {
-  return !categoryId || !isAnonymousBoard(categoryId) || comment.showAuthor === true
+  if (!categoryId || !isAnonymousBoard(categoryId)) return true
+  return isFeedBoard(categoryId) && comment.showAuthor === true
 }
 
 /** Whether a post shows its writer (질문·자유 posts only when the nickname was made public). */

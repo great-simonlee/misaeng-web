@@ -469,6 +469,10 @@
       "anonymous": {
         "title": "Misaeng · Q&A",
         "body": "A new post is up."
+      },
+      "feed": {
+        "title": "Misaeng · Bảng tin",
+        "body": "Có bài viết mới trên bảng tin."
       }
     },
     "family": {

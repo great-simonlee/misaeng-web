@@ -469,6 +469,10 @@
       "anonymous": {
         "title": "Misaeng · Q&A",
         "body": "A new post is up."
+      },
+      "feed": {
+        "title": "Misaeng · Feed",
+        "body": "A new post is up in the feed."
       }
     },
     "family": {

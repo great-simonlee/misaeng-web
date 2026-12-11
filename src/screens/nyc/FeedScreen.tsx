@@ -30,11 +30,11 @@ export function FeedScreen() {
   // The space depends on who is signed in: start again when that changes
   const feed = usePagedList<FeedPost>(`feed:${city}:${user?.uid ?? 'guest'}`, fetchPage, { enabled: !authLoading })
 
-  const composeHref = user ? href('/anonymous/new') : cityLoginPath(city, href('/anonymous/new'))
+  const composeHref = user ? href('/feed/new') : cityLoginPath(city, href('/feed/new'))
 
   return (
     <PullToRefresh onRefresh={feed.reload}>
-      <BoardPageShell width='narrow' railBoardId='anonymous'>
+      <BoardPageShell width='narrow' railBoardId='feed'>
         <div className='pb-16 pt-0 sm:pt-6'>
           <h1 className='sr-only'>{t('feed.title')}</h1>
           <div className='overflow-hidden bg-white sm:rounded-2xl sm:ring-1 sm:ring-black/[0.05]'>

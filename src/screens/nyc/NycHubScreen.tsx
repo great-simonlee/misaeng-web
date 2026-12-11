@@ -1,5 +1,6 @@
 'use client'
 
+import { FEED_WEB } from '@lib/community/feedWeb'
 import { useEffect } from 'react'
 
 import { AppHandoffButton } from '@components/AppHandoff'
@@ -22,7 +23,8 @@ const HUB_BOARDS = [
   { path: '/status', label: 'status' },
   { path: '/food', label: 'food' },
   { path: '/marketplace', label: 'marketplace' },
-  { path: '/anonymous', label: 'anonymous' },
+  // 피드 (owner 12-10): only with NEXT_PUBLIC_FEED_WEB=1
+  FEED_WEB ? { path: '/feed', label: 'feed' } : { path: '/anonymous', label: 'anonymous' },
 ] as const
 
 export function NycHubScreen() {

@@ -106,12 +106,12 @@ export function FeedPostDetail({
         {photos.length > 0 ? <FeedPhotoStrip photos={photos} className='mt-4' /> : null}
 
         <div className='mt-4 flex flex-wrap items-center gap-2 border-t border-black/[0.05] pt-3.5'>
-          <PostLikeButton kind='community' id={post.id} boardId='anonymous' variant='pill' />
+          <PostLikeButton kind='community' id={post.id} boardId='feed' variant='pill' />
           <CopyLinkButton variant='pill' />
           <span className='flex-1' />
           {!isAuthor ? (
             <div className='flex items-center gap-3'>
-              <CommunityPostReportAction postId={post.id} boardId='anonymous' loginNext={loginNext} />
+              <CommunityPostReportAction postId={post.id} boardId='feed' loginNext={loginNext} />
               <CommunityBlockAction postId={post.id} onBlocked={() => window.location.reload()} />
             </div>
           ) : null}
@@ -120,7 +120,7 @@ export function FeedPostDetail({
 
       <CommunityCommentsSection
         postId={post.id}
-        boardId='anonymous'
+        boardId='feed'
         anonymousBoard
         loginNext={loginNext}
         question={

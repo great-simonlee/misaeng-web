@@ -260,7 +260,7 @@ export async function deletePushDataForUser(userId: string) {
 // MARK: 새 글 알림 (push_board_alerts, supabase/push_new_post_alerts.sql) — a row = that board is ON, default off
 
 /** Boards with a new-post alert; mirrors BOARD_ALERT_BOARDS in boardAlerts.server.ts (kept here to avoid a cycle) */
-const ALERT_BOARDS = ['food', 'roommate', 'status', 'job-review', 'anonymous'] as const
+const ALERT_BOARDS = ['food', 'roommate', 'status', 'job-review', 'anonymous', 'feed'] as const
 export type BoardAlerts = Record<(typeof ALERT_BOARDS)[number], boolean>
 
 const ALL_BOARDS_OFF = (): BoardAlerts =>

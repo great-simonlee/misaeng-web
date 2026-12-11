@@ -29,6 +29,10 @@
       "description": "룸메이트·방·서블렛 구하기"
     },
     "anonymous": {
+      "title": "질문·자유",
+      "description": "궁금한 건 묻고, 편하게 이야기 나누기"
+    },
+    "feed": {
       "title": "피드",
       "description": "궁금한 건 묻고, 편하게 이야기 나누기"
     },

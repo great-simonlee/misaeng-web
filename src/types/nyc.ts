@@ -346,6 +346,7 @@ export type CommunityBoardId =
   | 'job-review'
   | 'green-card'
   | 'anonymous'
+  | 'feed'
   | 'roommate'
 
 /** 익명 글·댓글에 보이는 배지 종류 (학생 = 학교 인증, 직장인 인증, 학부모) */

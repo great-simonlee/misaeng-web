@@ -5,7 +5,7 @@
 
 create table if not exists public.push_board_alerts (
   user_id text not null,
-  board text not null check (board in ('food', 'roommate', 'status', 'job-review', 'anonymous')),
+  board text not null check (board in ('food', 'roommate', 'status', 'job-review', 'anonymous', 'feed')),
   created_at timestamptz not null default now(),
   primary key (user_id, board)
 );

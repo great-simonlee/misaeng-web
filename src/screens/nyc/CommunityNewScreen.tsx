@@ -31,9 +31,9 @@ export function CommunityNewScreen({
   if (boardId === 'roommate') {
     return <RoommateWriteScreen title={title} editPostId={editPostId} />
   }
+  // 피드 (owner 12-10): feed posts are written in the Threads-style composer, like the app
+  if (boardId === 'feed') return <FeedComposerScreen editPostId={editPostId} />
   if (boardId === 'anonymous') {
-    // 피드 (owner 12-10): Misaeng writes feed posts in the Threads-style composer, like the app
-    if (MISAENG_DESIGN) return <FeedComposerScreen editPostId={editPostId} />
     return <AnonymousWriteScreen title={title} editPostId={editPostId} />
   }
 
