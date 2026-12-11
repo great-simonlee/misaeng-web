@@ -472,7 +472,7 @@ export async function withRecommendedByMe<T extends CommunityPost>(posts: T[], u
   return Promise.all(
     posts.map(async (post) => {
       const { recommenderUids } = await loadPostCounts(post.id).catch(() => ({ recommenderUids: [] as string[] }))
-      return recommenderUids.includes(uid) ? { ...post, recommendedByMe: true } : post
+      return { ...post, recommendedByMe: recommenderUids.includes(uid) }
     }),
   )
 }
