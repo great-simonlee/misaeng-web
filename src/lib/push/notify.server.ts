@@ -1,6 +1,6 @@
 import { after } from 'next/server'
 
-import { parseLocale, type Locale } from '@lib/i18n/locales'
+import { textLocale, type Locale } from '@lib/i18n/locales'
 import type { Translate } from '@lib/i18n/translate'
 import { getT } from '@lib/i18n/server'
 import { isApnsConfigured, sendApns, type ApnsMessage } from './apns.server'
@@ -90,7 +90,8 @@ async function deliver(input: NotifyInput, userIds: string[]) {
 
     const byLocale = new Map<Locale, typeof targets>()
     for (const device of targets) {
-      const locale = parseLocale(device.locale) ?? 'ko'
+      // zh-Hans / zh-Hant / ja phones (no push text in those yet) get English
+      const locale = textLocale(device.locale) ?? 'ko'
       byLocale.set(locale, [...(byLocale.get(locale) ?? []), device])
     }
 

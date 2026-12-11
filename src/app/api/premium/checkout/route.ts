@@ -5,7 +5,7 @@ import { premiumReturnOrigin } from '@lib/premium/returnOrigin.server'
 import { resolveAuthenticatedUser } from '../../agent-auth/lib/authHelpers'
 import { BRAND_CONFIG } from '@lib/brand'
 import { cityPath, resolveCityId } from '@lib/constants/cities'
-import { isLocale } from '@lib/i18n/locales'
+import { textLocale } from '@lib/i18n/locales'
 import { localePath } from '@lib/i18n/paths'
 import { getPremiumState } from '@lib/premium/access.server'
 import { isParentAccount } from '@lib/community/schoolGate'
@@ -89,7 +89,7 @@ export async function POST(request: Request) {
   const open = await stripe.checkout.sessions.list({ customer, status: 'open', limit: 10 })
   await Promise.all(open.data.map((old) => stripe.checkout.sessions.expire(old.id).catch(() => null)))
 
-  const locale = isLocale(body.locale) ? body.locale : BRAND_CONFIG.serviceDefaultLocale
+  const locale = textLocale(typeof body.locale === 'string' ? body.locale : null) ?? BRAND_CONFIG.serviceDefaultLocale
   const page = `${premiumReturnOrigin(request)}${localePath(locale, cityPath(resolveCityId(body.city), '/premium'))}`
   const session = await stripe.checkout.sessions.create({
     mode: 'subscription',
@@ -157,7 +157,7 @@ async function parentCheckout(
   )
 
   const childEmail = await accountEmailOf(childUid, childProfile).catch(() => null)
-  const locale = isLocale(body.locale) ? body.locale : BRAND_CONFIG.serviceDefaultLocale
+  const locale = textLocale(typeof body.locale === 'string' ? body.locale : null) ?? BRAND_CONFIG.serviceDefaultLocale
   const page = `${premiumReturnOrigin(request)}${localePath(locale, cityPath(resolveCityId(body.city), '/me/family'))}`
   const metadata = { user_uid: childUid, payer_uid: user.uid, plan }
   const session = await stripe.checkout.sessions.create({

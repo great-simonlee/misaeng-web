@@ -1,29 +1,34 @@
 /**
  * Community spaces (owner 2026-12-10): the 질문·자유 feed is split per space and the spaces never see each other's
- * posts. A member picks a space after signup, then a UI language allowed in that space.
+ * posts. Spaces are country communities (owner 2026-12-11): a member picks one after signup and the app switches to
+ * its own language (English stays available).
  *
- *   ko (Korean)     → UI ko | en
- *   vi (Vietnamese) → UI vi | en
- *   ja (Japanese)   → UI en only (no Japanese UI yet)
+ *   ko (Korea)   → UI ko | en
+ *   vi (Vietnam) → UI vi | en
+ *   cn (China)   → UI zh-Hans | en (app only; the website has no Chinese UI)
+ *   tw (Taiwan)  → UI zh-Hant | en (app only)
+ *   ja (Japan)   → UI ja | en (app only; the website has no Japanese UI)
  *
  * Stored on the profile JSON as `communitySpace` (Storage {uid}/profile.json — profiles are not a SQL table) and on
  * 질문·자유 posts as `space`. Posts written before the split have no `space`: they are Korean-space posts.
  * Only the 피드 board (categoryId 'feed') is split; 질문·자유 ('anonymous') and the other boards stay shared.
  */
 import { isFeedBoard } from '@lib/constants/nyc'
-import type { Locale } from '@lib/i18n/locales'
+import type { AppLocale } from '@lib/i18n/locales'
 
-export const COMMUNITY_SPACES = ['ko', 'vi', 'ja'] as const
+export const COMMUNITY_SPACES = ['ko', 'vi', 'cn', 'tw', 'ja'] as const
 export type CommunitySpace = (typeof COMMUNITY_SPACES)[number]
 
 /** The space guests and posts from before the split belong to */
 export const DEFAULT_COMMUNITY_SPACE: CommunitySpace = 'ko'
 
-/** UI languages allowed in each space, native first */
-export const SPACE_LOCALES: Record<CommunitySpace, readonly Locale[]> = {
+/** UI languages allowed in each space, native first (zh-Hans / zh-Hant / ja exist in the app only) */
+export const SPACE_LOCALES: Record<CommunitySpace, readonly AppLocale[]> = {
   ko: ['ko', 'en'],
   vi: ['vi', 'en'],
-  ja: ['en'],
+  cn: ['zh-Hans', 'en'],
+  tw: ['zh-Hant', 'en'],
+  ja: ['ja', 'en'],
 }
 
 /** 409 code of POST /api/community when the member has not picked a space yet */
@@ -42,8 +47,8 @@ export function isLocaleAllowedInSpace(space: CommunitySpace, locale: string | n
   return Boolean(locale) && (SPACE_LOCALES[space] as readonly string[]).includes(String(locale))
 }
 
-/** The language to switch to when the current one is not allowed in the space (ko → ko, vi → vi, ja → en) */
-export function nativeLocaleOfSpace(space: CommunitySpace): Locale {
+/** The language to switch to when the current one is not allowed in the space (ko → ko, vi → vi, cn → zh-Hans, tw → zh-Hant, ja → ja) */
+export function nativeLocaleOfSpace(space: CommunitySpace): AppLocale {
   return SPACE_LOCALES[space][0]
 }
 

@@ -3,7 +3,7 @@ import { createHmac, timingSafeEqual } from 'node:crypto'
 import { BRAND_CONFIG } from '@lib/brand'
 import { cityPath, DEFAULT_CITY_ID } from '@lib/constants/cities'
 import { isEmailConfigured, noticeEmail, sendEmail } from '@lib/email/send.server'
-import { parseLocale, type Locale } from '@lib/i18n/locales'
+import { textLocale, type Locale } from '@lib/i18n/locales'
 import { localePath } from '@lib/i18n/paths'
 import { getT } from '@lib/i18n/server'
 import { getSupabaseProfile } from '@lib/supabase/profile.server'
@@ -52,7 +52,7 @@ export function unsubscribeUrl(uid: string) {
 export async function recipientOf(uid: string) {
   const profile = await getSupabaseProfile(uid).catch(() => null)
   if (!profile || profile.status === 'deleted') return { email: null, locale: 'ko' as Locale, profile }
-  const locale = parseLocale(profile.preferredLocale) ?? 'ko'
+  const locale = textLocale(profile.preferredLocale) ?? 'ko'
   return { email: await accountEmailOf(uid, profile), locale, profile }
 }
 

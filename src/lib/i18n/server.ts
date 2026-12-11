@@ -2,7 +2,7 @@ import { cookies, headers } from 'next/headers'
 
 import { BRAND_CONFIG, resolveServiceLocale } from '@lib/brand'
 
-import { isLocale, LOCALE_COOKIE, parseLocale, type Locale } from './locales'
+import { isLocale, LOCALE_COOKIE, parseLocale, textLocale, type Locale } from './locales'
 import { getMessages } from './messages.server'
 import { createTranslator, type Translate } from './translate'
 
@@ -22,7 +22,8 @@ export async function getT(locale: Locale, namespace?: string): Promise<Translat
 }
 
 export function localeFromHeaders(get: (name: string) => string | null | undefined): Locale | null {
-  const explicit = parseLocale(get('x-locale'))
+  // The app's zh-Hans / zh-Hant / ja (no server text in them) read English, not the brand default (Korean)
+  const explicit = textLocale(get('x-locale'))
   if (explicit) return resolveServiceLocale(explicit)
 
   const referer = get('referer')

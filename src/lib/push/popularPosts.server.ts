@@ -52,6 +52,9 @@ export const RECOMMENDED = { window: '7–8 PM ET', perWeek: '2–3×/week' }
 const SPACE_META: Record<CommunitySpace, { label: string; locale: 'ko' | 'vi' | 'en' }> = {
   ko: { label: 'Korean', locale: 'ko' },
   vi: { label: 'Vietnamese', locale: 'vi' },
+  // No Chinese / Japanese push text yet: suggestions in English (owner 12-11)
+  cn: { label: 'China', locale: 'en' },
+  tw: { label: 'Taiwan', locale: 'en' },
   ja: { label: 'Japanese', locale: 'en' },
 }
 

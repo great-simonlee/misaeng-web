@@ -1,7 +1,7 @@
 import { NextResponse } from 'next/server'
 
 import { getRequestT } from '@lib/i18n/server'
-import { parseLocale } from '@lib/i18n/locales'
+import { parseAppLocale } from '@lib/i18n/locales'
 import { deletePushDevice, PushStoreError, savePushDevice } from '@lib/push/store.server'
 import { resolveAuthenticatedUser } from '../../../agent-auth/lib/authHelpers'
 
@@ -41,7 +41,8 @@ export async function POST(request: Request) {
       userId: user.uid,
       platform,
       environment: body.environment === 'sandbox' ? 'sandbox' : 'production',
-      locale: parseLocale(String(body.locale || '')) ?? 'ko',
+      // The app language as sent (zh-Hans / zh-Hant / ja too); notify.server.ts writes those in English
+      locale: parseAppLocale(String(body.locale || '')) ?? 'ko',
       notificationsEnabled: notificationsEnabledFrom(body),
     })
     return NextResponse.json({ ok: true })

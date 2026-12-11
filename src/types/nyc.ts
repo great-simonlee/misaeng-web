@@ -374,7 +374,7 @@ export interface CommunityPost extends TranslationFields {
    */
   showAuthor?: boolean
   /** 질문·자유: community space of the post (src/lib/community/space.ts). Missing = 'ko' (posts before the split) */
-  space?: 'ko' | 'vi' | 'ja'
+  space?: 'ko' | 'vi' | 'cn' | 'tw' | 'ja'
   /** 질문·자유 feed poll (src/lib/community/poll.ts): fixed once created; votes live in Postgres */
   poll?: import('@lib/community/poll').StoredPoll | null
   /** 질문·자유 feed attachment (src/lib/community/attachment.ts): stored { kind, id }; reads expand it to a snapshot */

@@ -102,7 +102,7 @@ export async function GET(request: Request) {
       occupationType: profile?.occupationType || null,
       profileComplete,
       suspended: profile?.status === 'suspended',
-      /** 'ko' | 'vi' | 'ja', null until the member picks a community after signup (src/lib/community/space.ts) */
+      /** 'ko' | 'vi' | 'cn' | 'tw' | 'ja', null until the member picks a community after signup (src/lib/community/space.ts) */
       communitySpace: profileCommunitySpace(profile),
       /** 'ko' | 'en' | 'vi' or null (brand default) */
       preferredLocale: profile?.preferredLocale ?? null,

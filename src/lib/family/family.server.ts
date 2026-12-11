@@ -1,7 +1,7 @@
 import { randomBytes } from 'node:crypto'
 
 import { isParentAccount } from '@lib/community/schoolGate'
-import { parseLocale } from '@lib/i18n/locales'
+import { textLocale } from '@lib/i18n/locales'
 import { getPointsConfig, ruleCap } from '@lib/points/config.server'
 import { normalizeEmailForPoints } from '@lib/points/identity'
 import { pointsRest, PointsStoreError } from '@lib/points/rest.server'
@@ -346,7 +346,7 @@ export async function createFamilyRequest(user: AuthUser, input: { email: unknow
   const row = inserted[0]
 
   const parentNickname = profile?.nickname?.trim() || null
-  const locale = parseLocale(child?.preferredLocale) ?? parseLocale(input.locale) ?? parseLocale(profile?.preferredLocale) ?? 'ko'
+  const locale = textLocale(child?.preferredLocale) ?? textLocale(input.locale) ?? textLocale(profile?.preferredLocale) ?? 'ko'
   await sendRequestMail({ to: raw, locale, parentNickname, token, expiresAt: row.expires_at })
   if (target) {
     notifyUsers({

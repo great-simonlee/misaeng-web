@@ -1,7 +1,7 @@
 import { brandConfig, brandLocalePath, resolveServiceLocale } from '@lib/brand'
 import { isEmailConfigured, noticeEmail, sendEmail } from '@lib/email/send.server'
 import { getT } from '@lib/i18n/server'
-import { parseLocale } from '@lib/i18n/locales'
+import { parseLocale, textLocale } from '@lib/i18n/locales'
 import { notifyUsers, previewText } from '@lib/push/notify.server'
 import { getSupabaseProfile } from '@lib/supabase/profile.server'
 
@@ -67,7 +67,7 @@ export async function emailUserOfUnreadReply(row: ConversationRow) {
   if (!to || !isEmailConfigured()) return false
   if (supportBrand(row.brand) === 'ellieo') return emailEllieoUserOfUnreadReply(row, to)
   const profile = await getSupabaseProfile(row.user_uid).catch(() => null)
-  const locale = parseLocale(profile?.preferredLocale) ?? 'ko'
+  const locale = textLocale(profile?.preferredLocale) ?? 'ko'
   const t = await getT(locale, 'api')
   const last = await lastStaffMessage(row.id)
   const isHousing = row.kind === 'housing'

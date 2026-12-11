@@ -1,7 +1,7 @@
 import { createHmac, timingSafeEqual } from 'node:crypto'
 
 import { getSupabaseProfile } from '@lib/supabase/profile.server'
-import { parseLocale } from '@lib/i18n/locales'
+import { textLocale } from '@lib/i18n/locales'
 import { localePath } from '@lib/i18n/paths'
 
 import { activeLicense } from './agentLicense.server'
@@ -264,7 +264,7 @@ export async function createCheckout(input: { uid: string; packId: string; origi
   const name = [profile?.firstName, profile?.lastName].map((p) => p?.trim()).filter(Boolean).join(' ')
   const taxCents = Math.round(quote.priceCents * (config.salesTaxRate || 0))
   const totalCredits = pack.credits + quote.bonusCredits
-  const base = `${input.origin}${localePath(parseLocale(input.locale) ?? 'ko', '/nyc/credits')}`
+  const base = `${input.origin}${localePath(textLocale(input.locale) ?? 'ko', '/nyc/credits')}`
   const params: Record<string, string | number | null | undefined> = {
     mode: 'payment',
     'line_items[0][quantity]': 1,

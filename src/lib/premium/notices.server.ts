@@ -1,7 +1,7 @@
 import type Stripe from 'stripe'
 
 import { isEmailConfigured, noticeEmail, sendEmail } from '@lib/email/send.server'
-import { parseLocale } from '@lib/i18n/locales'
+import { textLocale } from '@lib/i18n/locales'
 import { getT } from '@lib/i18n/server'
 import { getSupabaseProfile } from '@lib/supabase/profile.server'
 
@@ -27,7 +27,7 @@ function money(amount: number, currency: string | null | undefined) {
 
 async function recipient(uid: string, fallbackEmail: string | null | undefined) {
   const profile = await getSupabaseProfile(uid).catch(() => null)
-  const locale = parseLocale(profile?.preferredLocale) ?? 'ko'
+  const locale = textLocale(profile?.preferredLocale) ?? 'ko'
   const email = String(fallbackEmail || '').trim()
   return { locale, email: email.includes('@') ? email : null }
 }

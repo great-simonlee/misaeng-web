@@ -52,8 +52,9 @@ type PickRow = {
   sent_at: string | null
 }
 
-const SPACE_LOCALE: Record<CommunitySpace, 'ko' | 'vi' | 'en'> = { ko: 'ko', vi: 'vi', ja: 'en' }
-const SPACE_LABEL: Record<CommunitySpace, string> = { ko: 'Korean', vi: 'Vietnamese', ja: 'Japanese' }
+// No Chinese / Japanese push text yet: suggestions in English (owner 12-11)
+const SPACE_LOCALE: Record<CommunitySpace, 'ko' | 'vi' | 'en'> = { ko: 'ko', vi: 'vi', cn: 'en', tw: 'en', ja: 'en' }
+const SPACE_LABEL: Record<CommunitySpace, string> = { ko: 'Korean', vi: 'Vietnamese', cn: 'China', tw: 'Taiwan', ja: 'Japanese' }
 
 const plain = (html: string) =>
   String(html || '')

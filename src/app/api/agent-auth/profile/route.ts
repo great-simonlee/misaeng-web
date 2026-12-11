@@ -2,7 +2,7 @@ import { NextResponse } from 'next/server'
 
 import { resolveAuthenticatedUser } from '../lib/authHelpers'
 import { apiErrorMessage } from '@lib/i18n/apiError'
-import { isRemovedLocale, parseLocale } from '@lib/i18n/locales'
+import { isRemovedLocale, parseAppLocale } from '@lib/i18n/locales'
 import { getRequestT } from '@lib/i18n/server'
 import {
   getNicknameValidationIssue,
@@ -39,7 +39,7 @@ type ProfilePatchBody = {
   gender?: string | null
   occupationType?: string | null
   preferredLocale?: string | null
-  /** ko | vi | ja (src/lib/community/space.ts) — validated together with preferredLocale */
+  /** ko | vi | cn | tw | ja (src/lib/community/space.ts) — validated together with preferredLocale */
   communitySpace?: string | null
 }
 
@@ -133,8 +133,9 @@ export async function PATCH(request: Request) {
 
   if (body.preferredLocale !== undefined) {
     const raw = asTrimmedString(body.preferredLocale)
-    const preferredLocale = parseLocale(raw)
-    // 삭제한 언어(ja·zh·id)를 보낸 옛 앱은 오류 대신 선호 언어를 비운다 → 브랜드 기본 언어로 보인다
+    // en·ko·vi + the app-only zh-Hans·zh-Hant·ja (owner 12-11). Other removed languages (id) from old apps clear
+    // the preference instead of failing → the brand's default language
+    const preferredLocale = parseAppLocale(raw)
     if (body.preferredLocale && !preferredLocale && !isRemovedLocale(raw)) {
       return NextResponse.json(
         { error: 'Unsupported language.' },
@@ -144,7 +145,9 @@ export async function PATCH(request: Request) {
     patch.preferredLocale = preferredLocale
   }
 
-  // Community space + language (owner 2026-12-10): ko → ko|en, vi → vi|en, ja → en. Sent together or separately.
+  // Community space + language (owner 2026-12-10/11): ko → ko|en, vi → vi|en, cn → zh-Hans|en, tw → zh-Hant|en,
+  // ja → ja|en.
+  // Sent together or separately.
   if (body.communitySpace !== undefined || (typeof patch.preferredLocale === 'string' && patch.preferredLocale)) {
     const current = await getSupabaseProfile(user.uid)
     let space = profileCommunitySpace(current)
@@ -152,7 +155,7 @@ export async function PATCH(request: Request) {
       const picked = parseCommunitySpace(body.communitySpace)
       if (!picked) {
         return NextResponse.json(
-          { error: 'Unsupported community. Choose ko, vi or ja.', code: 'COMMUNITY_SPACE_INVALID' },
+          { error: 'Unsupported community. Choose ko, vi, cn, tw or ja.', code: 'COMMUNITY_SPACE_INVALID' },
           { status: 400 },
         )
       }
@@ -173,8 +176,8 @@ export async function PATCH(request: Request) {
         }
       } else if (body.preferredLocale === undefined && body.communitySpace !== undefined) {
         // Only the space changed: keep the language when the new space allows it (en is allowed everywhere),
-        // otherwise switch to the space's own language (ja → en)
-        const currentLocale = parseLocale(current?.preferredLocale ?? '')
+        // otherwise switch to the space's own language (cn → zh-Hans)
+        const currentLocale = parseAppLocale(current?.preferredLocale ?? '')
         if (!isLocaleAllowedInSpace(space, currentLocale)) patch.preferredLocale = nativeLocaleOfSpace(space)
       }
     }
