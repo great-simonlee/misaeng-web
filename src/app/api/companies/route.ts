@@ -13,6 +13,7 @@ import {
 } from '@lib/supabase/companies.server'
 import { forClientLevels, listPublicPostings } from '@lib/supabase/jobPostings.server'
 import { daysUntil, todayInNewYork } from '@lib/company/postings'
+import { requireVerifiedMember } from '@lib/verification/memberGate.server'
 
 /** "신규 공고": 이 시간 안에 등록된 공고 */
 const NEW_POSTING_MS = 48 * 60 * 60 * 1000
@@ -99,6 +100,9 @@ export async function POST(request: Request) {
   }
   const user = await resolveAuthenticatedUser()
   if (!user?.uid) return NextResponse.json({ error: t('common.loginRequired') }, { status: 401 })
+  // 인증 게이트 (owner 12-11): 학교·직장 인증 회원만 (src/lib/verification/memberGate.server.ts)
+  const gate = await requireVerifiedMember(user, t)
+  if (gate) return gate
   const body = (await request.json().catch(() => null)) as { name?: unknown; industry?: unknown } | null
   const result = await findOrProposeCompany({ name: body?.name, industry: body?.industry, uid: user.uid })
   if (!result.ok) {

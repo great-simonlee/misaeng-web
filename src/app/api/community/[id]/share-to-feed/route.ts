@@ -7,6 +7,7 @@ import { getSupabaseProfile } from '@lib/supabase/profile.server'
 import { getStoredCommunityPost } from '@lib/supabase/community.server'
 import { isShareToFeedBoard } from '@lib/community/attachment'
 import { parseShareToFeedInput, shareCommunityPostToFeed } from '@lib/community/shareToFeed.server'
+import { requireVerifiedMember } from '@lib/verification/memberGate.server'
 
 export const runtime = 'nodejs'
 export const dynamic = 'force-dynamic'
@@ -29,6 +30,9 @@ export async function POST(request: Request, context: RouteContext) {
   if (profile?.status === 'suspended') {
     return NextResponse.json({ error: t('common.accountSuspended') }, { status: 403 })
   }
+  // 인증 게이트 (owner 12-11): 학교·직장 인증 회원만 (src/lib/verification/memberGate.server.ts)
+  const gate = await requireVerifiedMember(user, t, { profile })
+  if (gate) return gate
   const { id } = await context.params
   const original = await getStoredCommunityPost(id)
   if (!original || original.authorUid !== user.uid || !isShareToFeedBoard(original.categoryId)) {

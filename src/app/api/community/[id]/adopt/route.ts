@@ -14,6 +14,7 @@ import { isFeedBoard } from '@lib/constants/nyc'
 import { ADOPT_ERROR_CODES, ADOPT_UNDO_MS, canUndoAdoption } from '@lib/community/answers'
 import { notifyAnswerAdopted } from '@lib/community/answers.server'
 import type { CommunityPost } from '@/types/nyc'
+import { requireVerifiedMember } from '@lib/verification/memberGate.server'
 
 export const runtime = 'nodejs'
 export const dynamic = 'force-dynamic'
@@ -36,6 +37,9 @@ export async function POST(request: Request, context: RouteContext) {
   if (!user?.uid) return NextResponse.json({ error: t('common.loginRequired') }, { status: 401 })
   const suspended = await accountSuspendedResponse(user.uid, t)
   if (suspended) return suspended
+  // 인증 게이트 (owner 12-11): 학교·직장 인증 회원만 (src/lib/verification/memberGate.server.ts)
+  const gate = await requireVerifiedMember(user, t)
+  if (gate) return gate
 
   const body = (await request.json().catch(() => null)) as { commentId?: unknown } | null
   const commentId = typeof body?.commentId === 'string' ? body.commentId.trim() : ''

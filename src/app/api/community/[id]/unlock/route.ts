@@ -1,9 +1,13 @@
 import { resolveAuthenticatedUser } from '../../../agent-auth/lib/authHelpers'
 import { getRequestT } from '@lib/i18n/server'
-import { isPointsLedgerActive } from '@lib/points/engine.server'
 import { pointsErrorResponse, pointsJson } from '@lib/points/http.server'
-import { isLockableBoard, unlockPost } from '@lib/points/unlock.server'
+import { isLockableBoard } from '@lib/points/unlock.server'
 import { getStoredCommunityPost, isCommunityStorageConfigured } from '@lib/supabase/community.server'
+import {
+  getMemberVerification,
+  isVerificationGateOn,
+  verificationRequiredBody,
+} from '@lib/verification/memberGate.server'
 
 export const runtime = 'nodejs'
 export const dynamic = 'force-dynamic'
@@ -13,9 +17,11 @@ interface RouteContext {
 }
 
 /**
- * Open a locked review (spec 2.4 / 4.1 / 4.3). Only interview/job and visa boards are lockable; food never.
- * Before cutover nothing is locked → `{ unlocked: true, method: 'not_required' }`.
- * Response: { unlocked, method: 'not_required'|'free_period'|'free_quota'|'points', charged, already, balance?, available?, freeRemaining? }
+ * "Open a locked review" — kept for app builds before the verification gate. Owner 2026-12-11: reading reviews never
+ * costs points any more (no spend.review_unlock, nothing is charged or recorded). Reading interview / job and visa
+ * reviews needs a verified member instead (src/lib/verification/memberGate.server.ts):
+ *   gate off, or a verified member, or the author → 200 { unlocked: true, method: 'not_required', charged: 0, already: false }
+ *   gate on and not verified → 403 { code: 'VERIFICATION_REQUIRED', verificationRequired: true, pending, error }
  */
 export async function POST(request: Request, context: RouteContext) {
   const t = await getRequestT(request, 'api')
@@ -23,16 +29,18 @@ export async function POST(request: Request, context: RouteContext) {
     const user = await resolveAuthenticatedUser()
     if (!user?.uid) return pointsJson({ error: t('common.loginRequired') }, 401)
     const { id } = await context.params
-    const notRequired = { unlocked: true, method: 'not_required', charged: 0, already: false }
+    const notRequired = { unlocked: true, method: 'not_required', charged: 0, already: false, engine: null }
 
-    if (id.startsWith('mock-') || !isCommunityStorageConfigured()) return pointsJson({ ...notRequired, engine: 'legacy' })
+    if (id.startsWith('mock-') || !isCommunityStorageConfigured()) return pointsJson(notRequired)
     const post = await getStoredCommunityPost(id)
     if (!post || post.status !== 'open') return pointsJson({ error: t('common.postNotFound') }, 404)
-    if (!isLockableBoard(post.categoryId)) return pointsJson({ ...notRequired, engine: null })
-    if (!(await isPointsLedgerActive())) return pointsJson({ ...notRequired, engine: 'legacy' })
+    if (!isLockableBoard(post.categoryId) || post.authorUid === user.uid) return pointsJson(notRequired)
+    if (!(await isVerificationGateOn())) return pointsJson(notRequired)
 
-    const result = await unlockPost({ uid: user.uid, email: user.email ?? null, post })
-    return pointsJson({ engine: 'ledger', ...result })
+    const state = await getMemberVerification(user.uid, { email: user.email })
+    if (state.verified) return pointsJson(notRequired)
+    const body = verificationRequiredBody(t, { pending: state.pending })
+    return pointsJson({ ...body, error: state.pending ? body.error : t('common.reviewVerificationRequired') }, 403)
   } catch (error) {
     return pointsErrorResponse(t, error)
   }

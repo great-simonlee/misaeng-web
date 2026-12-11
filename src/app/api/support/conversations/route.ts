@@ -1,4 +1,3 @@
-import { getRequestT } from '@lib/i18n/server'
 import { isIdentityVerified, isParentAccount } from '@lib/community/schoolGate'
 import { accountSuspendedResponse, getSupabaseProfile } from '@lib/supabase/profile.server'
 import { SERVER_SUPPORT_BRAND } from '@lib/support/brand'
@@ -11,6 +10,8 @@ import {
 } from '@lib/support/service.server'
 
 import { resolveAuthenticatedUser } from '../../agent-auth/lib/authHelpers'
+import { isVerificationGateOn, requireVerifiedMember } from '@lib/verification/memberGate.server'
+import { getRequestT } from '@lib/i18n/server'
 
 export const runtime = 'nodejs'
 export const dynamic = 'force-dynamic'
@@ -64,8 +65,15 @@ export async function POST(request: Request) {
       const ellieo = brand === 'ellieo'
       if (!ellieo) {
         const profileRecord = await getSupabaseProfile(user.uid)
+        // 인증 게이트 (owner 12-11): on → the one verified-member rule (parent with a child link, licensed agent count)
+        const gate = await requireVerifiedMember(user, t, { profile: profileRecord })
+        if (gate) return gate
         // Parents (학부모 accounts) may ask about housing for their child without school/workplace verification
-        if (!isIdentityVerified(profileRecord ?? undefined) && !isParentAccount(profileRecord ?? undefined)) {
+        if (
+          !(await isVerificationGateOn()) &&
+          !isIdentityVerified(profileRecord ?? undefined) &&
+          !isParentAccount(profileRecord ?? undefined)
+        ) {
           return supportJson({ error: t('support.verifyRequired'), code: 'VERIFICATION_REQUIRED' }, 403)
         }
       }

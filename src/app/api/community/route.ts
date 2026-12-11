@@ -9,7 +9,8 @@ import { BRAND_CONFIG } from '@lib/brand'
 import { parseContactSourceInput } from '@lib/community/contactSources'
 import { getContactSourceConfig } from '@lib/supabase/contactSources.server'
 import { resolveAuthenticatedUser } from '../agent-auth/lib/authHelpers'
-import { applyReviewBodyAccess } from '@lib/community/reviewAccess'
+import { applyReviewBodyAccess, isGatedReviewBoard, type ReviewAccessOptions } from '@lib/community/reviewAccess'
+import { isVerificationGateOn, requireVerifiedMember, reviewBodiesLockedFor } from '@lib/verification/memberGate.server'
 import { resolveReviewCompanyId, withCompanyLogos } from '@lib/supabase/companies.server'
 import { getOfferVerifiedPostIds } from '@lib/supabase/reviewVerification.server'
 import {
@@ -237,6 +238,7 @@ export async function GET(request: Request) {
         pollViewsFor(posts, user.uid),
         attachmentViewsFor(posts, locale, user.uid),
       ])
+      // 내 글 목록은 전부 내 글이라 잠길 일이 없다 (작성자는 항상 본문을 본다)
       const mineList = posts.map((item) =>
         withAttachmentView(
           withPollView(
@@ -252,6 +254,10 @@ export async function GET(request: Request) {
     const user = await resolveAuthenticatedUser()
     const city = resolveCityId(searchParams.get('city'))
     const locale = await getRequestLocale(request)
+    // 인증 게이트 (owner 12-11): 앱 요청 + 미인증 → 면접·취업 / 비자 후기 본문을 잠근다 (src/lib/verification/memberGate.server.ts)
+    const reviewAccess: ReviewAccessOptions = {
+      verificationLocked: !board || isGatedReviewBoard(board) ? await reviewBodiesLockedFor(request, user) : false,
+    }
     // 피드 board (12-10): only the viewer's community space (guests / no space picked yet → ko), newest first,
     // no topic filter. 질문·자유 ('anonymous') keeps its topic filter and has no spaces (live apps).
     const space = isSpaceScopedBoard(board) ? await getViewerCommunitySpace(user?.uid) : null
@@ -274,6 +280,7 @@ export async function GET(request: Request) {
           feed: isFeedBoard(board) ? readFeedFilters(searchParams) : null,
           light: searchParams.get('view') === 'list',
           roommate: board === 'roommate' ? readRoommateFilters(searchParams) : null,
+          reviewAccess,
         }),
       )
     }
@@ -314,7 +321,7 @@ export async function GET(request: Request) {
     return NextResponse.json({
       posts: posts.map((item) => {
         const finalized = finalizePost(
-          applyReviewBodyAccess(sanitizeAnonymousCommunityPost(item, user?.uid), user),
+          applyReviewBodyAccess(sanitizeAnonymousCommunityPost(item, user?.uid), user, reviewAccess),
         )
         const boostedUntil = boosts?.get(item.id)
         const withBoost = boostedUntil ? { ...withFeedAuthor(finalized), boostedUntil } : withFeedAuthor(finalized)
@@ -415,8 +422,12 @@ export async function POST(request: Request) {
       { status: 403 },
     )
   }
-  // 학교 인증 · 직장 승인 · 직장 인증 대기(보류 글) · 학부모(질문·자유만) — src/lib/community/schoolGate.ts
-  if (!canWritePosts(profile)) {
+  // 인증 게이트 (owner 12-11): on → 학교 인증 · 직장 승인 · 자녀와 연결된 학부모 · 면허 승인 에이전트만 (보류 글 없음)
+  const gateOn = await isVerificationGateOn()
+  const verificationGate = await requireVerifiedMember(user, t, { legacyCode: SCHOOL_VERIFY_REQUIRED_CODE, profile })
+  if (verificationGate) return verificationGate
+  // 게이트 꺼짐: 학교 인증 · 직장 승인 · 직장 인증 대기(보류 글) · 학부모(질문·자유만) — src/lib/community/schoolGate.ts
+  if (!gateOn && !canWritePosts(profile)) {
     return NextResponse.json(
       {
         error: t('common.identityVerificationRequired'),
@@ -446,7 +457,8 @@ export async function POST(request: Request) {
     )
   }
   // 직장 인증 대기: 승인 전까지 본인에게만 보이는 보류 글, 동시에 최대 HELD_POST_LIMIT개
-  const held = isWriteHeldForApproval(profile)
+  // 보류 글은 게이트가 꺼져 있을 때만 (게이트 on: 승인 전에는 아예 못 쓴다)
+  const held = !gateOn && isWriteHeldForApproval(profile)
   if (held) {
     const heldCount = (await listStoredCommunityPostsByAuthor(user.uid)).filter(isHeldPost).length
     if (heldCount >= HELD_POST_LIMIT) {
@@ -1071,8 +1083,10 @@ async function communityListPage(input: {
   space?: CommunitySpace | null
   /** board=feed: topic / type / popular filters (null on other boards) */
   feed?: FeedFilters | null
+  /** verification gate: lock review bodies for this viewer */
+  reviewAccess?: ReviewAccessOptions
 }) {
-  const { board, city, locale, user, limit, cursor, filters, light, roommate, space, feed } = input
+  const { board, city, locale, user, limit, cursor, filters, light, roommate, space, feed, reviewAccess } = input
   const status = board != null && isStatusCommunityBoard(board)
   const [raw, blocked, reported] = await Promise.all([
     listStoredCommunityPostsRaw(board, city),
@@ -1145,7 +1159,7 @@ async function communityListPage(input: {
     attachmentViewsFor(enriched, locale, user?.uid),
   ])
   const posts = localizePosts(board === 'job-review' ? await withCompanyLogos(enriched) : enriched, locale).map((item) => {
-    const finalized = finalizePost(applyReviewBodyAccess(sanitizeAnonymousCommunityPost(item, user?.uid), user))
+    const finalized = finalizePost(applyReviewBodyAccess(sanitizeAnonymousCommunityPost(item, user?.uid), user, reviewAccess))
     const shaped = withAttachmentView(
       withPollView(withFeedAuthor(light ? toListPost(finalized) : finalized), pagePolls),
       pageAttachments,

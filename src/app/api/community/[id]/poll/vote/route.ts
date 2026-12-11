@@ -26,6 +26,7 @@ import {
   setPollVotes,
 } from '@lib/supabase/pollVotes.server'
 import type { CommunityPost } from '@/types/nyc'
+import { requireVerifiedMember } from '@lib/verification/memberGate.server'
 
 export const runtime = 'nodejs'
 export const dynamic = 'force-dynamic'
@@ -59,6 +60,11 @@ async function vote(request: Request, context: RouteContext, rawOptionIds: unkno
   }
   const suspended = await accountSuspendedResponse(user.uid, t)
   if (suspended) return suspended
+  // 인증 게이트 (owner 12-11): 투표는 인증 회원만 (DELETE = 투표 취소는 그대로)
+  if (Array.isArray(rawOptionIds) && rawOptionIds.length > 0) {
+    const gate = await requireVerifiedMember(user, t)
+    if (gate) return gate
+  }
 
   const { id } = await context.params
   const found = await loadVisiblePoll(id, user.uid)

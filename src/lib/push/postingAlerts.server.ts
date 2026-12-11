@@ -1,10 +1,21 @@
 import { isAccountSuspended } from '@lib/community/schoolGate'
 import { getSupabaseProfile, type SupabaseProfileRecord } from '@lib/supabase/profile.server'
+import { inPostingAlertGrace, verifiedUidsAmong } from '@lib/verification/memberGate.server'
+
+import { notifyUsers } from './notify.server'
+import { claimFirstTime } from './postEngagementNotify.server'
 
 /*
- * Who gets the new job postings push (postings_digest, Mon–Fri 13:00). Owner 2026-11-17: for now members who verified
- * a school or whose workplace is approved (same rule as the app's `identityVerified`, /api/app/me); a pending or
- * rejected workplace alone doesn't count. Later this becomes a paid service (Stripe): change only this check.
+ * Who gets new job posting pushes.
+ *   postings_digest (Mon–Fri 13:00): owner 2026-11-17 — members who verified a school or whose workplace is approved
+ *     (same rule as the app's `identityVerified`, /api/app/me); a pending or rejected workplace alone doesn't count.
+ *   company followers ('posting', a followed company has a new posting): every follower.
+ * Verification gate (owner 2026-12-11, src/lib/verification/memberGate.server.ts) — when it is on, both go to VERIFIED
+ * members only (school, approved workplace, parent linked to a child, licensed agent). Unverified members who got them
+ * before (company followers) keep getting them for POSTING_ALERT_GRACE_DAYS after VERIFICATION_GATE_START, with a
+ * one-time notice (push + inbox) "학교·직장 인증을 하면 새 채용 공고 알림을 계속 받을 수 있어요"; then they stop.
+ * The gate state is read when the push is triggered (in the request) and passed in, because the audience runs later
+ * in the background.
  */
 
 export function canReceivePostingAlerts(profile: SupabaseProfileRecord | null): boolean {
@@ -21,28 +32,80 @@ async function readProfiles(uids: string[]): Promise<(SupabaseProfileRecord | nu
   return out
 }
 
-/**
- * The users (of `userIds`) who may get the postings push. A profile that can't be read is tried once more (a
- * Storage hiccup at 13:00 must not silently skip people); still unreadable → no push for them, and the log says how many.
- */
-export async function postingAlertUsers(userIds: string[]): Promise<string[]> {
-  const allowed: string[] = []
+/** Profiles with one retry for the ones that failed (a Storage hiccup at 13:00 must not silently skip people). */
+async function readProfilesWithRetry(userIds: string[]) {
+  const profiles = new Map<string, SupabaseProfileRecord>()
   const first = await readProfiles(userIds)
   let missing: string[] = []
   userIds.forEach((uid, k) => {
-    if (first[k] === null) missing.push(uid)
-    else if (canReceivePostingAlerts(first[k])) allowed.push(uid)
+    const profile = first[k]
+    if (profile) profiles.set(uid, profile)
+    else missing.push(uid)
   })
   if (missing.length) {
     const retry = await readProfiles(missing)
     const still: string[] = []
     missing.forEach((uid, k) => {
-      if (retry[k] === null) still.push(uid)
-      else if (canReceivePostingAlerts(retry[k])) allowed.push(uid)
+      const profile = retry[k]
+      if (profile) profiles.set(uid, profile)
+      else still.push(uid)
     })
     missing = still
   }
+  return { profiles, missing }
+}
+
+/**
+ * The users (of `userIds`) who may get the postings digest. A profile that can't be read is tried once more; still
+ * unreadable → no push for them, and the log says how many. `gateOn`: verified members (superset of the old rule).
+ */
+export async function postingAlertUsers(userIds: string[], gateOn = false): Promise<string[]> {
+  const { profiles, missing } = await readProfilesWithRetry(userIds)
   // getSupabaseProfile is null for "no profile" too (404), so this counts accounts without a profile as well
   if (missing.length) console.error(`Postings push: ${missing.length} of ${userIds.length} profiles unreadable or missing`)
-  return allowed
+  if (gateOn) {
+    const verified = await verifiedUidsAmong([...profiles].map(([uid, profile]) => ({ uid, profile })))
+    return userIds.filter((uid) => verified.has(uid))
+  }
+  return userIds.filter((uid) => canReceivePostingAlerts(profiles.get(uid) ?? null))
+}
+
+/** Audience for the digest broadcast, with the gate state captured in the request. */
+export function postingDigestAudience(gateOn: boolean) {
+  return (userIds: string[]) => postingAlertUsers(userIds, gateOn)
+}
+
+/**
+ * Company followers who get a new posting push. Gate off → everyone (as before). Gate on → verified followers, plus
+ * (during the grace period) unverified ones, who get the one-time notice.
+ */
+export async function postingFollowerAudience(userIds: string[], gateOn: boolean): Promise<string[]> {
+  if (!gateOn || userIds.length === 0) return userIds
+  const { profiles } = await readProfilesWithRetry(userIds)
+  const verified = await verifiedUidsAmong([...profiles].map(([uid, profile]) => ({ uid, profile })))
+  const unverified = userIds.filter(
+    (uid) => !verified.has(uid) && profiles.has(uid) && !isAccountSuspended(profiles.get(uid) ?? null),
+  )
+  if (!inPostingAlertGrace()) return userIds.filter((uid) => verified.has(uid))
+  await sendPostingAlertGraceNotice(unverified)
+  return [...userIds.filter((uid) => verified.has(uid)), ...unverified]
+}
+
+/** Once per member, ever: "verify to keep getting new job posting alerts" (push + in-app inbox). */
+export async function sendPostingAlertGraceNotice(uids: string[]) {
+  const fresh: string[] = []
+  for (const uid of uids) {
+    if (await claimFirstTime(`verification-gate:posting-alert-notice:${uid}`)) fresh.push(uid)
+  }
+  if (fresh.length === 0) return
+  notifyUsers({
+    type: 'posting',
+    userIds: fresh,
+    build: (t) => ({
+      title: t('api.push.verificationGate.alertNotice.title'),
+      body: t('api.push.verificationGate.alertNotice.body'),
+      data: { type: 'verify_identity' },
+      threadId: 'verification-gate',
+    }),
+  })
 }

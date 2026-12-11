@@ -2,6 +2,7 @@ import { resolveAuthenticatedUser } from '../../agent-auth/lib/authHelpers'
 import { getRequestT } from '@lib/i18n/server'
 import { pointsErrorResponse, pointsJson } from '@lib/points/http.server'
 import { askQuestion, askQuestions, listQuestions, questionsForPost, type AskInput } from '@lib/points/reviewQuestions.server'
+import { requireVerifiedMember } from '@lib/verification/memberGate.server'
 
 export const runtime = 'nodejs'
 export const dynamic = 'force-dynamic'
@@ -36,6 +37,9 @@ export async function POST(request: Request) {
   try {
     const user = await resolveAuthenticatedUser()
     if (!user?.uid) return pointsJson({ error: t('common.loginRequired') }, 401)
+    // 인증 게이트 (owner 12-11): 학교·직장 인증 회원만 (src/lib/verification/memberGate.server.ts)
+    const gate = await requireVerifiedMember(user, t)
+    if (gate) return gate
     const body = ((await request.json().catch(() => null)) || {}) as {
       postId?: string
       question?: string

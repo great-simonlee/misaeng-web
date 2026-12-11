@@ -26,6 +26,7 @@ import { getSupabaseAvatarBucket } from '@lib/supabase/server'
 import { instagramStateFromProfile } from '@lib/verification/instagram'
 import { listVerifiedSchools, MAX_VERIFIED_SCHOOLS } from '@lib/verification/verifiedSchools'
 import { deleteMisaengAccount } from '@lib/account/deleteAccount.server'
+import { verificationGateState } from '@lib/verification/memberGate.server'
 import { resolveAuthenticatedSession, resolveAuthenticatedUser } from '../../agent-auth/lib/authHelpers'
 import { clearEllieoSession, getRequestBearerToken } from '../../agent-auth/lib/ellieoServer'
 
@@ -76,6 +77,14 @@ export async function GET(request: Request) {
     getPointsConfig().catch(() => null),
   ])
   const quiz = quizEligibility(profile)
+  // 인증 게이트 (owner 12-11, src/lib/verification/memberGate.server.ts): the app gates every action on these
+  const gate = await verificationGateState(user.uid, { email: user.email, profile }).catch(() => ({
+    verificationGate: false,
+    verified: false,
+    verificationPending: false,
+    verifiedVia: null,
+  }))
+  const gated = gate.verificationGate
 
   const nameParts = (user.displayName ?? '').trim().split(/\s+/).filter(Boolean)
   const firstName = profile?.firstName?.trim() || ''
@@ -132,18 +141,29 @@ export async function GET(request: Request) {
       /** parent accounts: the student who invited them */
       parent: parentLink,
       // What the account may do now (same rules as the server gates in src/lib/community/schoolGate.ts)
+      // Gate on: every action below needs `verified` (no held posts any more)
       writeGate: {
-        canWrite: canWritePosts(profile),
+        canWrite: gated ? gate.verified : canWritePosts(profile),
         /** new posts are held until the workplace approval (only the author sees them) */
-        held: isWriteHeldForApproval(profile),
+        held: gated ? false : isWriteHeldForApproval(profile),
         heldLimit: HELD_POST_LIMIT,
-        canComment: canComment(profile),
+        canComment: gated ? gate.verified : canComment(profile),
         /** parents: only this board (질문·자유) */
         onlyBoard: isParent ? PARENT_WRITE_BOARD : null,
-        canSell: canWritePosts(profile) && !isParent,
-        canCoffeeChat: !isParent && isIdentityVerified(profile),
-        canAskCareerQuestions: !isParent && isIdentityVerified(profile),
+        canSell: (gated ? gate.verified : canWritePosts(profile)) && !isParent,
+        canCoffeeChat: !isParent && (gated ? gate.verified : isIdentityVerified(profile)),
+        canAskCareerQuestions: !isParent && (gated ? gate.verified : isIdentityVerified(profile)),
       },
+      /**
+       * Verification gate (owner 12-11). verificationGate false = off (the app behaves as before). On: only `verified`
+       * members may post, comment, like, save, share, vote, message, … (reading / searching / reporting stay open) and
+       * read interview / visa review bodies. verified = school verified, workplace approved, parent linked to a child,
+       * licensed agent approved (or the App Store review account). verificationPending = a workplace or agent license
+       * verification is waiting for approval.
+       */
+      verificationGate: gated,
+      verified: gate.verified,
+      verificationPending: gate.verificationPending,
       // Badges shown on the user's own posts: school name, 직장인 인증 (no company), 학부모
       badges: {
         schoolName: schoolName,

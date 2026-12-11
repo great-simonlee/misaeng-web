@@ -8,6 +8,7 @@ import { getViewerBlockedUids, withoutBlockedAuthors } from '@lib/community/bloc
 import { withoutModeratedPosts } from '@lib/community/moderation'
 import { getViewerReportedKeys } from '@lib/community/reports.server'
 import { splitReviewForViewer } from '@lib/community/reviewAccess'
+import { reviewBodiesLockedFor } from '@lib/verification/memberGate.server'
 import { withLiveAuthors } from '@lib/supabase/community.server'
 import {
   getActiveCompanyBySlug,
@@ -56,6 +57,8 @@ export async function GET(request: Request, context: RouteContext) {
       getViewerReportedKeys(viewer?.uid),
     ])
     const locale = await getRequestLocale(request)
+    // 인증 게이트 (owner 12-11): 앱 요청 + 미인증 → 본문 없이 (canViewBody false)
+    const verificationLocked = await reviewBodiesLockedFor(request, viewer)
     // 신고로 숨겨진 후기·내가 신고한 후기는 뺀다
     const matching = withoutModeratedPosts(withoutBlockedAuthors(posts, blocked), reported)
       .filter((post) => post.companyId && ids.has(post.companyId))
@@ -64,7 +67,7 @@ export async function GET(request: Request, context: RouteContext) {
     const reviews = localizePosts(await withLiveAuthors(matching), locale)
       .sort((a, b) => b.createdAt - a.createdAt)
       .map((post) =>
-        splitReviewForViewer(sanitizeAnonymousCommunityPost(post, viewer?.uid), viewer),
+        splitReviewForViewer(sanitizeAnonymousCommunityPost(post, viewer?.uid), viewer, { verificationLocked }),
       )
 
     return NextResponse.json({ reviews })

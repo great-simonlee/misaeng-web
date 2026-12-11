@@ -26,7 +26,10 @@
     "postNotFound": "Không tìm thấy bài viết này.",
     "accountSuspended": "Tài khoản này đang bị tạm khóa.",
     "identityVerificationRequired": "Để viết bài và bình luận, vui lòng xác minh trường học hoặc nơi làm việc trước.",
-    "requestFailed": "Couldn't complete the request. Please try again."
+    "requestFailed": "Couldn't complete the request. Please try again.",
+    "verificationRequired": "Chỉ thành viên đã xác minh trường học hoặc nơi làm việc mới dùng được tính năng này.",
+    "verificationPending": "Yêu cầu xác minh của bạn đang chờ duyệt. Bạn có thể dùng ngay khi được duyệt.",
+    "reviewVerificationRequired": "Chỉ thành viên đã xác minh trường học hoặc nơi làm việc mới đọc được toàn bộ bài review."
   },
   "auth": {
     "ellieoUnavailable": "Hiện không thể kết nối với máy chủ đăng nhập. Vui lòng thử lại sau ít phút.",
@@ -522,6 +525,12 @@
       "title": "Câu trả lời của bạn đã được chọn",
       "body": "Người hỏi đã chọn câu trả lời của bạn: {preview}",
       "bodyShort": "Người hỏi đã chọn câu trả lời của bạn."
+    },
+    "verificationGate": {
+      "alertNotice": {
+        "title": "Thông báo tin tuyển dụng mới",
+        "body": "Hãy xác minh trường học hoặc nơi làm việc để tiếp tục nhận thông báo tin tuyển dụng mới."
+      }
     }
   },
   "reviewDocs": {

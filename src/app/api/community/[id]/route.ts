@@ -11,7 +11,8 @@ import { BRAND_CONFIG } from '@lib/brand'
 import { parseContactSourceInput } from '@lib/community/contactSources'
 import { getContactSourceConfig } from '@lib/supabase/contactSources.server'
 import { resolveAuthenticatedUser } from '../../agent-auth/lib/authHelpers'
-import { applyReviewBodyAccess } from '@lib/community/reviewAccess'
+import { applyReviewBodyAccess, isGatedReviewBoard } from '@lib/community/reviewAccess'
+import { reviewBodiesLockedFor } from '@lib/verification/memberGate.server'
 import { getOfferVerifiedPostIds } from '@lib/supabase/reviewVerification.server'
 import { resolveReviewCompanyId } from '@lib/supabase/companies.server'
 import { accountSuspendedResponse } from '@lib/supabase/profile.server'
@@ -207,9 +208,13 @@ export async function GET(request: Request, context: RouteContext) {
         )
       }
     }
-    const [detailPolls, detailAttachments] = await Promise.all([
+    const [detailPolls, detailAttachments, verificationLocked] = await Promise.all([
       pollViewsFor([post], user?.uid),
       attachmentViewsFor([post], locale, user?.uid),
+      // 인증 게이트 (owner 12-11): 앱 요청 + 미인증 → 면접·취업 / 비자 후기 본문 잠금 (작성자 본인은 항상 본다)
+      isGatedReviewBoard(post.categoryId) && user?.uid !== post.authorUid
+        ? reviewBodiesLockedFor(request, user)
+        : Promise.resolve(false),
     ])
     const visible = withAttachmentView(
       withPollView(
@@ -218,6 +223,7 @@ export async function GET(request: Request, context: RouteContext) {
             applyReviewBodyAccess(
               sanitizeAnonymousCommunityPost(localizePost(post, locale, { viewerUid: user?.uid }), user?.uid),
               user,
+              { verificationLocked },
             ),
           ),
         ),

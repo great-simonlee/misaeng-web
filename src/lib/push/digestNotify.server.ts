@@ -1,7 +1,9 @@
 import { BRAND_CONFIG } from '@lib/brand'
 import type { Locale } from '@lib/i18n/locales'
 import { notifyUsersInChunks } from './notify.server'
-import { postingAlertUsers } from './postingAlerts.server'
+import { isVerificationGateOn } from '@lib/verification/memberGate.server'
+
+import { postingDigestAudience } from './postingAlerts.server'
 import { claimFirstTime } from './postEngagementNotify.server'
 import { listPushUserIds, type PushType } from './store.server'
 import {
@@ -50,6 +52,8 @@ export async function broadcastDigest(kind: DigestKind, body: Record<string, unk
   if (!title || !message || !dedupeKey) return { error: 'title, body and dedupeKey are required.' }
   // Only misaeng.com serves the app
   if (BRAND_CONFIG.id !== 'misaeng') return { sent: false, users: 0 }
+  // Verification gate (owner 12-11): read now, in the request — the audience runs later in the background
+  const audience = postingDigestAudience(await isVerificationGateOn())
   // Plan-based posting alerts (alertTiers.server.ts). If the Premium list can't be read, today's push goes out the old
   // way (every verified member) rather than not at all — paying members must never miss it.
   if (kind === 'postings_digest' && alertTiersOn()) {
@@ -62,7 +66,7 @@ export async function broadcastDigest(kind: DigestKind, body: Record<string, unk
     }
     if (tiers) {
       if (!(await claimFirstTime(`broadcast:${kind}:${dedupeKey}`))) return { sent: false, users: 0, duplicate: true }
-      return sendTieredPostings(body, title, message, tiers.premium, tiers.weekly)
+      return sendTieredPostings(body, title, message, tiers.premium, tiers.weekly, audience)
     }
   }
   if (!(await claimFirstTime(`broadcast:${kind}:${dedupeKey}`))) return { sent: false, users: 0, duplicate: true }
@@ -80,7 +84,7 @@ export async function broadcastDigest(kind: DigestKind, body: Record<string, unk
   notifyUsersInChunks({
     type: SWITCH[kind],
     userIds,
-    audience: verifiedOnly ? postingAlertUsers : undefined,
+    audience: verifiedOnly ? audience : undefined,
     build: (_t, locale) => ({
       title: pick(title, locale),
       body: pick(message, locale),
@@ -101,6 +105,7 @@ async function sendTieredPostings(
   message: Text,
   premium: Set<string>,
   weekly: Awaited<ReturnType<typeof weeklyPostingsText>>,
+  audience: (userIds: string[]) => Promise<string[]>,
 ) {
   const pick = (t: Text, locale: Locale) => (locale === 'ko' ? t.ko : t.en)
   const postingId = typeof body.postingId === 'string' ? body.postingId.trim().slice(0, 120) : ''
@@ -128,7 +133,7 @@ async function sendTieredPostings(
     notifyUsersInChunks({
       type: 'posting',
       userIds: free,
-      audience: postingAlertUsers,
+      audience,
       build: (_t, locale) => ({
         title: pick(weekly.title, locale),
         body: pick(weekly.body, locale),
@@ -144,7 +149,7 @@ async function sendTieredPostings(
     notifyUsersInChunks({
       type: 'posting',
       userIds: free,
-      audience: postingAlertUsers,
+      audience,
       build: (_t, locale) => ({
         title: pick(SWITCH_NOTICE.title, locale),
         body: pick(SWITCH_NOTICE.body, locale),

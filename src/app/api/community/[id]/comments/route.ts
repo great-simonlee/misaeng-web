@@ -40,6 +40,7 @@ import { moderateComments } from '@lib/community/moderation'
 import { getViewerReportedKeys } from '@lib/community/reports.server'
 import { isMisaengEmail } from '@lib/constants/nyc'
 import { isPostInViewerSpace } from '@lib/community/space.server'
+import { isVerificationGateOn, requireVerifiedMember } from '@lib/verification/memberGate.server'
 
 export const runtime = 'nodejs'
 export const dynamic = 'force-dynamic'
@@ -282,8 +283,11 @@ export async function POST(request: Request, context: RouteContext) {
       { status: 403 },
     )
   }
-  // 댓글: 학교 인증 · 직장 승인 · 학부모. 직장 인증 대기만으로는 못 쓴다 (src/lib/community/schoolGate.ts)
-  if (!canComment(profile)) {
+  // 인증 게이트 (owner 12-11): 학교·직장 인증 회원만 (src/lib/verification/memberGate.server.ts)
+  const gate = await requireVerifiedMember(user, t, { legacyCode: SCHOOL_VERIFY_REQUIRED_CODE, profile })
+  if (gate) return gate
+  // 게이트 꺼짐 — 댓글: 학교 인증 · 직장 승인 · 학부모. 직장 인증 대기만으로는 못 쓴다 (src/lib/community/schoolGate.ts)
+  if (!(await isVerificationGateOn()) && !canComment(profile)) {
     if (isWorkplacePending(profile)) {
       return NextResponse.json(
         { error: t('community.held.commentBlocked'), code: WORKPLACE_PENDING_COMMENT_CODE },

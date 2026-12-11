@@ -5,6 +5,7 @@ import { resolveAuthenticatedUser } from '../../../agent-auth/lib/authHelpers'
 import { CONTENT_BLOCKED_CODE, findBlockedContent } from '@lib/community/contentFilter'
 import { getRequestT } from '@lib/i18n/server'
 import { accountSuspendedResponse } from '@lib/supabase/profile.server'
+import { requireVerifiedMember } from '@lib/verification/memberGate.server'
 
 export const runtime = 'nodejs'
 export const dynamic = 'force-dynamic'
@@ -37,6 +38,9 @@ export async function POST(request: Request, context: RouteContext) {
   const t = await getRequestT(request, 'api')
   const suspended = await accountSuspendedResponse(user.uid, t)
   if (suspended) return suspended
+  // 인증 게이트 (owner 12-11): 학교·직장 인증 회원만 (src/lib/verification/memberGate.server.ts)
+  const gate = await requireVerifiedMember(user, t)
+  if (gate) return gate
   if (findBlockedContent(body.body)) {
     return NextResponse.json({ error: t('community.contentBlocked'), code: CONTENT_BLOCKED_CODE }, { status: 400 })
   }

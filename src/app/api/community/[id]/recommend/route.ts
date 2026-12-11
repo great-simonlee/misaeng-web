@@ -14,6 +14,7 @@ import {
 import type { CommunityRecommend } from '@/types/nyc'
 import { isPostInViewerSpace } from '@lib/community/space.server'
 import { getCommunityPostsByIds } from '@lib/supabase/community.server'
+import { requireVerifiedMember } from '@lib/verification/memberGate.server'
 
 export const runtime = 'nodejs'
 export const dynamic = 'force-dynamic'
@@ -104,6 +105,12 @@ export async function POST(request: Request, context: RouteContext) {
       item.targetId === postId &&
       item.authorUid === user.uid,
   )
+
+  if (mineIndex < 0) {
+    // 인증 게이트 (owner 12-11): 새 추천만 막는다 (예전 추천은 취소할 수 있다)
+    const gate = await requireVerifiedMember(user, t)
+    if (gate) return gate
+  }
 
   let next = existing
   let recommend: CommunityRecommend | null = null

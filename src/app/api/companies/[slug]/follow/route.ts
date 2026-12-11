@@ -4,6 +4,7 @@ import { getRequestT } from '@lib/i18n/server'
 import { getActiveCompanyBySlug } from '@lib/supabase/companies.server'
 import { isFollowingCompany, PushStoreError, setCompanyFollow } from '@lib/push/store.server'
 import { resolveAuthenticatedUser } from '../../../agent-auth/lib/authHelpers'
+import { requireVerifiedMember } from '@lib/verification/memberGate.server'
 
 export const runtime = 'nodejs'
 export const dynamic = 'force-dynamic'
@@ -17,7 +18,7 @@ async function resolve(request: Request, context: Context) {
   const { slug } = await context.params
   const company = await getActiveCompanyBySlug(slug)
   if (!company) return { error: NextResponse.json({ error: t('common.requestFailed') }, { status: 404 }) }
-  return { uid: user.uid, companyId: company.id, t }
+  return { uid: user.uid, email: user.email, companyId: company.id, t }
 }
 
 /** GET → { following } */
@@ -31,6 +32,11 @@ export async function GET(request: Request, context: Context) {
 async function set(request: Request, context: Context, follow: boolean) {
   const r = await resolve(request, context)
   if ('error' in r) return r.error
+  if (follow) {
+    // 인증 게이트 (owner 12-11): 팔로우는 인증 회원만 (언팔로우는 그대로)
+    const gate = await requireVerifiedMember({ uid: r.uid, email: r.email }, r.t)
+    if (gate) return gate
+  }
   try {
     await setCompanyFollow(r.uid, r.companyId, follow)
     return NextResponse.json({ following: follow })

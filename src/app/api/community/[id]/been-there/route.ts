@@ -12,6 +12,7 @@ import {
 } from '@lib/supabase/communityEngagement.server'
 import { setStoredCommunityBeenThereCount } from '@lib/supabase/community.server'
 import type { CommunityBeenThere } from '@/types/nyc'
+import { requireVerifiedMember } from '@lib/verification/memberGate.server'
 
 export const runtime = 'nodejs'
 export const dynamic = 'force-dynamic'
@@ -93,6 +94,11 @@ export async function POST(request: Request, context: RouteContext) {
 
   const existing = await listStoredBeenThere(postId)
   const mineIndex = existing.findIndex((item) => item.authorUid === user.uid)
+  if (mineIndex < 0) {
+    // 인증 게이트 (owner 12-11): 새로 누르는 것만 막는다 (예전에 누른 것은 취소할 수 있다)
+    const gate = await requireVerifiedMember(user, t)
+    if (gate) return gate
+  }
 
   let next = existing
   let visit: CommunityBeenThere | null = null

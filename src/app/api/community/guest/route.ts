@@ -52,6 +52,7 @@ import type {
   JobReviewTimelineEntry,
   JobReviewTypeId,
 } from '@/types/nyc'
+import { isVerificationGateOn, requireVerifiedMember, verificationRequiredBody } from '@lib/verification/memberGate.server'
 
 export const runtime = 'nodejs'
 export const dynamic = 'force-dynamic'
@@ -129,6 +130,12 @@ export async function POST(request: Request) {
   const profile = user?.uid ? await getSupabaseProfile(user.uid) : null
   if (user && isAccountSuspended(profile)) {
     return bad(t('common.accountSuspended'), 403)
+  }
+  // 인증 게이트 (owner 12-11): 게이트가 켜지면 가입 없이 / 미인증으로는 후기를 못 남긴다
+  if (await isVerificationGateOn()) {
+    if (!user?.uid) return NextResponse.json(verificationRequiredBody(t), { status: 403 })
+    const gate = await requireVerifiedMember(user, t, { profile })
+    if (gate) return gate
   }
 
   const guest = body.guest || {}

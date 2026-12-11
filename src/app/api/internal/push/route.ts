@@ -2,7 +2,9 @@ import { timingSafeEqual } from 'node:crypto'
 import { NextResponse } from 'next/server'
 
 import { invalidatePublicPostingsCache, listPublicPostings } from '@lib/supabase/jobPostings.server'
-import { notifyUsers } from '@lib/push/notify.server'
+import { notifyUsers, notifyUsersInChunks } from '@lib/push/notify.server'
+import { postingFollowerAudience } from '@lib/push/postingAlerts.server'
+import { isVerificationGateOn } from '@lib/verification/memberGate.server'
 import { sendJobReviewTestPush } from '@lib/erp/notifyJobReview'
 import { sendStaffPush } from '@lib/support/staffPush.server'
 import { listCompanyFollowers } from '@lib/push/store.server'
@@ -117,9 +119,13 @@ export async function POST(request: Request) {
     }
     if (!posting) return NextResponse.json({ sent: false, reason: 'not public' })
     const followers = await listCompanyFollowers(posting.company.id)
-    notifyUsers({
+    // Verification gate (owner 12-11): verified followers only, after a 2-week grace with a one-time notice
+    // (src/lib/push/postingAlerts.server.ts). Off → every follower, as before.
+    const gateOn = await isVerificationGateOn()
+    notifyUsersInChunks({
       type: 'posting',
       userIds: followers,
+      audience: (ids) => postingFollowerAudience(ids, gateOn),
       build: (t) => ({
         title: t('api.push.posting.title', { company: posting.company.name }),
         body: t('api.push.posting.body', { title: posting.title }),

@@ -13,6 +13,7 @@ import { isPointsLedgerActive } from '@lib/points/engine.server'
 import { pointsErrors, PointsError } from '@lib/points/errors'
 import { pointsErrorResponse, pointsJson } from '@lib/points/http.server'
 import { accountSuspendedResponse } from '@lib/supabase/profile.server'
+import { requireVerifiedMember } from '@lib/verification/memberGate.server'
 
 export const runtime = 'nodejs'
 export const dynamic = 'force-dynamic'
@@ -43,6 +44,9 @@ export async function POST(request: Request) {
     if (!user?.uid) return pointsJson({ error: t('common.loginRequired') }, 401)
     const suspended = await accountSuspendedResponse(user.uid, t)
     if (suspended) return suspended
+    // 인증 게이트 (owner 12-11): 학교·직장 인증 회원만 (src/lib/verification/memberGate.server.ts)
+    const gate = await requireVerifiedMember(user, t)
+    if (gate) return gate
     if (!(await isPointsLedgerActive())) throw pointsErrors.notActive()
 
     const body = ((await request.json().catch(() => null)) || {}) as Record<string, unknown>

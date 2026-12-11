@@ -26,7 +26,10 @@
     "postNotFound": "We couldn't find that post.",
     "accountSuspended": "This account is suspended.",
     "identityVerificationRequired": "To write posts and comments, verify your school or workplace first.",
-    "requestFailed": "Couldn't complete the request. Please try again."
+    "requestFailed": "Couldn't complete the request. Please try again.",
+    "verificationRequired": "Only members who verified their school or workplace can do this.",
+    "verificationPending": "Your verification is waiting for approval. You can do this as soon as it is approved.",
+    "reviewVerificationRequired": "Only members who verified their school or workplace can read full reviews."
   },
   "auth": {
     "ellieoUnavailable": "Can't reach the login server right now. Please try again in a moment.",
@@ -522,6 +525,12 @@
       "title": "Your answer was accepted",
       "body": "The asker accepted your answer: {preview}",
       "bodyShort": "The asker accepted your answer."
+    },
+    "verificationGate": {
+      "alertNotice": {
+        "title": "New job posting alerts",
+        "body": "Verify your school or workplace to keep getting new job posting alerts."
+      }
     }
   },
   "reviewDocs": {
