@@ -650,6 +650,7 @@ export function HousingDetailScreen({ postId }: HousingDetailScreenProps) {
                   {t('detail.appInquiry')}
                 </button>
               ) : null}
+              {listing.contactEmail ? (
               <a
                 href={mailHref}
                 className={
@@ -660,6 +661,7 @@ export function HousingDetailScreen({ postId }: HousingDetailScreenProps) {
               >
                 {t('detail.emailInquiry')}
               </a>
+              ) : null}
               <button
                 type='button'
                 onClick={handleKakaoInquiry}

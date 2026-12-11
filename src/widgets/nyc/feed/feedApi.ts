@@ -20,7 +20,7 @@ export type FeedPost = Omit<CommunityPost, 'poll' | 'attachment'> & {
 export type FeedPage = { items: FeedPost[]; nextCursor: string | null; total: number }
 
 export const FEED_PAGE_SIZE = 20
-export const FEED_PHOTO_MAX = 4
+export { FEED_PHOTO_MAX } from '@lib/community/feedWeb'
 
 /** One page of the feed (full posts: the list view would cut photos to one) */
 export async function fetchFeedPage(
