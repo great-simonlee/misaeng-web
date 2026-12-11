@@ -639,7 +639,8 @@ export function HousingDetailScreen({ postId }: HousingDetailScreenProps) {
             <HousingDescriptionSection listing={listing} className='mt-5' />
             <HousingListedBy listing={listing} className='mt-5' />
 
-            <div className='mt-6 flex flex-col gap-2.5 border-t border-black/[0.04] pt-5 sm:flex-row sm:items-stretch'>
+            <div className='mt-6 flex flex-col gap-2.5 border-t border-black/[0.04] pt-5 sm:flex-row sm:flex-wrap sm:items-stretch'>
+              {/* Owner 12-11: with app chat on the web keeps all three ways — app, email and KakaoTalk open chat */}
               {supportConfig?.housingChat ? (
                 <button
                   type='button'
@@ -648,24 +649,24 @@ export function HousingDetailScreen({ postId }: HousingDetailScreenProps) {
                 >
                   {t('detail.appInquiry')}
                 </button>
-              ) : (
-                <a
-                  href={mailHref}
-                  className='inline-flex min-h-[48px] flex-1 items-center justify-center rounded-full bg-[var(--brand)] px-5 text-sm font-semibold text-white shadow-[0_8px_20px_rgb(var(--brand-rgb)/0.22)] touch-manipulation transition hover:bg-[var(--brand-hover)]'
-                >
-                  {t('detail.emailInquiry')}
-                </a>
-              )}
-              {/* With app chat on, KakaoTalk is a small fallback inside the app inquiry sheet */}
-              {!supportConfig?.housingChat ? (
-                <button
-                  type='button'
-                  onClick={handleKakaoInquiry}
-                  className='inline-flex min-h-[48px] flex-1 items-center justify-center rounded-full border border-[#E8D84A] bg-[#FEE500] px-5 text-sm font-semibold text-[#191919] touch-manipulation transition hover:brightness-95'
-                >
-                  {t('detail.kakaoInquiry')}
-                </button>
               ) : null}
+              <a
+                href={mailHref}
+                className={
+                  supportConfig?.housingChat
+                    ? 'inline-flex min-h-[48px] flex-1 items-center justify-center rounded-full border border-black/[0.08] bg-white px-5 text-sm font-semibold text-[var(--foreground)] touch-manipulation transition hover:bg-[#fafbfc]'
+                    : 'inline-flex min-h-[48px] flex-1 items-center justify-center rounded-full bg-[var(--brand)] px-5 text-sm font-semibold text-white shadow-[0_8px_20px_rgb(var(--brand-rgb)/0.22)] touch-manipulation transition hover:bg-[var(--brand-hover)]'
+                }
+              >
+                {t('detail.emailInquiry')}
+              </a>
+              <button
+                type='button'
+                onClick={handleKakaoInquiry}
+                className='inline-flex min-h-[48px] flex-1 items-center justify-center rounded-full border border-[#E8D84A] bg-[#FEE500] px-5 text-sm font-semibold text-[#191919] touch-manipulation transition hover:brightness-95'
+              >
+                {t('detail.kakaoInquiry')}
+              </button>
               <button
                 type='button'
                 onClick={() => void handleShare()}
