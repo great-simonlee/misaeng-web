@@ -365,7 +365,7 @@
         "moveInEndLabel": "Move-out date",
         "photosHint": "Room/apartment photos recommended · Up to 6 · The first one is the cover",
         "titlePlaceholder": "e.g. Looking for a roommate for a Bushwick 2-bed",
-        "bodyPlaceholder": "Describe the layout, your lifestyle, utilities and deposit. Leave a KakaoTalk 1:1 open chat link so people can reach you."
+        "bodyPlaceholder": "Describe the layout, your lifestyle, utilities and deposit."
       },
       "together": {
         "locationLabel": "Preferred neighborhood",
@@ -376,7 +376,7 @@
         "moveInEndLabel": "Move-out date",
         "photosHint": "Add reference photos if you have any · Up to 6",
         "titlePlaceholder": "e.g. September move-in, looking together in Astoria",
-        "bodyPlaceholder": "Share your budget, preferred neighborhood and lifestyle. Leave a KakaoTalk 1:1 open chat link so people can reach you."
+        "bodyPlaceholder": "Share your budget, preferred neighborhood and lifestyle."
       },
       "room": {
         "locationLabel": "Preferred neighborhood",
@@ -387,7 +387,7 @@
         "moveInEndLabel": "Move-out date",
         "photosHint": "Add reference photos if you have any · Up to 6",
         "titlePlaceholder": "e.g. Looking for a room near Midtown",
-        "bodyPlaceholder": "Share your budget, preferred location and move-in timing. Leave a KakaoTalk 1:1 open chat link so people can reach you."
+        "bodyPlaceholder": "Share your budget, preferred location and move-in timing."
       },
       "sublet": {
         "locationLabel": "Sublet location",
@@ -398,7 +398,7 @@
         "moveInEndLabel": "Sublet end date",
         "photosHint": "Room/apartment photos recommended · Up to 6 · The first one is the cover",
         "titlePlaceholder": "e.g. UES studio sublet, Sep–Nov",
-        "bodyPlaceholder": "Describe the dates, whether it's furnished, transit, utilities and deposit. Leave a KakaoTalk 1:1 open chat link so people can reach you."
+        "bodyPlaceholder": "Describe the dates, whether it's furnished, transit, utilities and deposit."
       }
     },
     "card": {
@@ -489,7 +489,7 @@
         "photos": "Photos",
         "photosDescription": "{hint} · Press and drag to reorder · {current}/{max}",
         "details": "Details",
-        "detailsDescription": "Share your lifestyle and terms. We recommend creating a KakaoTalk 1:1 open chat and leaving the link so people can reach you."
+        "detailsDescription": "Share your lifestyle and terms."
       },
       "subtype": "Type details",
       "fields": {
@@ -544,7 +544,7 @@
       "photos": "Photos",
       "viewPhoto": "View photo",
       "contactTitle": "How to get in touch",
-      "contactBody": "Use the open chat link in the post or leave a comment below to reach the author."
+      "contactBody": "Leave a comment below to reach the author."
     },
     "safety": {
       "title": "Before you send a deposit",

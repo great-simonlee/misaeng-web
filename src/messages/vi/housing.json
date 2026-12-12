@@ -365,7 +365,7 @@
         "moveInEndLabel": "Ngày dọn ra",
         "photosHint": "Nên có ảnh phòng/căn hộ · Tối đa 6 ảnh · Ảnh đầu tiên là ảnh bìa",
         "titlePlaceholder": "VD: Tìm roommate cho căn 2 phòng ngủ ở Bushwick",
-        "bodyPlaceholder": "Mô tả căn hộ, lối sống của bạn, điện nước và tiền cọc. Để lại link KakaoTalk open chat 1:1 để mọi người liên hệ nhé."
+        "bodyPlaceholder": "Mô tả căn hộ, lối sống của bạn, điện nước và tiền cọc."
       },
       "together": {
         "locationLabel": "Khu vực mong muốn",
@@ -376,7 +376,7 @@
         "moveInEndLabel": "Ngày dọn ra",
         "photosHint": "Thêm ảnh tham khảo nếu có · Tối đa 6 ảnh",
         "titlePlaceholder": "VD: Dọn vào tháng 9, cùng tìm nhà ở Astoria",
-        "bodyPlaceholder": "Chia sẻ ngân sách, khu vực mong muốn và lối sống của bạn. Để lại link KakaoTalk open chat 1:1 để mọi người liên hệ nhé."
+        "bodyPlaceholder": "Chia sẻ ngân sách, khu vực mong muốn và lối sống của bạn."
       },
       "room": {
         "locationLabel": "Khu vực mong muốn",
@@ -387,7 +387,7 @@
         "moveInEndLabel": "Ngày dọn ra",
         "photosHint": "Thêm ảnh tham khảo nếu có · Tối đa 6 ảnh",
         "titlePlaceholder": "VD: Tìm phòng gần Midtown",
-        "bodyPlaceholder": "Chia sẻ ngân sách, vị trí mong muốn và thời gian dọn vào. Để lại link KakaoTalk open chat 1:1 để mọi người liên hệ nhé."
+        "bodyPlaceholder": "Chia sẻ ngân sách, vị trí mong muốn và thời gian dọn vào."
       },
       "sublet": {
         "locationLabel": "Vị trí sublet",
@@ -398,7 +398,7 @@
         "moveInEndLabel": "Ngày kết thúc sublet",
         "photosHint": "Nên có ảnh phòng/căn hộ · Tối đa 6 ảnh · Ảnh đầu tiên là ảnh bìa",
         "titlePlaceholder": "VD: Sublet studio UES, tháng 9–11",
-        "bodyPlaceholder": "Mô tả thời gian, có sẵn nội thất không, đi lại, điện nước và tiền cọc. Để lại link KakaoTalk open chat 1:1 để mọi người liên hệ nhé."
+        "bodyPlaceholder": "Mô tả thời gian, có sẵn nội thất không, đi lại, điện nước và tiền cọc."
       }
     },
     "card": {
@@ -489,7 +489,7 @@
         "photos": "Ảnh",
         "photosDescription": "{hint} · Nhấn giữ và kéo để sắp xếp · {current}/{max}",
         "details": "Chi tiết",
-        "detailsDescription": "Chia sẻ lối sống và điều kiện của bạn. Nên tạo một KakaoTalk open chat 1:1 và để lại link để mọi người dễ liên hệ."
+        "detailsDescription": "Chia sẻ lối sống và điều kiện của bạn."
       },
       "subtype": "Chi tiết loại",
       "fields": {
@@ -544,7 +544,7 @@
       "photos": "Ảnh",
       "viewPhoto": "Xem ảnh lớn",
       "contactTitle": "Cách liên hệ",
-      "contactBody": "Liên hệ người đăng qua link open chat trong bài hoặc để lại bình luận bên dưới."
+      "contactBody": "Để lại bình luận bên dưới để liên hệ người đăng nhé."
     },
     "safety": {
       "title": "Kiểm tra kỹ trước khi đặt cọc",
