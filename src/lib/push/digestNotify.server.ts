@@ -17,8 +17,8 @@ import {
 
 /*
  * Broadcasts written by the ERP's scheduled runs (ellieo-erp lib/scheduledRuns.js, owner 2026-11-17) and the Visa
- * Bulletin publish — to Misaeng app users (every kind: school / approved-workplace verified members only — postings since
- * 11-17, visa news + Visa Bulletin since 12-12), only when there is
+ * Bulletin publish — to Misaeng app users (every kind: school / approved-workplace verified members + active Premium
+ * members, owner 12-12), only when there is
  * something new:
  *   postings_digest  "12개 회사에서 새 채용 공고 18개가 올라왔어요 · …"  (switch `posting`, Mon–Fri 13:00)
  *   visa_news_digest "H-1B 추첨 등록 기간 발표 … 외 새 소식 2건"        (switch `visa_news`, Mon / Fri 17:00)
@@ -80,8 +80,8 @@ export async function broadcastDigest(kind: DigestKind, body: Record<string, unk
   const pick = (t: Text, locale: Locale) => (locale === 'ko' ? t.ko : t.en)
   const userIds = await listPushUserIds()
   // Sent in the background, 100 users at a time (`sent` means queued). Every digest kind (postings, visa news, Visa
-  // Bulletin) goes to verified members only (owner 12-12, verifiedAlertAudience in postingAlerts.server.ts), checked
-  // in that background job: `users` is then the app users it was checked for.
+  // Bulletin) goes to verified members + active Premium members (owner 12-12, verifiedAlertAudience in
+  // postingAlerts.server.ts), checked in that background job: `users` is then the app users it was checked for.
   notifyUsersInChunks({
     type: SWITCH[kind],
     userIds,
@@ -93,7 +93,7 @@ export async function broadcastDigest(kind: DigestKind, body: Record<string, unk
       threadId: kind === 'postings_digest' ? 'postings-digest' : 'visa-news',
     }),
   })
-  return { sent: true, users: userIds.length, audience: 'verified' }
+  return { sent: true, users: userIds.length, audience: 'verified+premium' }
 }
 
 /**
