@@ -828,6 +828,7 @@
     "invalid": "Bạn kiểm tra lại tin nhắn và ngôn ngữ cần dịch nhé.",
     "tooLong": "Tin nhắn dài quá. Chỉ dịch được tối đa {max} ký tự thôi.",
     "rateLimited": "Bạn yêu cầu dịch nhiều quá. Thử lại sau một chút nhé.",
+    "dailyLimit": "Bạn đã dùng hết lượt dịch hôm nay ({max} lượt). Mai thử lại nhé.",
     "unavailable": "Hiện chưa dịch được. Bạn thử lại sau nhé.",
     "failed": "Chưa dịch được tin nhắn này. Thử lại sau một chút nhé."
   }

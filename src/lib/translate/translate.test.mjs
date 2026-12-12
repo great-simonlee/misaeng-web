@@ -4,7 +4,10 @@ import assert from 'node:assert/strict'
 import {
   LruCache,
   SlidingWindowLimiter,
+  TRANSLATE_DAILY_CAP,
+  TRANSLATE_DAY_MS,
   isTranslateTarget,
+  isUsableStopReason,
   translateCacheKey,
   translateSystemPrompt,
 } from './translate.ts'
@@ -49,4 +52,21 @@ test('limiter allows max hits per window per key', () => {
   assert.equal(limiter.hit('u', 20), false)
   assert.equal(limiter.hit('other', 20), true)
   assert.equal(limiter.hit('u', 1001), true)
+})
+
+test('max_tokens and refusal are not usable translations', () => {
+  assert.equal(isUsableStopReason('end_turn'), true)
+  assert.equal(isUsableStopReason(undefined), true)
+  assert.equal(isUsableStopReason('max_tokens'), false)
+  assert.equal(isUsableStopReason('refusal'), false)
+})
+
+test('daily cap allows 300 fresh translations per member per 24 h', () => {
+  assert.equal(TRANSLATE_DAILY_CAP, 300)
+  const daily = new SlidingWindowLimiter(TRANSLATE_DAILY_CAP, TRANSLATE_DAY_MS)
+  const start = 1_000_000
+  for (let i = 0; i < 300; i++) assert.equal(daily.hit('u1', start + i), true)
+  assert.equal(daily.hit('u1', start + 1000), false)
+  assert.equal(daily.hit('u2', start + 1000), true)
+  assert.equal(daily.hit('u1', start + TRANSLATE_DAY_MS + 300), true)
 })

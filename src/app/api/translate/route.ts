@@ -4,12 +4,16 @@ import { getRequestT } from '@lib/i18n/server'
 import {
   LruCache,
   SlidingWindowLimiter,
+  TRANSLATE_DAILY_CAP,
+  TRANSLATE_DAY_MS,
   TRANSLATE_DEFAULT_MODEL,
   TRANSLATE_MAX_CHARS,
   isTranslateTarget,
+  isUsableStopReason,
   translateCacheKey,
   translateSystemPrompt,
 } from '@lib/translate/translate'
+import { accountSuspendedResponse } from '@lib/supabase/profile.server'
 import { resolveAuthenticatedUser } from '../agent-auth/lib/authHelpers'
 
 export const runtime = 'nodejs'
@@ -17,20 +21,26 @@ export const dynamic = 'force-dynamic'
 
 const cache = new LruCache<string>(2000)
 const limiter = new SlidingWindowLimiter(60, 60 * 1000)
+// fresh translations only (cache hits return before this) — per instance, like the minute limiter
+const dailyLimiter = new SlidingWindowLimiter(TRANSLATE_DAILY_CAP, TRANSLATE_DAY_MS)
 
 type AnthropicResponse = {
   content?: Array<{ type?: string; text?: string }>
+  stop_reason?: string | null
   error?: { message?: string }
 }
 
 /**
- * Message "Translate" button (owner 12-12): signed-in members only.
+ * Message "Translate" button (owner 12-12): signed-in, non-suspended members only.
+ * Limits: 60/min and TRANSLATE_DAILY_CAP fresh translations per 24 h per member (cache hits are free).
  * Body `{ text (≤ 4000 chars), target: ko|en|vi|zh-Hans|zh-Hant|ja }` → `{ translated }`; errors → `{ error }`.
  */
 export async function POST(request: Request) {
   const t = await getRequestT(request, 'api')
   const user = await resolveAuthenticatedUser()
   if (!user?.uid) return NextResponse.json({ error: t('common.loginRequired') }, { status: 401 })
+  const suspended = await accountSuspendedResponse(user.uid, t)
+  if (suspended) return suspended
 
   const body = ((await request.json().catch(() => null)) || {}) as { text?: unknown; target?: unknown }
   const text = typeof body.text === 'string' ? body.text.trim() : ''
@@ -48,6 +58,9 @@ export async function POST(request: Request) {
 
   if (!limiter.hit(user.uid)) {
     return NextResponse.json({ error: t('translate.rateLimited') }, { status: 429 })
+  }
+  if (!dailyLimiter.hit(user.uid)) {
+    return NextResponse.json({ error: t('translate.dailyLimit', { max: TRANSLATE_DAILY_CAP }) }, { status: 429 })
   }
 
   const apiKey = process.env.ANTHROPIC_API_KEY?.trim()
@@ -72,6 +85,10 @@ export async function POST(request: Request) {
     const data = (await res.json().catch(() => null)) as AnthropicResponse | null
     if (!res.ok) {
       console.error('Translate: Anthropic error', res.status, data?.error?.message)
+      return NextResponse.json({ error: t('translate.failed') }, { status: 502 })
+    }
+    if (!isUsableStopReason(data?.stop_reason)) {
+      console.error('Translate: unusable stop_reason', data?.stop_reason)
       return NextResponse.json({ error: t('translate.failed') }, { status: 502 })
     }
     const translated = (data?.content || [])

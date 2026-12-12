@@ -8,6 +8,9 @@ export const TRANSLATE_TARGETS = ['ko', 'en', 'vi', 'zh-Hans', 'zh-Hant', 'ja'] 
 export type TranslateTarget = (typeof TRANSLATE_TARGETS)[number]
 
 export const TRANSLATE_MAX_CHARS = 4000
+/** Per-member cap on fresh (uncached) translations per rolling 24 hours. */
+export const TRANSLATE_DAILY_CAP = 300
+export const TRANSLATE_DAY_MS = 24 * 60 * 60 * 1000
 export const TRANSLATE_DEFAULT_MODEL = 'claude-opus-5-5'
 
 const TARGET_NAMES: Record<TranslateTarget, string> = {
@@ -31,6 +34,14 @@ export function translateSystemPrompt(target: TranslateTarget): string {
     `Keep these exactly as they are: amounts and prices, addresses, dates and times, phone numbers, emails, URLs, emoji, people's and place names, and US visa/immigration terms (OPT, STEM OPT, CPT, H-1B, F-1, J-1, I-20, EAD, SEVIS, green card, etc.).`,
     `Output only the translation — no quotes, notes, explanations or the original text. If the message is already in ${language}, output it unchanged.`,
   ].join('\n')
+}
+
+/**
+ * Only a normal finish is a usable translation: `max_tokens` is cut off and `refusal` isn't a translation,
+ * so both become a 502 and are never cached.
+ */
+export function isUsableStopReason(stopReason: unknown): boolean {
+  return stopReason !== 'max_tokens' && stopReason !== 'refusal'
 }
 
 /** sha256(target + text) — the in-memory cache key. */
