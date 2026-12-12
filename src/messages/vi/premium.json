@@ -1,294 +1,294 @@
 {
   "meta": {
     "title": "Misaeng Premium",
-    "description": "See each company's H-1B and green card filings and base salary by role, from official U.S. Department of Labor data."
+    "description": "Xem số hồ sơ H-1B, thẻ xanh và lương cơ bản theo vị trí của từng công ty, từ dữ liệu chính thức của Bộ Lao động Hoa Kỳ."
   },
   "hero": {
-    "badge": "Official U.S. Department of Labor data",
+    "badge": "Dữ liệu chính thức của Bộ Lao động Hoa Kỳ",
     "title": "Misaeng Premium",
-    "promise": "Less visa worry, smarter about pay.",
-    "sub": "Before you apply, see how much a company sponsors visas and what it pays."
+    "promise": "Bớt lo visa, deal lương khôn hơn.",
+    "sub": "Trước khi nộp đơn, xem công ty bảo lãnh visa nhiều cỡ nào và trả lương bao nhiêu."
   },
   "benefits": {
-    "title": "What you get with Premium",
+    "title": "Premium có gì cho bạn",
     "visa": {
-      "title": "Visa & sponsorship history",
-      "body": "H-1B and green card filings for the last 3 years, and whether they're going up or down.",
-      "chip": "Official DOL data"
+      "title": "Lịch sử bảo lãnh visa",
+      "body": "Số hồ sơ H-1B và thẻ xanh trong 3 năm gần nhất, cùng xu hướng tăng hay giảm.",
+      "chip": "Dữ liệu chính thức DOL"
     },
     "salary": {
-      "title": "Base salary by role and area",
-      "body": "What a role actually pays in New York, Boston and across the US.",
-      "chip": "Excludes bonus & stock"
+      "title": "Lương cơ bản theo vị trí và khu vực",
+      "body": "Một vị trí thực sự được trả bao nhiêu ở New York, Boston và khắp nước Mỹ.",
+      "chip": "Không gồm thưởng & cổ phiếu"
     },
     "policy": {
-      "title": "Visa policy at a glance",
-      "body": "H-1B sponsorship, E-Verify and OPT · CPT for each company.",
-      "chip": "212 companies"
+      "title": "Chính sách visa xem trong một nốt nhạc",
+      "body": "Bảo lãnh H-1B, E-Verify và OPT · CPT của từng công ty.",
+      "chip": "212 công ty"
     },
     "alerts": {
-      "title": "New job alerts every day",
-      "body": "New postings around 1 PM every day, weekends included. Free members get one weekly digest on Mondays.",
-      "chip": "App push"
+      "title": "Thông báo việc làm mới mỗi ngày",
+      "body": "Tin tuyển dụng mới vào khoảng 1 giờ chiều mỗi ngày, kể cả cuối tuần. Thành viên miễn phí nhận một bản tổng hợp vào thứ Hai hằng tuần.",
+      "chip": "Thông báo app"
     },
     "more": {
-      "title": "New Premium features included",
-      "body": "Premium features we add later come at no extra cost.",
-      "chip": "Always growing"
+      "title": "Có luôn tính năng Premium mới",
+      "body": "Các tính năng Premium ra mắt sau này đều không tính thêm phí.",
+      "chip": "Liên tục cập nhật"
     }
   },
   "compare": {
-    "title": "Free vs Premium",
-    "free": "Free",
+    "title": "Miễn phí và Premium",
+    "free": "Miễn phí",
     "premium": "Premium",
     "rows": {
-      "community": "Community, reviews, housing",
-      "jobAlerts": "New job alerts",
-      "visaNews": "Visa news alerts",
-      "visa": "Visa sponsorship history",
-      "salary": "Base salary by role",
-      "policy": "Company visa policy"
+      "community": "Cộng đồng, review, nhà ở",
+      "jobAlerts": "Thông báo việc làm mới",
+      "visaNews": "Thông báo tin tức visa",
+      "visa": "Lịch sử bảo lãnh visa",
+      "salary": "Lương cơ bản theo vị trí",
+      "policy": "Chính sách visa của công ty"
     },
     "values": {
-      "weekly": "Mondays",
-      "daily": "Every day",
-      "monFri": "Mon & Fri"
+      "weekly": "Thứ Hai",
+      "daily": "Mỗi ngày",
+      "monFri": "Thứ Hai & thứ Sáu"
     },
-    "note": "Free job alerts go to school or workplace verified members",
-    "locked": "Locked",
-    "included": "Included"
+    "note": "Thông báo việc làm miễn phí chỉ gửi cho thành viên đã xác minh trường hoặc nơi làm việc",
+    "locked": "Đã khóa",
+    "included": "Có"
   },
   "preview": {
-    "title": "Here's how it looks",
-    "example": "Example",
-    "h1b": "H-1B filings",
-    "greenCard": "Green card filings",
+    "title": "Trông sẽ như thế này",
+    "example": "Ví dụ",
+    "h1b": "Hồ sơ H-1B",
+    "greenCard": "Hồ sơ thẻ xanh",
     "role": "Software Engineer · New York",
-    "base": "Median base salary"
+    "base": "Lương cơ bản trung vị"
   },
   "plans": {
-    "title": "Pick a plan",
+    "title": "Chọn gói của bạn",
     "annual": {
-      "name": "Annual",
+      "name": "1 năm",
       "price": "$179.99",
-      "per": "/year",
-      "monthly": "$15/mo",
-      "badge": "50% off · BEST",
+      "per": "/năm",
+      "monthly": "$15/tháng",
+      "badge": "Giảm 50% · BEST",
       "was": "$359.88"
     },
     "season": {
-      "name": "3-month season pass",
+      "name": "Gói 3 tháng theo mùa",
       "price": "$59.99",
-      "per": "/3 months",
-      "monthly": "$20/mo",
-      "badge": "33% off"
+      "per": "/3 tháng",
+      "monthly": "$20/tháng",
+      "badge": "Giảm 33%"
     },
     "monthly": {
-      "name": "Monthly",
+      "name": "1 tháng",
       "price": "$29.99",
-      "per": "/month",
-      "monthly": "Billed monthly"
+      "per": "/tháng",
+      "monthly": "Thanh toán hằng tháng"
     }
   },
   "cta": {
-    "trial": "Start 7 days free",
-    "start": "Start Premium",
-    "login": "Log in to start",
-    "loading": "Opening checkout…"
+    "trial": "Dùng miễn phí 7 ngày",
+    "start": "Bắt đầu Premium",
+    "login": "Đăng nhập để bắt đầu",
+    "loading": "Đang mở trang thanh toán…"
   },
   "disclosure": {
-    "trial": "After your 7-day free trial ends on {date}, you'll be charged {price} and it renews automatically at the same interval. Cancel before the trial ends and you won't be charged.",
-    "noTrial": "You'll be charged {price} today and it renews automatically at the same interval.",
-    "cancel": "Cancel anytime; you keep Premium until the end of the paid period.",
-    "terms": "Terms of Use",
-    "privacy": "Privacy Policy",
-    "agree": "By paying you agree to the {terms} and {privacy}."
+    "trial": "Sau khi 7 ngày dùng thử miễn phí kết thúc vào {date}, bạn sẽ bị tính {price} và gói tự động gia hạn theo cùng chu kỳ. Hủy trước khi hết thời gian dùng thử thì không bị tính phí.",
+    "noTrial": "Bạn sẽ bị tính {price} hôm nay và gói tự động gia hạn theo cùng chu kỳ.",
+    "cancel": "Hủy bất cứ lúc nào; bạn vẫn dùng Premium đến hết kỳ đã thanh toán.",
+    "terms": "Điều khoản sử dụng",
+    "privacy": "Chính sách quyền riêng tư",
+    "agree": "Khi thanh toán, bạn đồng ý với {terms} và {privacy}."
   },
   "active": {
-    "title": "You're on Premium",
-    "plan": "{plan} plan",
-    "until": "Until {date}",
-    "renews": "Renews on {date}",
-    "ends": "Ends on {date} (cancellation scheduled)",
-    "manage": "Manage subscription",
-    "appStore": "Subscriptions bought in the app are managed in iPhone Settings → Apple Account → Subscriptions.",
-    "googlePlay": "Subscriptions bought in the Android app are managed in the Play Store → Payments & subscriptions on your Android device.",
-    "staff": "Premium is open on this preview account.",
-    "staffPlan": "Preview",
-    "codeUntil": "Free with a code until {date}",
-    "codeDaysLeft": "{days} days left",
-    "code": "Your code Premium ends on its own — no charge, nothing to cancel.",
-    "manageBilling": "Manage billing",
-    "pastDue": "Your last payment failed. Update your card in “Manage subscription” or Premium will end soon.",
+    "title": "Bạn đang dùng Premium",
+    "plan": "Gói {plan}",
+    "until": "Đến {date}",
+    "renews": "Gia hạn vào {date}",
+    "ends": "Kết thúc vào {date} (đã hẹn hủy)",
+    "manage": "Quản lý gói đăng ký",
+    "appStore": "Gói mua trong app được quản lý tại Cài đặt iPhone → Tài khoản Apple → Đăng ký.",
+    "googlePlay": "Gói mua trong app Android được quản lý tại Play Store → Thanh toán và gói thuê bao trên thiết bị Android.",
+    "staff": "Premium đang mở trên tài khoản xem thử này.",
+    "staffPlan": "Xem thử",
+    "codeUntil": "Miễn phí bằng mã đến {date}",
+    "codeDaysLeft": "Còn {days} ngày",
+    "code": "Premium từ mã sẽ tự kết thúc — không tính phí, không cần hủy.",
+    "manageBilling": "Quản lý thanh toán",
+    "pastDue": "Lần thanh toán gần nhất không thành công. Cập nhật thẻ trong “Quản lý gói đăng ký”, nếu không Premium sẽ sớm kết thúc.",
     "paidByParent": "Premium do phụ huynh trả",
-    "nextCharge": "thanh toán tiếp {date}",
+    "nextCharge": "lần thanh toán tiếp theo {date}",
     "paidByParentNamed": "Premium do phụ huynh ({name}) trả"
   },
   "status": {
-    "successTitle": "Welcome! Premium is on",
-    "successBody": "You can now see all visa & sponsorship info on company pages. It may take a few seconds to show.",
-    "cancelTitle": "Checkout canceled",
-    "cancelBody": "No problem — you can start anytime.",
-    "goCompanies": "Browse companies"
+    "successTitle": "Chào mừng! Premium đã bật",
+    "successBody": "Giờ bạn có thể xem toàn bộ thông tin visa & bảo lãnh trên trang công ty. Có thể mất vài giây để hiển thị.",
+    "cancelTitle": "Đã hủy thanh toán",
+    "cancelBody": "Không sao — bạn có thể bắt đầu bất cứ lúc nào.",
+    "goCompanies": "Xem các công ty"
   },
   "faq": {
-    "title": "FAQ",
+    "title": "Câu hỏi thường gặp",
     "cancel": {
-      "q": "How do I cancel?",
-      "a": "If you paid on the web, cancel from “Manage subscription” on this page. If you paid in the iPhone app (App Store), cancel in iPhone Settings > Apple ID > Subscriptions. You keep Premium until the paid period ends."
+      "q": "Hủy gói như thế nào?",
+      "a": "Nếu thanh toán trên web, hủy ở mục “Quản lý gói đăng ký” trên trang này. Nếu thanh toán trong app iPhone (App Store), hủy tại Cài đặt iPhone > Apple ID > Đăng ký. Bạn vẫn dùng Premium đến hết kỳ đã thanh toán."
     },
     "app": {
-      "q": "How is paying in the app different?",
-      "a": "Same benefits. App store fees make the in-app price a little higher, so the web is cheaper. Wherever you pay, Premium opens on the web and in the app for the same account."
+      "q": "Thanh toán trong app có gì khác?",
+      "a": "Quyền lợi y hệt. Do phí của kho ứng dụng nên giá trong app cao hơn một chút, thanh toán trên web sẽ rẻ hơn. Dù trả ở đâu, Premium đều mở trên cả web và app với cùng một tài khoản."
     },
     "refund": {
-      "q": "Can I get a refund?",
-      "a": "Yes, within 7 days of your first payment (any plan, once per account) or of a yearly renewal — full amount. After 7 days there are no refunds, including partial refunds for unused time; canceling just stops the next renewal. Purchases in the iPhone app (App Store) are refunded by Apple."
+      "q": "Mình có được hoàn tiền không?",
+      "a": "Có, trong vòng 7 ngày kể từ lần thanh toán đầu tiên (mọi gói, mỗi tài khoản một lần) hoặc kể từ lần gia hạn gói năm — hoàn toàn bộ. Sau 7 ngày thì không hoàn tiền, kể cả hoàn một phần cho thời gian chưa dùng; hủy gói chỉ dừng lần gia hạn tiếp theo. Giao dịch mua trong app iPhone (App Store) do Apple hoàn tiền."
     },
     "data": {
-      "q": "Where does the data come from?",
-      "a": "H-1B (LCA) and green card (PERM) filings published by the U.S. Department of Labor's Office of Foreign Labor Certification. They are filings, not hires or approved visas."
+      "q": "Dữ liệu lấy từ đâu?",
+      "a": "Hồ sơ H-1B (LCA) và thẻ xanh (PERM) do Văn phòng Chứng nhận Lao động Nước ngoài (OFLC) thuộc Bộ Lao động Hoa Kỳ công bố. Đây là số hồ sơ đã nộp, không phải số người được tuyển hay visa được duyệt."
     },
     "code": {
-      "q": "I have a code from my student association.",
-      "a": "Tap “Have a code?” on this page (web) and enter it — Premium opens for free, no card needed. The app shows the same Premium. One code at a time."
+      "q": "Mình có mã từ hội sinh viên.",
+      "a": "Bấm “Có mã?” trên trang này (web) và nhập mã — Premium mở miễn phí, không cần thẻ. App sẽ hiện cùng Premium đó. Mỗi lần chỉ dùng một mã."
     }
   },
   "errors": {
-    "notReady": "Checkout isn't ready yet. Please try again shortly.",
-    "failed": "Couldn't open checkout. Please try again.",
-    "already": "You're already on Premium.",
-    "paymentIssue": "A recent payment for your subscription failed. Update your card in “Manage billing” below.",
-    "stateUnavailable": "We couldn’t load your Premium status. Please try again in a moment.",
-    "retry": "Try again"
+    "notReady": "Trang thanh toán chưa sẵn sàng. Vui lòng thử lại sau ít phút.",
+    "failed": "Không mở được trang thanh toán. Vui lòng thử lại.",
+    "already": "Bạn đang dùng Premium rồi.",
+    "paymentIssue": "Lần thanh toán gần đây cho gói của bạn không thành công. Cập nhật thẻ trong “Quản lý thanh toán” bên dưới.",
+    "stateUnavailable": "Không tải được trạng thái Premium. Vui lòng thử lại sau giây lát.",
+    "retry": "Thử lại"
   },
   "plan": {
-    "monthly": "Monthly",
-    "season": "3-month season pass",
-    "annual": "Annual",
-    "code": "Pass",
-    "gift": "Gift",
-    "staff": "Preview"
+    "monthly": "1 tháng",
+    "season": "Gói 3 tháng theo mùa",
+    "annual": "1 năm",
+    "code": "Thẻ sử dụng",
+    "gift": "Quà tặng",
+    "staff": "Xem thử"
   },
   "redeem": {
-    "link": "Have a code?",
-    "title": "Use a Premium code",
-    "sub": "Got a code from your student association or a Misaeng event? Enter it to open Premium for free — no card needed.",
-    "label": "Code",
-    "placeholder": "e.g. MSG-7KQ4-X9TP",
-    "submit": "Use code",
-    "loading": "Checking…",
-    "login": "Log in to use a code",
-    "successTitle": "Premium is on!",
-    "successBody": "Free Premium until {date}. It ends on its own — no charge.",
-    "goCompanies": "Browse companies",
-    "back": "See Premium benefits",
-    "rules": "One code per person at a time. Codes can't be used while you have a paid subscription. The app shows the same Premium after you use a code here.",
+    "link": "Có mã?",
+    "title": "Dùng mã Premium",
+    "sub": "Bạn có mã từ hội sinh viên hoặc sự kiện của Misaeng? Nhập mã để mở Premium miễn phí — không cần thẻ.",
+    "label": "Mã",
+    "placeholder": "VD: MSG-7KQ4-X9TP",
+    "submit": "Dùng mã",
+    "loading": "Đang kiểm tra…",
+    "login": "Đăng nhập để dùng mã",
+    "successTitle": "Premium đã bật!",
+    "successBody": "Premium miễn phí đến {date}. Tự kết thúc — không tính phí.",
+    "goCompanies": "Xem các công ty",
+    "back": "Xem quyền lợi Premium",
+    "rules": "Mỗi người chỉ dùng một mã tại một thời điểm. Không dùng được mã khi đang có gói trả phí. Sau khi dùng mã ở đây, app cũng hiện cùng Premium đó.",
     "errors": {
-      "INVALID": "Please check the code — letters and numbers only.",
-      "NOT_FOUND": "We couldn't find that code. Please check it and try again.",
-      "PAUSED": "This code is paused right now. Please ask the person who gave it to you.",
-      "CLOSED": "This code is no longer available.",
-      "REDEEM_ENDED": "The deadline for this code has passed.",
-      "USED_UP": "This code has reached its limit.",
-      "ALREADY_USED": "You've already used this code.",
-      "ALREADY_PREMIUM": "You already have Premium. You can use a code after your current Premium ends.",
-      "EXPIRED": "This code's Premium period has already ended.",
-      "TOO_MANY": "Too many tries. Please try again in an hour.",
-      "FAILED": "Something went wrong. Please try again."
+      "INVALID": "Bạn kiểm tra lại mã nhé — chỉ gồm chữ và số.",
+      "NOT_FOUND": "Không tìm thấy mã này. Vui lòng kiểm tra và thử lại.",
+      "PAUSED": "Mã này đang tạm dừng. Bạn hỏi lại người đã đưa mã nhé.",
+      "CLOSED": "Mã này không còn dùng được nữa.",
+      "REDEEM_ENDED": "Mã này đã hết hạn sử dụng.",
+      "USED_UP": "Mã này đã hết lượt dùng.",
+      "ALREADY_USED": "Bạn đã dùng mã này rồi.",
+      "ALREADY_PREMIUM": "Bạn đang có Premium. Bạn có thể dùng mã sau khi Premium hiện tại kết thúc.",
+      "EXPIRED": "Thời gian Premium của mã này đã kết thúc.",
+      "TOO_MANY": "Thử quá nhiều lần. Vui lòng thử lại sau một tiếng.",
+      "FAILED": "Đã xảy ra lỗi. Vui lòng thử lại."
     },
-    "unlocksTitle": "What your code unlocks",
-    "noCard": "No card · No auto-charge",
-    "until": "Until {date}",
-    "successUnlocked": "Unlocked now",
-    "successNote": "It ends on its own when the period is over, and you're never charged."
+    "unlocksTitle": "Mã của bạn mở khóa những gì",
+    "noCard": "Không cần thẻ · Không tự trừ tiền",
+    "until": "Đến {date}",
+    "successUnlocked": "Đã mở khóa",
+    "successNote": "Hết thời hạn là tự kết thúc, bạn sẽ không bao giờ bị tính phí."
   },
-  "policyLink": "Subscription & refund policy",
+  "policyLink": "Chính sách đăng ký & hoàn tiền",
   "policy": {
-    "metaTitle": "Subscription & Refund Policy · Misaeng Premium",
-    "title": "Subscription & refund policy",
-    "updated": "Last updated: November 22, 2026",
+    "metaTitle": "Chính sách đăng ký & hoàn tiền · Misaeng Premium",
+    "title": "Chính sách đăng ký & hoàn tiền",
+    "updated": "Cập nhật lần cuối: 22/11/2026",
     "sections": [
       {
-        "h": "Free trial",
+        "h": "Dùng thử miễn phí",
         "p": [
-          "New members get a 7-day free trial with a card on file. Nothing is charged during the trial.",
-          "We remind you 3 days before the trial ends. Cancel before it ends and you won't be charged."
+          "Thành viên mới được dùng thử miễn phí 7 ngày khi lưu thẻ thanh toán. Không bị tính phí trong thời gian dùng thử.",
+          "Chúng tôi sẽ nhắc bạn 3 ngày trước khi hết thời gian dùng thử. Hủy trước khi kết thúc thì bạn không bị tính phí."
         ]
       },
       {
-        "h": "Auto-renewal and canceling",
+        "h": "Tự động gia hạn và hủy",
         "p": [
-          "Premium renews automatically at the same interval (monthly, every 3 months, or yearly) until you cancel.",
-          "Cancel anytime in “Manage subscription” on the Premium page. After canceling you keep Premium until the end of the period you already paid for, and you won't be charged again.",
-          "For yearly plans, we email you 7 days before each renewal."
+          "Premium tự động gia hạn theo cùng chu kỳ (hằng tháng, mỗi 3 tháng hoặc hằng năm) cho đến khi bạn hủy.",
+          "Hủy bất cứ lúc nào tại “Quản lý gói đăng ký” trên trang Premium. Sau khi hủy, bạn vẫn dùng Premium đến hết kỳ đã thanh toán và sẽ không bị tính phí nữa.",
+          "Với gói năm, chúng tôi gửi email cho bạn 7 ngày trước mỗi lần gia hạn."
         ]
       },
       {
-        "h": "Refunds",
+        "h": "Hoàn tiền",
         "p": [
-          "Within 7 days of your first payment, you can get a full refund for any plan (monthly, 3-month, or yearly). This is available once per account.",
-          "Within 7 days of a yearly renewal charge, you can get a full refund of that renewal.",
-          "After 7 days, payments are not refundable. We do not give partial or prorated refunds for unused time — for example, canceling 8 months into a yearly plan stops the next renewal and you keep Premium for the remaining 4 months, but no money is returned.",
-          "Double charges, payment errors, and long service outages on our side are always refunded in full.",
-          "When a refund is made, Premium ends immediately."
+          "Trong vòng 7 ngày kể từ lần thanh toán đầu tiên, bạn được hoàn toàn bộ tiền cho bất kỳ gói nào (1 tháng, 3 tháng hoặc 1 năm). Mỗi tài khoản chỉ được áp dụng một lần.",
+          "Trong vòng 7 ngày kể từ lần bị tính phí gia hạn gói năm, bạn được hoàn toàn bộ khoản gia hạn đó.",
+          "Sau 7 ngày, các khoản thanh toán không được hoàn lại. Chúng tôi không hoàn một phần hay hoàn theo tỷ lệ cho thời gian chưa dùng — ví dụ, hủy gói năm sau 8 tháng sẽ dừng lần gia hạn tiếp theo và bạn vẫn dùng Premium trong 4 tháng còn lại, nhưng không được hoàn tiền.",
+          "Trường hợp bị tính phí hai lần, lỗi thanh toán hoặc dịch vụ gián đoạn lâu do phía chúng tôi luôn được hoàn tiền đầy đủ.",
+          "Khi đã hoàn tiền, Premium sẽ kết thúc ngay lập tức."
         ]
       },
       {
-        "h": "How to request a refund",
+        "h": "Cách yêu cầu hoàn tiền",
         "p": [
-          "Email info@misaeng.com from your Misaeng account email with the date of the charge. We reply within 2 business days, and refunds go back to your original payment method (usually 5–10 business days)."
+          "Gửi email đến info@misaeng.com từ email tài khoản Misaeng của bạn, kèm ngày bị tính phí. Chúng tôi phản hồi trong vòng 2 ngày làm việc, và tiền được hoàn về phương thức thanh toán ban đầu (thường mất 5–10 ngày làm việc)."
         ]
       },
       {
-        "h": "Purchases in the app",
+        "h": "Giao dịch mua trong app",
         "p": [
-          "Subscriptions bought in the iPhone app (App Store) are billed and refunded by Apple under its policies. Request a refund at reportaproblem.apple.com."
+          "Gói đăng ký mua trong app iPhone (App Store) do Apple tính phí và hoàn tiền theo chính sách của Apple. Yêu cầu hoàn tiền tại reportaproblem.apple.com."
         ]
       },
       {
-        "h": "Premium codes",
+        "h": "Mã Premium",
         "p": [
-          "Premium opened with a free code is not refundable and ends on its own without any charge."
+          "Premium mở bằng mã miễn phí không được hoàn tiền và tự kết thúc mà không tính phí."
         ]
       }
     ],
-    "note": "This policy is part of our Terms of Use. If anything here conflicts with the law where you live, the law applies.",
-    "contents": "Contents"
+    "note": "Chính sách này là một phần của Điều khoản sử dụng. Nếu có nội dung nào mâu thuẫn với luật nơi bạn sinh sống, luật đó sẽ được áp dụng.",
+    "contents": "Mục lục"
   },
   "notices": {
-    "trialSubject": "Your Misaeng Premium trial ends soon",
-    "trialTitle": "Your free trial ends in 3 days",
-    "trialLine": "On {date}, {price} will be charged and Premium will renew automatically.",
-    "trialPushTitle": "Free trial ends in 3 days",
-    "trialPushBody": "{price} will be charged on {date}. Cancel anytime before then.",
-    "renewalSubject": "Your yearly Misaeng Premium renews soon",
-    "renewalTitle": "Your yearly plan renews in 7 days",
-    "renewalLine": "On {date}, {price} will be charged for another year of Premium.",
-    "cancelLine": "Don't want to continue? Cancel in “Manage subscription” on the Premium page before that date.",
-    "refundLine": "Changed your mind after the charge? You can get a full refund within 7 days.",
-    "manage": "Manage subscription",
+    "trialSubject": "Thời gian dùng thử Misaeng Premium sắp kết thúc",
+    "trialTitle": "3 ngày nữa là hết dùng thử miễn phí",
+    "trialLine": "Vào {date}, bạn sẽ bị tính {price} và Premium tự động gia hạn.",
+    "trialPushTitle": "3 ngày nữa là hết dùng thử miễn phí",
+    "trialPushBody": "Bạn sẽ bị tính {price} vào {date}. Có thể hủy bất cứ lúc nào trước ngày đó.",
+    "renewalSubject": "Gói Misaeng Premium năm của bạn sắp gia hạn",
+    "renewalTitle": "Gói năm sẽ gia hạn sau 7 ngày",
+    "renewalLine": "Vào {date}, bạn sẽ bị tính {price} cho thêm một năm Premium.",
+    "cancelLine": "Không muốn tiếp tục? Hủy ở “Quản lý gói đăng ký” trên trang Premium trước ngày đó.",
+    "refundLine": "Đổi ý sau khi bị tính phí? Bạn được hoàn toàn bộ tiền trong vòng 7 ngày.",
+    "manage": "Quản lý gói đăng ký",
     "footer": "Misaeng LLC · info@misaeng.com"
   },
-  "disclosureRefund": "Full refund within 7 days of your first payment; no partial refunds after that. See the {policy}.",
+  "disclosureRefund": "Hoàn toàn bộ tiền trong vòng 7 ngày kể từ lần thanh toán đầu tiên; sau đó không hoàn một phần. Xem {policy}.",
   "myCard": {
     "title": "Misaeng Premium",
-    "on": "ON",
-    "pitch": "Visa & sponsorship history and base salary by role"
+    "on": "ĐANG BẬT",
+    "pitch": "Lịch sử bảo lãnh visa và lương cơ bản theo vị trí"
   },
   "parent": {
     "title": "Tặng Premium cho con",
-    "body": "Tài khoản phụ huynh trả Premium cho con đã liên kết: thẻ của bạn bị trừ tiền và Premium áp dụng cho tài khoản của con.",
+    "body": "Tài khoản phụ huynh có thể trả Premium cho con đã liên kết: thẻ của bạn được tính phí và Premium được mở cho tài khoản của con.",
     "noChild": "Hãy liên kết với con trước",
     "linkChild": "Liên kết con",
-    "childFallback": "Con",
+    "childFallback": "Con của bạn",
     "buy": "Mua Premium",
-    "manage": "Con · quản lý gói",
+    "manage": "Con · quản lý gói đăng ký",
     "unavailable": "Không tải được thông tin con. Vui lòng thử lại sau.",
     "blocked": {
-      "OWN_SUBSCRIPTION": "Con đã tự đăng ký",
+      "OWN_SUBSCRIPTION": "Con đã tự đăng ký gói riêng",
       "OTHER_PARENT": "Phụ huynh khác đang trả",
-      "ALREADY_PAID_BY_YOU": "Bạn đã thanh toán"
+      "ALREADY_PAID_BY_YOU": "Bạn đang trả cho con rồi"
     }
   }
 }

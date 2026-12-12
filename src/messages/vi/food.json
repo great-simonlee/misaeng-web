@@ -2,14 +2,14 @@
   "categories": {
     "restaurant": "Phải thử",
     "value": "Đáng tiền",
-    "vibe": "Không gian đẹp",
+    "vibe": "Chill, đẹp",
     "study": "Chỗ học bài",
     "honest": "Review thật lòng"
   },
   "categoryDescriptions": {
     "restaurant": "Những quán nhất định phải thử",
-    "value": "Đáng từng đồng đô",
-    "vibe": "Những nơi có không gian tuyệt vời",
+    "value": "Đáng từng đồng",
+    "vibe": "Những chỗ có không gian xịn",
     "study": "Quán cà phê hợp để học bài hay làm việc",
     "honest": "Khen chê thẳng thắn, không tô vẽ"
   },
@@ -38,13 +38,13 @@
     "peopleTotalWithoutTip_other": "{count} người · tổng ${amount} · chưa gồm tip",
     "tipIncluded": "Đã gồm tip",
     "tipExcluded": "Chưa gồm tip",
-    "people_one": "{count} person",
-    "peopleTotal_one": "{count} person · ${amount} total",
-    "peopleTotalWithTip_one": "{count} person · ${amount} total · tip included",
-    "peopleTotalWithoutTip_one": "{count} person · ${amount} total · tip not included"
+    "people_one": "{count} người",
+    "peopleTotal_one": "{count} người · tổng ${amount}",
+    "peopleTotalWithTip_one": "{count} người · tổng ${amount} · đã gồm tip",
+    "peopleTotalWithoutTip_one": "{count} người · tổng ${amount} · chưa gồm tip"
   },
   "wait": {
-    "none": "Không phải chờ",
+    "none": "Không phải đợi",
     "minutes": "Chờ {minutes} phút",
     "hours": "Chờ {hours} giờ",
     "hoursMinutes": "Chờ {hours} giờ {minutes} phút"
@@ -54,16 +54,16 @@
     "menu": "Menu",
     "vibe": "Không gian",
     "backToList": "Quay lại danh sách",
-    "photosLabel": "Ảnh nhà hàng",
+    "photosLabel": "Ảnh quán",
     "previous": "Ảnh trước",
     "next": "Ảnh tiếp theo",
     "photoNumber": "Ảnh {number}"
   },
   "map": {
-    "postsMapLabel": "Bản đồ ăn uống",
-    "emptyTitle": "Không có địa điểm nào để hiển thị trên bản đồ",
+    "postsMapLabel": "Bản đồ quán ăn",
+    "emptyTitle": "Chưa có quán nào để hiện trên bản đồ",
     "emptyDescription": "Chỉ những review có lưu địa chỉ mới hiện ghim trên bản đồ",
-    "unnamedPlace": "Nhà hàng",
+    "unnamedPlace": "Quán ăn",
     "reviewCount_other": "{count} review",
     "close": "Đóng",
     "viewReview": "Xem review",
@@ -82,7 +82,7 @@
       "spend": "${amount}",
       "spendWithTip": "${amount} · gồm tip",
       "spendWithoutTip": "${amount} · chưa gồm tip",
-      "wait": "Thời gian chờ",
+      "wait": "Chờ bàn",
       "waitNone": "Không",
       "waitMinutes": "{minutes} phút"
     },
@@ -92,7 +92,7 @@
     "interiorAndVibe": "Bên trong · Không gian",
     "viewVibePhoto": "Xem ảnh không gian",
     "review": "Review",
-    "views_one": "{views} view"
+    "views_one": "{views} lượt xem"
   },
   "placeSearch": {
     "errors": {
@@ -110,19 +110,19 @@
     "noResults": "Không có kết quả. Hãy thử nhập địa chỉ chi tiết hơn hoặc tên đường bằng tiếng Anh.",
     "addressHint": "Chọn một địa chỉ để lưu vị trí.",
     "placeHint": "Chọn một địa điểm trong danh sách để đăng bài.",
-    "foodPlaceholder": "Tìm nhà hàng hoặc địa chỉ (VD: Joe's Pizza)",
-    "foodHint": "Chọn nhà hàng để tự động điền tên. Bạn cũng có thể chọn theo địa chỉ.",
-    "foodPick": "Tìm nhà hàng hoặc địa chỉ"
+    "foodPlaceholder": "Tìm quán hoặc địa chỉ (VD: Joe's Pizza)",
+    "foodHint": "Chọn quán là tên quán tự điền. Chọn theo địa chỉ cũng được.",
+    "foodPick": "Tìm quán hoặc địa chỉ"
   },
   "restaurantName": {
-    "placeholder": "Tên nhà hàng",
+    "placeholder": "Tên quán",
     "reviewCount_other": "{count} review",
-    "checking": "Đang kiểm tra các nhà hàng tại vị trí này…",
-    "existing_other": "Đã có {count} nhà hàng tại đây · Chọn bên dưới hoặc nhập tên mới",
-    "none": "Chưa có nhà hàng nào tại đây. Hãy nhập tên mới.",
+    "checking": "Đang kiểm tra các quán ở vị trí này…",
+    "existing_other": "Đã có {count} quán ở đây · Chọn bên dưới hoặc nhập tên mới",
+    "none": "Chưa có quán nào ở đây. Nhập tên mới nhé.",
     "hint": "Tên này sẽ hiển thị trên trang danh sách và trang chi tiết",
     "reviewCount_one": "{count} review",
-    "existing_one": "{count} restaurant already listed here · Pick it below or enter a new one"
+    "existing_one": "Đã có {count} quán ở đây · Chọn bên dưới hoặc nhập tên mới"
   },
   "card": {
     "comments": "Bình luận",

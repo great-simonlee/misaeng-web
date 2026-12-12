@@ -1,6 +1,6 @@
 {
   "meta": {
-    "listDescription": "Trang tuyển dụng chính thức của các công ty lớn tại Mỹ, cùng đánh giá phỏng vấn và việc làm của du học sinh và người trẻ đi làm.",
+    "listDescription": "Trang tuyển dụng chính thức của các công ty lớn tại Mỹ, cùng review phỏng vấn và việc làm từ du học sinh và người trẻ đi làm.",
     "companyDescription": "Xem trang tuyển dụng chính thức của {name} và các review phỏng vấn, thực tập, việc làm tại {name} do thành viên {brand} chia sẻ.",
     "postingsDescription": "{brand} tóm tắt tin tuyển thực tập và new grad từ các công ty hàng đầu tại Mỹ. Xem nhanh vị trí, yêu cầu, hình thức làm việc và thông tin visa."
   },
@@ -11,7 +11,7 @@
   },
   "common": {
     "retry": "Thử lại",
-    "requestFailed": "Yêu cầu gặp sự cố."
+    "requestFailed": "Có lỗi xảy ra khi gửi yêu cầu."
   },
   "list": {
     "backToJobReviews": "Review phỏng vấn & việc làm",
@@ -31,17 +31,17 @@
     "loading": "Đang tải danh sách công ty…",
     "loadError": "Không thể tải danh sách công ty",
     "emptyTitle": "Chưa có công ty nào",
-    "emptyDescription": "Chúng tôi sẽ sớm bổ sung trang tuyển dụng của các công ty.",
-    "noMatchTitle": "Không có công ty nào phù hợp",
+    "emptyDescription": "Trang tuyển dụng của các công ty sẽ sớm được bổ sung.",
+    "noMatchTitle": "Không tìm thấy công ty phù hợp",
     "noMatchDescription": "Hãy thử tên hoặc ngành khác.",
     "featuredTitle": "Công ty nổi bật",
     "allCompaniesTitle": "Tất cả công ty",
-    "resultCount_one": "{count} company",
+    "resultCount_one": "{count} công ty",
     "reviewCount_one": "{count} review"
   },
   "detail": {
     "backToList": "Tất cả công ty",
-    "countryBadge": "Tuyển dụng tại {country}",
+    "countryBadge": "Tuyển tại {country}",
     "parentLabel": "Công ty mẹ",
     "subsidiariesLabel": "Công ty con",
     "careersButton": "Trang tuyển dụng chính thức",
@@ -50,7 +50,7 @@
     "reviewsTitle": "Review phỏng vấn & việc làm",
     "includeSubsidiaries": "Bao gồm review của công ty con",
     "allTypes": "Tất cả",
-    "reviewsEmpty": "Chưa có review nào về công ty này. Hãy là người đầu tiên chia sẻ",
+    "reviewsEmpty": "Chưa có review nào về công ty này. Bạn chia sẻ đầu tiên nhé",
     "writeReview": "Viết review",
     "reviewsError": "Không thể tải review",
     "notFoundTitle": "Không tìm thấy công ty này",
@@ -106,7 +106,7 @@
     "statPostings": "việc làm",
     "postingCount_other": "{count} việc làm",
     "qualificationsTitle": "Yêu cầu chính",
-    "preferredTitle": "Ưu tiên",
+    "preferredTitle": "Điểm cộng",
     "benefitsTitle": "Phúc lợi",
     "compensationLabel": "Lương",
     "translateButton": "Xem bản dịch",
@@ -119,7 +119,7 @@
     "applyGuideTitle": "Cách ứng tuyển",
     "earlyApply": "Nộp sớm",
     "alwaysOpen": "Luôn mở",
-    "earlyApplyNote": "Hồ sơ được xét liên tục, nên nộp sớm sẽ có lợi hơn.",
+    "earlyApplyNote": "Hồ sơ được xét liên tục (rolling), nên nộp sớm sẽ có lợi.",
     "deadline": "Hạn {date}",
     "dueToday": "Hết hạn hôm nay",
     "daysLeft_other": "Còn {count} ngày",
@@ -145,9 +145,9 @@
       "korea_based": "Làm việc tại Hàn Quốc"
     },
     "work": {
-      "remote": "Từ xa",
+      "remote": "Remote",
       "hybrid": "Hybrid",
-      "onsite": "Tại văn phòng"
+      "onsite": "Làm tại văn phòng"
     },
     "jobFunction": {
       "tech": "Công nghệ & Kỹ thuật",
@@ -167,27 +167,27 @@
       "undergraduate": "Đại học",
       "graduate": "Sau đại học",
       "both": "Đại học & Sau đại học",
-      "unspecified": "Không yêu cầu bằng cấp cụ thể"
+      "unspecified": "Không ghi rõ bằng cấp"
     },
     "shared": {
-      "openInAppFull": "Xem toàn bộ tin trong ứng dụng Misaeng",
-      "teaserNote": "Yêu cầu, điểm cộng, mẹo ứng tuyển và link tin gốc có trong ứng dụng Misaeng.",
-      "noApp": "Chưa có ứng dụng?",
+      "openInAppFull": "Xem đầy đủ tin trong app Misaeng",
+      "teaserNote": "Yêu cầu, điểm cộng, mẹo ứng tuyển và link tin gốc có trong app Misaeng.",
+      "noApp": "Chưa có app?",
       "appStore": "Tải trên App Store",
       "googlePlay": "Tải trên Google Play",
       "notFoundTitle": "Không tìm thấy tin tuyển dụng",
-      "notFoundDescription": "Tin có thể đã hết hạn hoặc bị gỡ. Hãy xem các tin khác."
+      "notFoundDescription": "Tin có thể đã đóng hoặc bị gỡ. Bạn xem các tin khác nhé."
     },
     "anyTime": "Mọi thời điểm",
     "timing": {
       "posted3d": "Đăng trong 3 ngày qua",
       "closing7d": "Hết hạn trong 7 ngày"
     },
-    "postingCount_one": "{count} job",
-    "daysLeft_one": "{count} day left",
-    "regionsMore_one": "{regions} + {count} more",
-    "showMorePostings_one": "Show {count} more job",
-    "resultCount_one": "{count} job",
+    "postingCount_one": "{count} việc làm",
+    "daysLeft_one": "Còn {count} ngày",
+    "regionsMore_one": "{regions} + {count} nơi khác",
+    "showMorePostings_one": "Xem thêm {count} việc làm",
+    "resultCount_one": "{count} việc làm",
     "anyTerm": "Mọi kỳ thực tập",
     "internTerm": {
       "spring": "Thực tập mùa xuân {year}",
@@ -217,7 +217,7 @@
     "manufacturing": "Sản xuất",
     "automotive": "Ô tô",
     "logistics": "Logistics & Vận tải",
-    "trading": "Thương mại",
+    "trading": "Thương mại & Trading",
     "real_estate": "Bất động sản",
     "architecture": "Kiến trúc & Kỹ thuật",
     "government": "Chính phủ",
@@ -253,8 +253,8 @@
     "rolesHintGreenCard": "Khoảng lương ghi trên hồ sơ (hồ sơ thẻ xanh ghi theo khoảng)",
     "count": "{n} hồ sơ",
     "range": "{low} – {high}",
-    "offeredRange": "Khoảng lương đề xuất",
-    "rolesEmpty": "Không có vị trí nào ở khu vực này có từ 5 hồ sơ công khai",
+    "offeredRange": "Khoảng lương đưa ra",
+    "rolesEmpty": "Khu vực này chưa có vị trí nào đủ 5 hồ sơ công khai",
     "showAll": "Xem tất cả {n} vị trí",
     "showLess": "Thu gọn",
     "searchRoles": "Tìm vị trí",
@@ -268,7 +268,7 @@
     "sheetSalary": "Lương cơ bản theo vị trí và khu vực (từ hồ sơ H-1B)",
     "sheetSource": "Tổng hợp từ dữ liệu công khai chính thức của Bộ Lao động Hoa Kỳ (DOL).",
     "soon": "Premium sắp ra mắt",
-    "seePremium": "See Premium",
-    "sample": "Sample view"
+    "seePremium": "Xem Premium",
+    "sample": "Xem mẫu"
   }
 }

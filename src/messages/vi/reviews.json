@@ -8,7 +8,7 @@
     "types": {
       "cpt": {
         "label": "CPT",
-        "description": "Giấy phép làm việc khi đang đi học",
+        "description": "Được phép đi làm khi còn đang học",
         "summary": "Nộp đơn qua OGS và nhận I-20 mới"
       },
       "opt": {
@@ -50,7 +50,7 @@
       "resultReceived": {
         "label": "Bạn nhận kết quả thế nào",
         "shortLabel": "Kết quả",
-        "hint": "Email, thư, cổng thông tin: kết quả đến bằng cách nào và nói gì"
+        "hint": "Email, thư, cổng online: kết quả đến bằng cách nào và ghi gì"
       },
       "nextStep": {
         "label": "Bước tiếp theo",
@@ -174,12 +174,12 @@
       }
     },
     "detail": {
-      "authorTitle": "Đây là bài ghi chép đang tiếp diễn",
+      "authorTitle": "Đây là bài ghi chép còn tiếp tục",
       "authorBody": "Khi có mốc ngày mới, bạn chỉ cần thêm một mục ở màn hình cập nhật. Sau khi lưu, bài viết sẽ lên đầu danh sách.",
       "addEntry": "Thêm mục mới",
       "timelineTitle_other": "{count} mục tiến trình",
       "tipsTitle": "Cần lưu ý",
-      "timelineTitle_one": "{count} progress entry"
+      "timelineTitle_one": "{count} mục tiến trình"
     },
     "write": {
       "errors": {
@@ -195,7 +195,7 @@
       "moreSettingsTitle": "Sửa chi tiết bài viết",
       "moreSettingsHint": "Chỉ mở mục này nếu bạn muốn đổi tiêu đề, địa điểm hoặc \"Cần lưu ý\"",
       "tipsTitle": "Cần lưu ý",
-      "tipsDescription": "Những mẹo bạn thật sự muốn người sau biết để không mắc lỗi tương tự",
+      "tipsDescription": "Những mẹo bạn rất muốn người đi sau biết để khỏi mắc lỗi giống mình",
       "tipsPlaceholder": "VD: Gửi giấy tờ cho OGS 2–3 tuần trước ngày bắt đầu làm. Cổng thông tin mỗi trường mỗi khác, nên hãy xem checklist của OGS trước.",
       "updateSubmit": "Cập nhật tiến trình",
       "typeSection": "Đây là loại nào?",
@@ -209,7 +209,7 @@
     },
     "timeline": {
       "editingDescription": "Sửa Chuẩn bị, Đã nộp, Kết quả hoặc Bước tiếp theo, rồi nhấn \"Sửa xong\".",
-      "stageReviewHint": "Chia sẻ những gì đã diễn ra hôm đó: thời gian chờ, mẹo, sai sót, bất cứ điều gì.",
+      "stageReviewHint": "Kể lại hôm đó thế nào: chờ bao lâu, mẹo, sai sót, gì cũng được.",
       "stageReviewPlaceholder": "VD: Tải lên cổng OGS liên tục lỗi nên mình đã nén PDF rồi thử lại. Mất một ngày để khớp ngày trên offer letter."
     }
   },
@@ -274,7 +274,7 @@
         "roundQuestion": "Đây là vòng phỏng vấn thứ mấy?"
       },
       "outcome": {
-        "label": "Kết quả thế nào",
+        "label": "Kết quả ra sao",
         "shortLabel": "Kết quả",
         "hint": "Đậu, Trượt, Đang chờ, Offer, v.v."
       }
@@ -411,7 +411,7 @@
         "description": "Mình không đậu, giữa chừng hoặc ở vòng cuối"
       },
       "in-progress": {
-        "label": "Đang diễn ra",
+        "label": "Đang chờ",
         "description": "Mình vẫn đang chờ kết quả"
       },
       "withdrew": {
@@ -420,7 +420,7 @@
       }
     },
     "detail": {
-      "authorTitle": "Đây là bài ghi chép tuyển dụng đang tiếp diễn",
+      "authorTitle": "Đây là bài ghi chép tuyển dụng còn tiếp tục",
       "authorBody": "Khi có giai đoạn mới, bạn chỉ cần thêm một mục ở màn hình cập nhật. Sau khi lưu, bài viết sẽ lên đầu danh sách.",
       "addEntry": "Thêm giai đoạn mới",
       "timelineTitle_other": "{count} giai đoạn tuyển dụng",
@@ -429,17 +429,17 @@
       "emptyBody": "Tiến trình theo ngày của bạn, như ứng tuyển, phỏng vấn và kết quả, sẽ được xếp tại đây theo Bước 1, Bước 2, v.v.",
       "emptyCta": "Thêm giai đoạn tuyển dụng",
       "tipsTitle": "Gửi người ứng tuyển sau",
-      "timelineTitle_one": "{count} hiring stage",
-      "askEyebrow": "Gửi người đã viết bài này",
-      "askHeadline": "Hỏi trực tiếp về {company}",
-      "askHeadlineNoCompany": "Hỏi trực tiếp về quá trình tuyển dụng",
+      "timelineTitle_one": "{count} giai đoạn tuyển dụng",
+      "askEyebrow": "Từ anh/chị đi trước đã viết bài này",
+      "askHeadline": "Hỏi thẳng về {company} nhé",
+      "askHeadlineNoCompany": "Hỏi thẳng người viết nhé",
       "askCoffee": "Coffee chat",
       "askQuestion": "Câu hỏi nghề nghiệp",
       "askCta": "Hỏi"
     },
     "timeline": {
       "editingDescription": "Sửa Giai đoạn, Nền tảng, Hồ sơ, Phỏng vấn hoặc Kết quả, rồi nhấn \"Sửa xong\".",
-      "stageReviewHint": "Điều này giúp ích rất nhiều cho người ứng tuyển sau. Hãy viết càng chi tiết càng tốt: câu hỏi, không khí, những gì bạn đã chuẩn bị.",
+      "stageReviewHint": "Phần này giúp người ứng tuyển sau rất nhiều. Viết càng chi tiết càng tốt: câu hỏi, không khí, bạn đã chuẩn bị thế nào.",
       "stageReviewPlaceholder": "VD: Phone screen khoảng 30 phút, chủ yếu đào sâu resume + câu hỏi behavioral.",
       "autoCommitHint": "Khi bạn thêm ngày và chi tiết rồi chuyển sang mục tiếp theo, mục này sẽ tự động được thêm và lưu. Không cần nhấn nút."
     },
@@ -451,7 +451,7 @@
         "tipsTooLong": "Phần \"Cần lưu ý\" không quá {max} ký tự",
         "timelineRequiredEdit": "Vui lòng giữ ít nhất 1 mục tiến trình. Thêm ngày và chi tiết, rồi nhấn \"Thêm mục này\"",
         "timelineRequired": "Thêm ít nhất 1 mục tiến trình (ngày + chi tiết), rồi nhấn \"Thêm mục này\"",
-        "stageReviewRequired": "Hãy điền “Diễn ra thế nào?” cho từng bước trong tiến trình. Chạm vào bước còn trống để bổ sung",
+        "stageReviewRequired": "Hãy điền “Diễn ra thế nào?” cho từng bước trong timeline. Chạm vào bước còn trống để bổ sung",
         "outcomeRequired": "Vui lòng chọn kết quả cuối cùng",
         "sourceRequired": "Vui lòng chọn bạn được liên hệ qua đâu",
         "companyRequired": "Vui lòng nhập tên công ty",
@@ -462,13 +462,13 @@
       "moreSettingsTitle": "Sửa chi tiết bài viết",
       "moreSettingsHint": "Chỉ mở mục này nếu bạn muốn đổi tiêu đề, công ty hoặc \"Cần lưu ý\"",
       "tipsTitle": "Cần lưu ý",
-      "tipsDescription": "Những mẹo bạn thật sự muốn người sau biết để không mắc lỗi tương tự. Hãy viết càng chi tiết càng tốt — điều này giúp ích rất nhiều cho người ứng tuyển sau.",
+      "tipsDescription": "Những mẹo bạn rất muốn người đi sau biết để khỏi mắc lỗi giống mình. Càng chi tiết càng tốt — giúp người ứng tuyển sau rất nhiều.",
       "tipsPlaceholder": "VD: Tìm hiểu các dự án gần đây của team trước khi phỏng vấn. Referral qua LinkedIn được phản hồi tốt hơn nhiều so với Handshake.",
       "outcomeSection": "Kết quả cuối cùng là gì?",
       "outcomeEditHint": "Nếu có thay đổi, hãy cập nhật cả ở đây",
-      "outcomeSectionDescription": "Nếu vẫn đang diễn ra, hãy chọn \"Đang diễn ra\". Bạn có thể đổi sau",
+      "outcomeSectionDescription": "Nếu vẫn đang chờ, chọn \"Đang chờ\". Bạn có thể đổi sau",
       "sourceSection": "Bạn được liên hệ qua đâu?",
-      "sourceSectionDescription": "Chỉ đội ngũ của chúng tôi thấy thông tin này",
+      "sourceSectionDescription": "Chỉ đội ngũ Misaeng thấy thông tin này",
       "selectSourceFirst": "Vui lòng chọn bạn được liên hệ qua đâu",
       "updateSubmit": "Cập nhật tiến trình",
       "typeSection": "Đây là loại nào?",
@@ -498,50 +498,50 @@
   "orientation": {
     "defaultEyebrow": "Viết review",
     "title": "Trước khi bắt đầu",
-    "subtitleWithGuide": "Vui lòng đọc hướng dẫn viết bài và nguyên tắc cộng đồng, rồi đồng ý.",
-    "subtitle": "Vui lòng đọc nguyên tắc cộng đồng, rồi đồng ý.",
+    "subtitleWithGuide": "Xem hướng dẫn viết bài và nguyên tắc cộng đồng nhé.",
+    "subtitle": "Xem nguyên tắc cộng đồng nhé.",
     "guideTitle": "Hướng dẫn viết bài",
     "communityTitle": "Nguyên tắc cộng đồng",
     "saving": "Đang lưu…",
     "agree": "Đồng ý và bắt đầu viết",
     "backToList": "Quay lại danh sách",
-    "saveFailed": "Không thể lưu sự đồng ý của bạn. Vui lòng thử lại.",
+    "saveFailed": "Chưa lưu được xác nhận đồng ý. Vui lòng thử lại.",
     "roommateEyebrow": "Bạn cùng phòng · Sublet",
     "anonymousEyebrow": "Hỏi đáp & Tự do",
     "cptOpt": {
       "step1": {
-        "title": "Review ghi lại theo ngày",
-        "body": "Ghi lại tiến trình CPT, OPT, STEM OPT, visa hoặc thẻ xanh theo từng ngày, để sau này người khác có thể theo dõi từng bước."
+        "title": "Ghi lại theo ngày",
+        "body": "Mỗi ngày một mục, từ lúc chuẩn bị đến khi có kết quả."
       },
       "step2": {
         "title": "Ngày → mục → chi tiết",
-        "body": "Trong form bên dưới, chọn ngày, chỉ chọn các mục cần thiết (Chuẩn bị, Đã nộp, Kết quả, Bước tiếp theo), rồi viết chi tiết."
+        "body": "Chọn ngày, chỉ chọn các mục cần thiết rồi viết."
       },
       "step3": {
-        "title": "\"Thêm mục này\" sẽ xếp mục lên trên",
-        "body": "Khi xong, nhấn \"Thêm mục này\" và mục đó sẽ chuyển vào danh sách phía trên form. Tiếp tục với ngày tiếp theo trong form bên dưới."
+        "title": "Bấm \"Thêm mục này\" để xếp lên trên",
+        "body": "Mục đã thêm xếp lên trên; tiếp tục với ngày tiếp theo."
       }
     },
     "jobReview": {
       "step1": {
-        "title": "Review ghi lại theo ngày",
-        "body": "Ghi lại quy trình tuyển dụng thực tập, new grad, có kinh nghiệm, chuyển việc hoặc hợp đồng theo từng ngày, để người khác có thể theo dõi từ lúc ứng tuyển đến khi nhận offer."
+        "title": "Ghi lại theo ngày",
+        "body": "Mỗi ngày một mục, từ lúc ứng tuyển đến khi nhận offer."
       },
       "step2": {
         "title": "Ngày → mục → chi tiết",
-        "body": "Trong form bên dưới, chọn ngày, chỉ chọn các mục cần thiết (Giai đoạn, Nền tảng, Hồ sơ, Phỏng vấn, Kết quả), rồi viết chi tiết."
+        "body": "Chọn ngày, chỉ chọn các mục cần thiết rồi viết."
       },
       "step3": {
-        "title": "\"Thêm mục này\" sẽ xếp mục lên trên",
-        "body": "Khi xong, nhấn \"Thêm mục này\" và mục đó sẽ chuyển vào danh sách phía trên form. Tiếp tục với ngày tiếp theo trong form bên dưới."
+        "title": "Bấm \"Thêm mục này\" để xếp lên trên",
+        "body": "Mục đã thêm xếp lên trên; tiếp tục với ngày tiếp theo."
       }
     },
     "guideButton": "Hướng dẫn",
-    "close": "Đã hiểu",
+    "close": "Hiểu rồi",
     "example": {
       "button": "Xem ví dụ",
       "title": "Một bài review tốt, từng bước",
-      "intro": "Bài viết thật của một thành viên, \"Timeline + review thực tập Non-Tech tại Amazon\", như hiển thị trong ứng dụng. Thông tin người viết đã được ẩn.",
+      "intro": "Bài thật của một thành viên, \"Timeline + review thực tập Non-Tech tại Amazon\", hiển thị như trong app. Thông tin người viết đã được ẩn.",
       "close": "Đóng",
       "s1": {
         "title": "① Timeline theo ngày",
@@ -557,9 +557,9 @@
       },
       "s3": {
         "title": "③ Kết quả cuối cùng và sau đó",
-        "p1": "Ghi kết quả cuối cùng (offer, bị từ chối, chờ) và ngày nhận được.",
+        "p1": "Ghi kết quả cuối cùng (offer, bị từ chối, waitlist) và ngày nhận được.",
         "p2": "Giải thích kết quả có nghĩa là gì và bước tiếp theo như bạn được cho biết, ví dụ: Inclined = sẽ tuyển khi có vị trí.",
-        "p3": "Hãy viết càng chi tiết càng tốt. Thông tin nhỏ cũng giúp ích rất nhiều cho người ứng tuyển sau."
+        "p3": "Nhớ được gì cứ viết chi tiết nhé. Thông tin nhỏ cũng giúp người ứng tuyển sau rất nhiều."
       }
     }
   },
@@ -591,9 +591,9 @@
     "updateIntro": "Giờ chỉ cần thêm ngày và chi tiết. Sau khi lưu, bài viết sẽ lên đầu danh sách.",
     "untitled": "Chưa có tiêu đề",
     "existingCount_other": "Đã có {count} mục",
-    "restoredAutosave": "Chúng tôi đã khôi phục các chỉnh sửa được tự động lưu trước khi bạn gửi",
+    "restoredAutosave": "Đã khôi phục nội dung tự động lưu trước khi bạn gửi",
     "draftEmpty": "Chưa có gì để lưu",
-    "existingCount_one": "{count} entry so far"
+    "existingCount_one": "Đã có {count} mục"
   },
   "timeline": {
     "addedTitle_other": "Đã thêm {count} mục",
@@ -625,15 +625,15 @@
     "incompleteDate": "Vui lòng thêm cả ngày và chi tiết",
     "quickInput": "Điền nhanh",
     "removeField": "Bỏ",
-    "addedTitle_one": "{count} entry added",
-    "savedTitle_one": "{count} saved entry"
+    "addedTitle_one": "Đã thêm {count} mục",
+    "savedTitle_one": "{count} mục đã lưu"
   },
   "guest": {
     "signedIn": "Bạn đã đăng nhập. Review của bạn sẽ được đăng thẳng vào tài khoản này",
     "claimLinked": "Bạn đã đăng ký xong! Review bạn vừa viết đã được liên kết với tài khoản",
     "claimDone": "Bạn đã đăng ký xong",
     "claimFailed": "Không thể liên kết review của bạn",
-    "googleFailed": "Đăng nhập bằng Google không thành công",
+    "googleFailed": "Đăng nhập bằng Google thất bại",
     "errors": {
       "nicknameLength": "Vui lòng nhập biệt danh hiển thị từ {min}–{max} ký tự",
       "nicknameTaken": "Biệt danh này đã có người dùng. Vui lòng thử biệt danh khác",
@@ -642,13 +642,13 @@
       "titleRequired": "Vui lòng nhập tiêu đề",
       "guidelinesRequired": "Vui lòng đồng ý với nguyên tắc cộng đồng"
     },
-    "created": "Đã đăng review. Cảm ơn bạn!",
+    "created": "Đã đăng review. Cảm ơn bạn nhiều!",
     "createFailed": "Không thể đăng review",
     "backToList": "Review phỏng vấn & việc làm",
     "checkingDraft": "Đang kiểm tra bản nháp đã lưu…",
     "authorSection": "Về bạn",
     "authorSectionMember": "Biệt danh của bạn được công khai. LinkedIn chỉ dùng để xác nhận nơi bạn làm việc",
-    "authorSectionGuest": "Chỉ biệt danh được công khai. Email và LinkedIn chỉ đội ngũ của chúng tôi xem và không bao giờ được đăng",
+    "authorSectionGuest": "Chỉ biệt danh được công khai. Email và LinkedIn chỉ đội ngũ Misaeng xem và không bao giờ được đăng",
     "nicknameLabel": "Biệt danh",
     "nicknameHint": "Hiển thị trên bài viết · Công khai",
     "nicknamePlaceholder": "VD: NYCWorker",
@@ -657,9 +657,9 @@
     "emailHintGuest": "Để nhận thông tin thẻ quà tặng và điểm · Riêng tư",
     "linkedinLabel": "URL hồ sơ LinkedIn",
     "linkedinHint": "Để xác nhận nơi bạn làm việc · Riêng tư",
-    "coffeeChatLabel": "Mình sẵn sàng nhận lời mời coffee chat từ người mới bắt đầu",
+    "coffeeChatLabel": "Mình sẵn lòng nhận coffee chat từ các bạn mới bắt đầu",
     "optional": "(không bắt buộc)",
-    "coffeeChatHint": "Thông tin liên lạc của bạn vẫn được giữ kín kể cả khi chọn mục này. Khi có yêu cầu, đội ngũ của chúng tôi sẽ hỏi ý bạn trước khi kết nối.",
+    "coffeeChatHint": "Thông tin liên lạc của bạn vẫn được giữ kín dù chọn mục này. Khi có yêu cầu, đội ngũ Misaeng sẽ hỏi ý bạn trước rồi mới kết nối.",
     "guidelinesAgree": "Mình đã đọc nguyên tắc cộng đồng ở trên và review này dựa trên trải nghiệm thật của mình.",
     "submitGuest": "Đăng review không cần đăng ký",
     "footnoteBefore": "Không cần đăng ký.",
@@ -669,14 +669,14 @@
     "choose": {
       "eyebrow": "Chia sẻ trải nghiệm",
       "title": "Bạn có thể đăng review mà không cần đăng ký",
-      "intro": "Kể lại từng bước, từ ứng tuyển, phỏng vấn đến kết quả. Điều này giúp ích rất nhiều cho những người đang chuẩn bị đi cùng con đường. Chỉ mất 5 phút.",
-      "recommended": "Khuyên dùng",
+      "intro": "Kể lại từng bước, từ ứng tuyển, phỏng vấn đến kết quả. Giúp ích cực nhiều cho những bạn đang chuẩn bị đi cùng con đường. Chỉ mất 5 phút thôi.",
+      "recommended": "Nên chọn",
       "googleTitle": "Đăng ký bằng Google và đăng bài",
       "googlePitch1": "Điểm được cộng thẳng vào tài khoản",
       "googlePitch2": "Bạn có thể tiếp tục thêm tiến trình sau khi đăng",
       "guestTitle": "Đăng bài không cần đăng ký",
       "guestPitch1": "Chỉ cần biệt danh, email và URL LinkedIn",
-      "guestPitch2": "Chúng tôi sẽ giữ điểm cho bạn và tự động cộng khi bạn đăng ký sau bằng cùng email",
+      "guestPitch2": "Chúng mình giữ điểm cho bạn và tự động cộng khi bạn đăng ký sau bằng cùng email",
       "guestCta": "Đăng review không cần đăng ký"
     },
     "creditPitch": {
@@ -688,9 +688,9 @@
       "optionalSignup": "Đăng ký là không bắt buộc. Sau khi đăng ký, bạn có thể dùng điểm và nhận lời mời coffee chat"
     },
     "hero": {
-      "memberEyebrow": "Đăng bằng tài khoản của tôi",
+      "memberEyebrow": "Đăng bằng tài khoản của mình",
       "memberIntro": "Điểm được cộng vào tài khoản này ngay khi bạn đăng bài. Bạn cũng có thể nhận lời mời coffee chat.",
-      "guestIntro": "Không cần đăng ký. Chúng tôi sẽ giữ điểm cho bạn và tự động cộng khi bạn đăng ký sau bằng cùng email."
+      "guestIntro": "Không cần đăng ký. Chúng mình giữ điểm cho bạn và tự động cộng khi bạn đăng ký sau bằng cùng email."
     },
     "preview": {
       "count_other": "Đã thêm {count} giai đoạn tuyển dụng",
@@ -698,36 +698,36 @@
       "memberWithBonus": "Bạn sẽ nhận {credit} điểm (+{bonus} bài viết đầu tiên)",
       "guest": "{credit} điểm khi bạn đăng ký",
       "guestWithBonus": "{credit} điểm khi bạn đăng ký (+{bonus} bài viết đầu tiên)",
-      "count_one": "{count} hiring stage added so far"
+      "count_one": "Đã thêm {count} giai đoạn tuyển dụng"
     },
     "done": {
       "eyebrow": "Đã đăng",
       "title": "Cảm ơn bạn đã chia sẻ review",
-      "body_other": "\"{title}\" đã có mặt trên bảng tin Review phỏng vấn & việc làm. {count} giai đoạn tuyển dụng của bạn sẽ giúp ích cho những người đi sau.",
+      "body_other": "\"{title}\" đã lên chuyên mục Review phỏng vấn & việc làm. {count} giai đoạn tuyển dụng của bạn sẽ giúp ích cho những người đi sau.",
       "awarded": "Đã cộng {credit} điểm vào tài khoản của bạn",
       "linked": "Review của bạn đã được liên kết với tài khoản",
       "coffeeChat": "Dùng điểm cho coffee chat ({cost} điểm) với người trong ngành hoặc công ty của bạn, hay cả ngành khác.",
       "pending": "Đăng ký để nhận ngay {credit} điểm",
       "breakdown_other": "{count} giai đoạn tuyển dụng = {credit} điểm. Đăng ký bằng tài khoản Google trùng với email trong review, hệ thống sẽ tự động liên kết.",
       "breakdownWithBonus_other": "{count} giai đoạn tuyển dụng = {credit} điểm + {bonus} thưởng bài viết đầu tiên. Đăng ký bằng tài khoản Google trùng với email trong review, hệ thống sẽ tự động liên kết.",
-      "viewPost": "Xem review của tôi",
-      "viewCredit": "Xem điểm Misaeng của tôi",
+      "viewPost": "Xem review của mình",
+      "viewCredit": "Xem điểm Misaeng của mình",
       "toList": "Quay lại danh sách",
       "optional": "Không bắt buộc",
-      "signupTitle": "Đăng ký {brand} để nhận lời mời coffee chat từ người mới bắt đầu",
+      "signupTitle": "Đăng ký {brand} để nhận coffee chat từ các bạn mới bắt đầu",
       "signupPitch1": "Review bạn vừa viết và {credit} điểm sẽ được liên kết với tài khoản ngay",
       "signupPitch2": "Dùng điểm cho coffee chat 1:1 với người trong ngành hoặc công ty của bạn, hay ngành khác",
       "signupPitch3": "Bạn có thể tiếp tục thêm và sửa tiến trình",
-      "emailMismatch": "Email tài khoản của bạn khác với email trong review nên chúng tôi không thể tự động liên kết. Đội ngũ của chúng tôi sẽ kiểm tra LinkedIn và email của bạn, rồi liên kết với tài khoản.",
+      "emailMismatch": "Email tài khoản của bạn khác với email trong review nên chưa thể tự động liên kết. Đội ngũ Misaeng sẽ kiểm tra LinkedIn và email của bạn rồi liên kết với tài khoản.",
       "skipNote": "Review của bạn vẫn được đăng kể cả khi bạn chưa đăng ký bây giờ.",
       "skip": "Để sau",
       "linkedReviewPending": "Review của bạn đã được liên kết với tài khoản. Điểm sẽ được cộng sau khi đội ngũ xét duyệt",
       "pendingReview": "Đăng ký để nhận điểm cho review này",
       "pendingReviewNote": "Điểm cho review được cộng sau khi đội ngũ xét duyệt bài viết. Đăng ký bằng tài khoản Google trùng với email trong review để tự động liên kết.",
       "signupPitch1Review": "Review bạn vừa viết sẽ được liên kết với tài khoản ngay, và điểm được cộng sau khi xét duyệt",
-      "body_one": "\"{title}\" is now on the Interview & job reviews board. Its {count} hiring stage will help people coming after you.",
-      "breakdown_one": "{count} hiring stage = {credit} points. Sign up with the Google account that matches the email in your review, and it links automatically.",
-      "breakdownWithBonus_one": "{count} hiring stage = {credit} points + {bonus} first post bonus. Sign up with the Google account that matches the email in your review, and it links automatically."
+      "body_one": "\"{title}\" đã lên chuyên mục Review phỏng vấn & việc làm. {count} giai đoạn tuyển dụng của bạn sẽ giúp ích cho những người đi sau.",
+      "breakdown_one": "{count} giai đoạn tuyển dụng = {credit} điểm. Đăng ký bằng tài khoản Google trùng với email trong review, hệ thống sẽ tự động liên kết.",
+      "breakdownWithBonus_one": "{count} giai đoạn tuyển dụng = {credit} điểm + {bonus} thưởng bài viết đầu tiên. Đăng ký bằng tài khoản Google trùng với email trong review, hệ thống sẽ tự động liên kết."
     }
   },
   "contactSource": {
@@ -735,15 +735,15 @@
     "retry": "Thử lại",
     "via": "Qua {name}",
     "descriptions": {
-      "direct": "{name} đã liên hệ với tôi",
-      "partner": "{name} đã liên hệ với tôi",
+      "direct": "{name} đã liên hệ với mình",
+      "partner": "{name} đã liên hệ với mình",
       "referral": "Người quen giới thiệu",
       "other": "Cách khác"
     },
     "organizationRequired": "Hãy chọn một",
     "studentOrg": {
       "label": "Qua hội sinh viên",
-      "description": "Hội sinh viên của trường đã liên hệ với tôi",
+      "description": "Hội sinh viên của trường đã liên hệ với mình",
       "question": "Hội sinh viên nào?",
       "required": "Hãy chọn hội sinh viên"
     }

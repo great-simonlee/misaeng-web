@@ -1,7 +1,7 @@
 {
   "amenities": {
     "24HourAttendedLobby": "Doorman 24 giờ",
-    "conciergeService": "Lễ tân concierge",
+    "conciergeService": "Concierge",
     "elevator": "Thang máy",
     "fitnessCenter": "Phòng gym",
     "mailRoom": "Phòng thư",
@@ -20,7 +20,7 @@
     "businessMeetingRoom": "Phòng họp",
     "pilatesStudio": "Phòng Pilates",
     "yogaStudio": "Phòng yoga",
-    "recoveryRoom": "Phòng phục hồi",
+    "recoveryRoom": "Phòng thư giãn phục hồi",
     "indoorBasketballCourt": "Sân bóng rổ trong nhà",
     "indoorPickleballCourt": "Sân pickleball trong nhà",
     "indoorGolfSimulator": "Phòng golf 3D",
@@ -40,8 +40,8 @@
     "bikeRoom": "Chỗ để xe đạp",
     "storageSpace": "Kho chứa đồ",
     "valetService": "Đỗ xe valet",
-    "liveInSuper": "Quản lý tòa nhà ở tại chỗ",
-    "wheelchairAccess": "Có lối đi cho xe lăn",
+    "liveInSuper": "Super ở ngay trong tòa nhà",
+    "wheelchairAccess": "Lối đi cho xe lăn",
     "indoorSquashCourt": "Sân squash trong nhà"
   },
   "utilities": {
@@ -66,13 +66,13 @@
     "roommate-waiting": "Có roommate đang chờ",
     "no-broker-fee": "Không broker fee",
     "no-guarantor": "Không cần guarantor",
-    "free-credit": "Ưu đãi miễn phí",
+    "free-credit": "Tặng credit tiền nhà",
     "doorman-24h": "Doorman 24 giờ",
     "washer-dryer": "Máy giặt/máy sấy",
     "terrace": "Không gian ngoài trời",
     "gym": "Phòng gym",
     "pool": "Hồ bơi",
-    "wall-ok": "Được dựng vách ngăn",
+    "wall-ok": "Được dựng vách (flex wall)",
     "package-storage": "Phòng nhận bưu kiện",
     "mail-room": "Phòng thư",
     "rooftop": "Sân thượng",
@@ -101,12 +101,12 @@
   },
   "credit": {
     "monthsFree_other": "Miễn phí {count} tháng",
-    "dollarCredit": "Ưu đãi ${amount}",
-    "monthsFree_one": "{count} month free"
+    "dollarCredit": "Credit ${amount}",
+    "monthsFree_one": "Miễn phí {count} tháng"
   },
   "amenityFee": {
     "unknown": "Chưa rõ",
-    "free": "Miễn phí",
+    "free": "Không có",
     "mandatoryPersonMonthly": "Bắt buộc · ${amount}/tháng mỗi người",
     "mandatoryPersonYearly": "Bắt buộc · ${amount}/năm mỗi người",
     "mandatoryUnitMonthly": "Bắt buộc · ${amount}/tháng mỗi căn",
@@ -122,13 +122,13 @@
     "curtainOnly": "Chỉ có rèm"
   },
   "income": {
-    "personal": "Thu nhập gấp {multiple} lần",
-    "guarantor": "Guarantor gấp {multiple} lần",
-    "guarantorCompany": "Chấp nhận công ty guarantor"
+    "personal": "Thu nhập gấp {multiple} lần tiền nhà",
+    "guarantor": "Guarantor thu nhập gấp {multiple} lần",
+    "guarantorCompany": "Nhận công ty guarantor"
   },
   "roommatePreferences": {
     "master-w-bath": "Muốn phòng Master",
-    "master-wo-bath": "Muốn phòng Master w/o Bath",
+    "master-wo-bath": "Muốn Master không WC riêng",
     "regular-bedroom": "Muốn phòng Regular",
     "flexroom": "Muốn phòng Flex",
     "any": "Phòng nào cũng được"
@@ -145,8 +145,8 @@
     "composition": {
       "male_other": "{count} nam",
       "female_other": "{count} nữ",
-      "male_one": "{count} man",
-      "female_one": "{count} woman"
+      "male_one": "{count} nam",
+      "female_one": "{count} nữ"
     },
     "loadingLabel": "Đang tải tin đăng",
     "loadingDescription": "Đang tải tin đăng…",
@@ -159,7 +159,7 @@
   },
   "roommateIntro": {
     "title": "Roommate đang chờ",
-    "introFallback": "Chúng tôi sẽ chia sẻ thêm chi tiết khi bạn liên hệ.",
+    "introFallback": "Chúng mình sẽ chia sẻ thêm chi tiết khi bạn liên hệ.",
     "male": "Nam",
     "female": "Nữ",
     "worker": "Người đi làm"
@@ -173,7 +173,7 @@
   "detail": {
     "toasts": {
       "notAvailableYet": "Tính năng này sẽ sớm có",
-      "kakaoNotReady": "Link hỏi đáp qua KakaoTalk chưa sẵn sàng",
+      "kakaoNotReady": "Link hỏi qua KakaoTalk chưa sẵn sàng",
       "linkCopied": "Đã sao chép link",
       "linkCopyFailed": "Không thể sao chép link"
     },
@@ -195,7 +195,7 @@
     "benefits": "Ưu đãi",
     "roomOptions": "Lựa chọn phòng",
     "amenities": "Tiện ích",
-    "utilities": "Điện nước",
+    "utilities": "Điện, nước, gas",
     "appliances": "Thiết bị",
     "emailInquiry": "Gửi email",
     "kakaoInquiry": "Hỏi qua KakaoTalk",
@@ -206,12 +206,12 @@
       "title": "Thông tin tòa nhà",
       "zipcode": "Mã ZIP",
       "wall": "Lựa chọn vách ngăn",
-      "amenityFee": "Phí tiện ích",
+      "amenityFee": "Phí amenity",
       "income": "Yêu cầu thu nhập",
       "subway": "Tàu điện ngầm",
       "unitWasherDryer": "Máy giặt/máy sấy trong căn hộ",
       "unitOutdoor": "Không gian ngoài trời riêng",
-      "unitFlexWall": "Vách ngăn",
+      "unitFlexWall": "Flex wall (vách ngăn)",
       "yes": "Có",
       "no": "Không",
       "washerOnly": "Chỉ có máy giặt",
@@ -223,15 +223,15 @@
       "flexWallAllowed": "Được phép",
       "flexWallNotAllowed": "Không được phép"
     },
-    "appInquiry": "Inquire in the app",
-    "appInquiryTitle": "Chat with us in the Misaeng app",
-    "appInquiryBody": "Live chat with our housing team is in the Misaeng app. Install it and tap Inquire on this listing.",
-    "appStore": "Download on the App Store",
-    "googlePlay": "Get it on Google Play",
-    "orKakao": "Can't install the app? Ask us on KakaoTalk or by email.",
-    "emailInquiryShort": "Email us",
-    "close": "Close",
-    "photosComing": "Ảnh thực tế đang được cập nhật. Hãy liên hệ, chúng tôi sẽ gửi ảnh và video cho bạn."
+    "appInquiry": "Hỏi trong app",
+    "appInquiryTitle": "Nhắn tin với chúng mình trên app Misaeng",
+    "appInquiryBody": "Chat trực tiếp với đội ngũ nhà ở có trong app Misaeng. Cài app rồi bấm Hỏi ở tin nhà này nhé.",
+    "appStore": "Tải trên App Store",
+    "googlePlay": "Tải trên Google Play",
+    "orKakao": "Không cài được app? Hỏi chúng mình qua KakaoTalk hoặc email nhé.",
+    "emailInquiryShort": "Gửi email",
+    "close": "Đóng",
+    "photosComing": "Ảnh thực tế đang được cập nhật. Bạn liên hệ là chúng mình gửi ảnh và video ngay."
   },
   "listingKinds": {
     "unit": {
@@ -245,7 +245,7 @@
   },
   "list": {
     "title": "Nhà ở",
-    "subtitle": "Tin đăng ở {city} do {brand} chọn lọc · Tìm nguyên căn và phòng riêng ở cùng một nơi.",
+    "subtitle": "Tin nhà ở {city} do {brand} chọn lọc · Tìm nguyên căn và phòng riêng ở cùng một nơi.",
     "filters": "Bộ lọc",
     "quickFilters": "Lọc nhanh",
     "previousFilters": "Xem bộ lọc trước",
@@ -264,7 +264,7 @@
     },
     "emptyCity": {
       "title": "Chưa có tin nhà ở {city}",
-      "description": "Tin mới sẽ hiện ở đây ngay khi được đăng. Hãy quay lại sau nhé."
+      "description": "Tin mới sẽ hiện ở đây ngay khi được đăng. Bạn quay lại sau nhé."
     },
     "sheet": {
       "clearAll": "Xóa tất cả",
@@ -279,11 +279,11 @@
       "benefits": "Ưu đãi",
       "amenities": "Tiện ích",
       "area": "Khu vực",
-      "showResults_one": "Show {count} listing",
+      "showResults_one": "Xem {count} tin đăng",
       "photos": "Ảnh"
     },
-    "summaryAll_one": "{count} listing",
-    "summaryFiltered_one": "{filters} · {count} listing",
+    "summaryAll_one": "{count} tin đăng",
+    "summaryFiltered_one": "{filters} · {count} tin đăng",
     "photosOnly": "Chỉ tin có ảnh"
   },
   "new": {
@@ -293,7 +293,7 @@
     },
     "redirectingToLogin": "Đang chuyển tới trang đăng nhập…",
     "teamOnly": {
-      "title": "Chỉ dành cho tài khoản nội bộ",
+      "title": "Chỉ dành cho tài khoản đội ngũ",
       "description": "Chỉ có thể đăng tin nhà ở bằng email {domain}. Bạn đang đăng nhập bằng: {email}",
       "unknownEmail": "không xác định"
     },
@@ -335,12 +335,12 @@
     },
     "lookingFor": {
       "has-room": {
-        "label": "Tìm roommate ở cùng chỗ của mình",
+        "label": "Tìm roommate về ở cùng",
         "shortLabel": "Đã có phòng",
         "description": "Bạn đã có chỗ ở và cần người ở cùng"
       },
       "sublet": {
-        "label": "Sublet phòng của mình một thời gian",
+        "label": "Sublet phòng mình một thời gian",
         "shortLabel": "Sublet",
         "description": "Cho thuê lại phòng ngắn hạn theo hình thức sublet"
       },
@@ -350,7 +350,7 @@
         "description": "Chưa có chỗ ở; tìm roommate để cùng tìm nhà"
       },
       "room": {
-        "label": "Chỉ tìm phòng để dọn vào",
+        "label": "Chỉ cần tìm phòng để dọn vào",
         "shortLabel": "Cần phòng",
         "description": "Tìm phòng hoặc căn hộ mà không cần roommate"
       }
@@ -365,7 +365,7 @@
         "moveInEndLabel": "Ngày dọn ra",
         "photosHint": "Nên có ảnh phòng/căn hộ · Tối đa 6 ảnh · Ảnh đầu tiên là ảnh bìa",
         "titlePlaceholder": "VD: Tìm roommate cho căn 2 phòng ngủ ở Bushwick",
-        "bodyPlaceholder": "Mô tả bố cục căn hộ, lối sống của bạn, điện nước và tiền cọc. Để lại link chat 1:1 KakaoTalk open chat để mọi người liên hệ."
+        "bodyPlaceholder": "Mô tả căn hộ, lối sống của bạn, điện nước và tiền cọc. Để lại link KakaoTalk open chat 1:1 để mọi người liên hệ nhé."
       },
       "together": {
         "locationLabel": "Khu vực mong muốn",
@@ -376,7 +376,7 @@
         "moveInEndLabel": "Ngày dọn ra",
         "photosHint": "Thêm ảnh tham khảo nếu có · Tối đa 6 ảnh",
         "titlePlaceholder": "VD: Dọn vào tháng 9, cùng tìm nhà ở Astoria",
-        "bodyPlaceholder": "Chia sẻ ngân sách, khu vực mong muốn và lối sống của bạn. Để lại link chat 1:1 KakaoTalk open chat để mọi người liên hệ."
+        "bodyPlaceholder": "Chia sẻ ngân sách, khu vực mong muốn và lối sống của bạn. Để lại link KakaoTalk open chat 1:1 để mọi người liên hệ nhé."
       },
       "room": {
         "locationLabel": "Khu vực mong muốn",
@@ -387,7 +387,7 @@
         "moveInEndLabel": "Ngày dọn ra",
         "photosHint": "Thêm ảnh tham khảo nếu có · Tối đa 6 ảnh",
         "titlePlaceholder": "VD: Tìm phòng gần Midtown",
-        "bodyPlaceholder": "Chia sẻ ngân sách, vị trí mong muốn và thời gian dọn vào. Để lại link chat 1:1 KakaoTalk open chat để mọi người liên hệ."
+        "bodyPlaceholder": "Chia sẻ ngân sách, vị trí mong muốn và thời gian dọn vào. Để lại link KakaoTalk open chat 1:1 để mọi người liên hệ nhé."
       },
       "sublet": {
         "locationLabel": "Vị trí sublet",
@@ -398,7 +398,7 @@
         "moveInEndLabel": "Ngày kết thúc sublet",
         "photosHint": "Nên có ảnh phòng/căn hộ · Tối đa 6 ảnh · Ảnh đầu tiên là ảnh bìa",
         "titlePlaceholder": "VD: Sublet studio UES, tháng 9–11",
-        "bodyPlaceholder": "Mô tả thời gian, có nội thất hay không, phương tiện đi lại, điện nước và tiền cọc. Để lại link chat 1:1 KakaoTalk open chat để mọi người liên hệ."
+        "bodyPlaceholder": "Mô tả thời gian, có sẵn nội thất không, đi lại, điện nước và tiền cọc. Để lại link KakaoTalk open chat 1:1 để mọi người liên hệ nhé."
       }
     },
     "card": {
@@ -412,11 +412,11 @@
       "stay": {
         "weeks_other": "{count} tuần",
         "months_other": "{count} tháng",
-        "weeks_one": "{count} week",
-        "months_one": "{count} month"
+        "weeks_one": "{count} tuần",
+        "months_one": "{count} tháng"
       },
       "photoCount_other": "{count} ảnh",
-      "photoCount_one": "{count} photo"
+      "photoCount_one": "{count} ảnh"
     },
     "list": {
       "budgetPresets": {
@@ -434,7 +434,7 @@
       "empty": {
         "noPostsTitle": "Chưa có bài viết tìm roommate hay sublet nào",
         "noMatchTitle": "Không có bài viết nào phù hợp với bộ lọc",
-        "firstPost": "Hãy là người đầu tiên đăng bài nhé.",
+        "firstPost": "Bạn đăng bài đầu tiên để mở hàng nhé.",
         "verifyToPost": "Xác minh là sinh viên hoặc người đi làm để đăng bài.",
         "loginToPost": "Đăng nhập để đăng bài."
       },
@@ -450,10 +450,10 @@
       },
       "moveIn": "Thời gian vào ở",
       "moveInLater": "Từ {month} trở đi",
-      "moveInHint": "Phòng đã có thể vào ở được tính vào tháng này.",
-      "summaryAll_one": "{count} post",
-      "summaryFiltered_one": "{filters} · {count} post",
-      "showResults_one": "Show {count} post"
+      "moveInHint": "Phòng đã vào ở được sẽ tính vào tháng này.",
+      "summaryAll_one": "{count} bài viết",
+      "summaryFiltered_one": "{filters} · {count} bài viết",
+      "showResults_one": "Xem {count} bài viết"
     },
     "write": {
       "errors": {
@@ -489,7 +489,7 @@
         "photos": "Ảnh",
         "photosDescription": "{hint} · Nhấn giữ và kéo để sắp xếp · {current}/{max}",
         "details": "Chi tiết",
-        "detailsDescription": "Chia sẻ lối sống và điều kiện của bạn. Bạn nên tạo một KakaoTalk open chat 1:1 và để lại link để mọi người liên hệ."
+        "detailsDescription": "Chia sẻ lối sống và điều kiện của bạn. Nên tạo một KakaoTalk open chat 1:1 và để lại link để mọi người dễ liên hệ."
       },
       "subtype": "Chi tiết loại",
       "fields": {
@@ -506,7 +506,7 @@
       "createHero": {
         "title": "Đăng bài trong Bạn cùng phòng · Sublet",
         "description": "Chọn Cho thuê phòng hoặc Tìm roommate, sau đó thêm vị trí và thời gian.",
-        "photoTip": "Ảnh ngang tỉ lệ 4:3 sẽ đẹp nhất."
+        "photoTip": "Ảnh ngang tỉ lệ 4:3 là đẹp nhất."
       },
       "updateHero": {
         "eyebrow": "Sửa bài viết",
@@ -516,7 +516,7 @@
       "untitled": "Chưa có tiêu đề",
       "perMonth": "/tháng",
       "stayLength": "Thời hạn: {length}",
-      "photosNudge": "Bài có ảnh phòng nhận được nhiều liên hệ hơn hẳn. Hãy thêm ít nhất một ảnh.",
+      "photosNudge": "Bài có ảnh phòng được nhắn tin nhiều hơn hẳn. Thêm ít nhất một ảnh nhé.",
       "previewTitle": "Bài sẽ hiển thị trong danh sách như thế này"
     },
     "areas": {
@@ -544,7 +544,7 @@
       "photos": "Ảnh",
       "viewPhoto": "Xem ảnh lớn",
       "contactTitle": "Cách liên hệ",
-      "contactBody": "Hãy liên hệ người đăng qua đường link chat trong bài hoặc để lại bình luận bên dưới."
+      "contactBody": "Liên hệ người đăng qua link open chat trong bài hoặc để lại bình luận bên dưới."
     },
     "safety": {
       "title": "Kiểm tra kỹ trước khi đặt cọc",
@@ -556,7 +556,7 @@
     },
     "boost": {
       "title": "Ghim lên đầu",
-      "description": "Hiển thị ở đầu danh sách ở ghép · sublet trong {days} ngày.",
+      "description": "Hiện ở đầu danh sách Bạn cùng phòng & sublet trong {days} ngày.",
       "cta": "Ghim lên đầu",
       "activeTitle": "Đang ghim · đến {date}",
       "activeBody": "Bài đang hiển thị ở đầu danh sách. Khi hết hạn, bài sẽ trở về vị trí cũ.",
@@ -565,7 +565,7 @@
         "monthlyCap": "Bạn đã dùng hết {max} lượt ghim tháng này · Có thể ghim lại vào tháng sau",
         "slotsFull": "Cả {total} vị trí ghim đều đã kín · Sẽ có chỗ trống vào {date}",
         "slotsFullNoDate": "Cả {total} vị trí ghim đều đã kín",
-        "insufficient": "Không đủ điểm · Đang có {available} / Cần {cost}"
+        "insufficient": "Không đủ điểm · Bạn có {available}, cần {cost}"
       },
       "points": "{amount} điểm",
       "meta": "{cost} · {days} ngày",
@@ -578,18 +578,18 @@
       "confirmMonthlyValue": "{used}/{max} lần",
       "confirmSlots": "Vị trí ghim hiện tại",
       "confirmSlotsValue": "Đang dùng {used}/{total}",
-      "confirmNote": "Điểm sẽ bị trừ ngay. Điểm không được hoàn lại nếu bạn xóa bài hoặc giao dịch kết thúc trong thời gian ghim. Sau khi hết thời gian ghim, bạn có thể ghim lại bài này sau {days} ngày.",
+      "confirmNote": "Điểm sẽ bị trừ ngay và không được hoàn lại nếu bạn xóa bài hoặc đã chốt được trong thời gian ghim. Hết thời gian ghim, bạn có thể ghim lại bài này sau {days} ngày.",
       "confirmSubmit": "Dùng {cost} để ghim",
       "cancel": "Hủy",
       "submitting": "Đang ghim…",
       "success": "Đã ghim lên đầu · đến {date}",
-      "failed": "Không thể ghim bài. Vui lòng thử lại sau."
+      "failed": "Không thể ghim bài. Vui lòng thử lại sau giây lát."
     }
   },
   "segments": {
-    "rent": "Rent",
-    "roommate": "Roommates & sublets",
-    "aria": "Housing type"
+    "rent": "Thuê nhà",
+    "roommate": "Bạn cùng phòng & sublet",
+    "aria": "Loại nhà ở"
   },
   "listedBy": {
     "title": "Đăng bởi",
@@ -598,9 +598,9 @@
     "brokerageLabel": "Công ty môi giới",
     "phoneLabel": "Điện thoại",
     "emailLabel": "Email",
-    "brokerFee": "Phí môi giới người thuê trả: {amount}",
-    "noFee": "Người thuê không trả phí môi giới",
-    "fairHousing": "Thông báo Nhà ở Công bằng",
+    "brokerFee": "Broker fee người thuê trả: {amount}",
+    "noFee": "Người thuê không phải trả broker fee",
+    "fairHousing": "Fair Housing Notice (Thông báo Nhà ở Công bằng)",
     "disclosure": "Thông báo chống phân biệt đối xử về nhà ở của NY"
   },
   "report": {
@@ -608,16 +608,16 @@
     "title": "Lý do báo cáo",
     "submit": "Báo cáo",
     "noteLabel": "Chi tiết thêm (không bắt buộc)",
-    "notePlaceholder": "Thông tin giúp nhân viên kiểm tra",
-    "sent": "Đã báo cáo. Nhân viên sẽ xem xét.",
-    "already": "Bạn đã báo cáo tin này rồi. Nhân viên sẽ xem xét.",
+    "notePlaceholder": "Thông tin giúp đội ngũ kiểm tra",
+    "sent": "Đã báo cáo. Đội ngũ sẽ xem xét.",
+    "already": "Bạn đã báo cáo tin này rồi. Đội ngũ sẽ xem xét.",
     "failed": "Không gửi được báo cáo. Vui lòng thử lại.",
     "reasons": {
       "scam": "Nghi lừa đảo",
       "wrong_info": "Thông tin sai",
       "unavailable": "Đã cho thuê",
       "discrimination": "Nội dung phân biệt đối xử",
-      "fee": "Hiển thị phí không đúng",
+      "fee": "Phí ghi không đúng",
       "other": "Khác"
     }
   }

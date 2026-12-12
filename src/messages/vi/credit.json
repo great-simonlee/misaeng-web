@@ -1,12 +1,12 @@
 {
   "meta": {
     "description": "Cách hoạt động của điểm Misaeng tại {brand}: cách kiếm, cách dùng, giới hạn và câu hỏi thường gặp. Tích điểm qua review ăn uống, OPT, việc làm và bình luận, rồi dùng cho coffee chat, tư vấn luật sư, cố vấn nghề nghiệp và nhiều hơn nữa.",
-    "reviewsDescription": "Xét duyệt yêu cầu thêm điểm cho các bài viết có kết quả cuối cùng."
+    "reviewsDescription": "Xét duyệt yêu cầu cộng thêm điểm cho các bài có kết quả cuối cùng."
   },
   "header": {
     "eyebrow": "{brand}",
     "title": "Hướng dẫn điểm Misaeng",
-    "intro": "Dùng điểm kiếm được khi giúp đỡ cộng đồng để yêu cầu các phần thưởng như coffee chat hay tư vấn với luật sư di trú. Điểm không thể quy đổi thành tiền mặt và bạn cần xác minh là sinh viên hoặc người đi làm.",
+    "intro": "Điểm bạn kiếm được khi giúp đỡ cộng đồng có thể dùng để đổi các phần thưởng như coffee chat hay tư vấn với luật sư di trú. Điểm không quy đổi được thành tiền mặt và bạn cần xác minh là sinh viên hoặc người đi làm.",
     "tagInteger": "Chỉ số nguyên",
     "tagNoCash": "Không có giá trị tiền mặt",
     "tagVerification": "Cần xác minh sinh viên hoặc người đi làm",
@@ -16,7 +16,7 @@
     "aria": "Mục lục",
     "redeem": "Phần thưởng",
     "process": "Cách đăng ký",
-    "earn": "Cách kiếm",
+    "earn": "Cách kiếm điểm",
     "principles": "Nguyên tắc & quy trình",
     "limits": "Giới hạn & thu hồi",
     "faq": "Câu hỏi thường gặp"
@@ -26,18 +26,18 @@
     "description": "Mỗi buổi kéo dài tối đa 30 phút. Số điểm cần dùng được đặt cao hơn mức kiếm được để bù chi phí chuyên gia và kết nối.",
     "comingSoon": "Sắp có",
     "applySoon": "Sắp mở đăng ký",
-    "callout": "Phần thưởng sẽ được mở dần sau khi bạn kiểm tra số dư trong Trang của tôi. Bạn có thể yêu cầu coffee chat và tư vấn luật sư di trú, mỗi loại một lần mỗi tháng.",
+    "callout": "Phần thưởng sẽ được mở dần, bạn kiểm tra số dư trong Trang của tôi nhé. Coffee chat và tư vấn luật sư di trú, mỗi loại được yêu cầu một lần mỗi tháng.",
     "credits": "điểm",
     "includes": "Bao gồm",
     "excludes": "Không bao gồm",
     "monthlyCap_other": "{count} lần mỗi tháng",
     "foodEquivalent_other": "≈ {count} review ăn uống",
-    "monthlyCap_one": "{count} time a month",
-    "foodEquivalent_one": "≈ {count} food review"
+    "monthlyCap_one": "{count} lần mỗi tháng",
+    "foodEquivalent_one": "≈ {count} review ăn uống"
   },
   "process": {
     "title": "Cách đăng ký",
-    "description": "Bốn bước từ lúc gửi yêu cầu đến khi hoàn tất buổi gặp.",
+    "description": "4 bước từ lúc gửi yêu cầu đến khi xong buổi gặp.",
     "cancelNote": "Nếu bạn hủy trước khi được kết nối, chúng tôi sẽ hoàn lại toàn bộ điểm. Hủy trong ngày hoặc vắng mặt sau khi đã lên lịch có thể không được hoàn lại."
   },
   "earn": {
@@ -60,17 +60,17 @@
   },
   "limits": {
     "title": "Giới hạn · Thu hồi",
-    "description": "Các quy tắc giúp mọi thứ công bằng.",
-    "earnTitle": "Kiếm",
-    "spendTitle": "Dùng",
+    "description": "Các quy tắc để mọi thứ công bằng.",
+    "earnTitle": "Kiếm điểm",
+    "spendTitle": "Dùng điểm",
     "commentCap": "Bình luận & trả lời: tối đa {amount} điểm mỗi ngày",
-    "noSelfReply": "Trả lời trong bài viết hoặc bình luận của chính bạn: không có điểm",
+    "noSelfReply": "Trả lời trong bài hoặc bình luận của chính bạn: không được điểm",
     "revokeOnDelete": "Xóa bài viết hoặc bình luận sẽ thu hồi điểm tương ứng",
     "oncePerAccount": "Thưởng một lần: mỗi tài khoản một lần",
     "optionCap": "{label}: {cap} mỗi tháng · {duration}",
     "times_other": "{count} lần",
     "recentActivity": "Bạn nên có ít nhất một hoạt động trong {days} ngày gần nhất trước khi đăng ký",
-    "times_one": "once"
+    "times_one": "1 lần"
   },
   "faqSection": {
     "title": "Câu hỏi thường gặp",
@@ -83,11 +83,11 @@
   },
   "principles": {
     "reward": {
-      "title": "Thưởng cho sự đóng góp",
+      "title": "Đóng góp là có thưởng",
       "body": "Bạn càng chia sẻ nhiều bài viết và bình luận hữu ích, như review ăn uống, visa và việc làm, thì càng kiếm được nhiều điểm."
     },
     "notCash": {
-      "title": "Kết nối, không phải tiền mặt",
+      "title": "Đổi lấy kết nối, không phải tiền",
       "body": "Điểm không thể đổi thành tiền. Thay vào đó, bạn dùng điểm để có cơ hội gặp những người đi làm giàu kinh nghiệm và chuyên gia."
     },
     "cost": {
@@ -187,7 +187,7 @@
       "notEligible": {
         "missingFields": "Chưa nhập các bước bắt buộc hoặc loại",
         "falseInfo": "Tên công ty giả hoặc thông tin phóng đại",
-        "anonymous": "Bài viết trên bảng tin ẩn danh (bảng tin này không được tính)",
+        "anonymous": "Bài ở chuyên mục ẩn danh (chuyên mục này không được tính)",
         "capReached": "Bài viết đã đạt mức tối đa tự động",
         "noFinalResult": "Yêu cầu thưởng xét duyệt khi chưa có kết quả cuối cùng"
       }
@@ -209,7 +209,7 @@
       "tip": "Bình luận trả lời câu hỏi hoặc chia sẻ trải nghiệm của bạn giúp ích cho cộng đồng nhiều nhất."
     },
     "referral": {
-      "label": "Mã giới thiệu được sử dụng",
+      "label": "Có người dùng mã giới thiệu",
       "description": "Khi có người dùng mã giới thiệu của bạn, bạn nhận được {referral} điểm. Tối đa {referralMax} người.",
       "conditions": {
         "joined": "Người đó đăng ký qua link giới thiệu của bạn hoặc liên kết mã của bạn trong Trang của tôi",
@@ -232,7 +232,7 @@
     },
     "first-post": {
       "label": "Bài viết đầu tiên trong cộng đồng",
-      "description": "Một lần, cho bài viết đầu tiên của bạn trên bảng tin được tính điểm, như review ăn uống, OPT hoặc việc làm (nếu đáp ứng điều kiện)."
+      "description": "Một lần, cho bài viết đầu tiên của bạn ở chuyên mục được tính điểm như review ăn uống, OPT hoặc việc làm (nếu đáp ứng điều kiện)."
     },
     "workplace-verify": {
       "label": "Xác minh nơi làm việc",
@@ -244,8 +244,8 @@
     },
     "parent-invite": {
       "label": "Mời bố mẹ",
-      "description": "Được trả 3 ngày sau khi phụ huynh tham gia bằng liên kết mời, nếu tài khoản bình thường.",
-      "unit": "mỗi phụ huynh · tối đa 2"
+      "description": "Được cộng 3 ngày sau khi bố mẹ tham gia bằng link mời của bạn, nếu tài khoản không có vi phạm.",
+      "unit": "mỗi người · tối đa 2"
     },
     "onboarding-quiz": {
       "label": "Quiz Misaeng",
@@ -253,11 +253,11 @@
     }
   },
   "noEarn": {
-    "anonymous": "Bài viết và bình luận trên bảng tin ẩn danh (không có điểm để giữ tính ẩn danh)",
-    "otherBoards": "Các bảng tin khác như bạn cùng phòng, sublet và mua bán (có thể được bổ sung sau)",
+    "anonymous": "Bài viết và bình luận ở chuyên mục ẩn danh (không tính điểm để giữ ẩn danh)",
+    "otherBoards": "Các chuyên mục khác như bạn cùng phòng, sublet và mua bán (có thể bổ sung sau)",
     "editOnly": "Chỉnh sửa hoặc chỉ thay đổi metadata",
-    "reactions": "Chỉ tương tác như thích, đề xuất hoặc chia sẻ",
-    "adminPosts": "Bài viết của quản trị viên từ đội ngũ nhà ở hoặc tài khoản nhân viên"
+    "reactions": "Chỉ tương tác như thích, upvote hoặc chia sẻ",
+    "adminPosts": "Bài của đội ngũ nhà ở hoặc tài khoản nhân viên"
   },
   "redeemOptions": {
     "coffee-chat": {
@@ -266,11 +266,11 @@
       "description": "Trò chuyện 1:1 với người đang làm việc hoặc học tập trong ngành hay vị trí bạn quan tâm. Bàn về sự nghiệp, văn hóa ngành, mẹo sống ở New York và nhiều hơn nữa.",
       "includes": {
         "meeting": "Gặp 1:1 online hoặc trực tiếp (Zoom hoặc tại NYC)",
-        "questions": "Chúng tôi xem trước 3–5 câu hỏi bạn gửi",
+        "questions": "Đội ngũ xem trước 3–5 câu hỏi bạn gửi",
         "scheduling": "Đội ngũ Misaeng lên lịch và kết nối"
       },
       "excludes": {
-        "jobGuarantee": "Đảm bảo được tuyển hoặc giới thiệu nội bộ",
+        "jobGuarantee": "Cam kết được tuyển hoặc giới thiệu nội bộ (referral)",
         "resumeWriting": "Viết hộ resume hoặc portfolio",
         "lawyer": "Tư vấn luật sư di trú (chương trình riêng)"
       },
@@ -294,7 +294,7 @@
       "excludes": {
         "representation": "Đại diện hồ sơ hoặc xử lý kiện tụng",
         "paperwork": "Chuẩn bị hoặc nộp giấy tờ thay bạn",
-        "outcome": "Đảm bảo kết quả (được duyệt, đổi tình trạng, v.v.)",
+        "outcome": "Cam kết kết quả (được duyệt, đổi status, v.v.)",
         "otherLaw": "Tư vấn pháp lý ngoài di trú, hình sự hoặc dân sự"
       },
       "eligibility": {
@@ -316,7 +316,7 @@
       },
       "excludes": {
         "applyForYou": "Ứng tuyển thay bạn",
-        "jobGuarantee": "Đảm bảo có việc làm",
+        "jobGuarantee": "Cam kết có việc làm",
         "lawyer": "Tư vấn luật sư di trú"
       },
       "eligibility": {
@@ -333,7 +333,7 @@
   },
   "faq": {
     "cash": {
-      "q": "Tôi có thể đổi điểm thành tiền mặt không?",
+      "q": "Mình có đổi điểm thành tiền mặt được không?",
       "a": "Không. Điểm Misaeng không thể quy đổi thành tiền mặt, hoàn tiền, chuyển nhượng, bán hay chuyển sang tài khoản khác. Bạn chỉ có thể dùng cho các chương trình phần thưởng do {brand} quy định."
     },
     "comments": {
@@ -341,19 +341,19 @@
       "a": "Mỗi bình luận hoặc trả lời được 1 điểm, nhưng tối đa {commentCap} điểm mỗi ngày. Bình luận trong bài viết của chính bạn không được tính. Nếu chỉ bình luận, một buổi coffee chat (120) mất ít nhất 12 ngày và một buổi tư vấn luật sư di trú (400) mất 40 ngày (ở mức tối đa), nên viết review sẽ hiệu quả hơn."
     },
     "delete": {
-      "q": "Nếu xóa bài viết, tôi có mất điểm không?",
+      "q": "Xóa bài thì mình có bị mất điểm không?",
       "a": "Có. Điểm từ nội dung bị xóa, bị báo cáo hoặc bị ẩn do xử phạt có thể bị thu hồi. Nếu cần thu hồi điểm bạn đã dùng, số dư của bạn có thể bị âm."
     },
     "noVerify": {
-      "q": "Tôi có thể kiếm điểm mà không xác minh trường không?",
+      "q": "Không xác minh trường thì có kiếm điểm được không?",
       "a": "Không. Bạn cần xác minh email trường để đăng bài, bình luận và kiếm điểm. Bạn sẽ nhận thưởng một lần 5 điểm khi xác minh."
     },
     "timeline": {
-      "q": "Review OPT và việc làm chỉ được tính một lần cho mỗi bài viết thôi sao?",
+      "q": "Review OPT và việc làm chỉ được tính điểm một lần mỗi bài thôi à?",
       "a": "Không. Bạn tự động nhận {entry} điểm cho mỗi bước timeline, tối đa {postMax} mỗi bài viết. Nếu bạn thêm kết quả cuối cùng và nhấn \"Yêu cầu thêm điểm\", đội ngũ Misaeng sẽ xét duyệt và cộng {reviewBonus} nếu được duyệt, tổng cộng tối đa {totalMax}."
     },
     "sameRestaurant": {
-      "q": "Nếu tôi review cùng một nhà hàng hai lần, tôi có được tính hai lần không?",
+      "q": "Review cùng một quán hai lần thì có được điểm hai lần không?",
       "a": "Mỗi bài viết riêng biệt có thể được tính một lần, nhưng bài trùng lặp, sao chép hoặc spam sẽ không được tính và có thể bị thu hồi."
     },
     "schedule": {
@@ -361,7 +361,7 @@
       "a": "Nếu bạn hủy trước khi được kết nối, chúng tôi sẽ hoàn lại toàn bộ điểm. Hủy trong ngày hoặc vắng mặt sau khi đã xác nhận có thể không được hoàn lại."
     },
     "lawyerGuarantee": {
-      "q": "Tư vấn luật sư di trú có đảm bảo được duyệt visa hoặc đổi tình trạng không?",
+      "q": "Tư vấn luật sư di trú có cam kết được duyệt visa hoặc đổi status không?",
       "a": "Không. Buổi tư vấn chỉ cung cấp thông tin chung về di trú, visa và thủ tục, không đảm bảo bất kỳ kết quả nào. Việc đại diện hồ sơ cần thỏa thuận riêng. Không bao gồm tư vấn pháp lý ngoài di trú và tư vấn thuế."
     },
     "policyChange": {
@@ -369,7 +369,7 @@
       "a": "Có. Quy tắc kiếm và dùng điểm cũng như số điểm cần dùng có thể thay đổi tùy tình hình vận hành. Khi có thay đổi, chúng tôi sẽ cập nhật trang này và phiên bản chính sách. Điểm bạn đã kiếm được thường vẫn được giữ nguyên."
     },
     "when": {
-      "q": "Khi nào tôi có thể bắt đầu dùng điểm?",
+      "q": "Khi nào mình bắt đầu dùng điểm được?",
       "a": "Điểm được cộng khi bạn tham gia cộng đồng. Yêu cầu coffee chat và tư vấn luật sư di trú sẽ được mở dần, và bạn có thể kiểm tra số dư trong Trang của tôi."
     }
   },
@@ -406,8 +406,8 @@
       "toCoffeeChat_other": "{count} bài viết",
       "toLawyer_other": "{count} bài viết",
       "note": "Cách kiếm dễ nhất",
-      "toCoffeeChat_one": "{count} post",
-      "toLawyer_one": "{count} post"
+      "toCoffeeChat_one": "{count} bài viết",
+      "toLawyer_one": "{count} bài viết"
     },
     "timeline": {
       "activity": "Review OPT, visa & việc làm",
@@ -415,8 +415,8 @@
       "toCoffeeChat_other": "{count} bài viết (đạt tối đa)",
       "toLawyer_other": "{count} bài viết (đạt tối đa)",
       "note": "+{entry} mỗi bước · tự động tối đa {postMax} · +{reviewBonus} khi được xét duyệt",
-      "toCoffeeChat_one": "{count} post (maxed out)",
-      "toLawyer_one": "{count} post (maxed out)"
+      "toCoffeeChat_one": "{count} bài viết (đạt tối đa)",
+      "toLawyer_one": "{count} bài viết (đạt tối đa)"
     },
     "comment": {
       "activity": "Bình luận & trả lời",
@@ -424,8 +424,8 @@
       "toCoffeeChat_other": "{count} ngày (tối đa {commentCap}/ngày)",
       "toLawyer_other": "{count} ngày (tối đa {commentCap}/ngày)",
       "note": "Kiếm thêm · không tính bình luận trong bài viết của bạn",
-      "toCoffeeChat_one": "{count} day ({commentCap}/day cap)",
-      "toLawyer_one": "{count} day ({commentCap}/day cap)"
+      "toCoffeeChat_one": "{count} ngày (tối đa {commentCap}/ngày)",
+      "toLawyer_one": "{count} ngày (tối đa {commentCap}/ngày)"
     }
   },
   "ledger": {
@@ -437,7 +437,7 @@
       "school-verify": "Xác minh email trường",
       "first-post": "Bài viết đầu tiên trong cộng đồng",
       "review-bonus": "Thưởng xét duyệt kết quả cuối cùng",
-      "referral": "Mã giới thiệu được sử dụng"
+      "referral": "Có người dùng mã giới thiệu"
     },
     "timeline": "{label} (timeline)",
     "revoke": "Thu hồi {label}"
@@ -461,7 +461,7 @@
     "requestFailed": "Không thể gửi yêu cầu"
   },
   "reviews": {
-    "title": "Xét duyệt điểm",
+    "title": "Xét duyệt điểm Misaeng",
     "description": "Xét duyệt các bài viết OPT và việc làm có kết quả cuối cùng, rồi tặng thêm +{amount} điểm.",
     "filterPending": "Đang chờ",
     "filterAll": "Tất cả",

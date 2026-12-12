@@ -4,48 +4,48 @@
   "comingSoon": "Sắp ra mắt",
   "cities": {
     "nyc": {
-      "headline": "Cùng nhau sống tốt ở New York",
-      "description": "Nơi du học sinh và người đi làm quốc tế chia sẻ kinh nghiệm sống ở New York City."
+      "headline": "Cùng nhau sống vui ở New York",
+      "description": "Nơi du học sinh và người đi làm quốc tế chia sẻ mẹo sống ở New York City."
     },
     "boston": {
-      "headline": "Cùng nhau sống tốt ở Boston",
-      "description": "Nơi du học sinh và người đi làm quốc tế chia sẻ kinh nghiệm sống ở Boston."
+      "headline": "Cùng nhau sống vui ở Boston",
+      "description": "Nơi du học sinh và người đi làm quốc tế chia sẻ mẹo sống ở Boston."
     },
     "dc": {
-      "headline": "Cùng nhau sống tốt ở Washington DC",
-      "description": "Nơi du học sinh và người đi làm quốc tế chia sẻ kinh nghiệm sống ở Washington DC."
+      "headline": "Cùng nhau sống vui ở Washington DC",
+      "description": "Nơi du học sinh và người đi làm quốc tế chia sẻ mẹo sống ở Washington DC."
     }
   },
   "magazine": {
     "kicker": "NYC Magazine",
-    "title": "Cuộc sống New York do ban biên tập chọn lọc",
-    "description": "Những bài đọc ngắn về ăn uống, sự kiện và địa điểm vui chơi, tách riêng khỏi các bảng tin.",
+    "title": "Sống ở New York, ban biên tập chọn cho bạn",
+    "description": "Bài đọc ngắn về ăn uống, sự kiện và chỗ đi chơi, tách riêng khỏi các chuyên mục.",
     "items": {
       "mag-1": {
         "tag": "Ăn uống",
         "title": "Quán kalguksu ở Flushing lúc nào cũng xếp hàng dài",
-        "excerpt": "Một bữa no hơn cả brunch cuối tuần, nơi người dân địa phương hay đến."
+        "excerpt": "Một bữa no nê hơn brunch cuối tuần, chỗ dân địa phương hay ghé."
       },
       "mag-2": {
         "tag": "Sự kiện",
         "title": "Networking cho du học sinh và người trẻ đi làm ở Manhattan tuần này",
-        "excerpt": "Buổi gặp gỡ buổi tối thoải mái dành cho sinh viên và người mới đi làm."
+        "excerpt": "Buổi gặp mặt buổi tối nhẹ nhàng cho sinh viên và người mới đi làm."
       },
       "mag-3": {
         "tag": "Vui chơi",
-        "title": "Lộ trình trong nhà cho ngày mưa",
+        "title": "Lịch trình trong nhà cho ngày mưa",
         "excerpt": "Từ bảo tàng đến quán cà phê, gói gọn trong một ngày."
       },
       "mag-4": {
         "tag": "Khu phố",
-        "title": "Dạo bộ giữa trưa ở Astoria",
-        "excerpt": "Từ phố cà phê đến công viên, một lộ trình đi bộ cuối tuần tuyệt vời."
+        "title": "Đi dạo buổi trưa ở Astoria",
+        "excerpt": "Từ phố cà phê đến công viên, cung đường đi bộ cuối tuần cực chill."
       }
     }
   },
   "professionals": {
     "kicker": "Chuyên gia",
-    "title": "Đối tác cuộc sống",
+    "title": "Người đồng hành trong cuộc sống",
     "description": "Bất động sản, luật sư, chuyển nhà, kế toán: những chuyên gia được tìm nhiều nhất ở NYC.",
     "categoriesAria": "Danh mục chuyên gia",
     "categories": {
@@ -114,37 +114,37 @@
     },
     "status": {
       "kicker": "Visa · Tình trạng",
-      "headline": "Mình làm vậy có đúng không?",
-      "body": "Chuẩn bị với các review thực tế từng bước từ những người đã trải qua OPT, CPT, visa và thẻ xanh."
+      "headline": "Mình làm vậy có đúng không ta?",
+      "body": "Chuẩn bị kỹ hơn với review từng bước từ những người đã đi qua OPT, CPT, visa và thẻ xanh."
     },
     "food": {
       "kicker": "Ăn uống",
-      "headline": "Không còn phải đắn đo hôm nay ăn gì",
-      "body": "Danh sách quán ăn được sắp xếp theo món chứ không theo khu vực, nên thèm gì là bạn có thể tìm và đi ngay."
+      "headline": "Hết cảnh đắn đo hôm nay ăn gì",
+      "body": "Danh sách quán ăn xếp theo món chứ không theo khu, thèm gì là tìm và đi liền."
     },
     "housing": {
       "kicker": "Nhà ở · Bạn cùng phòng",
-      "headline": "Không còn phải tự mình tìm nhà nữa",
-      "body": "So sánh tin đăng đã xác minh và bạn cùng phòng có lối sống hợp với bạn, tất cả ở một nơi."
+      "headline": "Không còn phải một mình tìm nhà nữa",
+      "body": "So sánh tin nhà đã xác minh và bạn cùng phòng hợp nếp sống, tất cả ở một nơi."
     },
     "anonymous": {
       "kicker": "Hỏi đáp & Tự do",
-      "headline": "Những câu hỏi bạn không muốn ghi tên",
-      "body": "Dù là visa hay chuyện tình cảm, ẩn danh thì dễ thành thật hơn."
+      "headline": "Những câu hỏi bạn ngại để lộ tên",
+      "body": "Dù là visa hay chuyện tình cảm, ẩn danh thì dễ nói thật lòng hơn."
     },
     "credit": {
       "kicker": "Điểm giới thiệu",
       "headline": "Mời bạn bè và chia sẻ review",
-      "body": "Viết review chi tiết về OPT, CPT hoặc visa, cả bạn và người bạn đã mời bạn đều nhận được điểm."
+      "body": "Viết review chi tiết về OPT, CPT hoặc visa, cả bạn và người đã mời bạn đều được nhận điểm."
     },
     "expert": {
       "kicker": "Kết nối chuyên gia",
       "headline": "Dùng điểm Misaeng để gặp chuyên gia",
-      "body": "Dùng điểm để coffee chat với người đang làm trong lĩnh vực bạn nhắm tới, hoặc đặt lịch tư vấn với chuyên gia."
+      "body": "Dùng điểm để coffee chat với người đang làm đúng ngành bạn nhắm tới, hoặc đặt lịch tư vấn với chuyên gia."
     },
     "cta": {
       "kicker": "Bắt đầu",
-      "headline": "Tìm thông tin ở đây, nhận câu trả lời từ chuyên gia",
+      "headline": "Tìm thông tin ở đây, hỏi chuyên gia khi cần",
       "body": "Xem các hội sinh viên đối tác và tin đăng đã xác minh tại {siteHost}/nyc."
     }
   },
@@ -156,50 +156,50 @@
     "backHome": "Về trang chủ cộng đồng"
   },
   "instagramDm": {
-    "body": "{message}: nhắn DM cho chúng tôi tại {handle}.",
+    "body": "{message}: nhắn DM cho chúng mình tại {handle} nhé.",
     "button": "Gửi DM Instagram"
   },
   "appPrompt": {
-    "title": "Misaeng tiện hơn trên ứng dụng",
-    "subtitle": "Cộng đồng du học sinh và người đi làm tại Mỹ",
+    "title": "Dùng Misaeng trên app tiện hơn nhiều",
+    "subtitle": "Cộng đồng du học sinh và người trẻ đi làm tại Mỹ",
     "perks": {
       "alerts": "Nhận thông báo tin tuyển dụng mới từ công ty bạn theo dõi, bình luận và tin nhắn",
-      "chat": "Nhắn tin hỏi về nhà ở ngay trong ứng dụng",
-      "full": "Xem đánh giá phỏng vấn và tin tuyển dụng nhanh hơn"
+      "chat": "Nhắn tin hỏi về tin nhà ngay trong app",
+      "full": "Xem review phỏng vấn và tin tuyển dụng nhanh hơn"
     },
     "downloadIos": "Tải miễn phí trên App Store",
     "downloadAndroid": "Tải miễn phí trên Google Play",
-    "continueWeb": "Không, tiếp tục trên web"
+    "continueWeb": "Thôi, mình dùng tiếp trên web"
   },
-  "heroCta": "Xem nhà cho thuê",
+  "heroCta": "Xem tin nhà",
   "live": {
-    "title": "Latest on Misaeng",
-    "jobReviews": "Latest interview & job reviews",
-    "postings": "New job postings",
-    "housing": "Housing",
-    "seeAll": "See all",
+    "title": "Mới nhất trên Misaeng",
+    "jobReviews": "Review phỏng vấn & việc làm mới nhất",
+    "postings": "Tin tuyển dụng mới",
+    "housing": "Nhà ở",
+    "seeAll": "Xem tất cả",
     "premiumEyebrow": "Misaeng Premium",
-    "premiumTitle": "Visa sponsorship and base salary at a glance",
-    "premiumBody": "H-1B and green card trends by company, base salary by role, and new job alerts every day.",
-    "premiumCta": "Explore Premium",
-    "emptyHousing": "No listings in this city yet.",
-    "emptyReviews": "No reviews yet. Be the first to share one.",
-    "write": "Write",
-    "reviewsLogin": "Sign in to read interview and job reviews.",
-    "login": "Sign in",
-    "kickerCareer": "CAREER",
-    "kickerJobs": "JOBS",
-    "kickerHousing": "HOUSING",
-    "kickerMarket": "MARKET",
-    "kickerFood": "FOOD",
-    "market": "New on the Marketplace",
-    "food": "Popular places",
-    "housingTitle": "New listings",
-    "launchBadge": "Launch gift",
-    "launchTitle": "Misaeng Premium is free until Dec 31",
-    "launchBody": "Verify your school by Dec 31 and it stays free until Mar 31, 2027. See visa sponsorship history by company and base salary by role right now.",
-    "launchCta": "See Premium",
-    "reviewsLockedTitle": "Interview & job reviews",
-    "views": "{count} views"
+    "premiumTitle": "Xem nhanh lịch sử bảo lãnh visa và lương cơ bản",
+    "premiumBody": "Xu hướng H-1B và thẻ xanh theo công ty, lương cơ bản theo vị trí, và thông báo việc làm mới mỗi ngày.",
+    "premiumCta": "Khám phá Premium",
+    "emptyHousing": "Thành phố này chưa có tin nhà nào.",
+    "emptyReviews": "Chưa có review nào. Bạn chia sẻ đầu tiên nhé!",
+    "write": "Viết bài",
+    "reviewsLogin": "Đăng nhập để đọc review phỏng vấn và việc làm.",
+    "login": "Đăng nhập",
+    "kickerCareer": "SỰ NGHIỆP",
+    "kickerJobs": "VIỆC LÀM",
+    "kickerHousing": "NHÀ Ở",
+    "kickerMarket": "MUA BÁN",
+    "kickerFood": "ĂN UỐNG",
+    "market": "Mới trên Mua bán",
+    "food": "Quán được yêu thích",
+    "housingTitle": "Tin nhà mới",
+    "launchBadge": "Quà ra mắt",
+    "launchTitle": "Misaeng Premium miễn phí đến 31/12",
+    "launchBody": "Xác minh trường trước 31/12 là được dùng miễn phí đến 31/3/2027. Xem ngay lịch sử bảo lãnh visa theo công ty và lương cơ bản theo vị trí.",
+    "launchCta": "Xem Premium",
+    "reviewsLockedTitle": "Review phỏng vấn & việc làm",
+    "views": "{count} lượt xem"
   }
 }

@@ -1,7 +1,7 @@
 {
   "meta": {
-    "title": "{brand} | Cộng đồng du học sinh & người đi làm quốc tế tại New York",
-    "description": "Review về nhà ở, ăn uống, CPT/OPT, visa và phỏng vấn xin việc từ những người đang học tập và làm việc tại New York.",
+    "title": "{brand} | Cộng đồng du học sinh & người trẻ đi làm tại New York",
+    "description": "Review nhà ở, ăn uống, CPT/OPT, visa và phỏng vấn xin việc từ chính những người đang học và đi làm tại New York.",
     "cities": {
       "nyc": "New York",
       "boston": "Boston",
@@ -9,7 +9,7 @@
     },
     "page": "{page} · {city} | {brand}",
     "pageOnly": "{page} | {brand}",
-    "hubTitle": "{brand} {city} | Cộng đồng du học sinh & người đi làm quốc tế tại {city}",
+    "hubTitle": "{brand} {city} | Cộng đồng du học sinh & người trẻ đi làm tại {city}",
     "pages": {
       "housing": "Nhà ở",
       "housingNew": "Đăng tin nhà",
@@ -23,18 +23,18 @@
       "me": "Trang của tôi",
       "myPosts": "Bài viết của tôi",
       "myLikes": "Bài đã lưu",
-      "inquiries": "Yêu cầu của tôi",
+      "inquiries": "Câu hỏi của tôi",
       "quiz": "Quiz Misaeng",
       "terms": "Điều khoản sử dụng",
       "privacy": "Chính sách quyền riêng tư",
       "write": "Viết bài · {board}",
       "edit": "Sửa bài · {board}",
-      "marketInbox": "Marketplace messages"
+      "marketInbox": "Tin nhắn mua bán"
     },
     "descriptions": {
-      "housing": "Xem tin nhà ở tại {city} với bản đồ và hình ảnh.",
-      "companies": "Trang tuyển dụng và thông tin visa của các công ty được quan tâm tại {city}.",
-      "postings": "Tin tuyển dụng mới tốt nghiệp và thực tập tại {city}, cập nhật mỗi ngày.",
+      "housing": "Xem tin nhà ở tại {city} kèm bản đồ và hình ảnh.",
+      "companies": "Trang tuyển dụng và thông tin visa của các công ty mà du học sinh và người đi làm tại {city} hay tìm.",
+      "postings": "Tin tuyển dụng new grad và thực tập tại {city}, cập nhật mỗi ngày.",
       "influencers": "Gặp gỡ các influencer hợp tác với Misaeng.",
       "partners": "Giới thiệu các hội sinh viên và câu lạc bộ đồng hành cùng Misaeng."
     }
@@ -47,7 +47,7 @@
     "settingHint": "Trang web và các bài viết được dịch sẽ hiển thị bằng ngôn ngữ này.",
     "sheetTitle": "Ngôn ngữ",
     "setupLabel": "Ngôn ngữ ưa thích",
-    "setupHint": "Bài viết và bình luận trong cộng đồng sẽ được dịch sang ngôn ngữ này. Bạn có thể đổi bất cứ lúc nào trong Trang của tôi.",
+    "setupHint": "Bài viết và bình luận trong cộng đồng sẽ được dịch sang ngôn ngữ này. Bạn có thể đổi bất cứ lúc nào ở Trang của tôi.",
     "saveFailed": "Không thể lưu ngôn ngữ. Vui lòng thử lại sau giây lát."
   },
   "translation": {
@@ -55,7 +55,7 @@
     "showOriginal": "Xem bản gốc",
     "showTranslation": "Xem bản dịch",
     "original": "Bản gốc",
-    "pending": "Bản dịch sắp có",
+    "pending": "Đang dịch, chờ chút nhé",
     "iconLabel": "Bài viết đã dịch"
   },
   "actions": {
@@ -93,7 +93,7 @@
       "placeholder": "Vui lòng chọn",
       "title": "Chọn MBTI",
       "clear": "Không chọn",
-      "result": "Kiểu của bạn",
+      "result": "Nhóm của bạn",
       "selectAll": "Chọn đủ 4 mục",
       "groups": {
         "analyst": {
@@ -118,11 +118,11 @@
         "INTP": "Nhà logic học",
         "ENTJ": "Nhà chỉ huy",
         "ENTP": "Người tranh luận",
-        "INFJ": "Người ủng hộ",
+        "INFJ": "Người che chở",
         "INFP": "Người hòa giải",
         "ENFJ": "Người dẫn dắt",
         "ENFP": "Người truyền cảm hứng",
-        "ISTJ": "Người thực tế",
+        "ISTJ": "Người trách nhiệm",
         "ISFJ": "Người bảo vệ",
         "ESTJ": "Người điều hành",
         "ESFJ": "Người quan tâm",
@@ -171,14 +171,14 @@
       "aria": "Đã xác minh {school}"
     },
     "editor": {
-      "placeholder": "Viết gì đó",
+      "placeholder": "Viết gì đó nhé",
       "imageUploadFailed": "Không thể tải ảnh lên",
       "bold": "In đậm",
       "italic": "In nghiêng",
       "heading": "Tiêu đề",
       "bulletList": "Danh sách",
       "quote": "Trích dẫn",
-      "linkPrompt": "Nhập URL liên kết",
+      "linkPrompt": "Nhập đường link",
       "link": "Liên kết",
       "photo": "Ảnh",
       "maxLengthReached": "Bạn đã đạt giới hạn ký tự",
@@ -212,7 +212,7 @@
     },
     "copyLink": {
       "copiedToast": "Đã sao chép link",
-      "failedToast": "Không thể sao chép link",
+      "failedToast": "Không sao chép được link",
       "linkCopied": "Đã sao chép link",
       "copyLink": "Sao chép link",
       "copied": "Đã sao chép",
@@ -232,74 +232,74 @@
     },
     "autosave": {
       "title": "Nội dung của bạn được lưu tự động",
-      "description": "Nội dung được lưu trên thiết bị này mỗi khi bạn thêm cập nhật tiến trình hoặc chuyển sang mục tiếp theo. Bạn có thể đóng cửa sổ và viết tiếp sau.",
+      "description": "Nội dung được lưu trên thiết bị này mỗi khi bạn thêm cập nhật hoặc chuyển sang mục tiếp theo. Bạn có thể đóng cửa sổ và viết tiếp sau.",
       "savedAt": "Đã lưu · {time}"
     }
   },
   "share": {
-    "housing": "Một căn phòng được chia sẻ từ Misaeng! 🏠",
-    "visa": "Bài viết về visa được chia sẻ từ Misaeng! 🛂",
-    "review": "Đánh giá phỏng vấn & việc làm từ Misaeng! 💼",
-    "company": "Một công ty được chia sẻ từ Misaeng! 🏢",
-    "postings": "Tin tuyển dụng được chia sẻ từ Misaeng! 📋",
-    "posting": "Một tin tuyển dụng được chia sẻ từ Misaeng! 📋",
-    "memberOnly": "Dành cho thành viên Misaeng. Mở trong ứng dụng.",
-    "openInApp": "Mở trong ứng dụng",
+    "housing": "Một căn phòng chia sẻ từ Misaeng! 🏠",
+    "visa": "Bài viết về visa chia sẻ từ Misaeng! 🛂",
+    "review": "Review phỏng vấn & việc làm từ Misaeng! 💼",
+    "company": "Một công ty chia sẻ từ Misaeng! 🏢",
+    "postings": "Tin tuyển dụng chia sẻ từ Misaeng! 📋",
+    "posting": "Một tin tuyển dụng chia sẻ từ Misaeng! 📋",
+    "memberOnly": "Dành cho thành viên Misaeng. Mở trong app nhé.",
+    "openInApp": "Mở trong app",
     "perMonth": "/tháng",
-    "marketplace": "Một món đồ trên chợ Misaeng! 🛍️",
+    "marketplace": "Một món đồ trên Mua bán Misaeng! 🛍️",
     "marketFree": "Miễn phí",
     "marketNear": "Gần {zip}",
-    "marketReserved": "Đã đặt trước",
+    "marketReserved": "Đã có người giữ",
     "marketSold": "Đã bán",
-    "parentInvite": "Cuộc sống của con ở Mỹ, cùng nhau trên Misaeng 👨‍👩‍👧",
-    "parentInviteDescription": "Cùng xem thông tin và câu hỏi về cuộc sống du học Mỹ."
+    "parentInvite": "Cuộc sống của con ở Mỹ, cùng theo dõi trên Misaeng 👨‍👩‍👧",
+    "parentInviteDescription": "Cùng xem kinh nghiệm và câu hỏi về cuộc sống du học Mỹ."
   },
   "appHandoff": {
-    "openApp": "Mở trong ứng dụng Misaeng",
-    "notInstalled": "Chưa có ứng dụng? Hãy cài đặt trước, sau đó bạn sẽ quay lại đúng trang này.",
+    "openApp": "Mở trong app Misaeng",
+    "notInstalled": "Chưa có app? Cài app trước, rồi bạn sẽ quay lại đúng trang này.",
     "appStore": "Tải trên App Store",
     "googlePlay": "Tải trên Google Play",
     "qrTitle": "Quét bằng camera điện thoại",
-    "qrBody": "Nếu đã có ứng dụng, trang này sẽ mở trong ứng dụng. Nếu chưa, bạn sẽ thấy hướng dẫn cài đặt.",
+    "qrBody": "Nếu đã có app, trang này sẽ mở trong app. Nếu chưa, bạn sẽ thấy hướng dẫn cài đặt.",
     "qrAlt": "Mã QR để mở trang này trên điện thoại",
     "close": "Đóng",
     "open": {
-      "title": "Dùng Misaeng tiện hơn trên ứng dụng",
-      "body": "Thông báo, lưu và tin nhắn đều ở một nơi."
+      "title": "Dùng Misaeng trên app tiện hơn nhiều",
+      "body": "Thông báo, mục đã lưu và tin nhắn gói gọn một chỗ."
     },
     "coffeeChat": {
-      "title": "Đăng ký coffee chat trên ứng dụng Misaeng",
-      "body": "Hẹn giờ với người viết bài đánh giá này và nhận thông báo khi được xác nhận."
+      "title": "Đăng ký coffee chat trên app Misaeng",
+      "body": "Hẹn giờ với người viết review này và nhận thông báo khi lịch được xác nhận."
     },
     "ask": {
-      "title": "Đặt câu hỏi trên ứng dụng Misaeng",
-      "body": "Hỏi trực tiếp người viết bài đánh giá này. Chúng tôi sẽ báo khi có câu trả lời."
+      "title": "Đặt câu hỏi trên app Misaeng",
+      "body": "Hỏi trực tiếp người viết review này. Có câu trả lời là bạn sẽ được báo ngay."
     },
     "follow": {
-      "title": "Nhận thông báo tin tuyển dụng mới trên ứng dụng Misaeng",
-      "body": "Chúng tôi gửi thông báo ngay khi công ty này đăng tin tuyển dụng mới."
+      "title": "Nhận thông báo tin tuyển dụng mới trên app Misaeng",
+      "body": "Công ty này vừa đăng tin mới là bạn nhận được thông báo ngay."
     },
     "inquiry": {
-      "title": "Hỏi về căn hộ này trên ứng dụng Misaeng",
-      "body": "Nhắn tin trực tiếp với đội ngũ và nhận thông báo khi có phản hồi."
+      "title": "Hỏi về tin nhà này trên app Misaeng",
+      "body": "Nhắn tin trực tiếp với đội ngũ Misaeng và nhận thông báo khi có phản hồi."
     },
     "message": {
-      "title": "Gửi tin nhắn trên ứng dụng Misaeng",
-      "body": "Trò chuyện với người viết ngay trong ứng dụng."
+      "title": "Nhắn tin trên app Misaeng",
+      "body": "Trò chuyện với người viết ngay trong app."
     },
     "buttons": {
       "coffeeChat": "Đăng ký coffee chat",
       "ask": "Hỏi người viết",
       "follow": "Nhận thông báo tin mới",
-      "openInApp": "Mở trong ứng dụng",
-      "getApp": "Tải ứng dụng"
+      "openInApp": "Mở trong app",
+      "getApp": "Tải app"
     }
   },
   "profilePrompt": {
-    "title": "Finish your profile",
-    "body": "You haven't set your name, gender and nickname yet. Your nickname is shown on your posts and comments.",
-    "current": "Right now you show as {name}",
-    "later": "Later",
-    "setup": "Set up now"
+    "title": "Hoàn thiện hồ sơ của bạn",
+    "body": "Bạn chưa đặt tên, giới tính và biệt danh. Biệt danh sẽ hiện trên bài viết và bình luận của bạn.",
+    "current": "Hiện tại bạn đang hiển thị là {name}",
+    "later": "Để sau",
+    "setup": "Thiết lập ngay"
   }
 }

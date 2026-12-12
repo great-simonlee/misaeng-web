@@ -15,7 +15,7 @@
       "title": "Chọn biệt danh mới",
       "body": "Từ nay biệt danh chỉ được dùng chữ cái tiếng Anh, chữ số và dấu \".\". Biệt danh hiện tại \"{nickname}\" không còn dùng được, hãy chọn biệt danh mới để tiếp tục.",
       "label": "Biệt danh mới",
-      "placeholder": "vd: linh.tran",
+      "placeholder": "VD: linh.tran",
       "save": "Lưu và tiếp tục",
       "saving": "Đang lưu…",
       "saved": "Đã đổi biệt danh",
@@ -94,7 +94,7 @@
       "title": "Xác minh số điện thoại",
       "description": "Xác minh qua SMS bằng số của Mỹ (+1) hoặc Hàn Quốc (+82). Tối đa {max} lần mỗi ngày cho mỗi tài khoản, mỗi lần cách nhau {seconds} giây.",
       "testOnly": "Hiện chỉ các số thử nghiệm đã được duyệt mới dùng được.",
-      "getCode": "Gửi mã cho tôi",
+      "getCode": "Gửi mã qua tin nhắn",
       "codeSentTo": "Nhập mã chúng tôi đã gửi tới {phone}.",
       "codePlaceholder": "Mã 6 chữ số",
       "resendCode": "Gửi lại tin nhắn"
@@ -110,11 +110,11 @@
       "retry": "Vui lòng xác minh lại",
       "rowHint": "Xác minh bằng email công việc và tên công ty",
       "rowLabel": "Xác minh nơi làm việc",
-      "submittedToast": "Đã xác nhận email. Bạn có thể viết bài ngay; bài sẽ công khai sau khi đội Misaeng duyệt.",
+      "submittedToast": "Đã xác nhận email. Bạn có thể viết bài ngay; bài sẽ công khai sau khi đội ngũ Misaeng duyệt.",
       "approvedTitle": "Đã xác minh nơi làm việc",
       "pendingTitle": "Đang xem xét xác minh nơi làm việc",
       "approvedDescription": "Đội ngũ Misaeng đã xác nhận nơi làm việc của bạn.",
-      "pendingDescription": "Đội Misaeng đang xem xét. Bạn vẫn có thể viết bài (tối đa 3, chỉ mình bạn thấy); bài sẽ công khai khi được duyệt. Bình luận mở sau khi duyệt.",
+      "pendingDescription": "Đội ngũ Misaeng đang xem xét. Bạn vẫn có thể viết bài (tối đa 3, chỉ mình bạn thấy); bài sẽ công khai khi được duyệt. Bình luận mở sau khi duyệt.",
       "formDescription": "Email công việc sẽ được liên kết với tài khoản bạn đang đăng nhập, kể cả khi khác với email đăng ký. Sau khi bạn nhập mã, đội ngũ Misaeng sẽ kiểm tra lại thông tin công ty.",
       "companyLabel": "Tên công ty",
       "companyPlaceholder": "VD: Misaeng LLC",
@@ -132,7 +132,7 @@
       "registrationSentToast": "Chúng tôi đã nhận yêu cầu thêm trường của bạn và sẽ phản hồi sau khi xem xét.",
       "errors": {
         "eduRequired": "Nhập email trường đuôi .edu",
-        "unsupported": "Chúng tôi chưa hỗ trợ trường này. Hãy gửi yêu cầu để thêm trường.",
+        "unsupported": "Misaeng chưa hỗ trợ trường này. Bạn gửi yêu cầu để chúng mình thêm nhé.",
         "nameRequired": "Nhập tên trường",
         "invalidDomain": "Nhập tên miền email hợp lệ (VD: monroeu.com)",
         "registrationFailed": "Không thể gửi yêu cầu thêm trường"
@@ -146,7 +146,7 @@
       "backToVerify": "Quay lại xác minh email trường",
       "verifyTitle": "Xác minh email trường",
       "formDescription": "Email trường sẽ được liên kết với tài khoản bạn đang đăng nhập, kể cả khi khác với email đăng ký. Chúng tôi sẽ gửi mã 6 chữ số tới email trường của bạn.",
-      "notFoundRequest": "Không tìm thấy trường của bạn? Gửi yêu cầu",
+      "notFoundRequest": "Không thấy trường của bạn? Gửi yêu cầu thêm trường",
       "manageTitle": "Trường đã xác minh",
       "manageDescription": "Bài viết chỉ hiển thị một trường chính. Bạn có thể xác minh tối đa {max} trường.",
       "primary": "Chính",
@@ -169,15 +169,15 @@
       "previewHint": "Tin nhắn sẽ gửi",
       "copyAndOpen": "Sao chép tin nhắn và mở DM",
       "copyOnly": "Chỉ sao chép tin nhắn",
-      "copiedToast": "Đã sao chép tin nhắn. Chỉ cần dán vào Instagram.",
+      "copiedToast": "Đã sao chép tin nhắn. Bạn chỉ cần dán vào Instagram.",
       "step2": "Trong cuộc trò chuyện, nhấn giữ ô nhập, chọn 'Dán' rồi gửi",
       "step3": "Khi đã gửi, hãy nhấn nút bên dưới.",
-      "sent": "Tôi đã gửi",
-      "sentToast": "Đã nhận. Chúng tôi thường kiểm tra trong vòng 3 ngày làm việc.",
+      "sent": "Mình đã gửi rồi",
+      "sentToast": "Đã nhận! Chúng mình thường kiểm tra trong vòng 3 ngày làm việc.",
       "inReview": "Đang xem xét · thường trong 3 ngày làm việc",
       "inReviewDescription": "Đội ngũ đang kiểm tra DM gửi tới @{account}. Chúng tôi sẽ thông báo kết quả cho bạn.",
       "noteOtherAccount": "Tin nhắn từ tài khoản khác sẽ không được xác minh",
-      "notePrivate": "Tài khoản riêng tư vẫn được",
+      "notePrivate": "Tài khoản riêng tư vẫn được nhé",
       "noteExpiry": "Mã có hiệu lực đến {date}",
       "expired": "Mã đã hết hạn. Vui lòng nhận mã mới.",
       "cancel": "Hủy yêu cầu",
@@ -191,7 +191,7 @@
         "codeMismatch": "Mã bạn gửi không khớp.",
         "other": "Yêu cầu không được duyệt vì lý do khác."
       },
-      "dmMessage": "Xin chào Misaeng! Đây là yêu cầu xác minh Instagram của tôi.\nMã: {code}",
+      "dmMessage": "Chào Misaeng! Mình gửi yêu cầu xác minh Instagram nhé.\nMã: {code}",
       "pendingDetail": "Đang xem xét · @{handle}",
       "codeIssuedDetail": "Đã cấp mã · hãy gửi DM"
     },
@@ -208,12 +208,12 @@
       "description": "Xác minh bằng email trường hoặc email công việc, tùy cách nào tiện hơn. Email này sẽ liên kết với tài khoản kể cả khi khác với email đăng ký.",
       "school": "Xác minh sinh viên bằng email trường",
       "workplace": "Xác minh người đi làm bằng email công việc",
-      "descriptionV2": "Email trường là nhanh nhất. Với email công ty hoặc giấy tờ công việc, bài viết sẽ được công khai sau khi đội Misaeng duyệt.",
-      "schoolHint": "Xong ngay bằng mã · bài đăng công khai ngay",
+      "descriptionV2": "Email trường là nhanh nhất. Nếu dùng email công ty hoặc giấy tờ công việc, bài viết sẽ công khai sau khi đội ngũ Misaeng duyệt.",
+      "schoolHint": "Xong ngay bằng mã · bài viết công khai liền",
       "workEmail": "Xác minh bằng email công ty",
       "approvalHint": "Công khai sau khi duyệt · trước đó chỉ mình bạn thấy bài",
-      "documents": "Xác minh bằng giấy tờ công việc hiện tại / trước đây",
-      "documentsHint": "Thư xác nhận việc làm, thư mời, W-2, phiếu lương… · công khai sau khi duyệt",
+      "documents": "Xác minh bằng giấy tờ công việc hiện tại hoặc cũ",
+      "documentsHint": "Thư xác nhận việc làm, offer letter, W-2, paystub… · công khai sau khi duyệt",
       "fastest": "Nhanh nhất"
     },
     "clearInputAria": "Xóa nội dung đã nhập",
@@ -311,7 +311,7 @@
     "unit": "điểm",
     "history": "Lịch sử",
     "requestTitle": "Dùng điểm Misaeng",
-    "balanceLabel": "Điểm của bạn",
+    "balanceLabel": "Điểm Misaeng của bạn",
     "requestDescription": "Chọn phần thưởng bạn muốn dùng. Sau khi bạn gửi yêu cầu, Misaeng sẽ xem xét và kết nối cho bạn.",
     "optionMeta_other": "{duration} · {count} lần mỗi tháng",
     "needMore_other": "Bạn cần thêm {count} điểm",
@@ -330,9 +330,9 @@
       "restore": "Được hoàn lại",
       "other": "Khác"
     },
-    "pillAria_one": "{count} Misaeng Point, view history",
-    "optionMeta_one": "{duration} · {count} time a month",
-    "needMore_one": "You need {count} more point"
+    "pillAria_one": "{count} điểm Misaeng, xem lịch sử",
+    "optionMeta_one": "{duration} · {count} lần mỗi tháng",
+    "needMore_one": "Bạn cần thêm {count} điểm"
   },
   "referral": {
     "linkCopied": "Đã sao chép link giới thiệu",
@@ -347,15 +347,15 @@
     "creditsAmount_other": "{count} điểm",
     "copying": "Đang sao chép…",
     "shareButton": "Mời bạn bè",
-    "myCode": "Mã giới thiệu của tôi",
+    "myCode": "Mã giới thiệu của mình",
     "loading": "Đang tải…",
-    "usedCount": "Đã dùng {used}/{max} người",
+    "usedCount": "{used}/{max} người đã dùng",
     "enterReferrer": "Nhập người giới thiệu",
     "boundTo": "Đã liên kết với mã giới thiệu {code}.",
     "codePlaceholder": "Mã giới thiệu 8 ký tự",
     "binding": "Đang liên kết…",
     "bind": "Liên kết",
-    "creditsAmount_one": "{count} point"
+    "creditsAmount_one": "{count} điểm"
   },
   "posts": {
     "loadFailed": "Không thể tải bài viết của bạn",
@@ -367,9 +367,9 @@
     "categoryAria": "Danh mục bài viết",
     "emptyAll": "Bạn chưa đăng bài viết nào",
     "emptyCategory": "Không có bài viết nào trong {category}",
-    "emptyAllHint": "Bài viết bạn đăng ở bất kỳ bảng tin nào sẽ hiển thị tại đây",
-    "emptyCategoryHint": "Bài viết bạn đăng ở bảng tin này sẽ hiển thị tại đây",
-    "browseBoards": "Xem các bảng tin",
+    "emptyAllHint": "Bài bạn đăng ở bất kỳ chuyên mục nào sẽ hiện ở đây",
+    "emptyCategoryHint": "Bài bạn đăng ở chuyên mục này sẽ hiện ở đây",
+    "browseBoards": "Xem các chuyên mục",
     "edit": "Sửa",
     "deleting": "Đang xóa…",
     "delete": "Xóa",
@@ -385,7 +385,7 @@
     "thisCategory": "danh mục này",
     "viewBoard": "Xem {board}",
     "viewDetail": "Xem chi tiết",
-    "count_one": "{count} post"
+    "count_one": "{count} bài viết"
   },
   "likes": {
     "title": "Bài viết đã thích",
@@ -393,28 +393,28 @@
     "categoryAria": "Danh mục bài viết đã thích",
     "emptyAll": "Bạn chưa thích bài viết nào",
     "emptyCategory": "Không có bài viết đã thích nào trong {category}",
-    "emptyAllHint": "Nhấn vào trái tim ở bài viết bạn thích để lưu lại tại đây",
-    "emptyCategoryHint": "Nhấn vào trái tim ở bài viết trong bảng tin này để lưu lại tại đây",
+    "emptyAllHint": "Bấm trái tim ở bài bạn thích, bài sẽ hiện ở đây",
+    "emptyCategoryHint": "Bấm trái tim ở bài trong chuyên mục này, bài sẽ hiện ở đây",
     "browseHousing": "Xem nhà ở",
     "rent": "{amount}/tháng",
     "rentWithNet": "{gross} / {net}/tháng"
   },
   "reviewDocs": {
     "entry": {
-      "title": "Xác minh bài review",
-      "description": "Xác minh bài review bằng ảnh chụp màn hình email trúng tuyển hoặc phê duyệt để nhận thêm điểm. Tệp sẽ bị xóa ngay sau khi xét duyệt.",
+      "title": "Xác minh review này",
+      "description": "Xác minh review bằng ảnh chụp email offer hoặc email phê duyệt để nhận thêm điểm. Tệp sẽ được xóa ngay sau khi xét duyệt.",
       "start": "Xác minh",
-      "pending": "Chúng tôi đang xét duyệt giấy tờ của bạn. Chúng tôi sẽ báo khi có kết quả.",
-      "approved": "Bài review này đã được xác minh.",
+      "pending": "Chúng mình đang xét duyệt giấy tờ của bạn và sẽ báo khi có kết quả.",
+      "approved": "Review này đã được xác minh.",
       "rejected": "Lần xác minh trước chưa được duyệt. Bạn có thể gửi lại.",
-      "dailyLimit": "Hôm nay bạn không thể tải thêm. Vui lòng thử lại vào ngày mai.",
+      "dailyLimit": "Hôm nay bạn đã tải lên tối đa. Vui lòng thử lại vào ngày mai.",
       "history": "Lịch sử xác minh"
     },
     "notice": {
       "title": "Vui lòng đọc trước khi tải lên",
-      "body": "Giấy tờ xác minh chỉ được dùng để xác nhận bài review của bạn và cộng điểm thưởng. Vui lòng che các thông tin nhạy cảm như mức lương, A-number, SEVIS ID, số biên nhận, ngày sinh và địa chỉ trước khi tải lên. Tệp sẽ bị xóa vĩnh viễn trong vòng 72 giờ sau khi xét duyệt và chậm nhất 7 ngày sau khi tải lên. Chỉ kết quả xác minh (trạng thái xác minh và tên công ty hoặc loại visa) được lưu lại. Vui lòng không gửi giấy tờ qua email hoặc tin nhắn.",
+      "body": "Giấy tờ xác minh chỉ được dùng để xác nhận review của bạn và cộng điểm thưởng. Vui lòng che các thông tin nhạy cảm như mức lương, A-number, SEVIS ID, số biên nhận (receipt number), ngày sinh và địa chỉ trước khi tải lên. Tệp sẽ bị xóa vĩnh viễn trong vòng 72 giờ sau khi xét duyệt và chậm nhất 7 ngày sau khi tải lên. Chỉ kết quả xác minh (trạng thái xác minh và tên công ty hoặc loại visa) được lưu lại. Vui lòng không gửi giấy tờ qua email hoặc tin nhắn.",
       "agree": "Tôi đã đọc nội dung trên và đồng ý với cách xử lý giấy tờ xác minh. (Bắt buộc)",
-      "screenshotTip": "Chúng tôi khuyên dùng ảnh chụp màn hình email. Cần che ít thông tin hơn nhiều so với ảnh thẻ hoặc giấy tờ.",
+      "screenshotTip": "Nên dùng ảnh chụp màn hình email nhé, cần che ít thông tin hơn nhiều so với ảnh thẻ hay giấy tờ.",
       "maskTip": "Bạn sẽ tự che từng ảnh ở bước tiếp theo và chỉ bản đã che được gửi đi. Dữ liệu ảnh như vị trí cũng được xóa trên máy chủ.",
       "continue": "Đồng ý và tiếp tục"
     },
@@ -426,7 +426,7 @@
         "mask": "Tên và thông tin liên lạc của người khác"
       },
       "offer": {
-        "label": "Trúng tuyển / có việc",
+        "label": "Offer / trúng tuyển",
         "example": "Ảnh chụp màn hình email offer hoặc trúng tuyển",
         "mask": "Mức lương (tùy chọn), địa chỉ, chữ ký"
       },
@@ -447,12 +447,12 @@
       },
       "workplace_current": {
         "label": "Công việc hiện tại",
-        "example": "Thư xác nhận việc làm, thư mời, phiếu lương, thẻ nhân viên",
+        "example": "Thư xác nhận việc làm, offer letter, paystub, thẻ nhân viên",
         "mask": "số tiền, SSN, địa chỉ, mã nhân viên"
       },
       "workplace_former": {
         "label": "Công việc trước đây",
-        "example": "Email nghỉ việc, W-2, thư mời cũ",
+        "example": "Email nghỉ việc, W-2, offer letter cũ",
         "mask": "số tiền, SSN, địa chỉ"
       }
     },
@@ -467,7 +467,7 @@
       "notMasked": "Chưa che",
       "pdfTitle": "Không thể che PDF tại đây",
       "pdfBody": "Nếu được, hãy tải lên ảnh chụp màn hình email. Nếu tải PDF, thông tin nhạy cảm phải được che sẵn trong tệp.",
-      "pdfConfirm": "Tôi đã che toàn bộ thông tin nhạy cảm trong PDF này.",
+      "pdfConfirm": "Mình đã che toàn bộ thông tin nhạy cảm trong PDF này.",
       "unsupported": "Chỉ có thể tải lên tệp JPG, PNG, HEIC và PDF.",
       "tooLarge": "Chỉ có thể tải lên tệp tối đa 10 MB.",
       "tooMany": "Bạn có thể tải lên tối đa {max} tệp.",
@@ -479,7 +479,7 @@
       "undo": "Hoàn tác",
       "clear": "Xóa hết",
       "done": "Che xong",
-      "noBoxes": "Bạn chưa che gì cả. Thật sự không có thông tin cần ẩn?",
+      "noBoxes": "Bạn chưa che gì cả. Chắc là không có gì cần ẩn chứ?",
       "noBoxesConfirm": "Không có gì cần che"
     },
     "submit": "Gửi giấy tờ",
@@ -491,7 +491,7 @@
     "done": {
       "title": "Đã nhận giấy tờ an toàn",
       "body": "Giấy tờ sẽ bị xóa vĩnh viễn trong vòng 72 giờ sau khi xét duyệt và chậm nhất 7 ngày sau khi tải lên.",
-      "detail": "Chúng tôi sẽ báo khi giấy tờ bị xóa. Bạn có thể xóa ngay bất cứ lúc nào tại Trang của tôi > Lịch sử xác minh.",
+      "detail": "Chúng mình sẽ báo khi giấy tờ được xóa. Bạn có thể tự xóa ngay bất cứ lúc nào tại Tài khoản > Lịch sử xác minh.",
       "close": "OK"
     },
     "status": {
@@ -503,17 +503,17 @@
     },
     "rejectReasons": {
       "unreadable": "Không đọc được giấy tờ",
-      "mismatch": "Giấy tờ không khớp với bài review",
+      "mismatch": "Giấy tờ không khớp với review",
       "not_masked": "Thông tin nhạy cảm chưa được che",
       "wrong_document": "Giấy tờ này không dùng để xác minh được",
       "other": "Lý do khác"
     },
     "history": {
-      "title": "Lịch sử xác minh bài review",
-      "empty": "Bạn chưa gửi giấy tờ xác minh nào. Bạn có thể xác minh từ bài review phỏng vấn, việc làm hoặc visa của mình.",
+      "title": "Lịch sử xác minh review",
+      "empty": "Bạn chưa gửi giấy tờ xác minh nào. Bạn có thể xác minh ngay trong bài review phỏng vấn, việc làm hoặc visa của mình.",
       "note": "Tệp sẽ bị xóa vĩnh viễn trong vòng 72 giờ sau khi xét duyệt và chậm nhất 7 ngày sau khi tải lên. Chỉ kết quả được lưu lại.",
       "uploaded": "Đã gửi",
-      "decided": "Đã quyết định",
+      "decided": "Có kết quả",
       "deleteDue": "Dự kiến xóa",
       "deleted": "Đã xóa",
       "deleting": "Đang xóa",
@@ -533,19 +533,19 @@
   },
   "deleteAccount": {
     "title": "Xóa tài khoản",
-    "confirm": "Bạn chắc chắn muốn xóa tài khoản?\n\n• Hồ sơ, thông tin xác minh và thông báo sẽ bị xóa ngay\n• Bài đăng tìm bạn cùng phòng/sublet, tin đăng chợ đồ cũ và các cuộc trò chuyện mua bán của bạn sẽ bị xóa; các bài viết và bình luận khác vẫn còn dưới tên \"Người dùng đã xóa tài khoản\"\n• Bạn không thể đăng nhập lại bằng tài khoản này\n• Tài khoản Ellieo (dùng chung đăng nhập với Misaeng) cũng sẽ bị xóa",
+    "confirm": "Bạn chắc chắn muốn xóa tài khoản?\n\n• Hồ sơ, thông tin xác minh và thông báo sẽ bị xóa ngay\n• Bài tìm bạn cùng phòng/sublet, tin đăng ở Mua bán và các cuộc trò chuyện mua bán của bạn sẽ bị xóa; các bài viết và bình luận khác vẫn còn dưới tên \"Người dùng đã xóa\"\n• Bạn không thể đăng nhập lại bằng tài khoản này\n• Tài khoản Ellieo (dùng chung đăng nhập với Misaeng) cũng sẽ bị xóa",
     "done": "Đã xóa tài khoản",
-    "failed": "Không thể xóa tài khoản. Vui lòng thử lại sau."
+    "failed": "Không thể xóa tài khoản. Vui lòng thử lại sau giây lát."
   },
   "workplaceDocs": {
     "notice": {
-      "body": "Chúng tôi xác nhận công ty hiện tại hoặc trước đây bằng giấy tờ. Tệp được lưu riêng tư, chỉ đội Misaeng xem và bị xóa vĩnh viễn trong 72 giờ sau khi có kết quả (muộn nhất 7 ngày sau khi tải lên). Chỉ lưu kết quả (duyệt hay không, hiện tại/trước đây, tên công ty).",
-      "examples": "Chấp nhận: thư xác nhận việc làm, thư mời làm việc, email nghỉ việc, W-2, phiếu lương, thẻ nhân viên",
+      "body": "Chúng mình xác nhận công ty hiện tại hoặc cũ của bạn bằng giấy tờ. Tệp được lưu riêng tư, chỉ đội ngũ Misaeng xem và bị xóa vĩnh viễn trong 72 giờ sau khi có kết quả (muộn nhất 7 ngày sau khi tải lên). Chỉ lưu kết quả (duyệt hay không, hiện tại/cũ, tên công ty).",
+      "examples": "Chấp nhận: thư xác nhận việc làm, offer letter, email nghỉ việc, W-2, paystub, thẻ nhân viên",
       "hide": "Hãy che số tiền (lương), SSN, địa chỉ và thông tin cá nhân khác. Chỉ cần hiện tên công ty và tên bạn.",
       "deletion": "Tệp bị xóa vĩnh viễn trong 72 giờ sau quyết định, muộn nhất 7 ngày sau khi tải lên."
     },
     "done": {
-      "body": "Chúng tôi đã nhận giấy tờ. Sẽ báo bạn khi đội Misaeng xem xét xong.",
+      "body": "Đã nhận giấy tờ của bạn. Chúng mình sẽ báo khi đội ngũ Misaeng xem xét xong.",
       "detail": "Bạn có thể viết bài ngay (tối đa 3, chỉ mình bạn thấy đến khi được duyệt). Bình luận mở sau khi duyệt."
     },
     "companyLabel": "Tên công ty",
@@ -554,7 +554,7 @@
   },
   "parentInvite": {
     "title": "Mời bố mẹ, nhận {amount}P · tối đa {max}",
-    "description": "Khi bố mẹ tham gia bằng liên kết, họ có thể đọc và hỏi ở Hỏi đáp · Tự do. Bạn nhận {amount}P cho mỗi phụ huynh {days} ngày sau khi họ tham gia (tối đa {max}).",
+    "description": "Khi bố mẹ tham gia bằng link của bạn, bố mẹ có thể đọc và đặt câu hỏi ở Hỏi đáp · Tự do. Bạn nhận {amount}P cho mỗi người, {days} ngày sau khi bố mẹ tham gia (tối đa {max}).",
     "verifyFirst": "Hãy xác minh trường (hoặc nơi làm việc) để tạo liên kết mời.",
     "createButton": "Tạo liên kết mời",
     "creating": "Đang tạo…",
@@ -563,27 +563,27 @@
     "parentFallback": "Phụ huynh",
     "state": {
       "waiting": "Chờ tham gia · hiệu lực đến {date}",
-      "scheduled": "{amount}P · sẽ trả vào {date}",
-      "paid": "Đã trả {amount}P",
-      "forfeited": "Không được trả"
+      "scheduled": "{amount}P · cộng vào {date}",
+      "paid": "Đã cộng {amount}P",
+      "forfeited": "Không được cộng"
     },
     "badge": {
       "waiting": "Đang chờ",
-      "scheduled": "Trả sau 3 ngày",
-      "paid": "Đã trả",
-      "forfeited": "Không trả"
+      "scheduled": "Cộng sau 3 ngày",
+      "paid": "Đã cộng",
+      "forfeited": "Không cộng"
     },
     "copyLink": "Sao chép liên kết",
     "copyKakao": "Sao chép tin nhắn KakaoTalk",
-    "linkCopied": "Đã sao chép liên kết mời. Hãy gửi cho bố mẹ.",
-    "kakaoCopied": "Hãy dán vào KakaoTalk và gửi.",
+    "linkCopied": "Đã sao chép link mời. Gửi cho bố mẹ nhé.",
+    "kakaoCopied": "Dán vào KakaoTalk rồi gửi nhé.",
     "copyFailed": "Không thể sao chép.",
-    "kakaoText": "{name} đã mời bạn tham gia Misaeng. Cùng xem thông tin và câu hỏi về cuộc sống du học Mỹ.",
-    "me": "Tôi",
-    "fairUse": "Tài khoản phụ huynh được liên kết với tài khoản của bạn. Nếu phát hiện gian lận (ví dụ tự tạo tài khoản phụ huynh), cả hai tài khoản có thể bị xử lý."
+    "kakaoText": "{name} mời bố mẹ tham gia Misaeng. Cùng xem kinh nghiệm và câu hỏi về cuộc sống du học Mỹ nhé.",
+    "me": "Mình",
+    "fairUse": "Tài khoản phụ huynh được liên kết với tài khoản của bạn. Nếu phát hiện gian lận (ví dụ tự tạo tài khoản phụ huynh), cả hai tài khoản đều có thể bị xử lý."
   },
   "afterVerify": {
-    "parentLine": "Bố mẹ cũng có thể cùng xem trên Misaeng · mời để nhận {amount}P",
+    "parentLine": "Bố mẹ cũng có thể cùng dùng Misaeng · mời để nhận {amount}P",
     "quizLine": "Làm quiz Misaeng để nhận {amount}P"
   },
   "quiz": {
@@ -593,37 +593,37 @@
     "cardHint": "20 câu dễ về cách dùng Misaeng",
     "doneBadge": "Xong",
     "title": "Quiz Misaeng",
-    "intro": "Trả lời đúng cả {total} câu để nhận {amount}P. Sai có thể chọn lại ngay.",
+    "intro": "Trả lời đúng cả {total} câu để nhận {amount}P. Sai thì chọn lại ngay được.",
     "loadFailed": "Không thể tải quiz.",
     "parentNotAllowed": "Tài khoản phụ huynh không tham gia quiz.",
     "verifyFirst": "Hãy xác minh trường hoặc nơi làm việc để làm quiz.",
-    "backToMe": "Về trang cá nhân",
+    "backToMe": "Về Trang của tôi",
     "doneTitle": "Hoàn thành quiz!",
     "doneAwarded": "Bạn đã nhận {amount}P.",
-    "doneNoPoints": "Đúng hết. Điểm quiz chỉ được nhận một lần mỗi tài khoản.",
+    "doneNoPoints": "Đúng hết rồi! Điểm quiz chỉ được nhận một lần mỗi tài khoản.",
     "correct": "Chính xác!",
     "wrong": "Chưa đúng",
-    "tryAgain": "Hãy chọn đáp án khác.",
+    "tryAgain": "Chọn đáp án khác nhé.",
     "next": "Câu tiếp theo",
     "finish": "Hoàn thành"
   },
   "parentAccount": {
     "title": "Tài khoản phụ huynh",
-    "linked": "Đã liên kết với học sinh đã mời bạn.",
+    "linked": "Đã liên kết với người con đã mời bạn.",
     "linkedTo": "Tài khoản phụ huynh liên kết với {name}.",
-    "can": "Bạn có thể đăng bài ở Hỏi đáp · Tự do, bình luận mọi mục, gửi yêu cầu nhà ở và hỏi mua ở chợ đồ cũ.",
-    "cannot": "Không thể bán đồ, đặt coffee chat, gửi câu hỏi nghề nghiệp hay làm mentor.",
+    "can": "Bạn có thể đăng bài ở Hỏi đáp · Tự do, bình luận ở mọi chuyên mục, hỏi về tin nhà và hỏi mua ở Mua bán.",
+    "cannot": "Không thể bán đồ ở Mua bán, đặt coffee chat, gửi câu hỏi nghề nghiệp hay làm mentor.",
     "writeCta": "Viết ở Hỏi đáp · Tự do"
   },
   "parentLanding": {
     "eyebrow": "Lời mời phụ huynh",
     "title": "{name} đã mời bạn tham gia Misaeng",
-    "someone": "Con bạn",
-    "body": "Cùng theo dõi cuộc sống của con ở Mỹ trên Misaeng. Cùng xem thông tin và câu hỏi về du học Mỹ.",
+    "someone": "Con của bạn",
+    "body": "Theo dõi cuộc sống của con ở Mỹ trên Misaeng. Cùng xem kinh nghiệm và câu hỏi về du học Mỹ.",
     "point1": "Hỏi bất cứ điều gì ở mục Hỏi đáp · Tự do (ẩn danh, chỉ hiện huy hiệu \"Phụ huynh\").",
-    "point2": "Xem và bình luận ở mọi mục: visa, nhà ở, đánh giá…",
+    "point2": "Xem và bình luận ở mọi chuyên mục: visa, nhà ở, review và nhiều hơn nữa.",
     "point3": "Không cần xác minh trường hay nơi làm việc.",
-    "agreement": "Tài khoản của bạn sẽ được liên kết với học sinh đã mời. Nếu phát hiện gian lận, cả hai tài khoản có thể bị xử lý.",
+    "agreement": "Tài khoản của bạn sẽ được liên kết với người con đã mời. Nếu phát hiện gian lận, cả hai tài khoản đều có thể bị xử lý.",
     "linkButton": "Liên kết thành tài khoản phụ huynh",
     "linking": "Đang liên kết…",
     "linkFailed": "Không thể liên kết tài khoản.",
@@ -631,7 +631,7 @@
     "toAnonymous": "Xem Hỏi đáp · Tự do",
     "signupWeb": "Đăng ký trên web",
     "haveAccount": "Tôi đã đăng ký · Đăng nhập",
-    "orApp": "Hoặc bắt đầu trên ứng dụng",
+    "orApp": "Hoặc bắt đầu trên app",
     "signedInAs": "Đang đăng nhập bằng {email}",
     "notFoundTitle": "Không tìm thấy liên kết mời",
     "notFoundBody": "Hãy kiểm tra liên kết hoặc nhờ con gửi liên kết mới.",
@@ -644,9 +644,9 @@
     "toHome": "Khám phá Misaeng"
   },
   "jobAlerts": {
-    "title": "Cần xác minh để nhận thông báo việc làm mới",
-    "body": "Xác minh trường học hoặc nơi làm việc, chúng tôi sẽ gửi thông báo về các tin tuyển dụng mới vào khoảng 1 giờ chiều các ngày trong tuần.",
-    "pending": "Chúng tôi đang xem xét xác minh nơi làm việc của bạn. Thông báo sẽ bắt đầu khi được duyệt.",
+    "title": "Xác minh để nhận thông báo việc làm mới",
+    "body": "Xác minh trường hoặc nơi làm việc, chúng mình sẽ gửi bạn các tin tuyển dụng mới trong tuần vào khoảng 1 giờ chiều mỗi thứ Hai. Thành viên Premium nhận mỗi ngày.",
+    "pending": "Chúng mình đang xem xét xác minh nơi làm việc của bạn. Thông báo sẽ bắt đầu khi được duyệt.",
     "verifySchool": "Xác minh trường học",
     "verifyWorkplace": "Xác minh nơi làm việc"
   },
@@ -657,51 +657,51 @@
     "instagram": "Đã xác minh Instagram"
   },
   "support": {
-    "title": "Questions & suggestions",
-    "intro": "Leave a question or a suggestion. The Misaeng team will read it and reply.",
-    "new": "New question / suggestion",
-    "question": "Question",
-    "suggestion": "Suggestion",
-    "subject": "Subject",
-    "message": "Write your message",
-    "submit": "Submit",
-    "submitted": "Sent. We'll let you know when we reply.",
-    "empty": "No questions or suggestions yet",
+    "title": "Hỏi đáp & góp ý",
+    "intro": "Để lại câu hỏi hoặc góp ý nhé. Đội ngũ Misaeng sẽ đọc và trả lời.",
+    "new": "Câu hỏi / góp ý mới",
+    "question": "Câu hỏi",
+    "suggestion": "Góp ý",
+    "subject": "Tiêu đề",
+    "message": "Viết nội dung",
+    "submit": "Gửi",
+    "submitted": "Đã gửi. Có phản hồi là chúng mình báo bạn ngay.",
+    "empty": "Chưa có câu hỏi hay góp ý nào",
     "status": {
-      "open": "Waiting",
-      "waiting_user": "Answered",
-      "closed": "Closed"
+      "open": "Đang chờ",
+      "waiting_user": "Đã trả lời",
+      "closed": "Đã đóng"
     },
-    "reply": "Reply",
-    "replyPlaceholder": "Write a reply",
-    "send": "Send",
-    "staff": "Misaeng team",
-    "closedNotice": "This is closed. Send a reply to open it again.",
-    "redacted": "Sensitive numbers were hidden.",
-    "replyHint": "We'll email you when we reply. In the Misaeng app you get a notification.",
-    "back": "Back to list",
-    "loginRequired": "Please log in first.",
-    "notFound": "We couldn't find this conversation.",
-    "unavailable": "We can't take inquiries right now. Please email info@misaeng.com."
+    "reply": "Trả lời",
+    "replyPlaceholder": "Viết câu trả lời",
+    "send": "Gửi",
+    "staff": "Đội ngũ Misaeng",
+    "closedNotice": "Cuộc trò chuyện đã đóng. Gửi trả lời để mở lại.",
+    "redacted": "Các số nhạy cảm đã được ẩn.",
+    "replyHint": "Chúng mình sẽ email khi trả lời. Trên app Misaeng bạn sẽ nhận thông báo.",
+    "back": "Quay lại danh sách",
+    "loginRequired": "Bạn cần đăng nhập trước.",
+    "notFound": "Không tìm thấy cuộc trò chuyện này.",
+    "unavailable": "Hiện chưa thể nhận câu hỏi. Vui lòng email đến info@misaeng.com."
   },
   "family": {
     "metaTitle": "Con · Phụ huynh",
     "back": "Trang của tôi",
     "titleParent": "Con",
     "titleMember": "Phụ huynh",
-    "introParent": "Thanh toán và quản lý Premium cho con đã liên kết. Bài viết, bình luận và hoạt động của con không bao giờ hiển thị với bạn.",
+    "introParent": "Thanh toán và quản lý Premium cho con đã liên kết. Bài viết, bình luận và hoạt động của con sẽ không bao giờ hiển thị với bạn.",
     "introMember": "Xem yêu cầu liên kết của phụ huynh và quản lý phụ huynh đã liên kết.",
     "loadFailed": "Không tải được.",
     "retry": "Thử lại",
     "actionFailed": "Đã xảy ra lỗi. Vui lòng thử lại.",
     "working": "Đang xử lý…",
-    "childFallback": "Con",
-    "parentFallback": "Phụ huynh",
+    "childFallback": "Con của bạn",
+    "parentFallback": "Bố mẹ của bạn",
     "checkout": {
       "successTitle": "Thanh toán thành công",
       "successBody": "Premium của con sẽ bật trong giây lát — xem bên dưới.",
       "cancelTitle": "Đã hủy thanh toán",
-      "cancelBody": "Chưa bị trừ tiền. Bạn có thể thanh toán bất cứ lúc nào."
+      "cancelBody": "Bạn chưa bị tính phí. Có thể thanh toán bất cứ lúc nào."
     },
     "pass": {
       "title": "Premium của bạn · ưu đãi phụ huynh",
@@ -711,7 +711,7 @@
       "title": "Con đã liên kết",
       "empty": "Chưa có con nào được liên kết. Gửi yêu cầu đến email của con bên dưới, hoặc dùng liên kết mời con gửi.",
       "buy": "Mua Premium",
-      "manage": "Quản lý gói",
+      "manage": "Quản lý gói đăng ký",
       "unlink": "Hủy liên kết",
       "manageIn": {
         "apple": "Gói App Store — quản lý trong Cài đặt iPhone > Tài khoản Apple > Đăng ký.",
@@ -725,31 +725,31 @@
     },
     "status": {
       "none": "Chưa có Premium",
-      "pastDue": "Có vấn đề thanh toán · kiểm tra thẻ trong Quản lý gói",
-      "mine": "Bạn trả · {plan} · thanh toán tiếp {date}",
-      "mineTrial": "Đang dùng thử · {plan} · thanh toán đầu {date}",
-      "mineEnds": "Bạn đã trả · {plan} · kết thúc {date} (tắt gia hạn)",
+      "pastDue": "Có vấn đề thanh toán · kiểm tra thẻ trong Quản lý gói đăng ký",
+      "mine": "Bạn trả · {plan} · thanh toán tiếp theo {date}",
+      "mineTrial": "Đang dùng thử · {plan} · thanh toán đầu tiên {date}",
+      "mineEnds": "Bạn đã trả · {plan} · kết thúc {date} (đã tắt tự động gia hạn)",
       "otherParent": "Phụ huynh khác đang trả · đến {date}",
-      "own": "Con tự đăng ký",
+      "own": "Con đã tự đăng ký gói riêng",
       "free": "Premium miễn phí · đến {date}"
     },
     "blocked": {
-      "OWN_SUBSCRIPTION": "Con đã tự đăng ký nên bạn không thể mua.",
+      "OWN_SUBSCRIPTION": "Con đã tự đăng ký gói riêng nên bạn không thể mua thêm.",
       "OTHER_PARENT": "Phụ huynh khác đã thanh toán.",
-      "ALREADY_PAID_BY_YOU": "Bạn đã thanh toán."
+      "ALREADY_PAID_BY_YOU": "Bạn đang trả cho con rồi."
     },
     "buy": {
       "title": "Premium cho {name}",
       "pay": "Thanh toán {price}",
-      "payer": "Thẻ của bạn bị trừ tiền; Premium áp dụng cho tài khoản của con.",
-      "renew": "Gói tự động gia hạn cùng giá và thời hạn cho đến khi bạn hủy. Chúng tôi nhắc trước mỗi lần gia hạn qua email và thông báo; bạn có thể hủy bất cứ lúc nào bằng “Quản lý gói”.",
+      "payer": "Thẻ của bạn được tính phí; Premium được mở cho tài khoản của con.",
+      "renew": "Gói tự động gia hạn với cùng giá và chu kỳ cho đến khi bạn hủy. Chúng mình nhắc trước mỗi lần gia hạn qua email và thông báo; bạn có thể hủy bất cứ lúc nào bằng “Quản lý gói đăng ký” tại đây.",
       "pass": "Tài khoản của bạn cũng có Premium 14 ngày kể từ ngày thanh toán (hoặc bắt đầu dùng thử).",
-      "digest": "Trong 14 ngày sau khi thanh toán, mỗi sáng chúng tôi gửi số tin tuyển dụng và tin visa mới trên Misaeng (không bao giờ là hoạt động của con). Bạn có thể tắt.",
+      "digest": "Trong 14 ngày sau khi thanh toán, mỗi sáng chúng mình gửi bạn bản tin ngắn về số tin tuyển dụng và tin visa mới trên Misaeng (không bao giờ là hoạt động của con). Bạn có thể tắt.",
       "refund": "Hoàn tiền toàn bộ trong 7 ngày sau lần thanh toán đầu, về thẻ đã thanh toán. {policy}"
     },
     "add": {
       "title": "Liên kết con",
-      "body": "Nhập email trường hoặc email cá nhân của con để gửi yêu cầu liên kết. Chỉ liên kết khi con chấp nhận. Yêu cầu có hiệu lực 14 ngày.",
+      "body": "Nhập email trường hoặc email cá nhân của con để gửi yêu cầu liên kết. Chỉ liên kết sau khi con chấp nhận. Yêu cầu có hiệu lực trong 14 ngày.",
       "placeholder": "child@school.edu",
       "send": "Gửi yêu cầu",
       "sent": "Đã gửi yêu cầu liên kết."
@@ -769,8 +769,8 @@
       "keep": "Giữ",
       "confirm": "Hủy liên kết",
       "done": "Đã hủy liên kết.",
-      "parentBody": "Nếu hủy liên kết, Premium bạn đã trả vẫn dùng được trên tài khoản của con đến hết thời gian đã thanh toán, và gia hạn tự động dừng.",
-      "childBody": "Nếu hủy liên kết, Premium do phụ huynh trả vẫn dùng được đến hết thời gian đã thanh toán, và gia hạn tự động dừng. Phụ huynh sẽ được thông báo.",
+      "parentBody": "Nếu hủy liên kết, Premium bạn đã trả vẫn dùng được trên tài khoản của con đến hết kỳ đã thanh toán, và gói sẽ dừng tự động gia hạn. Muốn liên kết lại cần gửi yêu cầu mới.",
+      "childBody": "Nếu hủy liên kết, Premium do bố mẹ trả vẫn dùng được đến hết kỳ đã thanh toán, và gói sẽ dừng tự động gia hạn. Bố mẹ sẽ nhận được thông báo.",
       "apple": "Misaeng không thể hủy gói App Store. Sau khi hủy liên kết, hãy tự hủy trong Cài đặt iPhone > Tài khoản Apple > Đăng ký.",
       "appleToast": "Hãy hủy gói App Store trong Cài đặt iPhone."
     },
@@ -786,23 +786,23 @@
     },
     "parents": {
       "title": "Phụ huynh đã liên kết",
-      "empty": "Chưa có phụ huynh nào. Phụ huynh có thể gửi yêu cầu đến email của bạn hoặc tham gia bằng liên kết mời bạn gửi.",
+      "empty": "Chưa có phụ huynh nào. Bố mẹ có thể gửi yêu cầu đến email trường hoặc email cá nhân của bạn, hoặc tham gia bằng link mời bạn gửi.",
       "since": "Liên kết từ {date}",
-      "paying": "đang trả Premium",
+      "paying": "đang trả Premium cho bạn",
       "sees": "Phụ huynh chỉ thấy biệt danh và trạng thái Premium của bạn."
     },
     "entry": {
       "parentLinked": "{count} con đã liên kết",
       "parentEmpty": "Liên kết con",
       "parentHint": "Mua và quản lý Premium, yêu cầu liên kết",
-      "incoming": "{count} yêu cầu liên kết",
+      "incoming": "{count} yêu cầu liên kết từ phụ huynh",
       "memberLinked": "{count} phụ huynh đã liên kết",
       "memberHint": "Xem yêu cầu, hủy liên kết"
     }
   },
   "familyAccept": {
     "metaTitle": "Yêu cầu liên kết phụ huynh",
-    "parentFallback": "Phụ huynh",
+    "parentFallback": "Bố mẹ của bạn",
     "title": "{name} muốn liên kết làm phụ huynh của bạn",
     "body": "{name} muốn liên kết tài khoản phụ huynh Misaeng với tài khoản của bạn.",
     "sees": "Phụ huynh chỉ thấy biệt danh và trạng thái Premium (gói, ngày thanh toán tiếp).",
@@ -823,7 +823,7 @@
       "expired": "Yêu cầu đã hết hạn",
       "other": "Yêu cầu đã đóng"
     },
-    "closedBody": "Hãy nhờ phụ huynh gửi yêu cầu mới nếu cần.",
+    "closedBody": "Nếu cần, hãy nhờ bố mẹ gửi yêu cầu mới.",
     "missingTitle": "Không tìm thấy yêu cầu",
     "missingBody": "Vui lòng kiểm tra liên kết.",
     "failed": "Đã xảy ra lỗi. Vui lòng thử lại."

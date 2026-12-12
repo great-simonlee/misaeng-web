@@ -3,7 +3,7 @@
   "nameEllieo": "điểm Ellieo",
   "sharedNotice": "Điểm của bạn được dùng chung giữa Misaeng và Ellieo.",
   "reasons": {
-    "welcome": "Điểm chào mừng (xác minh trường hoặc nơi làm việc lần đầu)",
+    "welcome": "Điểm chào mừng (lần đầu xác minh trường hoặc nơi làm việc)",
     "verify_instagram": "Xác minh Instagram",
     "profile_complete": "Hoàn thiện hồ sơ",
     "checkin": "Điểm danh hằng ngày",
@@ -20,18 +20,18 @@
     },
     "review_unlock": "Mở xem review",
     "coffee_chat": "Coffee chat 1:1",
-    "coffee_chat_no_show": "Vắng mặt coffee chat",
-    "housing_post_boost": "Ghim bài ở ghép/sublet lên đầu",
+    "coffee_chat_no_show": "Không đến coffee chat",
+    "housing_post_boost": "Đẩy bài ở ghép/sublet lên đầu",
     "clawback": {
       "post": "Thu hồi điểm review",
       "comment": "Thu hồi điểm bình luận",
       "admin": "Thu hồi điểm"
     },
-    "legacy_opening": "Chuyển điểm trước đây",
+    "legacy_opening": "Chuyển điểm cũ sang",
     "adjust": "Điều chỉnh điểm",
-    "review_question": "Question to a review author",
-    "feed_question": "Câu hỏi trên bảng tin",
-    "review_answer": "Answered a question",
+    "review_question": "Hỏi người viết review về nghề nghiệp",
+    "feed_question": "Đặt câu hỏi trên bảng tin",
+    "review_answer": "Trả lời câu hỏi",
     "coffee_chat_refund": "Hoàn điểm coffee chat",
     "verify_school": "Xác minh trường học",
     "verify_workplace": "Xác minh nơi làm việc",
@@ -44,9 +44,9 @@
     "earn": "Nhận",
     "spend": "Sử dụng",
     "hold": "Tạm giữ",
-    "release": "Hủy tạm giữ",
+    "release": "Hoàn điểm tạm giữ",
     "clawback": "Thu hồi",
     "adjust": "Điều chỉnh"
   },
-  "legacyBadge": "Lịch sử trước đây"
+  "legacyBadge": "Lịch sử cũ"
 }

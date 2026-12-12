@@ -14,9 +14,9 @@
     "me": "Trang của tôi",
     "myPosts": "Bài viết của tôi",
     "myLikes": "Bài viết đã thích",
-    "creditReviews": "Xét duyệt điểm",
-    "inquiries": "Questions & suggestions",
-    "marketInbox": "Marketplace messages"
+    "creditReviews": "Xét duyệt điểm Misaeng",
+    "inquiries": "Hỏi đáp & góp ý",
+    "marketInbox": "Tin nhắn mua bán"
   },
   "accountMenu": "Menu tài khoản",
   "openAccountMenu": "Mở menu tài khoản",
@@ -24,7 +24,7 @@
   "openMenu": "Mở menu",
   "closeMenu": "Đóng menu",
   "menuAria": "Menu {city}",
-  "mobileMenuAria": "Menu di động {city}",
+  "mobileMenuAria": "Menu {city} trên di động",
   "homeAria": "Trang chủ cộng đồng {city}",
   "communityHome": "Trang chủ cộng đồng",
   "login": "Đăng nhập",
@@ -33,7 +33,7 @@
   "profileAlt": "Hồ sơ của {name}",
   "profileAltFallback": "Hồ sơ",
   "footer": {
-    "tagline": "Cộng đồng du học sinh và người đi làm quốc tế tại {city}",
+    "tagline": "Cộng đồng du học sinh & người trẻ đi làm tại {city}",
     "groups": {
       "community": "Cộng đồng",
       "company": "Công ty",

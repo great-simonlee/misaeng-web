@@ -5,19 +5,19 @@
   "backToHome": "Về trang chủ cộng đồng",
   "schools": {
     "title": "Hội sinh viên đối tác",
-    "intro": "Tin tức từ các hội sinh viên Hàn Quốc mà chúng tôi hợp tác sẽ được cập nhật tại đây.",
+    "intro": "Tin tức từ các hội sinh viên Hàn Quốc hợp tác với Misaeng sẽ được cập nhật tại đây.",
     "profilePending": "Hồ sơ sắp có",
     "logoPending": "Logo sắp có",
-    "dmMessage": "Liên hệ hợp tác hội sinh viên"
+    "dmMessage": "Hợp tác với hội sinh viên"
   },
   "influencers": {
     "title": "Nội dung từ influencer",
-    "intro": "Chúng tôi đang tìm influencer đối tác và sẽ hợp tác cùng các nhà sáng tạo trên Instagram, YouTube và TikTok.",
-    "recruitingTitle": "Chúng tôi đang tìm influencer đối tác!",
+    "intro": "Misaeng đang tìm influencer đối tác để hợp tác cùng các creator trên Instagram, YouTube và TikTok.",
+    "recruitingTitle": "Misaeng đang tìm influencer đối tác!",
     "searching": "Đang tìm influencer đối tác",
-    "recruitingBody": "Chúng tôi đang tìm influencer đối tác. Bạn sẽ sớm xem được nội dung của họ tại đây.",
+    "recruitingBody": "Misaeng đang tìm influencer đối tác. Bạn sẽ sớm xem được nội dung của họ tại đây.",
     "recruitingHandle": "Đang tuyển influencer đối tác",
-    "dmMessage": "Liên hệ hợp tác influencer"
+    "dmMessage": "Hợp tác influencer"
   },
   "influencerPlatforms": {
     "instagram": {
@@ -50,7 +50,7 @@
       "name": "Hội sinh viên Hàn Quốc Rutgers"
     },
     "yale-hanppuri": {
-      "name": "Hanppuri – Yale"
+      "name": "Yale Hanppuri"
     },
     "neu-kisa": {
       "name": "Hội sinh viên Hàn Quốc Northeastern"
