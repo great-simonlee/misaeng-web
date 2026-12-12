@@ -8,6 +8,8 @@ import { formatNumber } from '@lib/i18n/format'
 import { getRequestContentLocale, getRequestLocale, getRequestT, getT } from '@lib/i18n/server'
 
 import { BRAND_CONFIG } from '@lib/brand'
+import { isReviewProofBoard } from '@lib/community/reviewProof'
+import { deleteReviewProofFiles, nextStoredProof, parseProofRefsInput } from '@lib/community/reviewProof.server'
 import { parseContactSourceInput } from '@lib/community/contactSources'
 import { getContactSourceConfig } from '@lib/supabase/contactSources.server'
 import { resolveAuthenticatedUser } from '../../agent-auth/lib/authHelpers'
@@ -87,6 +89,7 @@ import {
   enrichStoredCommunityPostCounts,
   getStoredCommunityPost,
   getStoredJobReviewSource,
+  getStoredReviewProof,
   isCommunityStorageConfigured,
   saveStoredCommunityPost,
 } from '@lib/supabase/community.server'
@@ -152,11 +155,14 @@ type UpdateBody = {
   roommateMoveInDate?: string | null
   roommateMoveOutDate?: string | null
   city?: string | null
+  /** 후기 증빙 (12-12): replaces the proof refs (same → unchanged, [] → removed); absent → kept */
+  proofRefs?: unknown
 }
 
 async function withPrivateJobReviewSource<T extends object>(post: T, id: string) {
-  const { source, orgId } = await getStoredJobReviewSource(id)
-  return { ...post, jobReviewSource: source, jobReviewSourceOrgId: orgId }
+  const [{ source, orgId }, proof] = await Promise.all([getStoredJobReviewSource(id), getStoredReviewProof(id)])
+  // 후기 증빙: the review state is for the author only (the screenshots never leave the server)
+  return { ...post, jobReviewSource: source, jobReviewSourceOrgId: orgId, proofStatus: proof?.status ?? null }
 }
 
 export async function GET(request: Request, context: RouteContext) {
@@ -664,6 +670,19 @@ export async function PATCH(request: Request, context: RouteContext) {
     )
   }
 
+  // 후기 증빙 (owner 12-12, optional): `proofRefs` replaces the proof (same refs → unchanged, [] → removed); absent → kept
+  const proofBoard = isReviewProofBoard(existing.categoryId)
+  const proofInput =
+    proofBoard && 'proofRefs' in body
+      ? await parseProofRefsInput(body.proofRefs, user.uid)
+      : ({ kind: 'absent' } as const)
+  if (proofInput.kind === 'error') {
+    return NextResponse.json({ error: t(proofInput.key, proofInput.params) }, { status: 400 })
+  }
+  const existingProof = proofBoard ? await getStoredReviewProof(existing.id) : null
+  const proofChange = proofInput.kind === 'ok' ? nextStoredProof(existingProof, proofInput.refs, user.uid) : null
+  const currentProof = proofChange ? (proofChange.proof ?? null) : existingProof
+
   const companyResult = isJobReview
     ? await resolveReviewCompanyId(body.companyId)
     : ({ ok: true, companyId: undefined } as const)
@@ -764,15 +783,22 @@ export async function PATCH(request: Request, context: RouteContext) {
   }
 
   try {
-    const saved = await saveStoredCommunityPost(
-      next,
-      jobReviewSource
-        ? {
-            jobReviewSource: jobReviewSource.source,
-            jobReviewSourceOrgId: jobReviewSource.orgId,
-          }
-        : undefined,
-    )
+    const adminFields = {
+      ...(jobReviewSource
+        ? { jobReviewSource: jobReviewSource.source, jobReviewSourceOrgId: jobReviewSource.orgId }
+        : {}),
+      // undefined = remove (JSON.stringify drops it)
+      ...(proofChange ? { proof: proofChange.proof } : {}),
+    }
+    const saved = await saveStoredCommunityPost(next, Object.keys(adminFields).length ? adminFields : undefined)
+    if (proofChange?.removedPaths.length) {
+      const removed = proofChange.removedPaths
+      after(() => deleteReviewProofFiles(removed))
+    }
+    // The author's own answer carries the proof state
+    const answered = proofBoard
+      ? { ...saved, proofVerified: currentProof?.status === 'verified', proofStatus: currentProof?.status ?? null }
+      : saved
     try {
       // 포인트: 전환 전 = 기존 크레딧 타임라인 추가 적립, 후 = 대기 중인 claim 갱신 (src/lib/points/WIRING.md)
       // 보류 글(직장 인증 대기)은 공개될 때 포인트를 준다
@@ -793,7 +819,7 @@ export async function PATCH(request: Request, context: RouteContext) {
     return NextResponse.json({
       post: withAttachmentView(
         withPollView(
-          withFeedAuthor(sanitizeAnonymousCommunityPost(saved, user.uid)),
+          withFeedAuthor(sanitizeAnonymousCommunityPost(answered, user.uid)),
           await pollViewsFor([saved], user.uid),
         ),
         await attachmentViewsFor([saved], locale, user.uid),

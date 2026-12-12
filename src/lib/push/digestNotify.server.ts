@@ -3,7 +3,7 @@ import type { Locale } from '@lib/i18n/locales'
 import { notifyUsersInChunks } from './notify.server'
 import { isVerificationGateOn } from '@lib/verification/memberGate.server'
 
-import { postingDigestAudience } from './postingAlerts.server'
+import { verifiedAlertAudience } from './postingAlerts.server'
 import { claimFirstTime } from './postEngagementNotify.server'
 import { listPushUserIds, type PushType } from './store.server'
 import {
@@ -17,7 +17,8 @@ import {
 
 /*
  * Broadcasts written by the ERP's scheduled runs (ellieo-erp lib/scheduledRuns.js, owner 2026-11-17) and the Visa
- * Bulletin publish — to Misaeng app users (postings: school / workplace verified members only), only when there is
+ * Bulletin publish — to Misaeng app users (every kind: school / approved-workplace verified members only — postings since
+ * 11-17, visa news + Visa Bulletin since 12-12), only when there is
  * something new:
  *   postings_digest  "12개 회사에서 새 채용 공고 18개가 올라왔어요 · …"  (switch `posting`, Mon–Fri 13:00)
  *   visa_news_digest "H-1B 추첨 등록 기간 발표 … 외 새 소식 2건"        (switch `visa_news`, Mon / Fri 17:00)
@@ -53,7 +54,7 @@ export async function broadcastDigest(kind: DigestKind, body: Record<string, unk
   // Only misaeng.com serves the app
   if (BRAND_CONFIG.id !== 'misaeng') return { sent: false, users: 0 }
   // Verification gate (owner 12-11): read now, in the request — the audience runs later in the background
-  const audience = postingDigestAudience(await isVerificationGateOn())
+  const audience = verifiedAlertAudience(await isVerificationGateOn())
   // Plan-based posting alerts (alertTiers.server.ts). If the Premium list can't be read, today's push goes out the old
   // way (every verified member) rather than not at all — paying members must never miss it.
   if (kind === 'postings_digest' && alertTiersOn()) {
@@ -78,13 +79,13 @@ export async function broadcastDigest(kind: DigestKind, body: Record<string, unk
 
   const pick = (t: Text, locale: Locale) => (locale === 'ko' ? t.ko : t.en)
   const userIds = await listPushUserIds()
-  const verifiedOnly = kind === 'postings_digest'
-  // Sent in the background, 100 users at a time (`sent` means queued). The postings push goes to verified members
-  // only (postingAlerts.server.ts), checked in that background job: `users` is then the app users it was checked for.
+  // Sent in the background, 100 users at a time (`sent` means queued). Every digest kind (postings, visa news, Visa
+  // Bulletin) goes to verified members only (owner 12-12, verifiedAlertAudience in postingAlerts.server.ts), checked
+  // in that background job: `users` is then the app users it was checked for.
   notifyUsersInChunks({
     type: SWITCH[kind],
     userIds,
-    audience: verifiedOnly ? audience : undefined,
+    audience,
     build: (_t, locale) => ({
       title: pick(title, locale),
       body: pick(message, locale),
@@ -92,7 +93,7 @@ export async function broadcastDigest(kind: DigestKind, body: Record<string, unk
       threadId: kind === 'postings_digest' ? 'postings-digest' : 'visa-news',
     }),
   })
-  return { sent: true, users: userIds.length, ...(verifiedOnly ? { audience: 'verified' } : {}) }
+  return { sent: true, users: userIds.length, audience: 'verified' }
 }
 
 /**

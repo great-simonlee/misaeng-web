@@ -6,7 +6,7 @@ import { notifyUsers } from './notify.server'
 import { claimFirstTime } from './postEngagementNotify.server'
 
 /*
- * Who gets new job posting pushes.
+ * Who gets new job posting pushes (and, since owner 2026-12-12, visa / status news pushes — verifiedAlertAudience).
  *   postings_digest (Mon–Fri 13:00): owner 2026-11-17 — members who verified a school or whose workplace is approved
  *     (same rule as the app's `identityVerified`, /api/app/me); a pending or rejected workplace alone doesn't count.
  *   company followers ('posting', a followed company has a new posting): every follower.
@@ -62,7 +62,7 @@ async function readProfilesWithRetry(userIds: string[]) {
 export async function postingAlertUsers(userIds: string[], gateOn = false): Promise<string[]> {
   const { profiles, missing } = await readProfilesWithRetry(userIds)
   // getSupabaseProfile is null for "no profile" too (404), so this counts accounts without a profile as well
-  if (missing.length) console.error(`Postings push: ${missing.length} of ${userIds.length} profiles unreadable or missing`)
+  if (missing.length) console.error(`Verified-only push: ${missing.length} of ${userIds.length} profiles unreadable or missing`)
   if (gateOn) {
     const verified = await verifiedUidsAmong([...profiles].map(([uid, profile]) => ({ uid, profile })))
     return userIds.filter((uid) => verified.has(uid))
@@ -70,8 +70,13 @@ export async function postingAlertUsers(userIds: string[], gateOn = false): Prom
   return userIds.filter((uid) => canReceivePostingAlerts(profiles.get(uid) ?? null))
 }
 
-/** Audience for the digest broadcast, with the gate state captured in the request. */
-export function postingDigestAudience(gateOn: boolean) {
+/**
+ * THE audience rule for broadcast alerts (owner 2026-12-12): new job posting alerts (postings digest + weekly / plan
+ * notice) AND visa / status news alerts (visa news digest, Visa Bulletin) go only to members verified by SCHOOL or an
+ * APPROVED WORKPLACE (= the app's identityVerified); with the verification gate on, also the gate's other verified
+ * members (parent linked to a child, licensed agent), same as postings. The gate state is captured in the request.
+ */
+export function verifiedAlertAudience(gateOn: boolean) {
   return (userIds: string[]) => postingAlertUsers(userIds, gateOn)
 }
 

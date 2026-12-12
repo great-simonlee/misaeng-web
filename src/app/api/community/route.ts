@@ -1,5 +1,7 @@
 import { after, NextResponse } from 'next/server'
 import { finalizePost, localizePosts } from '@lib/translations/localize.server'
+import { isReviewProofBoard } from '@lib/community/reviewProof'
+import { parseProofRefsInput } from '@lib/community/reviewProof.server'
 
 import { apiErrorMessage } from '@lib/i18n/apiError'
 import { formatNumber } from '@lib/i18n/format'
@@ -405,6 +407,8 @@ type CreateBody = {
   isQuestion?: boolean
   /** 피드 첨부 (12-10): { kind: 'housing' | 'job' | 'food' | 'company', id } — feed only, never with photos or a poll */
   attachment?: unknown
+  /** 후기 증빙 (12-12): refs from POST /api/community/upload (kind=proof), max 4 — job-review / visa boards only */
+  proofRefs?: unknown
 }
 
 export async function POST(request: Request) {
@@ -844,6 +848,18 @@ export async function POST(request: Request) {
     )
   }
 
+  // 후기 증빙 (owner 12-12, optional): private screenshots on 면접·취업 / 비자 후기 — the post still goes up right away
+  const proofInput = isReviewProofBoard(categoryId)
+    ? await parseProofRefsInput(body?.proofRefs, user.uid)
+    : ({ kind: 'absent' } as const)
+  if (proofInput.kind === 'error') {
+    return NextResponse.json({ error: t(proofInput.key, proofInput.params) }, { status: 400 })
+  }
+  const proof =
+    proofInput.kind === 'ok' && proofInput.refs.length
+      ? { refs: proofInput.refs, uploaderUid: user.uid, status: 'pending' as const, submittedAt: Date.now() }
+      : null
+
   const authorNickname = isAnonymous
     ? null
     : profile?.nickname?.trim() ||
@@ -1000,15 +1016,17 @@ export async function POST(request: Request) {
   }
 
   try {
-    const saved = await saveStoredCommunityPost(
-      post,
-      jobReviewSource
-        ? {
-            jobReviewSource: jobReviewSource.source,
-            jobReviewSourceOrgId: jobReviewSource.orgId,
-          }
-        : undefined,
-    )
+    const adminFields = {
+      ...(jobReviewSource
+        ? { jobReviewSource: jobReviewSource.source, jobReviewSourceOrgId: jobReviewSource.orgId }
+        : {}),
+      ...(proof ? { proof } : {}),
+    }
+    const saved = await saveStoredCommunityPost(post, Object.keys(adminFields).length ? adminFields : undefined)
+    // The author's own answer: proof state (proofVerified is false until the team approves)
+    const answered = isReviewProofBoard(categoryId)
+      ? { ...saved, proofVerified: false, proofStatus: proof ? proof.status : null }
+      : saved
     // 보류 글: 포인트·ERP 알림은 직장 인증이 승인되어 공개될 때 (src/lib/community/heldPosts.server.ts)
     // 투표: the author sees the (empty) results right away
     const [createdPolls, createdAttachments] = await Promise.all([
@@ -1020,7 +1038,7 @@ export async function POST(request: Request) {
     if (held) {
       return NextResponse.json({
         post: withAttachmentView(
-          withPollView(withFeedAuthor(sanitizeAnonymousCommunityPost(saved, user.uid)), createdPolls),
+          withPollView(withFeedAuthor(sanitizeAnonymousCommunityPost(answered, user.uid)), createdPolls),
           createdAttachments,
         ),
         pendingApproval: true,
@@ -1052,7 +1070,7 @@ export async function POST(request: Request) {
       : null
     return NextResponse.json({
       post: withAttachmentView(
-          withPollView(withFeedAuthor(sanitizeAnonymousCommunityPost(saved, user.uid)), createdPolls),
+          withPollView(withFeedAuthor(sanitizeAnonymousCommunityPost(answered, user.uid)), createdPolls),
           createdAttachments,
         ),
       ...(share

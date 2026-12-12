@@ -22,8 +22,8 @@ export const dynamic = 'force-dynamic'
  * { type: 'job_review_test', email, source, orgId, target, post: { id, title, createdAt } } — admin test of the
  *   new-job-review push in the Misaeng ERP app, to that admin's own devices only (answers { devices, sent })
  * { type: 'postings_digest' | 'visa_news_digest' | 'visa_bulletin', title: {ko,en}, body: {ko,en}, dedupeKey,
- *   postingId? / newsId? } — the ERP's scheduled runs (Mon / Wed / Fri) and a Visa Bulletin publish → every app user
- *   (lib/push/digestNotify.server.ts)
+ *   postingId? / newsId? } — the ERP's scheduled runs (Mon / Wed / Fri) and a Visa Bulletin publish → verified app
+ *   users only (school / approved workplace; lib/push/digestNotify.server.ts, verifiedAlertAudience)
  * { type: 'staff_email', to, subject, text, html } — a report mail from the ERP (scheduled runs) to a @misaeng.com
  *   address only, through Resend (answers { sent })
  * { type: 'staff_alert', emails, title, body, data } — an ERP team alert (tour scheduled, new client, …) to the Misaeng
