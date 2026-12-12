@@ -256,7 +256,10 @@ export async function GET(request: Request) {
     }
 
     const user = await resolveAuthenticatedUser()
-    const city = resolveCityId(searchParams.get('city'))
+    // 피드 (owner 12-12): every city in one feed like 취업/비자 — `city=all` (new apps' default) leaves the city out, a
+    // city id narrows to that city (the feed's city filter). Older apps keep sending their own city.
+    const city: CityId | undefined =
+      isFeedBoard(board) && searchParams.get('city') === 'all' ? undefined : resolveCityId(searchParams.get('city'))
     const locale = await getRequestLocale(request)
     const contentLocale = await getRequestContentLocale(request)
     // 인증 게이트 (owner 12-11): 앱 요청 + 미인증 → 면접·취업 / 비자 후기 본문을 잠근다 (src/lib/verification/memberGate.server.ts)
