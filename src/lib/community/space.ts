@@ -8,6 +8,7 @@
  *   cn (China)   → UI zh-Hans | en (app only; the website has no Chinese UI)
  *   tw (Taiwan)  → UI zh-Hant | en (app only)
  *   ja (Japan)   → UI ja | en (app only; the website has no Japanese UI)
+ *   global       → UI en (owner 2026-12-12: every other country, one English community)
  *
  * Stored on the profile JSON as `communitySpace` (Storage {uid}/profile.json — profiles are not a SQL table) and on
  * 질문·자유 posts as `space`. Posts written before the split have no `space`: they are Korean-space posts.
@@ -16,7 +17,7 @@
 import { isFeedBoard } from '@lib/constants/nyc'
 import type { AppLocale } from '@lib/i18n/locales'
 
-export const COMMUNITY_SPACES = ['ko', 'vi', 'cn', 'tw', 'ja'] as const
+export const COMMUNITY_SPACES = ['ko', 'vi', 'cn', 'tw', 'ja', 'global'] as const
 export type CommunitySpace = (typeof COMMUNITY_SPACES)[number]
 
 /** The space guests and posts from before the split belong to */
@@ -29,6 +30,7 @@ export const SPACE_LOCALES: Record<CommunitySpace, readonly AppLocale[]> = {
   cn: ['zh-Hans', 'en'],
   tw: ['zh-Hant', 'en'],
   ja: ['ja', 'en'],
+  global: ['en'],
 }
 
 /** 409 code of POST /api/community when the member has not picked a space yet */

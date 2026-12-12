@@ -56,6 +56,7 @@ const SPACE_META: Record<CommunitySpace, { label: string; locale: 'ko' | 'vi' | 
   cn: { label: 'China', locale: 'en' },
   tw: { label: 'Taiwan', locale: 'en' },
   ja: { label: 'Japanese', locale: 'en' },
+  global: { label: 'Global', locale: 'en' },
 }
 
 export class PopularPushError extends Error {
