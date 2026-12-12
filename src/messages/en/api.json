@@ -60,7 +60,7 @@
     "accountNotFound": "No account found with this email. Check the address or sign up.",
     "emailInUse": "This email is already registered. Log in the way you signed up (Google, Apple or email), or reset your password.",
     "tooManyAttempts": "Too many attempts. Please try again in a moment.",
-    "weakPassword": "Password must be at least 6 characters.",
+    "weakPassword": "Password must be at least 8 characters with an uppercase letter, a lowercase letter, a number and a symbol.",
     "invalidEmail": "Please enter a valid email address.",
     "accountDisabled": "This account has been restricted. Please contact the Misaeng team.",
     "verificationSent": "We sent you a code. Please check your inbox.",

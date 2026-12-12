@@ -55,7 +55,7 @@
     "accountNotFound": "Không có tài khoản nào với email này. Hãy kiểm tra lại email hoặc đăng ký.",
     "emailInUse": "Email này đã được đăng ký. Hãy đăng nhập bằng cách bạn đã đăng ký (Google, Apple hoặc email), hoặc đặt lại mật khẩu.",
     "tooManyAttempts": "Bạn đã thử quá nhiều lần. Vui lòng thử lại sau ít phút.",
-    "weakPassword": "Mật khẩu phải có ít nhất 6 ký tự.",
+    "weakPassword": "Mật khẩu cần ít nhất 8 ký tự, gồm chữ hoa, chữ thường, số và ký tự đặc biệt.",
     "invalidEmail": "Vui lòng nhập địa chỉ email hợp lệ.",
     "accountDisabled": "Tài khoản này đã bị hạn chế. Vui lòng liên hệ đội ngũ Misaeng.",
     "verificationSent": "Đã gửi mã xác minh. Vui lòng kiểm tra hộp thư.",

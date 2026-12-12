@@ -193,7 +193,7 @@
       "wrongPassword": "That password isn't right",
       "invalidCredential": "Please check your email or password",
       "emailAlreadyInUse": "This email is already registered",
-      "weakPassword": "Please use a password with at least 6 characters",
+      "weakPassword": "Please use at least 8 characters with an uppercase letter, a lowercase letter, a number and a symbol",
       "tooManyRequests": "Too many attempts. Please try again in a moment",
       "networkRequestFailed": "Please check your network connection"
     },

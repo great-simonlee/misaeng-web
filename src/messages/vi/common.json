@@ -193,7 +193,7 @@
       "wrongPassword": "Mật khẩu không đúng",
       "invalidCredential": "Vui lòng kiểm tra lại email hoặc mật khẩu",
       "emailAlreadyInUse": "Email này đã được đăng ký",
-      "weakPassword": "Vui lòng dùng mật khẩu có ít nhất 6 ký tự",
+      "weakPassword": "Vui lòng dùng mật khẩu ít nhất 8 ký tự, gồm chữ hoa, chữ thường, số và ký tự đặc biệt",
       "tooManyRequests": "Bạn đã thử quá nhiều lần. Vui lòng thử lại sau giây lát",
       "networkRequestFailed": "Vui lòng kiểm tra kết nối mạng"
     },

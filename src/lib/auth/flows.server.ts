@@ -1,4 +1,5 @@
 import { ellieoUpstreamFetch, extractEllieoTokens, getEllieoBaseUrl } from '@/app/api/agent-auth/lib/ellieoServer'
+import { passwordMeetsRules } from '@lib/auth/passwordRules'
 import { notifyNewSignup } from '@lib/erp/notifySignup'
 import { normalizeUserFromAccessToken } from '@/app/api/agent-auth/lib/authHelpers'
 import { persistConsentRecord } from '@lib/consent/recordConsent'
@@ -162,6 +163,7 @@ export async function emailLogin(t: Translate, rawEmail: string, password: strin
  */
 export async function emailSignup(t: Translate, rawEmail: string, password: string, name: string | null, consent: Consent): Promise<FlowFail | { ok: true; verificationRequired: true }> {
   const email = normalizeEmail(rawEmail)
+  if (!passwordMeetsRules(password)) return fail(400, t('auth.weakPassword'), 'auth.weakPassword')
   try {
     const result = await signUpWithEmail(email, password, {
       ...(name ? { name } : {}),
@@ -246,7 +248,7 @@ export async function passwordResetStart(t: Translate, rawEmail: string): Promis
 export async function passwordResetConfirm(t: Translate, rawEmail: string, code: string, password: string): Promise<FlowResult> {
   const email = normalizeEmail(rawEmail)
   if (!code.trim()) return fail(400, t('auth.codeRequired'))
-  if (password.length < 6) return fail(400, t('auth.weakPassword'), 'auth.weakPassword')
+  if (!passwordMeetsRules(password)) return fail(400, t('auth.weakPassword'), 'auth.weakPassword')
   let session: AuthSession
   try {
     session = await verifyEmailCode('recovery', email, code.trim())

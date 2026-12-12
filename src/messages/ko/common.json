@@ -193,7 +193,7 @@
       "wrongPassword": "비밀번호가 올바르지 않아요",
       "invalidCredential": "이메일 또는 비밀번호를 확인해 주세요",
       "emailAlreadyInUse": "이미 가입된 이메일이에요",
-      "weakPassword": "비밀번호는 6자 이상으로 설정해 주세요",
+      "weakPassword": "비밀번호는 8자 이상, 대문자 · 소문자 · 숫자 · 특수문자를 포함해 설정해 주세요",
       "tooManyRequests": "시도가 너무 많아요. 잠시 후 다시 시도해 주세요",
       "networkRequestFailed": "네트워크 연결을 확인해 주세요"
     },
