@@ -823,5 +823,12 @@
       "unsubscribe": "To stop these updates: {url}",
       "button": "Browse Misaeng"
     }
+  },
+  "translate": {
+    "invalid": "Please check the message and language to translate.",
+    "tooLong": "This message is too long. Up to {max} characters can be translated.",
+    "rateLimited": "Too many translation requests. Please try again in a moment.",
+    "unavailable": "Translation isn't available right now. Please try again later.",
+    "failed": "Couldn't translate this message. Please try again in a moment."
   }
 }

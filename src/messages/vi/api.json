@@ -823,5 +823,12 @@
       "unsubscribe": "Để ngừng nhận: {url}",
       "button": "Xem Misaeng"
     }
+  },
+  "translate": {
+    "invalid": "Bạn kiểm tra lại tin nhắn và ngôn ngữ cần dịch nhé.",
+    "tooLong": "Tin nhắn dài quá. Chỉ dịch được tối đa {max} ký tự thôi.",
+    "rateLimited": "Bạn yêu cầu dịch nhiều quá. Thử lại sau một chút nhé.",
+    "unavailable": "Hiện chưa dịch được. Bạn thử lại sau nhé.",
+    "failed": "Chưa dịch được tin nhắn này. Thử lại sau một chút nhé."
   }
 }
