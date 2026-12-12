@@ -187,34 +187,44 @@ export function industryLabelFrom(industries: CompanyIndustryItem[], code: strin
   return industries.find((i) => i.code === code)?.label ?? industryLabel(code)
 }
 
-/** 노출 중이고 삭제되지 않은 회사 (정렬 순서대로). 60초 캐시. */
+const COMPANY_PAGE_SIZE = 1000
+
+/**
+ * 노출 중이고 삭제되지 않은 회사 (정렬 순서대로). 60초 캐시.
+ * PostgREST max-rows(1000)에 잘리지 않도록 limit/offset 으로 끝까지 읽는다.
+ */
 export async function listActiveCompanies(): Promise<PublicCompany[]> {
   if (indexCache && Date.now() - indexCache.at < INDEX_TTL_MS) return indexCache.value
   const url = getSupabaseUrl()
   if (!url || !getSupabaseSecretKey()) return []
-  // is_active = 관리자 화면의 "Show on Misaeng site". 추천 회사 먼저, 그다음 이름순.
-  const filters = '&is_active=eq.true&deleted_at=is.null&order=is_featured.desc,name.asc'
-  const request = (columns: string[]) =>
-    fetch(`${url}/rest/v1/companies?select=${columns.join(',')}${filters}`, {
+  // is_active = 관리자 화면의 "Show on Misaeng site". 추천 회사 먼저, 그다음 이름순 (id 로 페이지 순서 고정).
+  const filters = '&is_active=eq.true&deleted_at=is.null&order=is_featured.desc,name.asc,id.asc'
+  const request = (columns: string[], offset: number) =>
+    fetch(`${url}/rest/v1/companies?select=${columns.join(',')}${filters}&limit=${COMPANY_PAGE_SIZE}&offset=${offset}`, {
       headers: storageHeaders(),
       cache: 'no-store',
       signal: AbortSignal.timeout(15000),
     }).catch(() => null)
   let columns = PUBLIC_COLUMNS.split(',')
-  let res = await request(columns)
-  for (let i = 0; i < OPTIONAL_COLUMNS.length && res?.status === 400; i += 1) {
-    const message = await res.clone().text().catch(() => '')
-    const missing = OPTIONAL_COLUMNS.find((c) => columns.includes(c) && message.includes(c))
-    if (!missing) break
-    columns = columns.filter((c) => c !== missing)
-    res = await request(columns)
+  const rows: CompanyRow[] = []
+  for (let offset = 0; ; offset += COMPANY_PAGE_SIZE) {
+    let res = await request(columns, offset)
+    for (let i = 0; offset === 0 && i < OPTIONAL_COLUMNS.length && res?.status === 400; i += 1) {
+      const message = await res.clone().text().catch(() => '')
+      const missing = OPTIONAL_COLUMNS.find((c) => columns.includes(c) && message.includes(c))
+      if (!missing) break
+      columns = columns.filter((c) => c !== missing)
+      res = await request(columns, offset)
+    }
+    if (!res?.ok) {
+      if (res) console.error('Companies DB error:', res.status, await res.text().catch(() => ''))
+      // 일시적인 오류면 이전 캐시를 그대로 쓴다 (일부 페이지만 읽은 목록은 쓰지 않는다).
+      return indexCache?.value ?? []
+    }
+    const page = ((await res.json().catch(() => null)) as CompanyRow[] | null) ?? []
+    rows.push(...page)
+    if (page.length < COMPANY_PAGE_SIZE) break
   }
-  if (!res?.ok) {
-    if (res) console.error('Companies DB error:', res.status, await res.text().catch(() => ''))
-    // 일시적인 오류면 이전 캐시를 그대로 쓴다.
-    return indexCache?.value ?? []
-  }
-  const rows = ((await res.json().catch(() => null)) as CompanyRow[] | null) ?? []
   const companies = rows.map(toPublicCompany).filter((c): c is PublicCompany => Boolean(c))
   indexCache = { at: Date.now(), value: companies }
   return companies
