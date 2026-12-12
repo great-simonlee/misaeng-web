@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Community spaces (owner 2026-12-10): every EXISTING member goes to the Korean space ('ko') and keeps their
+ * Community spaces (owner 2026-12-10, reconfirmed 12-12): every EXISTING member goes to the Korean space ('ko') and keeps their
  * preferred language when the Korean space allows it (ko / en); any other language (vi …) becomes 'en'.
  * Members who sign up after this ran have no communitySpace until they pick one in the app.
  *
@@ -37,7 +37,7 @@ if (!URL_BASE || !KEY) {
   process.exit(1)
 }
 
-const SPACES = ['ko', 'vi', 'ja']
+const SPACES = ['ko', 'vi', 'cn', 'tw', 'ja', 'global']
 const KO_LOCALES = ['ko', 'en']
 const headers = { apikey: KEY, Authorization: `Bearer ${KEY}` }
 
