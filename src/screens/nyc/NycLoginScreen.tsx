@@ -477,13 +477,17 @@ export function NycLoginScreen() {
                   <input
                     required
                     type='password'
-                    minLength={6}
+                    minLength={8}
                     value={password}
                     onChange={(e) => setPassword(e.target.value)}
                     className={inputClass}
                     autoComplete='new-password'
                     placeholder={t('login.passwordPlaceholder')}
+                    title={t('login.passwordRule')}
                   />
+                  <span className='mt-1 block text-[11px] leading-snug text-[#98a2b3]'>
+                    {t('login.passwordRule')}
+                  </span>
                 </label>
               )}
 
@@ -495,15 +499,22 @@ export function NycLoginScreen() {
                   <input
                     required
                     type='password'
-                    minLength={6}
+                    // sign-in still accepts older 6-character passwords; new ones follow the 8+ rule
+                    minLength={mode === 'signin' ? 6 : 8}
                     value={password}
                     onChange={(e) => setPassword(e.target.value)}
                     className={inputClass}
                     autoComplete={
                       mode === 'signin' ? 'current-password' : 'new-password'
                     }
-                    placeholder={t('login.passwordPlaceholder')}
+                    placeholder={mode === 'signin' ? undefined : t('login.passwordPlaceholder')}
+                    title={mode === 'signin' ? undefined : t('login.passwordRule')}
                   />
+                  {mode === 'signup' && (
+                    <span className='mt-1 block text-[11px] leading-snug text-[#98a2b3]'>
+                      {t('login.passwordRule')}
+                    </span>
+                  )}
                 </label>
               )}
             </div>
