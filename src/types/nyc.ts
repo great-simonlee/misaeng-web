@@ -506,13 +506,6 @@ export interface CommunityPost extends TranslationFields {
   /** 면접/취업 후기: 최종 결과 (공개) */
   jobReviewOutcome?: JobReviewOutcomeId | null
   /**
-   * 면접·취업 / 비자 후기 증빙 (owner 12-12, src/lib/community/reviewProof.ts): true only after the Misaeng team
-   * approved the proof screenshots the writer attached. Public. The screenshots themselves never leave the server.
-   */
-  proofVerified?: boolean
-  /** The proof's review state — only on the AUTHOR's own reads (detail GET, create / edit answers). */
-  proofStatus?: 'pending' | 'verified' | 'rejected' | null
-  /**
    * 면접/취업 후기: 후배들의 커리어 질문(글로 답장, 7일 안)을 받는지. 작성자가 글쓰기 마지막 단계에서 고른다.
    * 없거나 null이면 받는다 (기본값 = 받기, 이 설정 전에 쓴 후기도 그대로 받음)
    */

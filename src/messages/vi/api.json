@@ -101,8 +101,7 @@
     "imageTooLarge": "Ảnh phải có dung lượng tối đa {max}.",
     "imageBucketMissing": "Không tìm thấy bucket Supabase \"{bucket}\". Hãy kiểm tra các bucket trong Storage.",
     "imageUploadFailedDetail": "Tải ảnh lên thất bại: {detail}",
-    "imageUploadFailed": "Không thể tải ảnh lên.",
-    "proofTypeUnsupported": "Ảnh chụp minh chứng phải là ảnh JPG hoặc PNG."
+    "imageUploadFailed": "Không thể tải ảnh lên."
   },
   "verification": {
     "codeSendFailed": "Không thể gửi mã xác minh.",
@@ -294,10 +293,6 @@
     "held": {
       "limit": "Bạn chỉ có thể có tối đa {max} bài chờ duyệt. Bài sẽ được công khai khi nơi làm việc được duyệt.",
       "commentBlocked": "Bạn có thể bình luận sau khi xác minh nơi làm việc được duyệt."
-    },
-    "proof": {
-      "invalid": "Không tìm thấy một số ảnh chụp minh chứng. Vui lòng tải lên lại.",
-      "tooMany": "Bạn có thể đính kèm tối đa {max} ảnh chụp minh chứng."
     }
   },
   "guest": {

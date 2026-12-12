@@ -101,8 +101,7 @@
     "imageTooLarge": "Images must be {max} or smaller.",
     "imageBucketMissing": "Can't find the Supabase bucket \"{bucket}\". Check your buckets in Storage.",
     "imageUploadFailedDetail": "Image upload failed: {detail}",
-    "imageUploadFailed": "Couldn't upload the image.",
-    "proofTypeUnsupported": "Proof screenshots must be JPG or PNG images."
+    "imageUploadFailed": "Couldn't upload the image."
   },
   "verification": {
     "codeSendFailed": "Couldn't send the verification code.",
@@ -294,10 +293,6 @@
     "held": {
       "limit": "You can have up to {max} posts waiting for approval. They go public once your workplace is approved.",
       "commentBlocked": "You can comment once your workplace verification is approved."
-    },
-    "proof": {
-      "invalid": "Some proof screenshots couldn't be found. Please upload them again.",
-      "tooMany": "You can attach up to {max} proof screenshots."
     }
   },
   "guest": {

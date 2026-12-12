@@ -55,7 +55,6 @@ import { isModerationHidden, normalizeModeration } from '@lib/community/moderati
 import { isAnonBadgeKind, isHeldPost } from '@lib/community/heldPosts'
 import { sanitizeCommunityNickname } from '@lib/community/author'
 import { isCommunitySpace } from '@lib/community/space'
-import { isReviewProofBoard, normalizeStoredReviewProof, type StoredReviewProof } from '@lib/community/reviewProof'
 import type { CommunityPost, JobReviewSourceId } from '@/types/nyc'
 import { listStoredCommunityComments } from '@lib/supabase/communityComments.server'
 import { listStoredRecommends } from '@lib/supabase/communityEngagement.server'
@@ -127,8 +126,7 @@ async function resolveBucket() {
 
 // 비공개 필드 (jobReviewSource = 유입 경로, jobReviewSourceOrgId = 학생회). normalize에서 빠지고
 // 클라이언트로 내보내지 않으므로, 웹에서 글을 다시 저장할 때 storage 값을 그대로 이어 붙임
-// proof = 후기 증빙 스크린샷 (src/lib/community/reviewProof.ts) — refs never leave the server
-const ADMIN_ONLY_POST_KEYS = ['jobReviewSource', 'jobReviewSourceOrgId', 'proof'] as const
+const ADMIN_ONLY_POST_KEYS = ['jobReviewSource', 'jobReviewSourceOrgId'] as const
 
 function objectPath(id: string) {
   return `community/${id}.json`
@@ -245,10 +243,6 @@ function normalizeCommunityPost(raw: unknown): CommunityPost | null {
     jobReviewOutcome: isJobReviewOutcomeId(data.jobReviewOutcome)
       ? data.jobReviewOutcome
       : null,
-    // 후기 증빙 (owner 12-12): public flag only, derived from the admin-only `proof` (approved by the team)
-    ...(isReviewProofBoard(categoryId)
-      ? { proofVerified: normalizeStoredReviewProof(data.proof)?.status === 'verified' }
-      : {}),
     jobReviewQuestionsOpen:
       typeof data.jobReviewQuestionsOpen === 'boolean' ? data.jobReviewQuestionsOpen : null,
     jobReviewCoffeeChatOpen:
@@ -736,38 +730,6 @@ export async function getStoredJobReviewSource(
   return normalizeStoredContactSource(raw.jobReviewSource, raw.jobReviewSourceOrgId)
 }
 
-/** 후기 증빙 (admin-only `proof`) of one post, or null. Server-side only — never send `refs` to a client. */
-export async function getStoredReviewProof(id: string): Promise<StoredReviewProof | null> {
-  if (!isCommunityStorageConfigured()) return null
-  const postId = String(id || '').trim()
-  if (!postId) return null
-  const bucket = await resolveBucket()
-  const raw = await fetchRawPostJson(bucket, objectPath(postId))
-  return raw ? normalizeStoredReviewProof(raw.proof) : null
-}
-
-/**
- * Posts (fresh from Storage) whose proof is in `status`, newest first — for the ERP's Review proofs page.
- * Reads every post JSON once (the same cost as a fresh list).
- */
-export async function listStoredPostsWithProof(
-  status: StoredReviewProof['status'] = 'pending',
-): Promise<{ post: CommunityPost; proof: StoredReviewProof }[]> {
-  const posts = await listAllStoredCommunityPosts({ fresh: true })
-  const candidates = posts.filter((post) => isReviewProofBoard(post.categoryId))
-  const bucket = await resolveBucket()
-  const out: { post: CommunityPost; proof: StoredReviewProof }[] = []
-  for (let i = 0; i < candidates.length; i += 25) {
-    const chunk = candidates.slice(i, i + 25)
-    const raws = await Promise.all(chunk.map((post) => fetchRawPostJson(bucket, objectPath(post.id))))
-    chunk.forEach((post, k) => {
-      const proof = normalizeStoredReviewProof(raws[k]?.proof)
-      if (proof && proof.status === status) out.push({ post, proof })
-    })
-  }
-  return out.sort((a, b) => b.proof.submittedAt - a.proof.submittedAt || b.post.createdAt - a.post.createdAt)
-}
-
 export async function saveStoredCommunityPost(
   post: CommunityPost,
   /** CommunityPost 밖에 저장하는 관리자용 필드 (예: 새 글의 jobReviewSource) */
@@ -786,12 +748,8 @@ export async function saveStoredCommunityPost(
   for (const key of ADMIN_ONLY_POST_KEYS) {
     if (existingRaw && key in existingRaw) adminOnly[key] = existingRaw[key]
   }
-  // Derived on read (proofVerified from `proof`; proofStatus is author-only) — never stored
-  const { proofVerified: _proofVerified, proofStatus: _proofStatus, ...stored } = post
-  void _proofVerified
-  void _proofStatus
   const body = Buffer.from(
-    JSON.stringify({ ...stored, ...adminOnly, ...adminFields }),
+    JSON.stringify({ ...post, ...adminOnly, ...adminFields }),
     'utf8',
   )
   const res = await storageFetch(
