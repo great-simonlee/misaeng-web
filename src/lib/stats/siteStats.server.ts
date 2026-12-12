@@ -3,7 +3,9 @@ import { isStatusCommunityBoard } from '@lib/constants/nyc'
 import { getSupabaseAvatarBucket } from '@lib/supabase/server'
 import { listAllOpenCommunityPosts } from '@lib/supabase/community.server'
 import { listStoredHousingListings } from '@lib/supabase/housing.server'
+import { listActiveCompanies } from '@lib/supabase/companies.server'
 import { countOpenPostings } from '@lib/supabase/jobPostings.server'
+import { getVisaSponsorCompanyIds } from '@lib/supabase/visaSponsors.server'
 import { getSupabaseProfile } from '@lib/supabase/profile.server'
 import { listProfileCache, TtlCache } from '@lib/supabase/listCache.server'
 
@@ -24,6 +26,11 @@ export type SiteStats = {
   }
   /** 지금 열려 있는 채용 공고 (앱 /jobs 와 같은 기준, 인턴·신입·경력) — 공고 수와 그 공고를 낸 회사 수 */
   jobs: { companies: number; postings: number }
+  /**
+   * 등록된 회사 (사이트에 보이는 회사) 와 그중 H-1B / 영주권 스폰서 이력이 있는 회사 수 (owner 12-12, 앱 홈 스폰서 배너).
+   * 스폰서 데이터가 아직 없으면 h1b / greenCard 는 null (앱은 배너를 뺀다).
+   */
+  companies: { total: number; h1b: number | null; greenCard: number | null }
   updatedAt: number
 }
 
@@ -38,14 +45,24 @@ export function getSiteStats(): Promise<SiteStats> {
 }
 
 async function loadSiteStats(): Promise<SiteStats> {
-  const [members, communityPosts, housing, openPostings] = await Promise.all([
+  const [members, communityPosts, housing, openPostings, activeCompanies, sponsors] = await Promise.all([
     countMembers(),
     listAllOpenCommunityPosts(),
     listStoredHousingListings(),
     // 읽지 못하면 0 (앱은 채용 카드를 빼고 나머지는 그대로 보여 준다)
     countOpenPostings().catch(() => null),
+    listActiveCompanies().catch(() => []),
+    getVisaSponsorCompanyIds().catch(() => null),
   ])
   const jobs = openPostings ?? { companies: 0, postings: 0 }
+  const activeIds = new Set(activeCompanies.map((company) => String(company.id)))
+  const sponsorCount = (ids: Set<string> | undefined) =>
+    ids ? [...ids].filter((id) => activeIds.has(id)).length : null
+  const companies = {
+    total: activeCompanies.length,
+    h1b: sponsorCount(sponsors?.h1b),
+    greenCard: sponsorCount(sponsors?.greenCard),
+  }
 
   const posts = { housing: housing.length, food: 0, roommate: 0, visa: 0, jobReview: 0, anonymous: 0 }
   // 팀이 대신 올린 후기의 작성자 (계정 없음, 글마다 다른 사람) — 회원 수에 한 명씩 더한다
@@ -61,7 +78,7 @@ async function loadSiteStats(): Promise<SiteStats> {
     else if (isStatusCommunityBoard(board)) posts.visa += 1
   }
 
-  return { members: members + proxyAuthors, posts, jobs, updatedAt: Date.now() }
+  return { members: members + proxyAuthors, posts, jobs, companies, updatedAt: Date.now() }
 }
 
 /**

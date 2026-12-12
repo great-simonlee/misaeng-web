@@ -64,3 +64,24 @@ export async function getVisaSponsorData(companyId: string): Promise<VisaSponsor
   cache.set(companyId, { at: Date.now(), value })
   return value
 }
+
+/**
+ * Companies with at least one H-1B (LCA) / green card (PERM) filing in the loaded years — for the app home banner
+ * (GET /api/stats). Paged (PostgREST answers at most 1000 rows at a time). null when the tables are not there yet.
+ */
+export async function getVisaSponsorCompanyIds(): Promise<{ h1b: Set<string>; greenCard: Set<string> } | null> {
+  const h1b = new Set<string>()
+  const greenCard = new Set<string>()
+  const PAGE = 1000
+  for (let offset = 0; ; offset += PAGE) {
+    const page = await rows<{ company_id: string; h1b: number; green_card: number }>(
+      `visa_company_years?select=company_id,h1b,green_card&or=(h1b.gt.0,green_card.gt.0)&order=company_id.asc,fy.asc&limit=${PAGE}&offset=${offset}`,
+    )
+    if (!page) return offset === 0 ? null : { h1b, greenCard }
+    for (const row of page) {
+      if (row.h1b > 0) h1b.add(String(row.company_id))
+      if (row.green_card > 0) greenCard.add(String(row.company_id))
+    }
+    if (page.length < PAGE) return { h1b, greenCard }
+  }
+}
