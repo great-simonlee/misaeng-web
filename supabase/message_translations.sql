@@ -17,3 +17,5 @@ create table if not exists public.message_translations (
 create index if not exists message_translations_created_at_idx on public.message_translations (created_at desc);
 
 alter table public.message_translations enable row level security;
+
+grant select, insert, update, delete on public.message_translations to service_role;
