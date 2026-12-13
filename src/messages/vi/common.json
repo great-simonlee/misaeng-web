@@ -301,5 +301,12 @@
     "current": "Hiện tại bạn đang hiển thị là {name}",
     "later": "Để sau",
     "setup": "Thiết lập ngay"
+  },
+  "verifyPrompt": {
+    "title": "Xác minh trường học hoặc nơi làm việc",
+    "body": "Xác minh trường học hoặc nơi làm việc để nhận thông báo tuyển dụng và thị thực. Thông báo chỉ có trên ứng dụng Misaeng.",
+    "verify": "Xác minh",
+    "later": "Để sau",
+    "appHint": "Cài ứng dụng Misaeng để nhận thông báo"
   }
 }

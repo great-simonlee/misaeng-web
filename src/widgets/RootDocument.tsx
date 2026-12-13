@@ -16,6 +16,7 @@ import { PreferredLocaleSync } from '@widgets/PreferredLocaleSync'
 import { ProfileSetupPrompt } from '@widgets/ProfileSetupPrompt'
 import { SiteHeader } from '@widgets/SiteHeader'
 import { SiteMain } from '@widgets/SiteMain'
+import { VerifyAlertsPrompt } from '@widgets/VerifyAlertsPrompt'
 
 /**
  * 회사 페이지·도시 서비스 두 루트 layout이 같이 쓰는 문서 뼈대.
@@ -43,7 +44,11 @@ export function RootDocument({
 
             <SiteMain>
               {BRAND === 'misaeng' ? <AnalyticsTracker /> : null}
-              <ReconsentGate>{children}</ReconsentGate>
+              <ReconsentGate>
+                {children}
+                {/* inside the gate: never above the re-consent modal */}
+                {service && BRAND === 'misaeng' ? <VerifyAlertsPrompt /> : null}
+              </ReconsentGate>
             </SiteMain>
 
             <SiteFooter />

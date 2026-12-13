@@ -301,5 +301,12 @@
     "current": "Right now you show as {name}",
     "later": "Later",
     "setup": "Set up now"
+  },
+  "verifyPrompt": {
+    "title": "Verify your school or workplace",
+    "body": "Verify your school or workplace to get job posting and visa alerts. Alerts are available only in the Misaeng app.",
+    "verify": "Verify",
+    "later": "Later",
+    "appHint": "Install the Misaeng app to get alerts"
   }
 }
