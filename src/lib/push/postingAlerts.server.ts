@@ -2,7 +2,6 @@ import { isAccountSuspended } from '@lib/community/schoolGate'
 import { getSupabaseProfile, type SupabaseProfileRecord } from '@lib/supabase/profile.server'
 import { inPostingAlertGrace, verifiedUidsAmong } from '@lib/verification/memberGate.server'
 
-import { listPremiumUids } from './alertTiers.server'
 import { notifyUsers } from './notify.server'
 import { claimFirstTime } from './postEngagementNotify.server'
 
@@ -72,26 +71,13 @@ export async function postingAlertUsers(userIds: string[], gateOn = false): Prom
 }
 
 /**
- * THE audience rule for broadcast alerts (owner 2026-12-12) — postings digest (+ weekly / plan notice), visa news
- * digest and Visa Bulletin alike:
- *   - members verified by SCHOOL or an APPROVED WORKPLACE (= the app's identityVerified); with the verification gate
- *     on, also the gate's other verified members (parent linked to a child, licensed agent), same as postings; and
- *   - active Premium members, verified or not (listPremiumUids, the same check the postings plan tiers use):
- *     verification is for interacting with other members, not for receiving alerts they paid for.
- * The gate state is captured in the request. Premium is read once per broadcast; if it can't be read, that broadcast
- * goes to verified members only (logged).
+ * THE audience rule for broadcast alerts (owner 2026-12-12): new job posting alerts (postings digest + weekly / plan
+ * notice) AND visa / status news alerts (visa news digest, Visa Bulletin) go only to members verified by SCHOOL or an
+ * APPROVED WORKPLACE (= the app's identityVerified); with the verification gate on, also the gate's other verified
+ * members (parent linked to a child, licensed agent), same as postings. The gate state is captured in the request.
  */
 export function verifiedAlertAudience(gateOn: boolean) {
-  let premium: Promise<Set<string>> | null = null
-  return async (userIds: string[]) => {
-    premium ??= listPremiumUids().catch((error) => {
-      console.error('[alerts] reading Premium members failed — verified members only for this broadcast', error)
-      return new Set<string>()
-    })
-    const [verified, paid] = await Promise.all([postingAlertUsers(userIds, gateOn), premium])
-    const allowed = new Set(verified)
-    return userIds.filter((uid) => allowed.has(uid) || paid.has(uid))
-  }
+  return (userIds: string[]) => postingAlertUsers(userIds, gateOn)
 }
 
 /**
