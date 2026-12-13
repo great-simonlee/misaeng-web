@@ -2,11 +2,13 @@ import { isAccountSuspended } from '@lib/community/schoolGate'
 import { getSupabaseProfile, type SupabaseProfileRecord } from '@lib/supabase/profile.server'
 import { inPostingAlertGrace, verifiedUidsAmong } from '@lib/verification/memberGate.server'
 
+import { listPremiumUids } from './alertTiers.server'
 import { notifyUsers } from './notify.server'
 import { claimFirstTime } from './postEngagementNotify.server'
 
 /*
- * Who gets new job posting pushes (and, since owner 2026-12-12, visa / status news pushes — verifiedAlertAudience).
+ * Who gets new job posting pushes (and, since owner 2026-12-12, visa / status news pushes — verifiedAlertAudience, which
+ * also lets in paid Premium members since 12-13).
  *   postings_digest (Mon–Fri 13:00): owner 2026-11-17 — members who verified a school or whose workplace is approved
  *     (same rule as the app's `identityVerified`, /api/app/me); a pending or rejected workplace alone doesn't count.
  *   company followers ('posting', a followed company has a new posting): every follower.
@@ -71,13 +73,27 @@ export async function postingAlertUsers(userIds: string[], gateOn = false): Prom
 }
 
 /**
- * THE audience rule for broadcast alerts (owner 2026-12-12): new job posting alerts (postings digest + weekly / plan
- * notice) AND visa / status news alerts (visa news digest, Visa Bulletin) go only to members verified by SCHOOL or an
- * APPROVED WORKPLACE (= the app's identityVerified); with the verification gate on, also the gate's other verified
- * members (parent linked to a child, licensed agent), same as postings. The gate state is captured in the request.
+ * THE audience rule for broadcast alerts (owner 2026-12-12, paid Premium 12-13) — postings digest (+ weekly / plan
+ * notice), visa news digest and Visa Bulletin alike:
+ *   - members verified by SCHOOL or an APPROVED WORKPLACE (= the app's identityVerified); with the verification gate
+ *     on, also the gate's other verified members (parent linked to a child, licensed agent), same as postings; and
+ *   - PAID Premium members, verified or not (listPremiumUids paidOnly: an active Stripe / App Store / Play row). Code,
+ *     gift and staff Premium and the launch gift don't count: those members verify to get alerts (the apps' and web's
+ *     verify-for-alerts prompt).
+ * The gate state is captured in the request. Paid Premium is read once per broadcast; if it can't be read, that
+ * broadcast goes to verified members only (logged).
  */
 export function verifiedAlertAudience(gateOn: boolean) {
-  return (userIds: string[]) => postingAlertUsers(userIds, gateOn)
+  let paid: Promise<Set<string>> | null = null
+  return async (userIds: string[]) => {
+    paid ??= listPremiumUids({ paidOnly: true }).catch((error) => {
+      console.error('[alerts] reading paid Premium members failed — verified members only for this broadcast', error)
+      return new Set<string>()
+    })
+    const [verified, paidUids] = await Promise.all([postingAlertUsers(userIds, gateOn), paid])
+    const allowed = new Set(verified)
+    return userIds.filter((uid) => allowed.has(uid) || paidUids.has(uid))
+  }
 }
 
 /**

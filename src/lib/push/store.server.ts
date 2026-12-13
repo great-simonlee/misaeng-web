@@ -9,7 +9,7 @@ import type { ApnsEnvironment } from './apns.server'
  * post_recommend / post_save: someone recommended / saved my community post (columns added by supabase/post_saves.sql)
  * job_review: a new interview / job review was posted — to every app user (supabase/push_job_review.sql)
  * posting: new job postings — since 2026-11-17 the Mon / Wed / Fri digest to every app user (was: followed companies)
- * visa_news: visa news digest + Visa Bulletin — to verified app users only (owner 12-12; supabase/push_visa_news.sql)
+ * visa_news: visa news digest + Visa Bulletin — to verified + paid Premium app users (owner 12-13; supabase/push_visa_news.sql)
  * popular_post: 오늘의 인기 글 — an operator-approved popular feed post (ERP Feed picks, supabase/push_popular.sql)
  * feed_question: 오늘의 질문·투표 — one question (or poll) per day picked in ERP, sent 8–9 PM ET (supabase/feed_questions.sql)
  */

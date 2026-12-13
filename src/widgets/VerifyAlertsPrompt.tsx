@@ -8,17 +8,20 @@ import { sanitizeCommunityNickname } from '@lib/community/author'
 import { cityPath, getCityFromPathname } from '@lib/constants/cities'
 import { nicknameNeedsReset } from '@lib/constants/profile'
 import { useT } from '@lib/i18n/client'
+import { fetchPremiumMe } from '@lib/premium/client'
 import { MisaengStoreButtons } from '@widgets/nyc/MisaengStoreButtons'
 
 /**
  * Job posting + visa alerts go only to school / approved-workplace verified members (owner 12-13). Signed-in members
  * who are not verified — and have no workplace review pending — are asked to verify, on any page: "인증하기" opens the
  * existing 학교·직장 chooser on My page (/me?verify=identity); either button hides it for 3 days (per member, this browser).
- * Alerts are app-only, so the popup also shows the store buttons. Misaeng only. Waits for the profile setup prompt and
+ * Paid Premium members (Stripe / App Store / Play) get the alerts anyway, so they never see it; code / gift / launch-gift
+ * Premium members do. Alerts are app-only, so the popup also shows the store buttons. Misaeng only. Waits for the profile setup prompt and
  * the nickname reset gate (it never stacks on them).
  */
 const SNOOZE_KEY = 'misaeng.verifyPromptSnoozedAt'
 const SNOOZE_MS = 3 * 24 * 60 * 60 * 1000
+const PAID_SOURCES = new Set(['stripe', 'apple', 'google'])
 
 export function VerifyAlertsPrompt() {
   const t = useT('common')
@@ -55,8 +58,19 @@ export function VerifyAlertsPrompt() {
       snoozed = at > 0 && Date.now() - at < SNOOZE_MS
     } catch {}
     if (snoozed) return
-    const timer = window.setTimeout(() => setOpen(true), 1200)
-    return () => window.clearTimeout(timer)
+    let cancelled = false
+    const timer = window.setTimeout(() => {
+      // Paid Premium gets the alerts without verifying; if Premium can't be read, ask anyway
+      void fetchPremiumMe().then((me) => {
+        if (cancelled) return
+        const paid = Boolean(me?.premium && me.source && PAID_SOURCES.has(me.source))
+        if (!paid) setOpen(true)
+      })
+    }, 1200)
+    return () => {
+      cancelled = true
+      window.clearTimeout(timer)
+    }
   }, [loading, sessionLoading, user, needsVerify, otherPromptFirst, quietHere])
 
   function later() {

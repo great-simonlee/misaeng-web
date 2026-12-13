@@ -22,8 +22,12 @@ export function isNewYorkMonday(now = new Date()) {
   )
 }
 
-/** Every member with Premium right now (same rule as isActiveEntitlement), in one paged query. */
-export async function listPremiumUids(): Promise<Set<string>> {
+/**
+ * Every member with Premium right now (same rule as isActiveEntitlement), in one paged query. `paidOnly` (owner 12-13,
+ * alerts audience): only paid rows — source stripe / apple / google (PAID_SOURCES); code, gift and staff rows and the
+ * virtual launch gift (never a row) don't count.
+ */
+export async function listPremiumUids({ paidOnly = false }: { paidOnly?: boolean } = {}): Promise<Set<string>> {
   const out = new Set<string>()
   const nowIso = new Date().toISOString()
   const liveMode = process.env.STRIPE_SECRET_KEY?.trim().startsWith('sk_live') ? 'live' : 'test'
@@ -31,6 +35,7 @@ export async function listPremiumUids(): Promise<Set<string>> {
     const res = await premiumRest(
       `premium_entitlements?select=user_uid,source,environment&status=in.(trialing,active,past_due)` +
         `&or=(current_period_end.is.null,current_period_end.gt.${encodeURIComponent(nowIso)})` +
+        (paidOnly ? '&source=in.(stripe,apple,google)' : '') +
         `&order=user_uid&limit=1000&offset=${offset}`
     )
     // Fail loudly: sending a paid member nothing (or a free member everything) must not happen silently.
