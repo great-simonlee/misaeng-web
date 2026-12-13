@@ -64,17 +64,42 @@ function interpolate(template: string, params?: TranslateParams): string {
   )
 }
 
+/**
+ * Review screenshots (owner 12-13, ERP → Misaeng → Texts): a dev server started with NEXT_PUBLIC_REVIEW_CAPTURE=1 adds
+ * each text's key after it in invisible characters (U+2061–2064 as base-4 digits: the key length in four digits, then
+ * three per character — same as the app's Localizer ReviewCapture). misaeng-app shared/scripts/ui-text-screens.mjs
+ * decodes it. Never set in production (the check is inlined at build time, so the code is dropped).
+ */
+const REVIEW_CAPTURE = process.env.NEXT_PUBLIC_REVIEW_CAPTURE === '1'
+const MARK_ALPHABET = 'abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789_.'
+const MARK_DIGITS = ['\u2061', '\u2062', '\u2063', '\u2064']
+
+function reviewMarker(key: string): string {
+  const indexes = [...key].map((c) => MARK_ALPHABET.indexOf(c)).filter((i) => i >= 0).slice(0, 255)
+  let out = [6, 4, 2, 0].map((shift) => MARK_DIGITS[(indexes.length >> shift) & 3]).join('')
+  for (const i of indexes) out += MARK_DIGITS[i >> 4] + MARK_DIGITS[(i >> 2) & 3] + MARK_DIGITS[i & 3]
+  return out
+}
+
 export function createTranslator(messages: MessageTree, locale: Locale): Translate {
   let plural: Intl.PluralRules | null = null
   return (key, params) => {
     let template: string | undefined
+    let resolved = key
     if (params && typeof params.count === 'number') {
       plural ??= new Intl.PluralRules(locale)
-      template = lookup(messages, `${key}_${plural.select(params.count)}`)
-      template ??= lookup(messages, `${key}_other`)
+      const category = `${key}_${plural.select(params.count)}`
+      template = lookup(messages, category)
+      if (template !== undefined) resolved = category
+      else {
+        template = lookup(messages, `${key}_other`)
+        if (template !== undefined) resolved = `${key}_other`
+      }
     }
     template ??= lookup(messages, key)
-    return template === undefined ? key : interpolate(template, params)
+    if (template === undefined) return key
+    const text = interpolate(template, params)
+    return REVIEW_CAPTURE ? text + reviewMarker(resolved) : text
   }
 }
 
