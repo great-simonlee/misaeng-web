@@ -30,6 +30,9 @@ create table if not exists public.ui_text_catalog (
   updated_at timestamptz not null default now()
 );
 create index if not exists ui_text_catalog_screen_idx on public.ui_text_catalog (screen_order, screen, id);
+-- ERP search over the key and every language's text
+alter table public.ui_text_catalog add column if not exists search_text text
+  generated always as (lower(key || ' ' || screen || ' ' || base::text)) stored;
 
 create table if not exists public.ui_text_values (
   catalog_id text not null references public.ui_text_catalog (id) on delete cascade,
