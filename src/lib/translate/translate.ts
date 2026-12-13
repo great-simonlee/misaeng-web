@@ -7,11 +7,34 @@ import { createHash } from 'node:crypto'
 export const TRANSLATE_TARGETS = ['ko', 'en', 'vi', 'zh-Hans', 'zh-Hant', 'ja'] as const
 export type TranslateTarget = (typeof TRANSLATE_TARGETS)[number]
 
+/** Longest stored chat message is 2000 (support) / 1000 (중고거래); anything longer is not a real message. */
 export const TRANSLATE_MAX_CHARS = 4000
-/** Per-member cap on fresh (uncached) translations per rolling 24 hours. */
-export const TRANSLATE_DAILY_CAP = 300
-export const TRANSLATE_DAY_MS = 24 * 60 * 60 * 1000
-export const TRANSLATE_DEFAULT_MODEL = 'claude-opus-5-5'
+/** Haiku (owner 12-13): chat lines are short, and every tap costs money. TRANSLATE_MODEL overrides it. */
+export const TRANSLATE_DEFAULT_MODEL = 'claude-haiku-5-5'
+
+/*
+ * Burst guards (owner 12-13: no daily cap — a translation is stored once in message_translations and reused, so only
+ * bursts need stopping). Only fresh translations count; stored ones are free.
+ */
+export const TRANSLATE_MINUTE_MS = 60 * 1000
+export const TRANSLATE_HOUR_MS = 60 * 60 * 1000
+export const TRANSLATE_PER_MEMBER_PER_MINUTE = 10
+export const TRANSLATE_PER_MEMBER_PER_HOUR = 100
+/** Circuit breaker: fresh translations per rolling hour across everyone, then new ones pause and the Super Admin is alerted. */
+export const TRANSLATE_GLOBAL_PER_HOUR = 500
+
+/** Which chat the message id belongs to: support_messages (housing chat, 문의/건의) or marketplace_inquiry_messages (중고거래). */
+export const TRANSLATE_KINDS = ['support', 'market'] as const
+export type TranslateKind = (typeof TRANSLATE_KINDS)[number]
+
+export function isTranslateKind(value: unknown): value is TranslateKind {
+  return typeof value === 'string' && (TRANSLATE_KINDS as readonly string[]).includes(value)
+}
+
+/** Message ids are uuids; anything else never reaches PostgREST. */
+export function isMessageId(value: unknown): value is string {
+  return typeof value === 'string' && /^[0-9a-f-]{36}$/i.test(value)
+}
 
 const TARGET_NAMES: Record<TranslateTarget, string> = {
   ko: 'Korean',
@@ -47,6 +70,11 @@ export function isUsableStopReason(stopReason: unknown): boolean {
 /** sha256(target + text) — the in-memory cache key. */
 export function translateCacheKey(target: string, text: string): string {
   return createHash('sha256').update(`${target}\u0000${text}`).digest('hex')
+}
+
+/** In-memory key for a stored message translation. */
+export function messageCacheKey(kind: TranslateKind, id: string, target: TranslateTarget): string {
+  return `${kind}|${id.toLowerCase()}|${target}`
 }
 
 /** Tiny LRU on top of Map insertion order. */

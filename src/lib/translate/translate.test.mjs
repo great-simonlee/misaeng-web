@@ -4,9 +4,15 @@ import assert from 'node:assert/strict'
 import {
   LruCache,
   SlidingWindowLimiter,
-  TRANSLATE_DAILY_CAP,
-  TRANSLATE_DAY_MS,
+  TRANSLATE_DEFAULT_MODEL,
+  TRANSLATE_GLOBAL_PER_HOUR,
+  TRANSLATE_HOUR_MS,
+  TRANSLATE_PER_MEMBER_PER_HOUR,
+  TRANSLATE_PER_MEMBER_PER_MINUTE,
+  isMessageId,
+  isTranslateKind,
   isTranslateTarget,
+  messageCacheKey,
   isUsableStopReason,
   translateCacheKey,
   translateSystemPrompt,
@@ -61,12 +67,26 @@ test('max_tokens and refusal are not usable translations', () => {
   assert.equal(isUsableStopReason('refusal'), false)
 })
 
-test('daily cap allows 300 fresh translations per member per 24 h', () => {
-  assert.equal(TRANSLATE_DAILY_CAP, 300)
-  const daily = new SlidingWindowLimiter(TRANSLATE_DAILY_CAP, TRANSLATE_DAY_MS)
-  const start = 1_000_000
-  for (let i = 0; i < 300; i++) assert.equal(daily.hit('u1', start + i), true)
-  assert.equal(daily.hit('u1', start + 1000), false)
-  assert.equal(daily.hit('u2', start + 1000), true)
-  assert.equal(daily.hit('u1', start + TRANSLATE_DAY_MS + 300), true)
+test('Haiku by default; burst guards are 10/min and 100/h per member, 500/h for everyone', () => {
+  assert.equal(TRANSLATE_DEFAULT_MODEL, 'claude-haiku-5-5')
+  assert.equal(TRANSLATE_PER_MEMBER_PER_MINUTE, 10)
+  assert.equal(TRANSLATE_PER_MEMBER_PER_HOUR, 100)
+  assert.equal(TRANSLATE_GLOBAL_PER_HOUR, 500)
+  const everyone = new SlidingWindowLimiter(TRANSLATE_GLOBAL_PER_HOUR, TRANSLATE_HOUR_MS)
+  for (let i = 0; i < 500; i++) assert.equal(everyone.hit('all', i), true)
+  assert.equal(everyone.hit('all', 600), false)
+  assert.equal(everyone.hit('all', TRANSLATE_HOUR_MS + 600), true)
+})
+
+test('requests name a chat kind and a uuid message id', () => {
+  assert.equal(isTranslateKind('support'), true)
+  assert.equal(isTranslateKind('market'), true)
+  for (const k of ['text', '', null, 'Support']) assert.equal(isTranslateKind(k), false, String(k))
+  assert.equal(isMessageId('3f2b8c1e-1a2b-4c3d-9e8f-0a1b2c3d4e5f'), true)
+  for (const id of ['1', "x' or 1=1", null, '3f2b8c1e-1a2b-4c3d-9e8f-0a1b2c3d4e5f&x=1']) assert.equal(isMessageId(id), false, String(id))
+  assert.equal(
+    messageCacheKey('support', '3F2B8C1E-1A2B-4C3D-9E8F-0A1B2C3D4E5F', 'ko'),
+    messageCacheKey('support', '3f2b8c1e-1a2b-4c3d-9e8f-0a1b2c3d4e5f', 'ko'),
+  )
+  assert.notEqual(messageCacheKey('support', 'a', 'ko'), messageCacheKey('market', 'a', 'ko'))
 })

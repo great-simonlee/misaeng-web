@@ -13,6 +13,8 @@ export const USAGE_METRICS = {
   mapViewHousing: 'map_view.housing',
   mapViewFoodPlace: 'map_view.food_place',
   mapViewFoodPosts: 'map_view.food_posts',
+  /** Fresh Claude translations from the message Translate button (stored ones are free) */
+  messageTranslate: 'claude.message_translate',
 } as const
 
 export type UsageMetric = (typeof USAGE_METRICS)[keyof typeof USAGE_METRICS]
