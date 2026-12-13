@@ -116,14 +116,14 @@ as $$
     where c.active
   ), done as (
     select distinct catalog_id, locale from public.ui_text_suggestions where status in ('confirmed', 'approved', 'rejected')
-  ), open as (
+  ), waiting as (
     select catalog_id, locale, count(*) as n from public.ui_text_suggestions where status = 'open' group by 1, 2
   )
   select k.screen, min(k.screen_order)::int, k.locale, count(*),
          count(d.catalog_id), coalesce(sum(o.n), 0)::bigint
   from keys k
   left join done d on d.catalog_id = k.id and d.locale = k.locale
-  left join open o on o.catalog_id = k.id and o.locale = k.locale
+  left join waiting o on o.catalog_id = k.id and o.locale = k.locale
   group by k.screen, k.locale
 $$;
 
