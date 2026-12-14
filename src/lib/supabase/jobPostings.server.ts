@@ -1,4 +1,5 @@
 import { listActiveCompanies } from '@lib/supabase/companies.server'
+import { postingCountries } from '@lib/jobs/postingSpace'
 import {
   STUDENT_POSTING_LEVELS,
   todayInNewYork,
@@ -210,6 +211,7 @@ function toStoredPosting(row: PostingRow, company: ListedCompany | undefined, hi
       ? (row.work_arrangement as WorkArrangement)
       : 'unknown',
     regions: Array.isArray(row.regions) ? row.regions : [],
+    countries: postingCountries(Array.isArray(row.regions) ? row.regions : []),
     summary: {
       overview,
       qualifications,
@@ -265,6 +267,7 @@ function toLinkOnlyPosting(row: PostingRow, company: ListedCompany): StoredPosti
       ? (row.work_arrangement as WorkArrangement)
       : 'unknown',
     regions: Array.isArray(row.regions) ? row.regions.filter((r) => typeof r === 'string') : [],
+    countries: postingCountries(Array.isArray(row.regions) ? row.regions.filter((r) => typeof r === 'string') : []),
     summary: linkOnlyPostingSummary(),
     summaryTranslations: {},
     noSponsorship: false,

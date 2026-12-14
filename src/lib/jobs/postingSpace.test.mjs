@@ -48,3 +48,17 @@ test('visibility per space', () => {
   }
   assert.deepEqual(forCommunitySpace([seoul, ny, tokyo], 'vi'), [ny])
 })
+
+test('postingCountries for the country filter', async () => {
+  const { postingCountries, regionIsoCountry } = await import('./postingSpace.ts')
+  assert.deepEqual(postingCountries(['New York, NY', 'Seoul', 'London, United Kingdom', 'Remote']), ['US', 'KR', 'GB'])
+  assert.equal(regionIsoCountry('Singapore'), 'SG')
+  assert.equal(regionIsoCountry('Cambridge, MA'), 'US')
+  assert.equal(regionIsoCountry('Cambridge, United Kingdom'), 'GB')
+  assert.equal(regionIsoCountry('Toronto, Ontario, Canada'), 'CA')
+  assert.equal(regionIsoCountry('Hong Kong'), 'CN')
+  assert.equal(regionIsoCountry('Geneva'), 'CH')
+  assert.equal(regionIsoCountry('Austin, TX'), 'US')
+  assert.equal(regionIsoCountry('Washington, DC'), 'US')
+  assert.equal(regionIsoCountry('Remote'), null)
+})
