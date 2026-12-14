@@ -8,7 +8,7 @@
     "types": {
       "cpt": {
         "label": "CPT",
-        "description": "Work permission while you're in school",
+        "description": "Work permission while you’re in school",
         "summary": "Apply through OGS and get a new I-20"
       },
       "opt": {
@@ -191,12 +191,12 @@
         "timelineRequired": "Please add at least 1 progress entry (date + details)"
       },
       "updated": "Your progress is updated. It's now at the top of the list",
-      "created": "Your review is posted. You can keep adding progress later",
+      "created": "Your review is posted. You can keep adding progress later.",
       "moreSettingsTitle": "Edit post details",
       "moreSettingsHint": "Open this only if you want to change the title, place or \"Watch out for\"",
-      "tipsTitle": "Watch out for",
-      "tipsDescription": "Tips you really want the next person to know so they don't make the same mistakes",
-      "tipsPlaceholder": "e.g. Send your documents to OGS 2–3 weeks before your start date. Every school's portal is different, so check the OGS checklist first.",
+      "tipsTitle": "Things to watch out for",
+      "tipsDescription": "What you wish you’d known, so the next person doesn’t make the same mistakes.",
+      "tipsPlaceholder": "e.g. Send your documents to OGS 2–3 weeks before your start date. Every school’s portal is different, so check the OGS checklist first.",
       "updateSubmit": "Update progress",
       "typeSection": "What type is it?",
       "basicSection": "Basic info",
@@ -217,7 +217,7 @@
     "types": {
       "intern": {
         "label": "Internship",
-        "description": "Summer / Winter / semester",
+        "description": "Summer, winter or semester",
         "summary": "From application to interviews to offer"
       },
       "new-grad": {
@@ -227,7 +227,7 @@
       },
       "experienced": {
         "label": "Experienced",
-        "description": "Mid / Senior hiring",
+        "description": "Mid- and senior-level roles",
         "summary": "From recruiter outreach to multi-round interviews"
       },
       "job-change": {
@@ -237,7 +237,7 @@
       },
       "contract": {
         "label": "Contract",
-        "description": "Contract · Freelance",
+        "description": "Contract or freelance work",
         "summary": "Short-term and project-based hiring"
       }
     },
@@ -408,7 +408,7 @@
       },
       "rejected": {
         "label": "Rejected",
-        "description": "I didn't pass, midway or at the end"
+        "description": "I didn’t make it, partway or in the final round"
       },
       "in-progress": {
         "label": "In progress",
@@ -416,7 +416,7 @@
       },
       "withdrew": {
         "label": "Withdrew",
-        "description": "I stopped the process myself"
+        "description": "I pulled out of the process myself"
       }
     },
     "detail": {
@@ -428,7 +428,7 @@
       "emptyTitle": "No hiring stages yet",
       "emptyBody": "Your progress by date, like applications, interviews and results, will stack up here as Step 1, Step 2 and so on.",
       "emptyCta": "Add a hiring stage",
-      "tipsTitle": "For the next applicant",
+      "tipsTitle": "Tips for the next applicant",
       "timelineTitle_one": "{count} hiring stage",
       "askEyebrow": "From the senior who wrote this",
       "askHeadline": "Ask them about {company} directly",
@@ -458,15 +458,15 @@
         "companyCategoryRequired": "Please choose the company category"
       },
       "updated": "Your progress is updated. It's now at the top of the list",
-      "created": "Your review is posted. You can keep adding progress later",
+      "created": "Your review is posted. You can keep adding progress later.",
       "moreSettingsTitle": "Edit post details",
       "moreSettingsHint": "Open this only if you want to change the title, company or \"Watch out for\"",
-      "tipsTitle": "Watch out for",
-      "tipsDescription": "Tips you really want the next person to know so they don't make the same mistakes. The more detail, the better — it helps the next applicants a lot.",
-      "tipsPlaceholder": "e.g. Look up the team's recent projects before your interview. LinkedIn referrals got a much better response rate than Handshake.",
+      "tipsTitle": "Things to watch out for",
+      "tipsDescription": "What you wish you’d known, so the next person doesn’t make the same mistakes. The more detail, the better. It really helps the next applicants.",
+      "tipsPlaceholder": "e.g. Look up the team’s recent projects before your interview. LinkedIn referrals got a much better response rate than Handshake.",
       "outcomeSection": "What was the final result?",
       "outcomeEditHint": "If things change, update it here too",
-      "outcomeSectionDescription": "If it's still going, choose \"In progress\". You can change it later",
+      "outcomeSectionDescription": "If it’s still going, choose “In progress.” You can change it later.",
       "sourceSection": "How did we reach you?",
       "sourceSectionDescription": "Only our team can see this",
       "selectSourceFirst": "Please choose how we reached you",
@@ -498,16 +498,16 @@
   "orientation": {
     "defaultEyebrow": "Write a review",
     "title": "Before you start",
-    "subtitleWithGuide": "Check how to write and the community rules.",
-    "subtitle": "Check the community rules.",
+    "subtitleWithGuide": "Read the writing guide and community rules.",
+    "subtitle": "Take a moment to read the community rules.",
     "guideTitle": "Writing guide",
     "communityTitle": "Community rules",
     "saving": "Saving…",
-    "agree": "Agree and start writing",
+    "agree": "Agree and start",
     "backToList": "Back to list",
-    "saveFailed": "We couldn't save your agreement. Please try again.",
+    "saveFailed": "We couldn’t save your agreement. Please try again.",
     "roommateEyebrow": "Roommates · Sublets",
-    "anonymousEyebrow": "Ask & Talk",
+    "anonymousEyebrow": "Feed",
     "cptOpt": {
       "step1": {
         "title": "Log it by date",
@@ -532,8 +532,8 @@
         "body": "Pick a date, choose only the fields you need, then write."
       },
       "step3": {
-        "title": "Stack with \"Add this entry\"",
-        "body": "Added entries stack above; keep going with the next date."
+        "title": "Tap “Add this entry”",
+        "body": "Entries stack up above. Then add the next date."
       }
     },
     "guideButton": "Guidelines",
@@ -541,7 +541,7 @@
     "example": {
       "button": "See an example",
       "title": "A great review, step by step",
-      "intro": "A real member's post, \"Amazon Non-Tech Intern timeline + review\", as it looks in the app. The author is hidden.",
+      "intro": "A real member’s post, “Amazon Non-Tech Intern timeline + review,” as it looks in the app. The author is hidden.",
       "close": "Close",
       "s1": {
         "title": "① A timeline with dates",
@@ -568,9 +568,9 @@
     "noPermission": "You don't have permission to edit this",
     "loadFailed": "We couldn't load the post",
     "errors": {
-      "timelineIncomplete": "Please add both a date and details to the entry you're writing"
+      "timelineIncomplete": "Add both a date and details to this entry."
     },
-    "saveFailed": "We couldn't save it",
+    "saveFailed": "Couldn’t save.",
     "draftSaved": "Draft saved",
     "draftSaveFailed": "We couldn't save your draft",
     "checkingLogin": "Checking your login…",
@@ -582,7 +582,7 @@
     "titleLabel": "Title",
     "updating": "Updating…",
     "updateFootnote": "Once you save, your post moves to the top of the list and everyone sees your latest progress.",
-    "timelineSectionDescription": "Add, edit or delete as many entries by date as you like",
+    "timelineSectionDescription": "Add, edit, or delete entries by date.",
     "submitting": "Posting…",
     "selectTypeFirst": "Please choose a type",
     "submit": "Post review",
@@ -604,7 +604,7 @@
     "finishEdit": "Done editing",
     "addEntry": "Add this entry",
     "clearDraft": "Clear form",
-    "limitReached": "You've reached the entry limit. Delete an entry to add a new one.",
+    "limitReached": "You’ve reached the entry limit. Delete an entry to add a new one.",
     "updateGuide": {
       "editingTitle": "Editing an existing entry",
       "addTitle": "Add progress",
@@ -621,8 +621,8 @@
     "date": "Date",
     "selectFields": "Choose what to log",
     "selectFieldsHint": "Pick only what applies. You can choose more than one.",
-    "incompleteEmpty": "Add a date and either a selected field or stage notes",
-    "incompleteDate": "Please add both a date and details",
+    "incompleteEmpty": "Add a date, then pick an option or write step notes.",
+    "incompleteDate": "Add both a date and details.",
     "quickInput": "Quick fill",
     "removeField": "Remove",
     "addedTitle_one": "{count} entry added",

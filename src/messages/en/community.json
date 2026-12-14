@@ -17,7 +17,7 @@
       "description": "Buy and sell everyday items"
     },
     "status": {
-      "title": "OPT · Visa · Green Card",
+      "title": "OPT · Visa · Green card",
       "description": "Visa, CPT/OPT, and green card stories"
     },
     "job-review": {
@@ -29,14 +29,14 @@
       "description": "Find roommates, rooms, and sublets"
     },
     "anonymous": {
-      "title": "Ask & Talk",
+      "title": "Feed",
       "description": "Ask anything, talk freely"
     },
     "feed": {
       "title": "Feed",
       "description": "Ask anything, talk freely"
     },
-    "comingSoon": "Coming Soon"
+    "comingSoon": "Coming soon"
   },
   "boards": {
     "events": {
@@ -50,7 +50,7 @@
     },
     "food": {
       "writeLabel": "Recommend a spot",
-      "listIntro": "Share restaurants and cafes you've tried. Add photos and reviews however you like.",
+      "listIntro": "Share restaurants and cafes you’ve tried, with photos and reviews.",
       "locationLabel": "Neighborhood",
       "locationPlaceholder": "Flushing / Koreatown",
       "detailLabel": "Cuisine",
@@ -112,7 +112,7 @@
       "detailLabel": "Monthly budget / rent ($)",
       "detailPlaceholder": "1500",
       "titlePlaceholder": "Looking for a roommate in Brooklyn",
-      "descriptionPlaceholder": "Tell us about your lifestyle, budget, and move-in date."
+      "descriptionPlaceholder": "Your lifestyle, budget, and move-in date."
     },
     "green-card": {
       "writeLabel": "Share your story",
@@ -126,21 +126,21 @@
     },
     "anonymous": {
       "writeLabel": "Post anonymously",
-      "listIntro": "Ask anything and talk freely on the {city} Ask & Talk board.",
+      "listIntro": "Ask questions and talk freely in {city}, no names attached.",
       "locationLabel": "Topic (optional)",
       "locationPlaceholder": "Choose a topic",
       "titlePlaceholder": "One line about your day",
-      "descriptionPlaceholder": "Write whatever's on your mind. You'll be shown as anonymous."
+      "descriptionPlaceholder": "Write whatever’s on your mind. You’ll be shown as anonymous."
     }
   },
   "errors": {
-    "createFailed": "Couldn't post. Please try again.",
+    "createFailed": "Couldn’t post. Please try again.",
     "claimGuestFailed": "Couldn't link your guest posts.",
     "myPostsLoadFailed": "Couldn't load your posts.",
     "mockEditBlocked": "Sample posts can't be edited.",
     "mockDeleteBlocked": "Sample posts can't be deleted.",
-    "updateFailed": "Couldn't save your changes.",
-    "deleteFailed": "Couldn't delete the post.",
+    "updateFailed": "Couldn’t save your changes.",
+    "deleteFailed": "Couldn’t delete the post.",
     "uploadFailed": "Couldn't upload the image.",
     "commentRequired": "Please write a comment.",
     "loginRequired": "Please log in first.",
@@ -173,15 +173,15 @@
   },
   "guidelines": {
     "common": {
-      "noPersonalInfo": "Don't post anyone's real name or contact.",
-      "noAbuse": "No abuse, hate, discrimination or false claims.",
-      "noPrivacyViolation": "No privacy violations or unauthorized photos.",
-      "violationPenalty": "Violations may lead to removal or a ban."
+      "noPersonalInfo": "Don’t post anyone’s real name or contact info.",
+      "noAbuse": "No insults, hate, discrimination, threats, or false information.",
+      "noPrivacyViolation": "Don’t invade anyone’s privacy or share photos taken without consent.",
+      "violationPenalty": "If you break these rules, your post may be removed and your account restricted."
     },
     "anonymous": {
-      "noTargeting": "Even anonymously, posts that name or hint at a specific person, or talk behind their back, aren't allowed.",
-      "stillResponsible": "Posting anonymously hides your name, school, and photo, but you're still legally responsible for what you post.",
-      "loginRequired": "You need to log in so you can edit or delete your posts. Our team can check who posted when handling reports."
+      "noTargeting": "Even when anonymous, don’t name or hint at a specific person, or talk about anyone behind their back.",
+      "stillResponsible": "Posting anonymously hides your name, school, and photo, but you’re still legally responsible for what you post.",
+      "loginRequired": "Login is required so you can edit or delete your posts. Our team may see who posted when handling a report."
     },
     "commonTitle": "Community rules",
     "anonymousTitle": "Ask & Talk guidelines"
@@ -208,19 +208,19 @@
   "report": {
     "reasons": {
       "spam": {
-        "label": "Spam · Ads",
-        "description": "Promotions, flooding, unrelated links"
+        "label": "Spam or ads",
+        "description": "Promotions, flooding, or unrelated links"
       },
       "abuse": {
-        "label": "Abuse · Harassment",
+        "label": "Abuse or harassment",
         "description": "Insults, hate, or threats"
       },
       "inappropriate": {
         "label": "Inappropriate content",
-        "description": "Sexual or violent content, or breaks community guidelines"
+        "description": "Sexual, violent, or against community guidelines"
       },
       "misinformation": {
-        "label": "False info · Possible scam",
+        "label": "False info or scam",
         "description": "False information, suspected scam or phishing"
       },
       "privacy": {
@@ -244,26 +244,26 @@
     },
     "detailLabelRequired": "Details (required)",
     "detailLabelOptional": "Details (optional)",
-    "detailPlaceholder": "Tell us a bit more about why you're reporting this",
-    "submitted": "Thanks, we got your report. Our admins will review it."
+    "detailPlaceholder": "Tell us more about the issue",
+    "submitted": "Report received. Our team will review it."
   },
   "anonymousNotice": {
     "close": "Close",
     "eyebrow": "Before you start",
     "board": "Ask & Talk",
-    "title": "A space for questions and open talk we keep safe together",
-    "body": "To keep {brand} a healthy, helpful community, please follow the rules and treat each other with respect, even on the anonymous board!",
+    "title": "Keeping the feed safe together",
+    "body": "To keep {brand} a healthy, helpful community, please treat each other with respect and follow the rules here too.",
     "confirm": "Got it",
-    "snooze24h": "Don't show for 24 hours"
+    "snooze24h": "Don’t show for 24 hours"
   },
   "detail": {
     "edit": "Edit",
     "delete": "Delete",
     "companyPageFallback": "Company page",
-    "loadFailed": "Couldn't load this post.",
-    "deleteConfirm": "Delete \"{title}\"?\nThis can't be undone.",
-    "deletePointsClawback": "The {points}P Misaeng points you earned from this post will be taken back.",
-    "deletePointsPending": "The {points}P Misaeng points waiting to be paid for this post will be cancelled.",
+    "loadFailed": "Couldn’t load this post.",
+    "deleteConfirm": "Delete “{title}”?\nThis can’t be undone.",
+    "deletePointsClawback": "You’ll lose the {points}P Misaeng points you earned from this post.",
+    "deletePointsPending": "The {points}P Misaeng points pending for this post will be canceled.",
     "deleted": "Post deleted",
     "loading": "Loading…",
     "notFoundTitle": "Post not found",
@@ -320,7 +320,7 @@
   },
   "comments": {
     "title": "Comments",
-    "loadFailed": "Couldn't load comments.",
+    "loadFailed": "Couldn’t load comments.",
     "bodyRequired": "Please write a comment.",
     "posted": "Comment posted",
     "replyPosted": "Reply posted",
@@ -421,8 +421,8 @@
     "backToPost": "Back to post",
     "backToList": "Back to list",
     "titleLabel": "Title",
-    "bodyLabel": "Body",
-    "submit": "Publish post",
+    "bodyLabel": "Description",
+    "submit": "Post",
     "publish": "Publish",
     "editEyebrow": "Edit post",
     "untitled": "Untitled",
@@ -432,26 +432,26 @@
       "menuMaxPartial_one": "You can add up to {max} menu items. Only {count} photo will be added.",
       "menuMaxPartial_other": "You can add up to {max} menu items. Only {count} photos will be added.",
       "uploadPartial": "{success} added, {failed} failed.",
-      "menuUploadFailed": "Couldn't upload the menu photos.",
+      "menuUploadFailed": "Couldn’t upload the menu photos.",
       "galleryMaxReached": "You can add up to {max} vibe photos.",
       "galleryMaxPartial_one": "You can add up to {max} vibe photos. Only {count} photo will be added.",
       "galleryMaxPartial_other": "You can add up to {max} vibe photos. Only {count} photos will be added.",
-      "galleryUploadFailed": "Couldn't upload the vibe photos.",
+      "galleryUploadFailed": "Couldn’t upload the interior photos.",
       "photosTitle": "Food photos",
-      "photosDescription": "Pick all your food photos at once. The first one is the cover.",
+      "photosDescription": "Pick all your food photos at once. The first one becomes the cover.",
       "photosPick": "Choose food photos",
       "interiorTitle": "Interior & vibe",
       "interiorDescription": "Add photos of the inside and the vibe.",
       "interiorPick": "Choose vibe photos",
       "reviewTitle": "Review",
-      "reviewDescription": "Write your whole review: food, service, vibe.",
+      "reviewDescription": "Write your full review: food, service, and vibe.",
       "photosMaxReached": "You can add up to {max} food photos.",
       "photosMaxPartial_one": "You can add up to {max} food photos. Only {count} photo will be added.",
       "photosMaxPartial_other": "You can add up to {max} food photos. Only {count} photos will be added.",
       "photosUploadFailed": "Couldn't upload the food photos.",
       "errors": {
         "addressRequired": "Search for the address on the map and select it.",
-        "coordinatesMissing": "We couldn't find the location for that address.",
+        "coordinatesMissing": "We couldn’t find the location for that address.",
         "categoryRequired": "Please choose a category.",
         "cuisineRequired": "Please choose the type of food.",
         "nameRequired": "Please enter the restaurant name.",
@@ -462,7 +462,7 @@
         "menuIncomplete": "Each menu item needs a photo, a name, and a one-line review."
       },
       "whereTitle": "Where did you eat?",
-      "whereDescription": "Pick the exact address so we can save the location.",
+      "whereDescription": "Pick the exact address to save the location.",
       "whereDescriptionFood": "Find the restaurant by name or address.",
       "nameLabel": "Restaurant name",
       "categoryTitle": "Category",
@@ -472,14 +472,14 @@
       "partySizeHint": "Up to {max} people",
       "partySizeUnit": "people",
       "totalSpend": "Total spent",
-      "totalSpendHint": "$0 ~ {max} · whole numbers",
+      "totalSpendHint": "$0 to {max}, whole dollars",
       "tipAria": "Tip included",
-      "tipIncluded": "Tip incl.",
+      "tipIncluded": "Tip included",
       "tipExcluded": "No tip",
       "wait": "Wait",
       "waitHint": "0 if none · up to {max} min",
       "waitUnit": "min",
-      "galleryTitle": "Interior · Vibe",
+      "galleryTitle": "Interior & vibe",
       "galleryDescription": "Interior, seating, and vibe photos · up to {max}",
       "galleryPick": "Choose vibe photos",
       "galleryPickHint": "Pick up to {max} photos from your gallery at once.",
@@ -511,9 +511,9 @@
       "menuNameAria": "Menu {n} name",
       "menuCaptionPlaceholder": "One-line review (required)",
       "menuCaptionAria": "Menu {n} one-line review",
-      "missingNameAndCaption": "Please enter a menu name and a one-line review.",
-      "missingName": "Please enter a menu name.",
-      "missingCaption": "Please enter a one-line review.",
+      "missingNameAndCaption": "Add a menu name and a one-line review.",
+      "missingName": "Add a menu name.",
+      "missingCaption": "Add a one-line review.",
       "menuAddMore_one": "Add {count} more menu photo",
       "menuAddMore_other": "Add {count} more menu photos",
       "bodyDescription": "Share what you loved, how to get there, and any tips.",
@@ -526,12 +526,12 @@
     "editTitle": "Edit post · {board}"
   },
   "anonymousWrite": {
-    "topicTitle": "What's it about?",
+    "topicTitle": "What’s it about?",
     "topicDescription": "You can skip this.",
     "topicAria": "Ask & Talk topic",
     "titleDescription": "Write a short title people can read at a glance.",
-    "bodyDescription": "Write whatever's on your mind. You'll be shown as anonymous.",
-    "createTitle": "Post on the anonymous board",
+    "bodyDescription": "Write whatever’s on your mind. You’ll be shown as anonymous.",
+    "createTitle": "New feed post",
     "createDescription": "Post anonymously or with your nickname. Ask anything, share freely.",
     "editTitle": "Edit anonymous post",
     "authorLabel": "Post as",
@@ -551,16 +551,16 @@
   "blocks": {
     "action": "Block",
     "confirmTitle": "Block this user?",
-    "confirmMessage": "You won't see this user's posts and comments anymore",
+    "confirmMessage": "You won’t see this user’s posts and comments anymore",
     "confirm": "Block this user?\nYou won't see this user's posts and comments anymore.",
     "confirmAction": "Block",
-    "blocked": "User blocked. You won't see their posts and comments anymore.",
-    "failed": "Couldn't block this user. Please try again in a moment.",
+    "blocked": "User blocked. You won’t see their posts and comments anymore.",
+    "failed": "Couldn’t block this user. Please try again in a moment.",
     "blockedPostTitle": "This post is from a user you blocked",
-    "blockedPostDescription": "Unblock them under Blocked users on My Page to see it again.",
+    "blockedPostDescription": "Unblock them in My page > Blocked users to see it again.",
     "listTitle": "Blocked users",
-    "listHint": "You don't see posts and comments from users you blocked.",
-    "empty": "You haven't blocked anyone",
+    "listHint": "You won’t see posts or comments from people you’ve blocked.",
+    "empty": "You haven’t blocked anyone",
     "loading": "Loading blocked users…",
     "loadFailed": "Couldn't load blocked users",
     "unblock": "Unblock",
@@ -587,17 +587,17 @@
     }
   },
   "parent": {
-    "writeOnlyAnonymous": "Parent accounts can post on Q&A · Free",
-    "writeOnlyAnonymousHint": "You can browse and comment on every board. Ask your questions on Q&A · Free.",
-    "toAnonymousComposer": "Write on Q&A · Free",
+    "writeOnlyAnonymous": "Parents can post in the feed",
+    "writeOnlyAnonymousHint": "You can read and comment on every board. Post your questions in the feed.",
+    "toAnonymousComposer": "Post in the feed",
     "anonymousBanner": "Your parents can ask here too",
     "anonymousBannerCta": "Invite"
   },
   "held": {
-    "commentBlocked": "You can comment once your workplace is approved",
+    "commentBlocked": "You can comment once your work verification is approved",
     "bannerTitle": "In review · only you can see this",
-    "bannerBody": "It goes public once your workplace verification is approved.",
-    "bannerRejected": "Your workplace verification was declined. Submit again or verify your school to publish it; otherwise it is deleted after 30 days."
+    "bannerBody": "It goes public once your work verification is approved.",
+    "bannerRejected": "Your work verification was declined. Resubmit it or verify your school to publish this post. Otherwise, it’ll be deleted in 30 days."
   },
   "rail": {
     "writeTitle": "Post in {board}",

@@ -2,30 +2,30 @@
   "categories": {
     "restaurant": "Phải thử",
     "value": "Đáng tiền",
-    "vibe": "Chill, đẹp",
+    "vibe": "Chill",
     "study": "Chỗ học bài",
     "honest": "Review thật lòng"
   },
   "categoryDescriptions": {
     "restaurant": "Những quán nhất định phải thử",
     "value": "Đáng từng đồng",
-    "vibe": "Những chỗ có không gian xịn",
+    "vibe": "Quán có không gian đẹp",
     "study": "Quán cà phê hợp để học bài hay làm việc",
     "honest": "Khen chê thẳng thắn, không tô vẽ"
   },
   "cuisines": {
     "brunch": "Brunch",
     "cafe": "Cà phê",
-    "korean": "Hàn Quốc",
-    "japanese": "Nhật Bản",
-    "chinese": "Trung Quốc",
+    "korean": "Món Hàn",
+    "japanese": "Món Nhật",
+    "chinese": "Món Trung",
     "american": "Món Âu",
-    "french": "Pháp",
-    "italian": "Ý",
-    "mexican": "Mexico",
-    "thai": "Thái",
-    "vietnamese": "Việt Nam",
-    "indian": "Ấn Độ",
+    "french": "Món Pháp",
+    "italian": "Món Ý",
+    "mexican": "Món Mexico",
+    "thai": "Món Thái",
+    "vietnamese": "Món Việt",
+    "indian": "Món Ấn",
     "other": "Khác"
   },
   "spend": {
@@ -44,7 +44,7 @@
     "peopleTotalWithoutTip_one": "{count} người · tổng ${amount} · chưa gồm tip"
   },
   "wait": {
-    "none": "Không phải đợi",
+    "none": "Không phải chờ",
     "minutes": "Chờ {minutes} phút",
     "hours": "Chờ {hours} giờ",
     "hoursMinutes": "Chờ {hours} giờ {minutes} phút"
@@ -89,7 +89,7 @@
     "location": "Vị trí",
     "viewMenuPhoto": "Xem ảnh menu",
     "foodPhotos": "Ảnh món ăn",
-    "interiorAndVibe": "Bên trong · Không gian",
+    "interiorAndVibe": "Nội thất & không gian",
     "viewVibePhoto": "Xem ảnh không gian",
     "review": "Review",
     "views_one": "{views} lượt xem"

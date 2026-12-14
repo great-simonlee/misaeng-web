@@ -191,7 +191,7 @@
         "timelineRequired": "Vui lòng thêm ít nhất 1 mục tiến trình (ngày + chi tiết)"
       },
       "updated": "Đã cập nhật tiến trình. Bài viết của bạn đang ở đầu danh sách",
-      "created": "Đã đăng review. Bạn có thể tiếp tục thêm tiến trình sau",
+      "created": "Đã đăng review. Bạn có thể thêm tiến trình sau.",
       "moreSettingsTitle": "Sửa chi tiết bài viết",
       "moreSettingsHint": "Chỉ mở mục này nếu bạn muốn đổi tiêu đề, địa điểm hoặc \"Cần lưu ý\"",
       "tipsTitle": "Cần lưu ý",
@@ -407,15 +407,15 @@
         "description": "Mình đã đậu và nhận được offer"
       },
       "rejected": {
-        "label": "Bị từ chối",
-        "description": "Mình không đậu, giữa chừng hoặc ở vòng cuối"
+        "label": "Không đậu",
+        "description": "Mình bị loại ở vòng giữa hoặc vòng cuối"
       },
       "in-progress": {
         "label": "Đang chờ",
         "description": "Mình vẫn đang chờ kết quả"
       },
       "withdrew": {
-        "label": "Đã rút",
+        "label": "Tự rút",
         "description": "Mình tự dừng quy trình"
       }
     },
@@ -428,7 +428,7 @@
       "emptyTitle": "Chưa có giai đoạn tuyển dụng nào",
       "emptyBody": "Tiến trình theo ngày của bạn, như ứng tuyển, phỏng vấn và kết quả, sẽ được xếp tại đây theo Bước 1, Bước 2, v.v.",
       "emptyCta": "Thêm giai đoạn tuyển dụng",
-      "tipsTitle": "Gửi người ứng tuyển sau",
+      "tipsTitle": "Lời khuyên cho người ứng tuyển sau",
       "timelineTitle_one": "{count} giai đoạn tuyển dụng",
       "askEyebrow": "Từ anh/chị đi trước đã viết bài này",
       "askHeadline": "Hỏi thẳng về {company} nhé",
@@ -458,15 +458,15 @@
         "companyCategoryRequired": "Vui lòng chọn loại công ty"
       },
       "updated": "Đã cập nhật tiến trình. Bài viết của bạn đang ở đầu danh sách",
-      "created": "Đã đăng review. Bạn có thể tiếp tục thêm tiến trình sau",
+      "created": "Đã đăng review. Bạn có thể thêm tiến trình sau.",
       "moreSettingsTitle": "Sửa chi tiết bài viết",
       "moreSettingsHint": "Chỉ mở mục này nếu bạn muốn đổi tiêu đề, công ty hoặc \"Cần lưu ý\"",
       "tipsTitle": "Cần lưu ý",
-      "tipsDescription": "Những mẹo bạn rất muốn người đi sau biết để khỏi mắc lỗi giống mình. Càng chi tiết càng tốt — giúp người ứng tuyển sau rất nhiều.",
+      "tipsDescription": "Những mẹo bạn rất muốn người đi sau biết để khỏi mắc lỗi giống mình. Càng chi tiết càng giúp người ứng tuyển sau nhiều.",
       "tipsPlaceholder": "VD: Tìm hiểu các dự án gần đây của team trước khi phỏng vấn. Referral qua LinkedIn được phản hồi tốt hơn nhiều so với Handshake.",
       "outcomeSection": "Kết quả cuối cùng là gì?",
       "outcomeEditHint": "Nếu có thay đổi, hãy cập nhật cả ở đây",
-      "outcomeSectionDescription": "Nếu vẫn đang chờ, chọn \"Đang chờ\". Bạn có thể đổi sau",
+      "outcomeSectionDescription": "Nếu vẫn đang chờ, chọn “Đang chờ”. Bạn có thể đổi sau.",
       "sourceSection": "Bạn được liên hệ qua đâu?",
       "sourceSectionDescription": "Chỉ đội ngũ Misaeng thấy thông tin này",
       "selectSourceFirst": "Vui lòng chọn bạn được liên hệ qua đâu",
@@ -505,9 +505,9 @@
     "saving": "Đang lưu…",
     "agree": "Đồng ý và bắt đầu viết",
     "backToList": "Quay lại danh sách",
-    "saveFailed": "Chưa lưu được xác nhận đồng ý. Vui lòng thử lại.",
+    "saveFailed": "Không lưu được xác nhận đồng ý. Vui lòng thử lại.",
     "roommateEyebrow": "Bạn cùng phòng · Sublet",
-    "anonymousEyebrow": "Hỏi đáp & Tự do",
+    "anonymousEyebrow": "Bảng tin",
     "cptOpt": {
       "step1": {
         "title": "Ghi lại theo ngày",
@@ -532,16 +532,16 @@
         "body": "Chọn ngày, chỉ chọn các mục cần thiết rồi viết."
       },
       "step3": {
-        "title": "Bấm \"Thêm mục này\" để xếp lên trên",
-        "body": "Mục đã thêm xếp lên trên; tiếp tục với ngày tiếp theo."
+        "title": "Bấm “Thêm mục này”",
+        "body": "Mục đã thêm sẽ nằm ở danh sách phía trên, rồi bạn viết tiếp ngày sau."
       }
     },
     "guideButton": "Hướng dẫn",
     "close": "Hiểu rồi",
     "example": {
       "button": "Xem ví dụ",
-      "title": "Một bài review tốt, từng bước",
-      "intro": "Bài thật của một thành viên, \"Timeline + review thực tập Non-Tech tại Amazon\", hiển thị như trong app. Thông tin người viết đã được ẩn.",
+      "title": "Ví dụ một bài review hay",
+      "intro": "Bài thật của một thành viên, “Timeline + review thực tập Non-Tech tại Amazon”, hiển thị như trong app. Thông tin người viết đã được ẩn.",
       "close": "Đóng",
       "s1": {
         "title": "① Timeline theo ngày",
@@ -568,9 +568,9 @@
     "noPermission": "Bạn không có quyền sửa bài viết này",
     "loadFailed": "Không thể tải bài viết",
     "errors": {
-      "timelineIncomplete": "Vui lòng thêm cả ngày và chi tiết cho mục bạn đang viết"
+      "timelineIncomplete": "Thêm cả ngày và nội dung cho mục bạn đang viết"
     },
-    "saveFailed": "Không thể lưu",
+    "saveFailed": "Không lưu được",
     "draftSaved": "Đã lưu nháp",
     "draftSaveFailed": "Không thể lưu nháp",
     "checkingLogin": "Đang kiểm tra đăng nhập…",
@@ -582,7 +582,7 @@
     "titleLabel": "Tiêu đề",
     "updating": "Đang cập nhật…",
     "updateFootnote": "Sau khi lưu, bài viết sẽ lên đầu danh sách và mọi người sẽ thấy tiến trình mới nhất của bạn.",
-    "timelineSectionDescription": "Thêm, sửa hoặc xóa bao nhiêu mục theo ngày tùy thích",
+    "timelineSectionDescription": "Thêm, sửa hoặc xóa các mục theo ngày",
     "submitting": "Đang đăng…",
     "selectTypeFirst": "Vui lòng chọn loại",
     "submit": "Đăng review",
@@ -621,8 +621,8 @@
     "date": "Ngày",
     "selectFields": "Chọn nội dung cần ghi",
     "selectFieldsHint": "Chỉ chọn những mục phù hợp. Bạn có thể chọn nhiều mục.",
-    "incompleteEmpty": "Thêm ngày và một mục đã chọn hoặc ghi chú giai đoạn",
-    "incompleteDate": "Vui lòng thêm cả ngày và chi tiết",
+    "incompleteEmpty": "Thêm ngày, rồi chọn một mục hoặc viết ghi chú cho bước này",
+    "incompleteDate": "Thêm cả ngày và nội dung",
     "quickInput": "Điền nhanh",
     "removeField": "Bỏ",
     "addedTitle_one": "Đã thêm {count} mục",
@@ -745,7 +745,7 @@
       "label": "Qua hội sinh viên",
       "description": "Hội sinh viên của trường đã liên hệ với mình",
       "question": "Hội sinh viên nào?",
-      "required": "Hãy chọn hội sinh viên"
+      "required": "Chọn hội sinh viên"
     }
   }
 }

@@ -1,5 +1,5 @@
 {
-  "name": "Misaeng Points",
+  "name": "Misaeng points",
   "nameEllieo": "Ellieo Points",
   "sharedNotice": "Your points are shared between Misaeng and Ellieo.",
   "reasons": {
@@ -34,8 +34,8 @@
     "review_answer": "Answered a question",
     "coffee_chat_refund": "Coffee chat refund",
     "verify_school": "School verification",
-    "verify_workplace": "Workplace verification",
-    "verify_former_workplace": "Former workplace verification",
+    "verify_workplace": "Work verification",
+    "verify_former_workplace": "Work verification (former job)",
     "parent_invite": "Parent invite",
     "onboarding_quiz": "Misaeng quiz",
     "accepted_answer": "Accepted answer"
@@ -43,8 +43,8 @@
   "entryTypes": {
     "earn": "Earned",
     "spend": "Used",
-    "hold": "Reserved",
-    "release": "Reservation released",
+    "hold": "On hold",
+    "release": "Hold released",
     "clawback": "Reversed",
     "adjust": "Adjusted"
   },

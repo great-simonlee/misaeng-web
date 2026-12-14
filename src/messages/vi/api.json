@@ -13,7 +13,7 @@
     "venuesLoadFailed": "Không thể tải danh sách nhà hàng."
   },
   "common": {
-    "loginRequired": "Vui lòng đăng nhập trước.",
+    "loginRequired": "Bạn cần đăng nhập trước.",
     "supabaseNotConfigured": "Supabase chưa được cấu hình.",
     "supabaseNotConfiguredDetail": "Supabase chưa được cấu hình. Hãy kiểm tra NEXT_PUBLIC_SUPABASE_URL và SUPABASE_SERVICE_ROLE_KEY.",
     "supabaseNotConfiguredLocal": "Supabase chưa được cấu hình. Ở môi trường local, dữ liệu tạm thời được lưu trong trình duyệt.",
@@ -34,11 +34,11 @@
   "auth": {
     "ellieoUnavailable": "Hiện không thể kết nối với máy chủ đăng nhập. Vui lòng thử lại sau ít phút.",
     "noAccessToken": "Không nhận được access token.",
-    "loginFailed": "Đăng nhập thất bại.",
-    "signupFailed": "Đăng ký thất bại.",
-    "googleLoginFailed": "Đăng nhập bằng Google thất bại.",
-    "googleSignupFailed": "Đăng ký bằng Google thất bại.",
-    "agentGoogleSignupFailed": "Đăng ký bằng Google thất bại.",
+    "loginFailed": "Không đăng nhập được.",
+    "signupFailed": "Không đăng ký được.",
+    "googleLoginFailed": "Không đăng nhập được bằng Google. Vui lòng thử lại.",
+    "googleSignupFailed": "Không đăng ký được bằng Google.",
+    "agentGoogleSignupFailed": "Không đăng ký được bằng Google.",
     "appConnectMissing": "Cần có biến môi trường APP_CONNECT_API_BASE_URL.",
     "appConnectMissingLogin": "Không thể đăng nhập vì thiếu biến môi trường APP_CONNECT_API_BASE_URL.",
     "googleIdTokenRequired": "Cần có Google idToken.",
@@ -47,11 +47,11 @@
     "emailRequired": "Vui lòng nhập email.",
     "passwordRequired": "Vui lòng nhập mật khẩu.",
     "passwordResetFailed": "Không thể gửi yêu cầu đặt lại mật khẩu.",
-    "emailAuthError": "Đã xảy ra lỗi khi đăng nhập bằng email.",
+    "emailAuthError": "Đã xảy ra lỗi khi xác minh email.",
     "sessionExpired": "Phiên đăng nhập đã hết hạn. Vui lòng đăng nhập lại.",
-    "userInfoUnavailable": "Bạn đã đăng nhập nhưng chúng tôi không thể tải thông tin tài khoản.",
+    "userInfoUnavailable": "Đã đăng nhập nhưng chưa tải được thông tin tài khoản.",
     "invalidCredentials": "Email hoặc mật khẩu không đúng.",
-    "useSocialLogin": "Tài khoản này đã đăng ký bằng {provider}. Hãy dùng 'Tiếp tục với {provider}' để đăng nhập.",
+    "useSocialLogin": "Email này đã đăng ký bằng {provider}. Hãy đăng nhập bằng “Tiếp tục với {provider}”.",
     "accountNotFound": "Không có tài khoản nào với email này. Hãy kiểm tra lại email hoặc đăng ký.",
     "emailInUse": "Email này đã được đăng ký. Hãy đăng nhập bằng cách bạn đã đăng ký (Google, Apple hoặc email), hoặc đặt lại mật khẩu.",
     "tooManyAttempts": "Bạn đã thử quá nhiều lần. Vui lòng thử lại sau ít phút.",
@@ -76,9 +76,9 @@
     "nickname": {
       "tooShort": "Biệt danh phải có ít nhất {min} ký tự",
       "tooLong": "Biệt danh tối đa {max} ký tự",
-      "invalidChars": "Chỉ dùng chữ cái tiếng Anh, chữ số và dấu \".\"",
-      "dotEdge": "Biệt danh không được bắt đầu hoặc kết thúc bằng dấu \".\"",
-      "doubleDot": "Biệt danh không được có hai dấu \"..\" liền nhau"
+      "invalidChars": "Chỉ dùng chữ cái tiếng Anh, chữ số và dấu “.”",
+      "dotEdge": "Biệt danh không được bắt đầu hoặc kết thúc bằng dấu “.”",
+      "doubleDot": "Biệt danh không được có hai dấu “..” liền nhau"
     },
     "nicknameTaken": "Biệt danh này đã có người dùng. Vui lòng thử biệt danh khác.",
     "nicknameTakenShort": "Biệt danh này đã có người dùng.",
@@ -95,11 +95,11 @@
     "photoUrlRequired": "Cần có photoURL.",
     "fileRequired": "Vui lòng chọn tệp để tải lên.",
     "avatarUploadError": "Đã xảy ra lỗi khi tải ảnh đại diện lên.",
-    "avatarBucketMissing": "Không tìm thấy bucket Supabase \"{bucket}\". Hãy tạo một bucket public trong Storage.",
+    "avatarBucketMissing": "Không tìm thấy bucket Supabase “{bucket}”. Hãy tạo một bucket public trong Storage.",
     "storageUploadFailed": "Tải lên Storage thất bại: {detail}",
     "imageTypeUnsupported": "Chỉ có thể tải lên ảnh JPG, PNG, WEBP hoặc GIF.",
     "imageTooLarge": "Ảnh phải có dung lượng tối đa {max}.",
-    "imageBucketMissing": "Không tìm thấy bucket Supabase \"{bucket}\". Hãy kiểm tra các bucket trong Storage.",
+    "imageBucketMissing": "Không tìm thấy bucket Supabase “{bucket}”. Hãy kiểm tra các bucket trong Storage.",
     "imageUploadFailedDetail": "Tải ảnh lên thất bại: {detail}",
     "imageUploadFailed": "Không thể tải ảnh lên."
   },
@@ -169,7 +169,7 @@
     "reviewStatusLoadFailed": "Không thể tải trạng thái yêu cầu xét duyệt.",
     "reviewBoardIneligible": "Bài ở chuyên mục này không thể yêu cầu thêm điểm.",
     "reviewFinalResultRequired": "Hãy thêm kết quả cuối cùng vào timeline trước (được duyệt, đã nhận thẻ, nhận offer, bị từ chối, v.v.).",
-    "reviewAlreadyAwarded": "Bài viết này đã nhận thưởng xét duyệt.",
+    "reviewAlreadyAwarded": "Bài viết này đã nhận thưởng review rồi.",
     "reviewAlreadyPending": "Yêu cầu này đang chờ xét duyệt.",
     "reviewRequestFailed": "Không thể yêu cầu thêm điểm.",
     "reviewBonusReplaced": "Sau khi cập nhật hệ thống điểm, điểm cho review được cộng sau khi đội ngũ xét duyệt từng bài thay cho khoản thưởng này. Vui lòng dùng hàng chờ xét duyệt điểm trong ERP."
@@ -202,9 +202,9 @@
     "deleteFailed": "Không thể xóa.",
     "recommendFailed": "Không thể cập nhật lượt thích.",
     "recommendSaveFailed": "Không thể lưu lượt thích. Vui lòng thử lại sau giây lát.",
-    "beenThereFoodOnly": "Bạn chỉ có thể đánh dấu \"Đã đến\" cho bài viết ăn uống.",
-    "beenThereFailed": "Không thể cập nhật \"Đã đến\".",
-    "beenThereSaveFailed": "Không thể lưu \"Đã đến\". Vui lòng thử lại sau giây lát.",
+    "beenThereFoodOnly": "Bạn chỉ có thể đánh dấu “Đã đến” cho bài viết ăn uống.",
+    "beenThereFailed": "Không thể cập nhật “Đã đến”.",
+    "beenThereSaveFailed": "Không thể lưu “Đã đến”. Vui lòng thử lại sau giây lát.",
     "reportSaveFailed": "Không thể lưu báo cáo. Vui lòng thử lại sau giây lát.",
     "notGuestPost": "Đây không phải bài viết của khách.",
     "guestPostLinkedElsewhere": "Bài viết này đã được liên kết với tài khoản khác.",
@@ -212,7 +212,7 @@
     "report": {
       "reasonRequired": "Vui lòng chọn lý do báo cáo.",
       "detailTooLong": "Chi tiết tối đa {max} ký tự.",
-      "otherDetailRequired": "Nếu chọn \"Khác\", vui lòng mô tả lý do.",
+      "otherDetailRequired": "Nếu chọn “Khác”, vui lòng mô tả lý do.",
       "alreadyReported": "Bạn đã báo cáo bài viết hoặc bình luận này rồi.",
       "failed": "Không thể gửi báo cáo."
     },
@@ -227,7 +227,7 @@
       "totalSpendRequired": "Vui lòng nhập tổng số tiền đã chi.",
       "tipIncludedRequired": "Vui lòng chọn đã gồm tip hay chưa.",
       "waitMinutesRequired": "Vui lòng nhập thời gian chờ (nhập 0 nếu không phải chờ).",
-      "foodCategoryRequired": "Vui lòng chọn danh mục (Phải thử, Đáng tiền, Chill, đẹp, Chỗ học bài).",
+      "foodCategoryRequired": "Hãy chọn danh mục (Phải thử · Đáng tiền · Chill, đẹp · Chỗ học bài).",
       "placeRequired": "Vui lòng kiểm tra địa chỉ và tên nhà hàng.",
       "cptOptTypeRequired": "Vui lòng chọn loại: CPT, OPT, STEM OPT, visa hoặc thẻ xanh.",
       "cptOptTimelineRequired": "Vui lòng thêm ít nhất một bước vào timeline.",
@@ -235,7 +235,7 @@
       "jobReviewTimelineRequired": "Vui lòng thêm ít nhất một bước tuyển dụng.",
       "jobReviewStageReviewRequired": "Hãy điền “Diễn ra thế nào?” cho từng bước trong timeline nhé. Điều này giúp ích rất nhiều cho người ứng tuyển sau.",
       "jobReviewTipsRequired": "Hãy điền “Những điều cần lưu ý” nhé. Điều này giúp ích rất nhiều cho người ứng tuyển sau.",
-      "jobReviewSourceRequired": "Vui lòng chọn bạn được liên hệ qua kênh nào.",
+      "jobReviewSourceRequired": "Vui lòng chọn kênh Misaeng đã liên hệ bạn.",
       "jobReviewOutcomeRequired": "Vui lòng chọn kết quả cuối cùng.",
       "cityRequired": "Vui lòng kiểm tra thành phố.",
       "jobReviewCompanyRequired": "Vui lòng nhập tên công ty.",
@@ -285,10 +285,10 @@
       "hidden": "Nội dung này đã bị ẩn do bị báo cáo hoặc không còn khả dụng."
     },
     "marketplace": {
-      "zipRequired": "Vui lòng nhập ZIP code 5 chữ số của khu vực giao đồ."
+      "zipRequired": "Nhập ZIP code 5 chữ số của khu vực giao dịch."
     },
     "parent": {
-      "boardNotAllowed": "Tài khoản phụ huynh chỉ đăng bài được ở Hỏi đáp · Tự do."
+      "boardNotAllowed": "Tài khoản phụ huynh chỉ đăng bài được trên Bảng tin."
     },
     "held": {
       "limit": "Bạn có thể có tối đa {max} bài chờ duyệt. Các bài này sẽ công khai khi nơi làm việc của bạn được duyệt.",
@@ -303,7 +303,7 @@
     "guidelinesRequired": "Vui lòng đồng ý với nguyên tắc đăng bài của cộng đồng.",
     "titleRequired": "Vui lòng nhập tiêu đề.",
     "bodyRequired": "Vui lòng chia sẻ những điều người khác cần lưu ý.",
-    "bodyTooLong": "Phần \"Cần lưu ý\" tối đa {max} ký tự.",
+    "bodyTooLong": "Phần “Cần lưu ý” tối đa {max} ký tự.",
     "jobReviewTypeRequired": "Vui lòng chọn loại: thực tập, mới đi làm, có kinh nghiệm, chuyển việc hoặc hợp đồng.",
     "rateLimited": "Vui lòng thử lại sau giây lát. (Quá nhiều yêu cầu trong thời gian ngắn)"
   },
@@ -316,7 +316,7 @@
         },
         "rejected": {
           "title": "Xác minh Instagram chưa được duyệt",
-          "body": "Xem lý do trong Trang của tôi và gửi lại yêu cầu."
+          "body": "Xem lý do trong tab Hồ sơ rồi gửi lại yêu cầu nhé."
         }
       }
     },
@@ -326,7 +326,7 @@
         "body": "Giấy tờ xác minh bạn gửi đã bị xóa vĩnh viễn vào {date}. Chỉ kết quả xác minh được lưu lại."
       },
       "expired": {
-        "title": "Vui lòng gửi lại giấy tờ",
+        "title": "Hãy gửi lại giấy tờ xác minh",
         "body": "Chúng mình chưa kịp xét duyệt trong 7 ngày nên giấy tờ của bạn đã bị xóa vĩnh viễn vào {date}. Bạn có thể xác minh lại từ bài review."
       },
       "approved": {
@@ -335,18 +335,18 @@
       },
       "rejected": {
         "title": "Chưa thể xác minh review của bạn",
-        "body": "Xem lý do tại Tài khoản > Lịch sử xác minh. Giấy tờ sẽ bị xóa vĩnh viễn trong vòng 72 giờ."
+        "body": "Xem lý do tại Hồ sơ > Lịch sử xác minh. Giấy tờ sẽ bị xóa vĩnh viễn trong vòng 72 giờ."
       }
     },
     "postRecommend": {
-      "title": "Có người vừa đề xuất bài viết của bạn",
+      "title": "Có người vừa thích bài viết của bạn",
       "body": "{title}",
-      "bodyNoTitle": "Chạm để xem bài viết."
+      "bodyNoTitle": "Nhấn để xem bài viết của bạn."
     },
     "postSave": {
       "title": "Có người vừa lưu bài viết của bạn",
       "body": "{title}",
-      "bodyNoTitle": "Chạm để xem bài viết."
+      "bodyNoTitle": "Nhấn để xem bài viết của bạn."
     },
     "coffeeChat": {
       "request": {
@@ -413,11 +413,11 @@
     "workplace": {
       "approved": {
         "title": "Đã xác minh nơi làm việc",
-        "body": "Nơi làm việc của bạn đã được duyệt. Bài viết và bình luận sẽ được công khai ngay.",
-        "bodyWithPosts": "Nơi làm việc của bạn đã được duyệt và {count} bài đang chờ đã được công khai."
+        "body": "Nơi làm việc của bạn đã được xác minh. Từ giờ bài viết và bình luận sẽ hiện ngay.",
+        "bodyWithPosts": "Nơi làm việc của bạn đã được xác minh, {count} bài đang chờ đã được đăng."
       },
       "rejected": {
-        "title": "Xác minh nơi làm việc bị từ chối",
+        "title": "Xác minh nơi làm việc chưa được duyệt",
         "body": "Hãy gửi lại hoặc xác minh bằng trường học. Bài đang chờ sẽ bị xóa sau 30 ngày.",
         "bodyWithReason": "Lý do: {reason} · Hãy gửi lại hoặc xác minh bằng trường học."
       }
@@ -475,7 +475,7 @@
       },
       "feed": {
         "title": "Misaeng · Bảng tin",
-        "body": "Có bài viết mới trên bảng tin."
+        "body": "Có bài viết mới trên Bảng tin."
       }
     },
     "family": {
@@ -554,11 +554,11 @@
   },
   "points": {
     "notConfigured": "Tính năng điểm chưa sẵn sàng. Vui lòng thử lại sau.",
-    "notActive": "Các tính năng điểm mới chưa bắt đầu.",
+    "notActive": "Tính năng điểm mới chưa ra mắt.",
     "loadFailed": "Không thể tải thông tin điểm.",
     "requestFailed": "Không thể xử lý yêu cầu về điểm. Vui lòng thử lại sau.",
     "invalidCursor": "Yêu cầu không hợp lệ. Vui lòng tải lại lịch sử từ đầu.",
-    "insufficient": "Không đủ điểm. (Cần {required}, có thể dùng {available})",
+    "insufficient": "Không đủ điểm (cần {required}, bạn đang có {available}).",
     "monthlyCap": "Bạn đã đạt giới hạn của tháng này.",
     "featureDisabled": "Tính năng này hiện không khả dụng.",
     "identityRequired": "Hãy xác minh email trường hoặc email công ty để sử dụng.",
@@ -571,7 +571,7 @@
       "active": "Bài này đang được ghim lên đầu (đến {date}).",
       "cooldown": "Bạn có thể ghim lại bài này từ {date}.",
       "monthlyCap": "Bạn có thể ghim bài tối đa {max} lần mỗi tháng.",
-      "slotsFull": "Hiện các vị trí trên đầu đã đầy. Sẽ có chỗ trống vào {date}."
+      "slotsFull": "Các vị trí ghim đang kín. Sẽ có chỗ trống vào {date}."
     },
     "coffeeChat": {
       "agreeRequired": "Vui lòng đồng ý với thông báo về coffee chat.",
@@ -581,7 +581,7 @@
       "monthlyCap": "Bạn có thể đăng ký tối đa {max} coffee chat mỗi tháng.",
       "notFound": "Không tìm thấy yêu cầu coffee chat.",
       "invalidTransition": "Không thể thay đổi ở trạng thái hiện tại.",
-      "cannotCancel": "Coffee chat đã có lịch không thể tự hủy ở đây. Vui lòng liên hệ đội ngũ Misaeng.",
+      "cannotCancel": "Coffee chat đã có lịch thì không tự hủy được. Hãy liên hệ đội ngũ Misaeng.",
       "mentorConsent": "Thông báo và đồng ý dành cho mentor\n· Khi bạn viết review phỏng vấn hoặc việc làm và bật nhận câu hỏi nghề nghiệp hoặc coffee chat, bạn sẽ tự động được đăng ký làm mentor. Khi xác minh offer được duyệt, danh sách mentor sẽ hiển thị bạn với 'Câu hỏi nghề nghiệp' / 'Coffee chat'. Bạn có thể dừng bất cứ lúc nào bằng cách tắt cả hai trong review hoặc trong cài đặt mentor.\n· Các bài review của bạn trên các chuyên mục vẫn được giữ ẩn danh. Tuy nhiên, trong buổi coffee chat, người kia có thể thấy khuôn mặt và tên của bạn.\n· Câu hỏi nghề nghiệp được gửi riêng tư bởi các bạn đi sau đã đọc review của bạn. Bạn có thể trả lời bằng văn bản hoặc từ chối trong vòng 7 ngày, và nhận điểm Misaeng cho mỗi câu trả lời.\n· Người hỏi luôn đính kèm LinkedIn khi gửi câu hỏi nghề nghiệp hoặc yêu cầu coffee chat. Bạn có thể xem trước khi chấp nhận hoặc từ chối.\n· Khi có yêu cầu coffee chat, bạn gửi 1–3 khung giờ phù hợp; người gửi yêu cầu chọn một và gửi link Zoom hoặc Google Meet. Misaeng chỉ giúp kết nối.\n· LinkedIn của bạn được gửi kèm khi bạn gửi khung giờ coffee chat và sẽ hiển thị cho người gửi yêu cầu khi họ xác nhận thời gian.\n· Làm mentor coffee chat không có bất kỳ phần thưởng nào, kể cả điểm. Thưởng giới thiệu (referral) của công ty tuân theo chính sách riêng của từng công ty.\n· Lời khuyên nghề nghiệp là ý kiến cá nhân, và Misaeng không chịu trách nhiệm về nội dung cuộc trò chuyện hoặc câu trả lời.\n· Nếu bạn hủy một coffee chat đã xác nhận, điểm của người gửi yêu cầu sẽ được hoàn lại.\n· Nút câu hỏi nghề nghiệp và coffee chat hiển thị trên các bài review phỏng vấn và việc làm bạn đã viết.",
       "mentorRequired": "Vui lòng chọn mentor cho buổi coffee chat.",
       "mentorUnavailable": "Hiện bạn không thể đăng ký coffee chat với mentor này.",
@@ -596,7 +596,7 @@
       "invalidAction": "Yêu cầu này không được hỗ trợ.",
       "reasonTooLong": "Lý do tối đa {max} ký tự.",
       "reportReasonRequired": "Vui lòng nhập lý do báo cáo.",
-      "mentorNotEligible": "Chỉ người dùng đã được duyệt xác minh review trúng tuyển (đi làm) mới có thể đăng ký làm mentor.",
+      "mentorNotEligible": "Bạn chỉ đăng ký làm mentor được sau khi review nhận offer được xác minh.",
       "mentorConsentRequired": "Vui lòng đồng ý với thông báo dành cho mentor.",
       "mentorConsentOutdated": "Thông báo đã thay đổi. Vui lòng xem nội dung mới nhất và đồng ý lại.",
       "mentorRoleRequired": "Vui lòng nhập vị trí hoặc chức danh.",
@@ -614,25 +614,25 @@
         "body": "{reason} · Số dư {balance}"
       },
       "clawback": {
-        "title": "Thu hồi -{amount} {name}",
+        "title": "-{amount} {name} bị thu hồi",
         "body": "Điểm đã bị thu hồi theo nguyên tắc cộng đồng · Số dư {balance}"
       },
       "coffeeChat": {
         "scheduled": {
           "title": "Coffee chat đã có lịch",
-          "body": "Hãy xem lịch trong trang tài khoản."
+          "body": "Xem lịch trong tab Hồ sơ nhé."
         },
         "completed": {
           "title": "Coffee chat đã hoàn tất",
-          "body": "Số {name} đã tạm giữ đã được sử dụng."
+          "body": "Số {name} tạm giữ đã được trừ."
         },
         "cancelled": {
           "title": "Coffee chat đã bị hủy",
-          "body": "Số {name} đã tạm giữ không bị trừ."
+          "body": "Số {name} đang tạm giữ không bị trừ."
         },
         "no_show": {
-          "title": "Bạn được ghi nhận vắng mặt coffee chat",
-          "body": "Bạn được ghi nhận vắng mặt nên số {name} đã tạm giữ đã được sử dụng."
+          "title": "Coffee chat: ghi nhận vắng mặt",
+          "body": "Bạn bị ghi nhận vắng mặt nên số {name} tạm giữ đã bị trừ."
         }
       }
     },
@@ -652,8 +652,8 @@
     "parentNotAllowed": "Tính năng này không dành cho tài khoản phụ huynh."
   },
   "account": {
-    "deleted": "Tài khoản này đã bị xóa. Bạn không thể đăng nhập lại bằng tài khoản này.",
-    "deleteFailed": "Không thể xóa tài khoản. Vui lòng thử lại sau.",
+    "deleted": "Tài khoản này đã bị xóa nên không thể đăng nhập lại.",
+    "deleteFailed": "Chưa xóa được tài khoản. Bạn thử lại sau nhé.",
     "deletedUser": "Người dùng đã xóa"
   },
   "saves": {
@@ -664,8 +664,8 @@
   },
   "support": {
     "push": {
-      "feedbackShippedTitle": "Góp ý của bạn đã có mặt trên Misaeng 🎉",
-      "feedbackShippedBody": "\"{title}\" — xem trong Trò chuyện với thành viên Misaeng.",
+      "feedbackShippedTitle": "Góp ý của bạn đã được áp dụng vào Misaeng 🎉",
+      "feedbackShippedBody": "“{title}” — xem trong Trò chuyện cùng thành viên Misaeng.",
       "housingTitle": "Phản hồi từ {name}",
       "inquiryTitle": "Câu hỏi của bạn đã có phản hồi",
       "reportResolvedTitle": "Chúng mình đã xử lý báo cáo của bạn",
@@ -675,10 +675,10 @@
     "ellieoEmail": {
       "housingSubject": "[Ellieo] Có phản hồi mới về câu hỏi nhà ở của bạn",
       "housingTitle": "Có phản hồi mới về câu hỏi nhà ở của bạn",
-      "housingLine": "Đội ngũ Ellieo đã trả lời về \"{title}\".",
+      "housingLine": "Đội ngũ Ellieo đã trả lời về “{title}”.",
       "inquirySubject": "[Ellieo] Câu hỏi của bạn đã có phản hồi",
       "inquiryTitle": "Câu hỏi của bạn đã có phản hồi",
-      "inquiryLine": "Đội ngũ Ellieo đã trả lời \"{title}\".",
+      "inquiryLine": "Đội ngũ Ellieo đã trả lời “{title}”.",
       "openWeb": "Xem phản hồi",
       "footer": "Đây là địa chỉ chỉ dùng để gửi. Vui lòng trả lời trên ellieo.com."
     },
@@ -719,15 +719,15 @@
     "inviteRevoked": "Liên kết mời này không còn hiệu lực.",
     "inviteExpired": "Liên kết mời đã hết hạn. Hãy nhờ con gửi liên kết mới.",
     "ownInvite": "Bạn không thể dùng liên kết mời của chính mình.",
-    "alreadyParent": "Tài khoản này đã được liên kết làm phụ huynh của một bạn khác.",
+    "alreadyParent": "Tài khoản này đã liên kết làm phụ huynh của một sinh viên khác.",
     "accountIneligible": "Tài khoản đã xác minh trường/nơi làm việc hoặc đã mời phụ huynh không thể trở thành tài khoản phụ huynh. Hãy đăng ký tài khoản mới.",
     "agreementRequired": "Vui lòng xác nhận thông báo liên kết tài khoản.",
     "failed": "Không thể xử lý lời mời phụ huynh. Vui lòng thử lại.",
     "notParent": "Đây không phải tài khoản phụ huynh.",
-    "alreadyLinked": "Tài khoản phụ huynh này đã được liên kết với bạn này rồi."
+    "alreadyLinked": "Tài khoản phụ huynh này đã liên kết với con rồi."
   },
   "quiz": {
-    "parentNotAllowed": "Tài khoản phụ huynh không tham gia bài quiz.",
+    "parentNotAllowed": "Quiz không dành cho tài khoản phụ huynh.",
     "verifyFirst": "Hãy xác minh trường hoặc nơi làm việc để làm quiz.",
     "failed": "Không thể lưu kết quả quiz. Vui lòng thử lại."
   },
@@ -760,7 +760,7 @@
     "someone": "Ai đó",
     "child": "con của bạn",
     "parent": "bố mẹ của bạn",
-    "open": "Mở Misaeng",
+    "open": "Xem trên Misaeng",
     "manage": "Quản lý gói đăng ký",
     "refundLine": "Trong vòng 7 ngày sau lần thanh toán đầu tiên, bạn được hoàn toàn bộ tiền (Chính sách đăng ký & hoàn tiền).",
     "request": {
@@ -775,7 +775,7 @@
       "subject": "Đã liên kết với {name}",
       "title": "Đã liên kết với {name}",
       "line1": "{name} đã chấp nhận yêu cầu liên kết.",
-      "line2": "Giờ bạn có thể mua hoặc quản lý Premium của con trong mục “Con” ở Trang của tôi."
+      "line2": "Giờ bạn có thể mua hoặc quản lý Premium của con trong mục “Con” ở tab Hồ sơ."
     },
     "unlinked": {
       "subject": "Bạn không còn liên kết với {name}",
@@ -803,7 +803,7 @@
       "line": "Khi dùng thử của {name} kết thúc vào {date}, {price} ({plan}) sẽ được thanh toán và gói tự động gia hạn."
     },
     "cancel": {
-      "stripe": "Để dừng, hãy hủy trước ngày đó tại Misaeng: Trang của tôi > Con > “Quản lý gói đăng ký”.",
+      "stripe": "Để dừng, hãy hủy trước ngày đó trong app Misaeng: Hồ sơ > Con > “Quản lý gói đăng ký”.",
       "apple": "Để dừng, hãy hủy trước ngày đó trong Cài đặt iPhone > tên của bạn (Tài khoản Apple) > Đăng ký.",
       "google": "Để dừng, hãy hủy trước ngày đó trong app Google Play > Hồ sơ > Thanh toán và gói thuê bao > Gói thuê bao."
     },
@@ -820,8 +820,8 @@
       "visaNews": "Tin visa mới: {count}",
       "note": "Trong 14 ngày sau khi bạn trả Premium cho con, mỗi sáng chúng mình gửi số tin mới trên Misaeng. Chúng mình không bao giờ chia sẻ hoạt động của con.",
       "last": "Đây là bản tin cuối cùng. Con vẫn tiếp tục nhận thông báo Premium.",
-      "unsubscribe": "Để ngừng nhận: {url}",
-      "button": "Xem Misaeng"
+      "unsubscribe": "Để ngừng nhận email này: {url}",
+      "button": "Khám phá Misaeng"
     }
   },
   "translate": {
@@ -830,7 +830,7 @@
     "rateLimited": "Bạn yêu cầu dịch nhiều quá. Thử lại sau một chút nhé.",
     "unavailable": "Hiện chưa dịch được. Bạn thử lại sau nhé.",
     "failed": "Chưa dịch được tin nhắn này. Thử lại sau một chút nhé.",
-    "appOnly": "Tính năng này chỉ dùng được trong ứng dụng Misaeng.",
+    "appOnly": "Tính năng này chỉ dùng được trong app Misaeng.",
     "notFound": "Không thể dịch tin nhắn này."
   }
 }

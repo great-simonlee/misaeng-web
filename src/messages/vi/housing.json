@@ -63,7 +63,7 @@
     "inUnitWasher": "Máy giặt"
   },
   "perks": {
-    "roommate-waiting": "Có roommate đang chờ",
+    "roommate-waiting": "Có bạn cùng phòng đang chờ",
     "no-broker-fee": "Không broker fee",
     "no-guarantor": "Không cần guarantor",
     "free-credit": "Tặng credit tiền nhà",
@@ -72,7 +72,7 @@
     "terrace": "Không gian ngoài trời",
     "gym": "Phòng gym",
     "pool": "Hồ bơi",
-    "wall-ok": "Được dựng vách (flex wall)",
+    "wall-ok": "Được dựng vách flex",
     "package-storage": "Phòng nhận bưu kiện",
     "mail-room": "Phòng thư",
     "rooftop": "Sân thượng",
@@ -97,7 +97,7 @@
     "3b1b": "3B1B",
     "3b2b": "3B2B",
     "4-plus": "4+ phòng ngủ",
-    "unknown": "Chưa xác định loại"
+    "unknown": "Chưa rõ loại"
   },
   "credit": {
     "monthsFree_other": "Miễn phí {count} tháng",
@@ -122,9 +122,9 @@
     "curtainOnly": "Chỉ có rèm"
   },
   "income": {
-    "personal": "Thu nhập gấp {multiple} lần tiền nhà",
-    "guarantor": "Guarantor thu nhập gấp {multiple} lần",
-    "guarantorCompany": "Nhận công ty guarantor"
+    "personal": "Thu nhập {multiple}x tiền thuê",
+    "guarantor": "Guarantor {multiple}x tiền thuê",
+    "guarantorCompany": "Nhận guarantor là công ty"
   },
   "roommatePreferences": {
     "master-w-bath": "Muốn phòng Master",
@@ -158,8 +158,8 @@
     "floorPlanLabel": "Sơ đồ căn hộ {address}"
   },
   "roommateIntro": {
-    "title": "Roommate đang chờ",
-    "introFallback": "Chúng mình sẽ chia sẻ thêm chi tiết khi bạn liên hệ.",
+    "title": "Bạn cùng phòng hiện tại",
+    "introFallback": "Liên hệ để biết thêm chi tiết nhé.",
     "male": "Nam",
     "female": "Nữ",
     "worker": "Người đi làm"
@@ -193,7 +193,7 @@
     "previousThumbnails": "Xem ảnh thu nhỏ trước",
     "moreThumbnails": "Xem thêm ảnh thu nhỏ",
     "benefits": "Ưu đãi",
-    "roomOptions": "Lựa chọn phòng",
+    "roomOptions": "Các loại phòng",
     "amenities": "Tiện ích",
     "utilities": "Điện, nước, gas",
     "appliances": "Thiết bị",
@@ -258,8 +258,8 @@
     "summaryAll_other": "{count} tin đăng",
     "summaryFiltered_other": "{filters} · {count} tin đăng",
     "empty": {
-      "title": "Không có tin đăng nào phù hợp với bộ lọc",
-      "description": "Hãy thử đổi bộ lọc và tìm lại.",
+      "title": "Không có tin nào phù hợp",
+      "description": "Thử đổi bộ lọc xem sao nhé.",
       "action": "Đặt lại bộ lọc"
     },
     "emptyCity": {
@@ -289,7 +289,7 @@
   "new": {
     "errors": {
       "loginRequired": "Vui lòng đăng nhập trước",
-      "submitFailed": "Không thể đăng tin"
+      "submitFailed": "Không đăng được tin"
     },
     "redirectingToLogin": "Đang chuyển tới trang đăng nhập…",
     "teamOnly": {
@@ -340,7 +340,7 @@
         "description": "Bạn đã có chỗ ở và cần người ở cùng"
       },
       "sublet": {
-        "label": "Sublet phòng mình một thời gian",
+        "label": "Cho sublet phòng của mình",
         "shortLabel": "Sublet",
         "description": "Cho thuê lại phòng ngắn hạn theo hình thức sublet"
       },
@@ -396,7 +396,7 @@
         "budgetPlaceholder": "VD: 2200",
         "moveInStartLabel": "Ngày bắt đầu sublet",
         "moveInEndLabel": "Ngày kết thúc sublet",
-        "photosHint": "Nên có ảnh phòng/căn hộ · Tối đa 6 ảnh · Ảnh đầu tiên là ảnh bìa",
+        "photosHint": "Nên có ảnh phòng · Tối đa 6 ảnh · Ảnh đầu là ảnh bìa",
         "titlePlaceholder": "VD: Sublet studio UES, tháng 9–11",
         "bodyPlaceholder": "Mô tả thời gian, có sẵn nội thất không, đi lại, điện nước và tiền cọc."
       }
@@ -432,9 +432,9 @@
       "suspended": "Tài khoản bị tạm khóa",
       "breadcrumb": "Bạn cùng phòng · Sublet",
       "empty": {
-        "noPostsTitle": "Chưa có bài viết tìm roommate hay sublet nào",
-        "noMatchTitle": "Không có bài viết nào phù hợp với bộ lọc",
-        "firstPost": "Bạn đăng bài đầu tiên để mở hàng nhé.",
+        "noPostsTitle": "Chưa có bài tìm bạn cùng phòng hay sublet nào",
+        "noMatchTitle": "Không có bài nào phù hợp",
+        "firstPost": "Hãy là người đăng bài đầu tiên!",
         "verifyToPost": "Xác minh là sinh viên hoặc người đi làm để đăng bài.",
         "loginToPost": "Đăng nhập để đăng bài."
       },
@@ -470,7 +470,7 @@
         "fieldSelect": "Vui lòng chọn: {field}",
         "budgetRange": "Vui lòng nhập số tiền từ $0 đến ${max}",
         "endBeforeStart": "Ngày kết thúc phải sau ngày bắt đầu",
-        "updateFailed": "Không thể lưu thay đổi",
+        "updateFailed": "Không lưu được thay đổi",
         "draftSaveFailed": "Không thể lưu nháp",
         "moveInPast": "Vui lòng chọn ngày vào ở từ hôm nay trở đi"
       },
@@ -480,8 +480,8 @@
       "checkingExisting": "Đang kiểm tra bài viết hiện có…",
       "backToPost": "Quay lại bài viết",
       "backToList": "Quay lại {board}",
-      "onePostNotice": "Trong Bạn cùng phòng · Sublet, bạn chỉ được đăng {limit}. Nếu có thay đổi, hãy sửa hoặc xóa bài viết hiện có rồi đăng lại.",
-      "onePostLimit": "một bài viết mỗi tài khoản",
+      "onePostNotice": "Mỗi tài khoản chỉ được đăng {limit} ở mục Bạn cùng phòng · Sublet. Nếu có thay đổi, hãy sửa hoặc xóa bài cũ rồi đăng lại.",
+      "onePostLimit": "một bài",
       "steps": {
         "type": "Đây là loại bài viết nào?",
         "basics": "Thông tin cơ bản",
@@ -491,13 +491,13 @@
         "details": "Chi tiết",
         "detailsDescription": "Chia sẻ lối sống và điều kiện của bạn."
       },
-      "subtype": "Chi tiết loại",
+      "subtype": "Loại cụ thể",
       "fields": {
         "title": "Tiêu đề"
       },
       "pickSubtypeHint": "Chọn loại để hiện các mục vị trí, ngân sách và ngày dọn vào.",
       "pickIntentHint": "Chọn Cho thuê phòng hoặc Tìm roommate.",
-      "photosDefaultHint": "Tối đa {max} ảnh · Ảnh đầu tiên là ảnh bìa",
+      "photosDefaultHint": "Tối đa {max} ảnh · ảnh đầu tiên là ảnh bìa",
       "addPhoto": "Thêm",
       "saving": "Đang lưu…",
       "saveEdit": "Lưu thay đổi",
@@ -598,9 +598,9 @@
     "brokerageLabel": "Công ty môi giới",
     "phoneLabel": "Điện thoại",
     "emailLabel": "Email",
-    "brokerFee": "Broker fee người thuê trả: {amount}",
+    "brokerFee": "Phí môi giới người thuê trả: {amount}",
     "noFee": "Người thuê không phải trả broker fee",
-    "fairHousing": "Fair Housing Notice (Thông báo Nhà ở Công bằng)",
+    "fairHousing": "Thông báo Fair Housing",
     "disclosure": "Thông báo chống phân biệt đối xử về nhà ở của NY"
   },
   "report": {

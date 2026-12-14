@@ -5,7 +5,7 @@
     "postingsDescription": "{brand} summarizes internship and new grad postings from top US companies. See the role, qualifications, work arrangement and visa details at a glance."
   },
   "banner": {
-    "title": "Company Careers Pages",
+    "title": "Company career pages",
     "description": "Official careers sites and interview and job reviews for each company, all in one place.",
     "cta": "Browse companies"
   },
@@ -50,7 +50,7 @@
     "reviewsTitle": "Interview & Job Reviews",
     "includeSubsidiaries": "Include subsidiary reviews",
     "allTypes": "All",
-    "reviewsEmpty": "No reviews for this company yet. Be the first to share one",
+    "reviewsEmpty": "No reviews here yet. Be the first to write one.",
     "writeReview": "Write a review",
     "reviewsError": "We couldn't load the reviews",
     "notFoundTitle": "We couldn't find this company",
@@ -62,7 +62,7 @@
     "h1b": "H-1B sponsor",
     "eVerify": "E-Verify",
     "optCpt": "OPT · CPT",
-    "notice": "This can change depending on the company. Please confirm with the company before you apply.",
+    "notice": "This can vary by company. Please check with the company before you apply.",
     "source": "View source",
     "sourceChecked": "View source (checked {date})",
     "status": {
@@ -155,17 +155,17 @@
       "onsite": "On-site"
     },
     "jobFunction": {
-      "tech": "Tech & Engineering",
+      "tech": "Tech & engineering",
       "data": "Data",
-      "product_design": "Product & Design",
-      "finance": "Finance & Investing",
-      "accounting": "Accounting & Tax",
-      "strategy": "Strategy & Consulting",
+      "product_design": "Product & design",
+      "finance": "Finance & investing",
+      "accounting": "Accounting & tax",
+      "strategy": "Strategy & consulting",
       "operations": "Operations",
       "sales": "Sales",
       "marketing": "Marketing",
       "hr": "HR",
-      "legal_risk": "Legal & Risk",
+      "legal_risk": "Legal & risk",
       "other": "Other"
     },
     "degree": {

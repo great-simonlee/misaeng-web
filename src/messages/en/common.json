@@ -70,7 +70,7 @@
   },
   "errors": {
     "generic": "Something went wrong. Please try again in a moment.",
-    "network": "Please check your network connection."
+    "network": "Check your internet connection."
   },
   "ui": {
     "bottomSheetSelect": {
@@ -90,7 +90,7 @@
       "label": "Loading…"
     },
     "mbti": {
-      "placeholder": "Please choose",
+      "placeholder": "Choose one",
       "title": "Choose MBTI",
       "clear": "None",
       "result": "Your type",

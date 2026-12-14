@@ -187,7 +187,7 @@
       "notEligible": {
         "missingFields": "Required steps or type not entered",
         "falseInfo": "Fake company names or exaggerated details",
-        "anonymous": "Posts on the anonymous board (that board is excluded)",
+        "anonymous": "Feed posts (this board doesn’t count)",
         "capReached": "Post already at its automatic cap",
         "noFinalResult": "Requesting the review bonus without a final result"
       }
@@ -253,7 +253,7 @@
     }
   },
   "noEarn": {
-    "anonymous": "Anonymous board posts and comments (no points, to keep them anonymous)",
+    "anonymous": "Feed posts and comments (no points, to keep them anonymous)",
     "otherBoards": "Other boards like roommates, sublets and marketplace (may be added later)",
     "editOnly": "Edits or metadata-only changes",
     "reactions": "Reactions only, like likes, upvotes or shares",
@@ -443,7 +443,7 @@
     "revoke": "{label} taken back"
   },
   "referral": {
-    "bindFailed": "Couldn't link the referral code"
+    "bindFailed": "Couldn’t link the referral code"
   },
   "reviewCard": {
     "title": "Final result review bonus",

@@ -29,7 +29,7 @@
       "description": "Tìm roommate, phòng và sublet"
     },
     "anonymous": {
-      "title": "Hỏi đáp & Tự do",
+      "title": "Bảng tin",
       "description": "Hỏi bất cứ điều gì, trò chuyện thoải mái"
     },
     "feed": {
@@ -126,7 +126,7 @@
     },
     "anonymous": {
       "writeLabel": "Đăng ẩn danh",
-      "listIntro": "Bảng Hỏi đáp & Tự do {city}: hỏi bất cứ điều gì và trò chuyện thoải mái.",
+      "listIntro": "Hỏi đáp và trò chuyện thoải mái ở {city}, không cần để lộ tên.",
       "locationLabel": "Chủ đề (không bắt buộc)",
       "locationPlaceholder": "Chọn chủ đề",
       "titlePlaceholder": "Một dòng về hôm nay của bạn",
@@ -134,13 +134,13 @@
     }
   },
   "errors": {
-    "createFailed": "Không thể đăng bài. Vui lòng thử lại.",
+    "createFailed": "Không đăng được bài. Vui lòng thử lại.",
     "claimGuestFailed": "Không thể liên kết bài viết khách của bạn.",
     "myPostsLoadFailed": "Không thể tải bài viết của bạn.",
     "mockEditBlocked": "Không thể sửa bài viết mẫu.",
     "mockDeleteBlocked": "Không thể xóa bài viết mẫu.",
-    "updateFailed": "Không thể lưu thay đổi.",
-    "deleteFailed": "Không thể xóa bài viết.",
+    "updateFailed": "Không lưu được thay đổi.",
+    "deleteFailed": "Không xóa được bài viết.",
     "uploadFailed": "Không thể tải ảnh lên.",
     "commentRequired": "Vui lòng viết bình luận.",
     "loginRequired": "Vui lòng đăng nhập trước.",
@@ -173,9 +173,9 @@
   },
   "guidelines": {
     "common": {
-      "noPersonalInfo": "Không đăng tên thật, thông tin liên lạc hay bất cứ thông tin nào có thể nhận diện một người.",
+      "noPersonalInfo": "Không đăng tên thật hay thông tin liên lạc của người khác.",
       "noAbuse": "Không xúc phạm, thù ghét, phân biệt đối xử, đe dọa hay đưa thông tin sai sự thật.",
-      "noPrivacyViolation": "Vui lòng tránh tranh chấp cá nhân, xâm phạm quyền riêng tư hoặc chia sẻ ảnh chụp khi chưa được đồng ý.",
+      "noPrivacyViolation": "Không xâm phạm quyền riêng tư hoặc chia sẻ ảnh chụp khi chưa được đồng ý.",
       "violationPenalty": "Bài viết vi phạm các quy tắc này có thể bị gỡ và tài khoản của bạn có thể bị hạn chế."
     },
     "anonymous": {
@@ -188,31 +188,31 @@
   },
   "anonymousTopics": {
     "opt": "OPT · CPT · STEM OPT",
-    "visa": "Visa & tình trạng cư trú",
-    "jobs": "Việc làm & thực tập",
+    "visa": "Visa & cư trú",
+    "jobs": "Việc làm",
     "housing": "Nhà ở & bạn cùng phòng",
     "campusLife": "Đời sống sinh viên",
-    "classes": "Lớp học & học tập",
+    "classes": "Học tập",
     "finance": "Tiền bạc, thuế & bảo hiểm",
-    "investing": "Tài chính & đầu tư",
+    "investing": "Đầu tư",
     "bank": "Ngân hàng",
     "hospital": "Bệnh viện",
-    "relationships": "Tình cảm & các mối quan hệ",
-    "mentalHealth": "Sức khỏe tinh thần & tâm sự",
-    "transportation": "Lái xe & phương tiện công cộng",
-    "lifeTips": "Mẹo vặt cuộc sống",
+    "relationships": "Mối quan hệ",
+    "mentalHealth": "Tâm sự",
+    "transportation": "Giao thông",
+    "lifeTips": "Mẹo vặt",
     "secondhand": "Đồ cũ & pass đồ",
-    "daily": "Đời sống hằng ngày",
+    "daily": "Đời thường",
     "other": "Khác"
   },
   "report": {
     "reasons": {
       "spam": {
-        "label": "Spam · Quảng cáo",
+        "label": "Spam, quảng cáo",
         "description": "Quảng bá, đăng tràn lan, link không liên quan"
       },
       "abuse": {
-        "label": "Xúc phạm · Quấy rối",
+        "label": "Xúc phạm, quấy rối",
         "description": "Lăng mạ, thù ghét hoặc đe dọa"
       },
       "inappropriate": {
@@ -220,7 +220,7 @@
         "description": "Nội dung tình dục, bạo lực hoặc vi phạm nguyên tắc cộng đồng"
       },
       "misinformation": {
-        "label": "Thông tin sai · Nghi lừa đảo",
+        "label": "Sai sự thật, lừa đảo",
         "description": "Thông tin sai sự thật, nghi ngờ lừa đảo hoặc phishing"
       },
       "privacy": {
@@ -245,14 +245,14 @@
     "detailLabelRequired": "Chi tiết (bắt buộc)",
     "detailLabelOptional": "Chi tiết (không bắt buộc)",
     "detailPlaceholder": "Kể thêm một chút vì sao bạn báo cáo nhé",
-    "submitted": "Cảm ơn bạn, chúng mình đã nhận được báo cáo. Đội ngũ quản trị sẽ xem xét."
+    "submitted": "Đã nhận báo cáo. Đội ngũ Misaeng sẽ xem xét."
   },
   "anonymousNotice": {
     "close": "Đóng",
     "eyebrow": "Trước khi bắt đầu",
     "board": "Hỏi đáp & Tự do",
-    "title": "Góc hỏi đáp và tâm sự mà mình cùng nhau giữ an toàn",
-    "body": "Để {brand} luôn là một cộng đồng lành mạnh và hữu ích, hãy tuân thủ quy tắc và tôn trọng nhau, kể cả trên Hỏi đáp & Tự do nhé!",
+    "title": "Cùng nhau giữ Bảng tin an toàn",
+    "body": "Để {brand} luôn là cộng đồng lành mạnh, hữu ích, hãy tôn trọng nhau và tuân thủ quy tắc ở đây nhé!",
     "confirm": "Hiểu rồi",
     "snooze24h": "Không hiện lại trong 24 giờ"
   },
@@ -260,9 +260,9 @@
     "edit": "Sửa",
     "delete": "Xóa",
     "companyPageFallback": "Trang công ty",
-    "loadFailed": "Không thể tải bài viết này.",
-    "deleteConfirm": "Xóa \"{title}\"?\nKhông thể hoàn tác thao tác này.",
-    "deletePointsClawback": "{points}P điểm Misaeng bạn nhận từ bài viết này sẽ bị thu hồi.",
+    "loadFailed": "Không tải được bài viết.",
+    "deleteConfirm": "Xóa “{title}”?\nKhông thể hoàn tác thao tác này.",
+    "deletePointsClawback": "Bạn sẽ mất {points}P điểm Misaeng đã nhận từ bài viết này.",
     "deletePointsPending": "{points}P điểm Misaeng đang chờ cộng cho bài viết này sẽ bị hủy.",
     "deleted": "Đã xóa bài viết",
     "loading": "Đang tải…",
@@ -271,7 +271,7 @@
     "backToListAction": "Quay lại {board}",
     "backToList": "{board}",
     "roommateType": "Loại",
-    "roommateBudget": "Ngân sách / tiền thuê hàng tháng",
+    "roommateBudget": "Ngân sách / tiền thuê",
     "perMonthValue": "{value}/tháng",
     "roommateMoveIn": "Dọn vào / dọn ra",
     "views": "{n} lượt xem",
@@ -320,11 +320,11 @@
   },
   "comments": {
     "title": "Bình luận",
-    "loadFailed": "Không thể tải bình luận.",
+    "loadFailed": "Không tải được bình luận.",
     "bodyRequired": "Vui lòng viết bình luận.",
     "posted": "Đã đăng bình luận",
     "replyPosted": "Đã đăng trả lời",
-    "deleteConfirm": "Xóa bình luận này?\nCác trả lời của bình luận cũng sẽ bị xóa.",
+    "deleteConfirm": "Xóa bình luận này?\nCác câu trả lời cũng sẽ bị xóa.",
     "deleted": "Đã xóa bình luận",
     "updated": "Đã cập nhật bình luận",
     "loginPrompt": "Vui lòng {link} để bình luận.",
@@ -364,7 +364,7 @@
     "suspended": "Bị tạm khóa",
     "retry": "Thử lại",
     "emptyTitle": "Chưa có bài viết {board} nào",
-    "noMatchTitle": "Không có bài viết nào phù hợp với bộ lọc",
+    "noMatchTitle": "Không có bài nào phù hợp",
     "emptyCanWrite": "Bạn đăng bài đầu tiên để mở màn câu chuyện nhé.",
     "emptyNeedsVerify": "Xác minh là sinh viên hoặc người đi làm để đăng bài.",
     "emptyNeedsLogin": "Đăng nhập để đăng bài.",
@@ -429,15 +429,15 @@
       "menuMaxReached": "Bạn có thể thêm tối đa {max} món.",
       "imagesOnly": "Chỉ có thể chọn tệp ảnh.",
       "menuMaxPartial_other": "Bạn có thể thêm tối đa {max} món. Chỉ {count} ảnh sẽ được thêm.",
-      "uploadPartial": "Đã thêm {success}, thất bại {failed}.",
-      "menuUploadFailed": "Không thể tải ảnh menu lên.",
+      "uploadPartial": "Đã thêm {success} ảnh, {failed} ảnh bị lỗi.",
+      "menuUploadFailed": "Không tải được ảnh menu lên.",
       "galleryMaxReached": "Bạn có thể thêm tối đa {max} ảnh không gian.",
       "galleryMaxPartial_other": "Bạn có thể thêm tối đa {max} ảnh không gian. Chỉ {count} ảnh sẽ được thêm.",
-      "galleryUploadFailed": "Không thể tải ảnh không gian lên.",
+      "galleryUploadFailed": "Không tải được ảnh không gian quán lên.",
       "photosTitle": "Ảnh món ăn",
       "photosDescription": "Chọn tất cả ảnh món ăn cùng lúc. Ảnh đầu tiên sẽ là ảnh bìa.",
       "photosPick": "Chọn ảnh món ăn",
-      "interiorTitle": "Bên trong & không gian",
+      "interiorTitle": "Không gian quán",
       "interiorDescription": "Thêm ảnh bên trong quán và không gian.",
       "interiorPick": "Chọn ảnh không gian",
       "reviewTitle": "Review",
@@ -463,7 +463,7 @@
       "nameLabel": "Tên quán",
       "categoryTitle": "Danh mục",
       "cuisineTitle": "Loại món gì?",
-      "visitTitle": "Thông tin lần ghé",
+      "visitTitle": "Thông tin ghé quán",
       "partySize": "Số người",
       "partySizeHint": "Tối đa {max} người",
       "partySizeUnit": "người",
@@ -475,7 +475,7 @@
       "wait": "Thời gian chờ",
       "waitHint": "Nhập 0 nếu không chờ · tối đa {max} phút",
       "waitUnit": "phút",
-      "galleryTitle": "Bên trong · Không gian",
+      "galleryTitle": "Không gian quán",
       "galleryDescription": "Ảnh bên trong, chỗ ngồi và không gian · tối đa {max} ảnh",
       "galleryPick": "Chọn ảnh không gian",
       "galleryPickHint": "Chọn cùng lúc tối đa {max} ảnh từ thư viện.",
@@ -505,9 +505,9 @@
       "menuNameAria": "Tên món {n}",
       "menuCaptionPlaceholder": "Một dòng review (bắt buộc)",
       "menuCaptionAria": "Một dòng review cho món {n}",
-      "missingNameAndCaption": "Vui lòng nhập tên món và một dòng review.",
-      "missingName": "Vui lòng nhập tên món.",
-      "missingCaption": "Vui lòng nhập một dòng review.",
+      "missingNameAndCaption": "Nhập tên món và một dòng review.",
+      "missingName": "Nhập tên món.",
+      "missingCaption": "Nhập một dòng review cho món này.",
       "menuAddMore_other": "Thêm {count} ảnh menu",
       "bodyDescription": "Chia sẻ điểm bạn thích, cách đi tới và mẹo nhỏ nếu có.",
       "selectAddress": "Vui lòng chọn địa chỉ",
@@ -529,7 +529,7 @@
     "topicAria": "Chủ đề Hỏi đáp & Tự do",
     "titleDescription": "Viết tiêu đề ngắn để mọi người lướt qua là hiểu.",
     "bodyDescription": "Nghĩ gì cứ viết nấy. Bạn sẽ hiển thị là ẩn danh.",
-    "createTitle": "Đăng bài trên Hỏi đáp & Tự do",
+    "createTitle": "Đăng bài lên Bảng tin",
     "createDescription": "Đăng ẩn danh hoặc với biệt danh. Cứ thoải mái hỏi và chia sẻ.",
     "editTitle": "Sửa bài viết ẩn danh",
     "authorLabel": "Đăng với tên",
@@ -549,15 +549,15 @@
   "blocks": {
     "action": "Chặn",
     "confirmTitle": "Chặn người dùng này?",
-    "confirmMessage": "Sau khi chặn, bạn sẽ không thấy bài viết và bình luận của người này nữa",
+    "confirmMessage": "Bạn sẽ không thấy bài viết và bình luận của người này nữa",
     "confirm": "Chặn người dùng này?\nSau khi chặn, bạn sẽ không thấy bài viết và bình luận của người này nữa.",
     "confirmAction": "Chặn",
     "blocked": "Đã chặn. Bạn sẽ không thấy bài viết và bình luận của người này nữa.",
-    "failed": "Không thể chặn người dùng này. Vui lòng thử lại sau.",
+    "failed": "Không chặn được. Vui lòng thử lại sau.",
     "blockedPostTitle": "Đây là bài viết của người dùng bạn đã chặn",
-    "blockedPostDescription": "Bỏ chặn trong mục Người dùng đã chặn ở Trang của tôi để xem lại.",
+    "blockedPostDescription": "Bỏ chặn trong Hồ sơ > Người dùng đã chặn để xem lại.",
     "listTitle": "Người dùng đã chặn",
-    "listHint": "Bạn không thấy bài viết và bình luận của người dùng đã chặn.",
+    "listHint": "Bạn sẽ không thấy bài viết và bình luận của người đã chặn.",
     "empty": "Bạn chưa chặn ai",
     "loading": "Đang tải danh sách chặn…",
     "loadFailed": "Không thể tải danh sách chặn",
@@ -585,14 +585,14 @@
     }
   },
   "parent": {
-    "writeOnlyAnonymous": "Tài khoản phụ huynh đăng bài được ở Hỏi đáp · Tự do",
-    "writeOnlyAnonymousHint": "Bạn có thể xem và bình luận ở mọi chuyên mục. Hãy đặt câu hỏi ở Hỏi đáp · Tự do.",
-    "toAnonymousComposer": "Viết ở Hỏi đáp · Tự do",
+    "writeOnlyAnonymous": "Tài khoản phụ huynh đăng bài được trên Bảng tin",
+    "writeOnlyAnonymousHint": "Bạn có thể xem và bình luận ở mọi chuyên mục. Hãy đặt câu hỏi trên Bảng tin nhé.",
+    "toAnonymousComposer": "Đăng bài lên Bảng tin",
     "anonymousBanner": "Bố mẹ bạn cũng có thể hỏi ở đây",
     "anonymousBannerCta": "Mời"
   },
   "held": {
-    "commentBlocked": "Bạn có thể bình luận sau khi nơi làm việc được duyệt",
+    "commentBlocked": "Bạn có thể bình luận sau khi xác minh nơi làm việc được duyệt",
     "bannerTitle": "Đang duyệt · chỉ mình bạn thấy bài này",
     "bannerBody": "Bài sẽ được công khai khi xác minh nơi làm việc được duyệt.",
     "bannerRejected": "Xác minh nơi làm việc bị từ chối. Hãy gửi lại hoặc xác minh bằng trường để công khai; nếu không bài sẽ bị xóa sau 30 ngày."

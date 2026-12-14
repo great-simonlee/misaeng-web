@@ -1,5 +1,5 @@
 {
-  "name": "điểm Misaeng",
+  "name": "Điểm Misaeng",
   "nameEllieo": "điểm Ellieo",
   "sharedNotice": "Điểm của bạn được dùng chung giữa Misaeng và Ellieo.",
   "reasons": {
@@ -41,10 +41,10 @@
     "accepted_answer": "Câu trả lời được chọn"
   },
   "entryTypes": {
-    "earn": "Nhận",
-    "spend": "Sử dụng",
+    "earn": "Tích điểm",
+    "spend": "Dùng điểm",
     "hold": "Tạm giữ",
-    "release": "Hoàn điểm tạm giữ",
+    "release": "Gỡ tạm giữ",
     "clawback": "Thu hồi",
     "adjust": "Điều chỉnh"
   },

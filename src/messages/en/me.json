@@ -1,19 +1,19 @@
 {
   "nickname": {
-    "checkFailed": "Couldn't check that nickname.",
+    "checkFailed": "Couldn’t check that nickname.",
     "available": "This nickname is available",
     "taken": "That nickname is already taken.",
-    "ruleHint": "English letters, numbers and \".\" only, 3–20 characters",
+    "ruleHint": "English letters, numbers and “.” only, 3–20 characters",
     "errors": {
-      "tooShort": "Your nickname needs at least {min} characters",
-      "tooLong": "Your nickname can be up to {max} characters",
-      "invalidChars": "Use only English letters, numbers and \".\"",
-      "dotEdge": "Your nickname can't start or end with \".\"",
-      "doubleDot": "Your nickname can't have \"..\" in a row"
+      "tooShort": "Use at least {min} characters",
+      "tooLong": "Use {max} characters or fewer",
+      "invalidChars": "Use only English letters, numbers and “.”",
+      "dotEdge": "Your nickname can’t start or end with “.”",
+      "doubleDot": "Your nickname can’t have “..” in a row"
     },
     "reset": {
       "title": "Choose a new nickname",
-      "body": "Nicknames can now use only English letters, numbers and \".\". Your current nickname \"{nickname}\" can't be used anymore, so please pick a new one to continue.",
+      "body": "Nicknames can now use only English letters, numbers and “.”. Your current nickname “{nickname}” is no longer allowed, so choose a new one to continue.",
       "label": "New nickname",
       "placeholder": "e.g. alex.kim",
       "save": "Save and continue",
@@ -61,18 +61,18 @@
       "foreign": "Foreign"
     },
     "industries": {
-      "tech": "IT & Software",
-      "finance": "Finance & Fintech",
+      "tech": "IT & software",
+      "finance": "Finance & fintech",
       "consulting": "Consulting",
-      "healthcare": "Healthcare & Biotech",
-      "accounting": "Accounting & Tax",
-      "engineering": "Manufacturing & Engineering",
+      "healthcare": "Healthcare & biotech",
+      "accounting": "Accounting & tax",
+      "engineering": "Manufacturing & engineering",
       "marketing": "Marketing"
     }
   },
   "verification": {
     "errors": {
-      "sendFailed": "Couldn't send the verification email",
+      "sendFailed": "Couldn’t send the verification email",
       "confirmFailed": "Verification failed",
       "emailNotConfigured": "Email isn't set up yet. Check {envVar}."
     },
@@ -106,97 +106,97 @@
         "personalDomain": "Personal email like Gmail can't be used. Enter the email you use at work.",
         "companyRequired": "Enter your company name"
       },
-      "pendingDetail": "Email verified · Waiting for Misaeng team review",
-      "retry": "Please verify again",
+      "pendingDetail": "Email verified · waiting for Misaeng team review",
+      "retry": "Verify again",
       "rowHint": "Verify with your work email and company name",
       "rowLabel": "Work verification",
-      "submittedToast": "Email confirmed. You can write posts now; they go public after the Misaeng team approves.",
+      "submittedToast": "Email confirmed. You can post now, and your posts go public after the Misaeng team approves.",
       "approvedTitle": "Work verification complete",
       "pendingTitle": "Work verification in review",
       "approvedDescription": "The Misaeng team has confirmed your work verification.",
-      "pendingDescription": "The Misaeng team is reviewing it. You can already write posts (up to 3, visible only to you); they go public on approval. Comments open after approval.",
-      "formDescription": "Your work email will be linked to the account you're signed in with, even if it's different from your sign-up email. After you enter the code, the Misaeng team double-checks your company info.",
+      "pendingDescription": "The Misaeng team is reviewing it. You can already write up to 3 posts (only you can see them), and they go public once approved. You can comment after approval.",
+      "formDescription": "Your work email will be linked to the account you’re logged in with, even if it’s different from your sign-up email. After you enter the code, the Misaeng team double-checks your company info.",
       "companyLabel": "Company name",
-      "companyPlaceholder": "e.g. Misaeng LLC",
+      "companyPlaceholder": "e.g. Google",
       "emailLabel": "Work email",
       "confirmButton": "Verify email",
       "editForm": "Change company or email",
-      "kindFormer": "Former job"
+      "kindFormer": "Former employer"
     },
     "verifiedShort": "Verified",
     "school": {
       "rowLabel": "School email",
-      "rowHint": "Verify you're a student with your school email",
+      "rowHint": "Verify you’re a student with your school email",
       "verifiedWithSchool": "Verified with {school}",
       "verifiedToast": "Your school email is verified",
-      "registrationSentToast": "We got your school registration request. We'll get back to you after we review it.",
+      "registrationSentToast": "Request sent. We’ll get back to you after we review it.",
       "errors": {
         "eduRequired": "Enter your .edu school email",
-        "unsupported": "We don't support this school yet. Send us a request to add it.",
+        "unsupported": "We don’t support this school yet. Send us a request to add it.",
         "nameRequired": "Enter your school name",
         "invalidDomain": "Enter a valid email domain (e.g. monroeu.com)",
-        "registrationFailed": "Couldn't send your school registration request"
+        "registrationFailed": "Couldn’t send your school registration request"
       },
       "registerTitle": "Request a school",
-      "registerDescription": "If your school isn't listed, you can ask the Misaeng team to add it. Tell us the school name and email domain and we'll add it to {brand} and the app.",
+      "registerDescription": "If your school isn’t listed, ask the Misaeng team to add it. Tell us the school name and email domain, and we’ll add it to {brand} and the app.",
       "nameLabel": "School name",
       "domainLabel": "School email domain",
       "domainHint": "Domain only, without @ (e.g. monroeu.com)",
-      "registerSubmit": "Send request to the Misaeng team",
+      "registerSubmit": "Send request",
       "backToVerify": "Back to school email verification",
       "verifyTitle": "School email verification",
-      "formDescription": "Your school email will be linked to the account you're signed in with, even if it's different from your sign-up email. We'll send a 6-digit code to your school email.",
-      "notFoundRequest": "Can't find your school? Request it",
+      "formDescription": "Your school email will be linked to the account you’re logged in with, even if it’s different from your sign-up email. We’ll send a 6-digit code to your school email.",
+      "notFoundRequest": "Can’t find your school? Request it",
       "manageTitle": "Your schools",
       "manageDescription": "Your posts show one main school. You can verify up to {max} schools.",
       "primary": "Main",
       "addAnother": "Verify another school",
       "limitReached": "You can verify up to {max} schools.",
       "primaryChangedToast": "{school} is now your main school",
-      "moreSchools": "{school} +{count}"
+      "moreSchools": "{school} +{count} more"
     },
     "instagram": {
       "rowLabel": "Instagram",
-      "rowHint": "Verify your account by DM",
+      "rowHint": "Verify by DM",
       "title": "Instagram verification",
-      "intro": "Send a code by DM from your Instagram account to Misaeng's official account @{account}, and our team will verify you.",
-      "privacy": "Others only see an 'Instagram verified' badge, never your username.",
+      "intro": "Send a code by DM from your Instagram account to Misaeng’s official account @{account}, and our team will verify you.",
+      "privacy": "Others only see an “Instagram verified” badge, never your username.",
       "handleLabel": "Your Instagram username",
       "handlePlaceholder": "@username",
       "getCode": "Get a code",
-      "step1": "In Instagram, signed in as @{handle}, send the message below to @{account}.",
+      "step1": "In Instagram, logged in as @{handle}, send the message below to @{account}.",
       "previewLabel": "Preview",
       "previewHint": "Message to send",
       "copyAndOpen": "Copy message and open DM",
       "copyOnly": "Copy message only",
       "copiedToast": "Message copied. Just paste it in Instagram.",
-      "step2": "In the chat, press and hold the message box, tap 'Paste', then send",
-      "step3": "Once you've sent it, tap the button below.",
+      "step2": "In the chat, press and hold the message box, tap Paste, then send.",
+      "step3": "Once you’ve sent it, tap the button below.",
       "sent": "I sent it",
       "sentToast": "Got it. We usually check within 3 business days.",
       "inReview": "In review · usually within 3 business days",
-      "inReviewDescription": "Our team is checking the DMs to @{account}. We'll notify you of the result.",
-      "noteOtherAccount": "Messages from a different account won't be verified",
+      "inReviewDescription": "Our team is checking the DM sent to @{account}. We’ll notify you of the result.",
+      "noteOtherAccount": "Messages from a different account won’t be verified",
       "notePrivate": "Private accounts are fine",
       "noteExpiry": "The code is valid until {date}",
       "expired": "This code has expired. Please get a new one.",
       "cancel": "Cancel request",
-      "cancelledToast": "Verification request cancelled",
+      "cancelledToast": "Verification request canceled",
       "verifiedDescription": "@{handle} is verified. Your posts show an Instagram verified badge without your username.",
       "changeAccount": "Verify a different account",
-      "rejectedTitle": "Verification wasn't approved",
+      "rejectedTitle": "Verification wasn’t approved",
       "rejectReasons": {
-        "noMessage": "We didn't receive a message at @misaeng.ny.",
+        "noMessage": "We didn’t receive a message at @misaeng.ny.",
         "wrongAccount": "The message came from a different account than the one you entered.",
-        "codeMismatch": "The code you sent doesn't match.",
-        "other": "It wasn't approved for another reason."
+        "codeMismatch": "The code you sent doesn’t match.",
+        "other": "It wasn’t approved for another reason."
       },
       "dmMessage": "Hi Misaeng! This is my Instagram verification request.\nCode: {code}",
       "pendingDetail": "In review · @{handle}",
-      "codeIssuedDetail": "Code issued · send the DM"
+      "codeIssuedDetail": "Code ready · send the DM"
     },
     "title": "Verification",
-    "description": "Your school or work email links to this account, even if it's different from the email you signed up with.",
+    "description": "Your school or work email links to this account, even if it’s different from the email you signed up with.",
     "status": {
       "soon": "Coming soon",
       "verified": "Verified",
@@ -204,16 +204,16 @@
       "verify": "Verify"
     },
     "chooser": {
-      "title": "Verify your identity",
+      "title": "Get verified",
       "description": "Verify with your school or work email, whichever is easier. It links to this account even if it's different from the email you signed up with.",
       "school": "Verify as a student with school email",
       "workplace": "Verify as a professional with work email",
       "descriptionV2": "A school email is the fastest. With a work email or job documents, your posts go public after the Misaeng team approves.",
-      "schoolHint": "Done instantly with a code · posts go public right away",
+      "schoolHint": "Instant with a code · posts go public right away",
       "workEmail": "Verify with a work email",
-      "approvalHint": "Public after approval · until then posts are visible only to you",
-      "documents": "Verify with current or former job documents",
-      "documentsHint": "Employment letter, offer letter, W-2, paystub… · public after approval",
+      "approvalHint": "Public after Misaeng team approval · until then, only you see your posts",
+      "documents": "Verify with work documents",
+      "documentsHint": "Employment letter, offer letter, W-2, pay stub, etc. · public after approval",
       "fastest": "Fastest"
     },
     "clearInputAria": "Clear input",
@@ -227,26 +227,26 @@
     "digitAria": "Digit {position} of verification code"
   },
   "toasts": {
-    "loggedOut": "You're logged out",
+    "loggedOut": "You’re logged out",
     "photoSaved": "Profile photo updated",
-    "photoFailed": "Couldn't upload the photo",
+    "photoFailed": "Couldn’t upload the photo",
     "nicknameSaved": "Nickname saved",
-    "nicknameFailed": "Couldn't save your nickname",
+    "nicknameFailed": "Couldn’t save your nickname",
     "mbtiSaved": "MBTI saved",
     "mbtiCleared": "MBTI removed",
-    "mbtiFailed": "Couldn't save your MBTI",
+    "mbtiFailed": "Couldn’t save your MBTI",
     "genderSaved": "Gender saved",
-    "genderFailed": "Couldn't save your gender",
+    "genderFailed": "Couldn’t save your gender",
     "occupationSaved": "Occupation saved",
-    "occupationFailed": "Couldn't save your occupation",
+    "occupationFailed": "Couldn’t save your occupation",
     "profileSaved": "Profile saved",
-    "profileFailed": "Couldn't save your profile"
+    "profileFailed": "Couldn’t save your profile"
   },
-  "title": "My Page",
-  "suspendedNotice": "This account is suspended. You can still browse, but posting, comments, and points requests are blocked.",
+  "title": "My page",
+  "suspendedNotice": "This account is suspended. You can’t post, comment or request Misaeng points.",
   "nicknameSheet": {
     "title": "Set nickname",
-    "minLength": "Min {min} characters"
+    "minLength": "At least {min} characters"
   },
   "actions": {
     "cancel": "Cancel",
@@ -254,7 +254,7 @@
   },
   "setupSheet": {
     "title": "Complete your profile",
-    "description": "Fill in the profile info shown in the community. Your name (first/last) is for your account only, and your nickname is what the community sees.",
+    "description": "Fill in the profile info shown in the community. Your first and last name are for your account only; others see your nickname.",
     "firstNameLabel": "First name",
     "lastNameLabel": "Last name",
     "nicknameLabel": "Nickname (shown in the community)",
@@ -263,7 +263,7 @@
   },
   "logout": {
     "title": "Log out",
-    "descriptionMobile": "Sign out of your account on this device",
+    "descriptionMobile": "Log out of your account on this device",
     "descriptionDesktop": "Sign out of your account"
   },
   "loadingAria": "Loading My Page",
@@ -339,18 +339,18 @@
     "copyFailed": "Couldn't copy the link. Please share your code directly.",
     "errors": {
       "invalidCode": "Enter the 8-character referral code",
-      "ownCode": "You can't use your own code"
+      "ownCode": "You can’t use your own code"
     },
     "bound": "Referrer linked",
     "title": "Referrals",
-    "description": "Each time someone uses your referral code, you get {credits}. Up to {max} people, and you can't refer yourself.",
+    "description": "You get {credits} each time someone uses your code. Up to {max} people, and you can’t use your own code.",
     "creditsAmount_other": "{count} points",
     "copying": "Copying…",
     "shareButton": "Invite your friends",
     "myCode": "My referral code",
     "loading": "Loading…",
-    "usedCount": "Used by {used}/{max} people",
-    "enterReferrer": "Enter a referrer",
+    "usedCount": "{used} of {max} used",
+    "enterReferrer": "Enter a referral code",
     "boundTo": "Linked to referral code {code}.",
     "codePlaceholder": "8-character referral code",
     "binding": "Linking…",
@@ -404,21 +404,21 @@
       "title": "Verify this review",
       "description": "Verify your review with a screenshot of your offer or approval email to earn bonus points. Files are deleted soon after review.",
       "start": "Verify",
-      "pending": "We're reviewing your documents. We'll let you know when it's done.",
+      "pending": "We’re reviewing your documents. We’ll let you know when it’s done.",
       "approved": "This review is verified.",
-      "rejected": "Your last verification wasn't approved. You can submit again.",
-      "dailyLimit": "You can't upload more today. Please try again tomorrow.",
+      "rejected": "Your last verification wasn’t approved. You can submit again.",
+      "dailyLimit": "You can’t upload more today. Please try again tomorrow.",
       "history": "Verification history"
     },
     "notice": {
-      "title": "Please read before uploading",
-      "body": "Verification documents are used only to confirm your review and award bonus points. Please mask sensitive information such as salary, A-number, SEVIS ID, receipt numbers, date of birth, and address before uploading. Files are permanently deleted within 72 hours after review, and no later than 7 days after upload. Only the verification result (verified status and company or visa type) is kept. Please do not send documents by email or message.",
+      "title": "Read this before uploading",
+      "body": "Verification documents are used only to confirm your review and award bonus points. Mask sensitive information such as salary, A-number, SEVIS ID, receipt numbers, date of birth and address before uploading. Files are permanently deleted within 72 hours after review, and no later than 7 days after upload. Only the verification result (verified or not, and the company or visa type) is kept. Don’t send documents by email or message.",
       "agree": "I have read the above and agree to how my verification documents are handled. (Required)",
       "screenshotTip": "We recommend an email screenshot. It has far less to mask than a photo of a card or paper document.",
-      "maskTip": "You'll mask every image yourself in the next step, and only the masked version is sent. Photo data such as location is also removed on our server.",
+      "maskTip": "You’ll mask every image yourself in the next step, and only the masked version is sent. Photo data such as location is also removed on our server.",
       "continue": "Agree and continue"
     },
-    "kindTitle": "What will you verify with?",
+    "kindTitle": "Which document will you use?",
     "kinds": {
       "interview": {
         "label": "Interview",
@@ -471,27 +471,27 @@
       "unsupported": "Only JPG, PNG, HEIC and PDF files can be uploaded.",
       "tooLarge": "Files must be 10 MB or smaller.",
       "tooMany": "You can upload up to {max} files.",
-      "readFailed": "We couldn't open this image. Please choose another file."
+      "readFailed": "We couldn’t open this image. Please choose another file."
     },
     "mask": {
       "title": "Mask sensitive information",
-      "hint": "Drag over anything you want to hide to draw a black box. Only the masked image is sent.",
+      "hint": "Drag over anything you want to hide to cover it with a black box. Only the masked image is sent.",
       "undo": "Undo",
       "clear": "Clear all",
-      "done": "Done masking",
-      "noBoxes": "You haven't masked anything yet. Is there really nothing to hide?",
-      "noBoxesConfirm": "Nothing to mask"
+      "done": "Done",
+      "noBoxes": "You haven’t covered anything yet. Is there really nothing to hide?",
+      "noBoxesConfirm": "Nothing to hide"
     },
     "submit": "Submit documents",
     "uploading": "Uploading securely…",
-    "uploadFailed": "We couldn't upload your documents. Please try again.",
+    "uploadFailed": "We couldn’t upload your documents. Please try again.",
     "back": "Back",
     "next": "Next",
     "cancel": "Cancel",
     "done": {
-      "title": "Your documents were received securely",
+      "title": "We received your documents securely",
       "body": "They will be permanently deleted within 72 hours after review, and no later than 7 days after upload.",
-      "detail": "We'll notify you when they are deleted. You can delete them right away at any time from Account > Verification History.",
+      "detail": "We’ll notify you when they’re deleted. You can delete them yourself anytime in My page > Verification history.",
       "close": "OK"
     },
     "status": {
@@ -502,32 +502,32 @@
       "withdrawn": "Withdrawn"
     },
     "rejectReasons": {
-      "unreadable": "The document couldn't be read",
-      "mismatch": "The document doesn't match the review",
-      "not_masked": "Sensitive information wasn't masked",
-      "wrong_document": "This document can't be used for verification",
+      "unreadable": "The document couldn’t be read",
+      "mismatch": "The document doesn’t match the review",
+      "not_masked": "Sensitive information wasn’t masked",
+      "wrong_document": "This document can’t be used for verification",
       "other": "Other reason"
     },
     "history": {
       "title": "Review verification history",
-      "empty": "You haven't submitted any verification documents. You can verify from your own interview, job or visa post.",
+      "empty": "You haven’t submitted any verification documents yet. You can verify from your own interview, job or visa posts.",
       "note": "Files are permanently deleted within 72 hours after review, and no later than 7 days after upload. Only the result is kept.",
       "uploaded": "Submitted",
-      "decided": "Decided",
-      "deleteDue": "Deletion due",
+      "decided": "Reviewed",
+      "deleteDue": "Scheduled deletion",
       "deleted": "Deleted",
-      "deleting": "Deleting",
+      "deleting": "Deleting…",
       "files": "{count} file(s)",
       "result": "Result: {label}",
       "reason": "Reason: {reason}",
       "deleteNow": "Delete now",
       "deleteConfirmTitle": "Delete the files now?",
-      "deleteConfirmBody": "Your files will be permanently deleted right away. If they are still in review, the verification is cancelled. A result that was already given is kept.",
+      "deleteConfirmBody": "Your files will be permanently deleted right away. If they’re still in review, the verification will be canceled. Any result already given stays.",
       "deleteConfirm": "Delete now",
       "deletedToast": "Your files were permanently deleted.",
-      "deleteFailed": "We couldn't delete them right away. We'll keep retrying automatically.",
+      "deleteFailed": "We couldn’t delete them right away. We’ll keep retrying automatically.",
       "viewPost": "View post",
-      "loadFailed": "We couldn't load your verification history.",
+      "loadFailed": "We couldn’t load your verification history.",
       "retry": "Try again"
     }
   },
@@ -567,27 +567,27 @@
   },
   "workplaceDocs": {
     "notice": {
-      "body": "We confirm your current or former company with a document. Files are stored privately, seen only by the Misaeng team, and permanently deleted within 72 hours of the decision (at the latest 7 days after upload). Only the result (approved or not, current/former, company name) is kept.",
+      "body": "We verify your current or former company with a document. Files are stored privately, seen only by the Misaeng team, and permanently deleted within 72 hours of the decision (no later than 7 days after upload). We keep only the result: approved or not, current or former, and the company name.",
       "examples": "Accepted: employment verification letter, offer letter, resignation/separation email, W-2, paystub/payslip, employee ID",
-      "hide": "Hide amounts (salary/pay), SSN, address and other personal info. Only the company name and your name need to show.",
-      "deletion": "Files are permanently deleted within 72 hours of the decision, at the latest 7 days after upload."
+      "hide": "Hide pay amounts, SSN, address and other personal info. Only the company name and your name need to show.",
+      "deletion": "Files are permanently deleted within 72 hours of the decision, and no later than 7 days after upload."
     },
     "done": {
-      "body": "We got your documents. We will let you know once the Misaeng team reviews them.",
-      "detail": "You can write posts now (up to 3, visible only to you until approval). Comments open after approval."
+      "body": "We got your documents. We’ll let you know once the Misaeng team reviews them.",
+      "detail": "You can post now (up to 3 posts, visible only to you until approved). Comments open after approval."
     },
     "companyLabel": "Company name",
-    "companyPlaceholder": "e.g. Misaeng LLC",
-    "uploadFailed": "Could not upload the documents. Please try again."
+    "companyPlaceholder": "e.g. Google",
+    "uploadFailed": "Couldn’t upload your documents. Please try again."
   },
   "parentInvite": {
-    "title": "Invite your parents, get {amount}P · up to {max}",
-    "description": "When your parents join with your link, they can read and ask on Q&A · Free. You get {amount}P per parent {days} days after they join (up to {max}).",
+    "title": "Invite your parents for {amount}P each (up to {max})",
+    "description": "When your parents join with your link, they can read and ask questions in Q&A · Free. You get {amount}P per parent {days} days after they join (up to {max}).",
     "verifyFirst": "Verify your school (or workplace) to create an invite link.",
-    "createButton": "Create an invite link",
+    "createButton": "Create invite link",
     "creating": "Creating…",
-    "createFailed": "Could not create the invite link.",
-    "limitReached": "You have invited the maximum of {max} parents.",
+    "createFailed": "Couldn’t create the invite link.",
+    "limitReached": "You’ve invited the maximum of {max} parents.",
     "parentFallback": "Parent",
     "state": {
       "waiting": "Waiting to join · valid until {date}",
@@ -602,16 +602,16 @@
       "forfeited": "Not paid"
     },
     "copyLink": "Copy link",
-    "copyKakao": "Copy KakaoTalk message",
-    "linkCopied": "Invite link copied. Send it to your parent.",
-    "kakaoCopied": "Paste it into KakaoTalk and send.",
+    "copyKakao": "KakaoTalk text",
+    "linkCopied": "Invite link copied. Send it to your parents.",
+    "kakaoCopied": "Copied. Paste it into KakaoTalk and send.",
     "copyFailed": "Could not copy.",
-    "kakaoText": "{name} invited you to Misaeng. See study-in-the-US tips and questions together.",
+    "kakaoText": "{name} invited you to Misaeng. Read tips and questions about student life in the US together.",
     "me": "I",
-    "fairUse": "Parent accounts are linked to yours. If misuse is found (e.g. making a parent account yourself), both accounts may be sanctioned."
+    "fairUse": "Parent accounts are linked to yours. If misuse is found (e.g. making a parent account yourself), both accounts may be restricted."
   },
   "afterVerify": {
-    "parentLine": "Your parents can join you on Misaeng · invite them for {amount}P",
+    "parentLine": "Your parents can join Misaeng too · {amount}P per invite",
     "quizLine": "Take the Misaeng quiz for {amount}P"
   },
   "quiz": {
@@ -622,45 +622,49 @@
     "doneBadge": "Done",
     "title": "Misaeng quiz",
     "intro": "Answer all {total} questions correctly for {amount}P. Wrong answers can be retried right away.",
-    "loadFailed": "Could not load the quiz.",
-    "parentNotAllowed": "The quiz is not available for parent accounts.",
+    "loadFailed": "Couldn’t load the quiz.",
+    "parentNotAllowed": "The quiz isn’t available for parent accounts.",
     "verifyFirst": "Verify your school or workplace to take the quiz.",
     "backToMe": "Back to My page",
     "doneTitle": "Quiz complete!",
     "doneAwarded": "You earned {amount}P.",
-    "doneNoPoints": "All correct. Quiz points are paid once per account.",
+    "doneNoPoints": "All correct! Quiz points can only be earned once per account.",
     "correct": "Correct!",
     "wrong": "Not quite",
     "tryAgain": "Pick another answer.",
     "next": "Next question",
-    "finish": "Finish"
+    "finish": "Finish",
+    "startButton": "Start quiz",
+    "startRetry": "Got one wrong? Just pick again",
+    "startReward": "Get them all right for {amount}P",
+    "startSubtitle": "How to enjoy Misaeng safely,\nin {total} questions"
   },
   "parentAccount": {
     "title": "Parent account",
     "linked": "Linked to the student who invited you.",
     "linkedTo": "Parent account linked to {name}.",
-    "can": "You can post on Q&A · Free, comment on every board, send housing inquiries and ask to buy on the marketplace.",
-    "cannot": "Selling on the marketplace, coffee chats, career questions and mentoring are not available.",
-    "writeCta": "Write on Q&A · Free"
+    "can": "You can post in the feed, comment on every board, send housing inquiries and contact sellers in the Market.",
+    "cannot": "You can’t sell in the Market, use coffee chats or career questions, or sign up as a mentor.",
+    "writeCta": "Post in the feed"
   },
   "parentLanding": {
     "eyebrow": "Parent invite",
     "title": "{name} invited you to Misaeng",
     "someone": "Your child",
-    "body": "Follow your child's life in the US on Misaeng. See study-in-the-US tips and questions together.",
-    "point1": "Ask anything on the Q&A · Free board (anonymous; only a \"Parent\" badge shows).",
+    "body": "Follow your child’s life in the US on Misaeng. Read tips and questions about studying in the US together.",
+    "point1": "Ask anything in the feed (anonymously; only a “Parent” badge shows).",
     "point2": "Read and comment on every board: visas, housing, reviews and more.",
-    "point3": "No school or workplace verification needed.",
-    "agreement": "Your account will be linked to the student who invited you. If misuse is found, both accounts may be sanctioned.",
-    "linkButton": "Link as a parent account",
+    "point3": "Start right away. No school or work verification needed.",
+    "agreement": "Your account will be linked to the student who invited you. If misuse is found, both accounts may be restricted.",
+    "linkButton": "Link as a parent",
     "linking": "Linking…",
-    "linkFailed": "Could not link the account.",
+    "linkFailed": "Couldn’t link the account.",
     "linked": "Linked with {name}. Welcome!",
     "toAnonymous": "Browse Q&A · Free",
     "signupWeb": "Sign up on the web",
     "haveAccount": "I already signed up · Log in",
     "orApp": "Or start in the app",
-    "signedInAs": "Signed in as {email}",
+    "signedInAs": "Logged in as {email}",
     "notFoundTitle": "Invite link not found",
     "notFoundBody": "Check the link or ask your child for a new one.",
     "status": {

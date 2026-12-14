@@ -81,8 +81,8 @@
     "sauna": "Sauna"
   },
   "roomTypes": {
-    "master-w-bath": "Master w/ Bath",
-    "master-wo-bath": "Master w/o Bath",
+    "master-w-bath": "Master w/ bath",
+    "master-wo-bath": "Master w/o bath",
     "regular-bedroom": "Regular",
     "flexroom": "Flex",
     "entire": "Entire unit",
@@ -105,7 +105,7 @@
     "dollarCredit": "${amount} credit"
   },
   "amenityFee": {
-    "unknown": "Not known yet",
+    "unknown": "Unknown",
     "free": "None",
     "mandatoryPersonMonthly": "Required · ${amount}/mo per person",
     "mandatoryPersonYearly": "Required · ${amount}/yr per person",
@@ -139,7 +139,7 @@
   },
   "card": {
     "photoLabel": "{address} photo {number}",
-    "noPhoto": "No photos",
+    "noPhoto": "No photo",
     "moveIn": "Move-in {date}",
     "moveInTbd": "TBD",
     "composition": {
@@ -158,8 +158,8 @@
     "floorPlanLabel": "{address} floor plan"
   },
   "roommateIntro": {
-    "title": "Roommates waiting",
-    "introFallback": "We'll share more details when you reach out.",
+    "title": "Current roommates",
+    "introFallback": "We’ll share more details when you reach out.",
     "male": "Male",
     "female": "Female",
     "worker": "Working professional"
@@ -261,7 +261,7 @@
     "summaryFiltered_other": "{filters} · {count} listings",
     "empty": {
       "title": "No listings match your filters",
-      "description": "Try changing your filters and search again.",
+      "description": "Try different filters.",
       "action": "Reset filters"
     },
     "emptyCity": {
@@ -289,7 +289,7 @@
   "new": {
     "errors": {
       "loginRequired": "Please log in first",
-      "submitFailed": "Couldn't post your listing"
+      "submitFailed": "Couldn’t post your listing"
     },
     "redirectingToLogin": "Taking you to the login page…",
     "teamOnly": {
@@ -340,7 +340,7 @@
         "description": "You already have a place and need someone to live with"
       },
       "sublet": {
-        "label": "Subletting my room for a while",
+        "label": "Sublet my room for a while",
         "shortLabel": "Sublet",
         "description": "Rent out your room short-term as a sublet"
       },
@@ -396,9 +396,9 @@
         "budgetPlaceholder": "e.g. 2200",
         "moveInStartLabel": "Sublet start date",
         "moveInEndLabel": "Sublet end date",
-        "photosHint": "Room/apartment photos recommended · Up to 6 · The first one is the cover",
+        "photosHint": "Room photos recommended · Up to 6 · First one is the cover",
         "titlePlaceholder": "e.g. UES studio sublet, Sep–Nov",
-        "bodyPlaceholder": "Describe the dates, whether it's furnished, transit, utilities and deposit."
+        "bodyPlaceholder": "Share the dates, furnishing, transit, utilities and deposit."
       }
     },
     "card": {
@@ -436,7 +436,7 @@
       "empty": {
         "noPostsTitle": "No roommate or sublet posts yet",
         "noMatchTitle": "No posts match your filters",
-        "firstPost": "Be the first to post and get things started.",
+        "firstPost": "Be the first to post!",
         "verifyToPost": "Verify as a student or professional to post.",
         "loginToPost": "Log in to post."
       },
@@ -463,14 +463,14 @@
         "loadFailed": "Couldn't load the post",
         "typeRequired": "Please choose a type",
         "titleRequired": "Please enter a title",
-        "titleTooLong": "Titles can be up to {max} characters",
+        "titleTooLong": "Keep the title to {max} characters or fewer.",
         "bodyRequired": "Please write something in the body",
-        "bodyTooLong": "The body can be up to {max} characters",
+        "bodyTooLong": "Keep the description to {max} characters or fewer.",
         "fieldRequired": "Please fill in: {field}",
         "fieldSelect": "Please choose: {field}",
         "budgetRange": "Please enter an amount between $0 and ${max}",
-        "endBeforeStart": "The end date must be after the start date",
-        "updateFailed": "Couldn't save your changes",
+        "endBeforeStart": "The end date must be after the start date.",
+        "updateFailed": "Couldn’t save your changes",
         "draftSaveFailed": "Couldn't save the draft",
         "moveInPast": "Choose a move-in date from today onward"
       },
@@ -480,8 +480,8 @@
       "checkingExisting": "Checking for an existing post…",
       "backToPost": "Back to post",
       "backToList": "Back to {board}",
-      "onePostNotice": "You can post {limit} in Roommates · Sublets. If things change, edit or delete your existing post and post again.",
-      "onePostLimit": "one post per account",
+      "onePostNotice": "Each account can have {limit} in Roommates · Sublets. If things change, edit or delete it and post again.",
+      "onePostLimit": "only one post",
       "steps": {
         "type": "What kind of post is it?",
         "basics": "Basic info",
@@ -489,19 +489,19 @@
         "photos": "Photos",
         "photosDescription": "{hint} · Press and drag to reorder · {current}/{max}",
         "details": "Details",
-        "detailsDescription": "Share your lifestyle and terms."
+        "detailsDescription": "Share your lifestyle and what you’re looking for."
       },
-      "subtype": "Type details",
+      "subtype": "Specific type",
       "fields": {
         "title": "Title"
       },
-      "pickSubtypeHint": "Pick a type to see the location, budget and move-in fields.",
+      "pickSubtypeHint": "Pick a type to show the location, budget, and move-in fields.",
       "pickIntentHint": "Choose Offer a room or Find a roommate.",
-      "photosDefaultHint": "Up to {max} · The first one is the cover",
+      "photosDefaultHint": "Up to {max} · first one is the cover",
       "addPhoto": "Add",
       "saving": "Saving…",
       "saveEdit": "Save changes",
-      "submit": "Publish post",
+      "submit": "Post",
       "backToListShort": "Back to list",
       "createHero": {
         "title": "Post in Roommates · Sublets",
@@ -511,7 +511,7 @@
       "updateHero": {
         "eyebrow": "Edit post",
         "title": "Edit your post",
-        "description": "If things change, update the type, location or dates."
+        "description": "If things change, update the type, location, or dates."
       },
       "untitled": "Untitled",
       "perMonth": "/mo",
@@ -598,7 +598,7 @@
     "brokerageLabel": "Brokerage",
     "phoneLabel": "Phone",
     "emailLabel": "Email",
-    "brokerFee": "Broker fee paid by tenant: {amount}",
+    "brokerFee": "Tenant-paid broker fee: {amount}",
     "noFee": "No broker fee for the tenant",
     "fairHousing": "Fair Housing Notice",
     "disclosure": "NY Housing & Anti-Discrimination Disclosure"

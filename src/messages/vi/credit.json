@@ -187,7 +187,7 @@
       "notEligible": {
         "missingFields": "Chưa nhập các bước bắt buộc hoặc loại",
         "falseInfo": "Tên công ty giả hoặc thông tin phóng đại",
-        "anonymous": "Bài ở chuyên mục ẩn danh (chuyên mục này không được tính)",
+        "anonymous": "Bài trên Bảng tin (chuyên mục này không được tính)",
         "capReached": "Bài viết đã đạt mức tối đa tự động",
         "noFinalResult": "Yêu cầu thưởng xét duyệt khi chưa có kết quả cuối cùng"
       }
@@ -253,7 +253,7 @@
     }
   },
   "noEarn": {
-    "anonymous": "Bài viết và bình luận ở chuyên mục ẩn danh (không tính điểm để giữ ẩn danh)",
+    "anonymous": "Bài viết và bình luận trên Bảng tin (không tính điểm để giữ ẩn danh)",
     "otherBoards": "Các chuyên mục khác như bạn cùng phòng, sublet và mua bán (có thể bổ sung sau)",
     "editOnly": "Chỉnh sửa hoặc chỉ thay đổi metadata",
     "reactions": "Chỉ tương tác như thích, upvote hoặc chia sẻ",
@@ -443,7 +443,7 @@
     "revoke": "Thu hồi {label}"
   },
   "referral": {
-    "bindFailed": "Không thể liên kết mã giới thiệu"
+    "bindFailed": "Không liên kết được mã giới thiệu"
   },
   "reviewCard": {
     "title": "Thưởng xét duyệt kết quả cuối cùng",

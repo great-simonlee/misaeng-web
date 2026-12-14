@@ -1,317 +1,317 @@
 {
   "places": {
-    "searchFailed": "Couldn't search places.",
-    "detailsFailed": "Couldn't load place details.",
+    "searchFailed": "Couldn’t search places.",
+    "detailsFailed": "Couldn’t load place details.",
     "placeIdRequired": "placeId is required.",
-    "notFound": "We couldn't find that place.",
-    "invalidCoordinates": "Those coordinates aren't valid.",
-    "mapLoadFailed": "Couldn't load the map.",
+    "notFound": "We couldn’t find that place.",
+    "invalidCoordinates": "Those coordinates aren’t valid.",
+    "mapLoadFailed": "Couldn’t load the map.",
     "placeFallbackName": "Place",
     "addressFallbackName": "Address",
     "locationFallbackName": "Location",
     "venuesCoordinatesRequired": "Latitude and longitude are required.",
-    "venuesLoadFailed": "Couldn't load the list of restaurants."
+    "venuesLoadFailed": "Couldn’t load the list of restaurants."
   },
   "common": {
-    "loginRequired": "Please log in first.",
-    "supabaseNotConfigured": "Supabase isn't configured.",
-    "supabaseNotConfiguredDetail": "Supabase isn't configured. Check NEXT_PUBLIC_SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY.",
-    "supabaseNotConfiguredLocal": "Supabase isn't configured. Locally, this is saved in your browser for now.",
-    "storageNotConfigured": "Supabase Storage isn't configured. Check NEXT_PUBLIC_SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY.",
-    "supabaseUrlInvalid": "NEXT_PUBLIC_SUPABASE_URL isn't a valid URL. Example: https://your-project.supabase.co",
-    "supabaseHostUnreachable": "Can't reach the Supabase project ({hostname}). Check the Project URL in Dashboard → Project Settings → API and update .env.local.",
-    "supabaseConnectFailed": "Couldn't connect to Supabase ({hostname}). Check the Project URL, API key, and your network.",
-    "forbidden": "You don't have permission to do that.",
-    "badRequest": "That request isn't valid.",
-    "postNotFound": "We couldn't find that post.",
+    "loginRequired": "Log in first.",
+    "supabaseNotConfigured": "Supabase isn’t configured.",
+    "supabaseNotConfiguredDetail": "Supabase isn’t configured. Check NEXT_PUBLIC_SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY.",
+    "supabaseNotConfiguredLocal": "Supabase isn’t configured. Locally, this is saved in your browser for now.",
+    "storageNotConfigured": "Supabase Storage isn’t configured. Check NEXT_PUBLIC_SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY.",
+    "supabaseUrlInvalid": "NEXT_PUBLIC_SUPABASE_URL isn’t a valid URL. Example: https://your-project.supabase.co",
+    "supabaseHostUnreachable": "Can’t reach the Supabase project ({hostname}). Check the Project URL in Dashboard → Project Settings → API and update .env.local.",
+    "supabaseConnectFailed": "Couldn’t connect to Supabase ({hostname}). Check the Project URL, API key, and your network.",
+    "forbidden": "You don’t have permission to do that.",
+    "badRequest": "That request isn’t valid.",
+    "postNotFound": "We couldn’t find that post.",
     "accountSuspended": "This account is suspended.",
     "identityVerificationRequired": "To write posts and comments, verify your school or workplace first.",
-    "requestFailed": "Couldn't complete the request. Please try again.",
+    "requestFailed": "Couldn’t complete the request. Please try again.",
     "verificationRequired": "Only members who verified their school or workplace can do this.",
-    "verificationPending": "Your verification is waiting for approval. You can do this as soon as it is approved.",
+    "verificationPending": "Your verification is waiting for approval. You can do this once it’s approved.",
     "reviewVerificationRequired": "Only members who verified their school or workplace can read full reviews."
   },
   "auth": {
-    "ellieoUnavailable": "Can't reach the login server right now. Please try again in a moment.",
-    "noAccessToken": "We didn't receive an access token.",
-    "loginFailed": "Login failed.",
-    "signupFailed": "Sign-up failed.",
-    "googleLoginFailed": "Google login failed.",
-    "googleSignupFailed": "Google sign-up failed.",
-    "agentGoogleSignupFailed": "Google sign-up failed.",
+    "ellieoUnavailable": "Can’t reach the login server right now. Please try again in a moment.",
+    "noAccessToken": "We didn’t receive an access token.",
+    "loginFailed": "Couldn’t log in.",
+    "signupFailed": "Couldn’t sign up.",
+    "googleLoginFailed": "Couldn’t log in with Google. Please try again.",
+    "googleSignupFailed": "Couldn’t sign up with Google.",
+    "agentGoogleSignupFailed": "Couldn’t sign up with Google.",
     "appConnectMissing": "The APP_CONNECT_API_BASE_URL environment variable is required.",
-    "appConnectMissingLogin": "Login isn't available because the APP_CONNECT_API_BASE_URL environment variable is missing.",
+    "appConnectMissingLogin": "Login isn’t available because the APP_CONNECT_API_BASE_URL environment variable is missing.",
     "googleIdTokenRequired": "A Google idToken is required.",
     "googleAccountHint": "You need a Google account registered with Ellieo.",
-    "googleAuthError": "Something went wrong during Google sign-in.",
-    "emailRequired": "Please enter your email.",
-    "passwordRequired": "Please enter your password.",
-    "passwordResetFailed": "Couldn't send the password reset request.",
-    "emailAuthError": "Something went wrong during email sign-in.",
+    "googleAuthError": "Something went wrong during Google login.",
+    "emailRequired": "Enter your email.",
+    "passwordRequired": "Enter your password.",
+    "passwordResetFailed": "Couldn’t request a password reset.",
+    "emailAuthError": "Something went wrong while verifying your email.",
     "sessionExpired": "Your session has expired. Please log in again.",
-    "userInfoUnavailable": "You're logged in, but we couldn't load your account details.",
-    "appleIdTokenRequired": "Apple sign-in token is missing.",
-    "appleLoginFailed": "Couldn't sign in with Apple. Please try again.",
-    "appleSignupFailed": "Couldn't sign up with Apple. Please try again.",
-    "consentRequired": "Please agree to the Terms of Use and Privacy Policy to sign up.",
+    "userInfoUnavailable": "You’re logged in, but we couldn’t load your account details.",
+    "appleIdTokenRequired": "Apple login token is missing.",
+    "appleLoginFailed": "Couldn’t log in with Apple. Please try again.",
+    "appleSignupFailed": "Couldn’t sign up with Apple. Please try again.",
+    "consentRequired": "Agree to the Terms of Use and Privacy Policy to sign up.",
     "refreshTokenRequired": "Refresh token is missing.",
     "invalidCredentials": "Incorrect email or password.",
-    "useSocialLogin": "This account signed up with {provider}. Use 'Continue with {provider}' to log in.",
+    "useSocialLogin": "This email is registered with {provider}. Log in with “Continue with {provider}.”",
     "accountNotFound": "No account found with this email. Check the address or sign up.",
     "emailInUse": "This email is already registered. Log in the way you signed up (Google, Apple or email), or reset your password.",
     "tooManyAttempts": "Too many attempts. Please try again in a moment.",
     "weakPassword": "Password must be at least 8 characters with an uppercase letter, a lowercase letter, a number and a symbol.",
-    "invalidEmail": "Please enter a valid email address.",
+    "invalidEmail": "Enter a valid email address.",
     "accountDisabled": "This account has been restricted. Please contact the Misaeng team.",
-    "verificationSent": "We sent you a code. Please check your inbox.",
-    "codeRequired": "Please enter the code.",
-    "codeInvalid": "That code doesn't match. Please check it again.",
-    "codeExpired": "The code has expired. Please request a new one.",
+    "verificationSent": "We sent you a code. Check your inbox.",
+    "codeRequired": "Enter the code.",
+    "codeInvalid": "That code doesn’t match. Check it and try again.",
+    "codeExpired": "This code has expired. Request a new one.",
     "codeCooldown": "Please wait a moment before requesting again.",
-    "emailNotConfirmed": "Verify your email to sign in. Enter the code we emailed you.",
-    "authUnavailable": "We can't reach the sign-in server right now. Please try again shortly.",
-    "emailUnavailable": "We can't send email right now. Please try again shortly."
+    "emailNotConfirmed": "Verify your email to log in. Enter the code we emailed you.",
+    "authUnavailable": "We can’t reach the login server right now. Please try again in a moment.",
+    "emailUnavailable": "We can’t send email right now. Please try again shortly."
   },
   "profile": {
     "nickname": {
       "tooShort": "Your nickname must be at least {min} characters",
       "tooLong": "Your nickname can be up to {max} characters",
-      "invalidChars": "Use only English letters, numbers and \".\"",
-      "dotEdge": "Your nickname can't start or end with \".\"",
-      "doubleDot": "Your nickname can't have \"..\" in a row"
+      "invalidChars": "Use only English letters, numbers and “.”",
+      "dotEdge": "Your nickname can’t start or end with “.”",
+      "doubleDot": "Your nickname can’t have “..” in a row"
     },
     "nicknameTaken": "That nickname is already taken. Please try another one.",
     "nicknameTakenShort": "That nickname is already taken.",
-    "nicknameCheckFailed": "Couldn't check the nickname.",
-    "nicknameCheckFailedRetry": "Couldn't check the nickname. Please try again in a moment.",
-    "nicknameCheckFailedStatus": "Couldn't check the nickname. (HTTP {status})",
-    "listFailed": "Couldn't load the profile list (HTTP {status})",
-    "invalidGender": "Please choose a valid gender.",
-    "invalidOccupationType": "Please choose a valid occupation type.",
-    "saveFailed": "Couldn't save your profile.",
-    "saveFailedDetail": "Couldn't save your profile: {detail}"
+    "nicknameCheckFailed": "Couldn’t check the nickname.",
+    "nicknameCheckFailedRetry": "Couldn’t check the nickname. Please try again in a moment.",
+    "nicknameCheckFailedStatus": "Couldn’t check the nickname. (HTTP {status})",
+    "listFailed": "Couldn’t load the profile list (HTTP {status})",
+    "invalidGender": "Choose a valid gender.",
+    "invalidOccupationType": "Choose a valid occupation type.",
+    "saveFailed": "Couldn’t save your profile.",
+    "saveFailedDetail": "Couldn’t save your profile: {detail}"
   },
   "upload": {
     "photoUrlRequired": "photoURL is required.",
-    "fileRequired": "Please choose a file to upload.",
+    "fileRequired": "Choose a file to upload.",
     "avatarUploadError": "Something went wrong while uploading your profile photo.",
-    "avatarBucketMissing": "Can't find the Supabase bucket \"{bucket}\". Create a public bucket in Storage.",
+    "avatarBucketMissing": "Can’t find the Supabase bucket “{bucket}.” Create a public bucket in Storage.",
     "storageUploadFailed": "Storage upload failed: {detail}",
     "imageTypeUnsupported": "You can upload JPG, PNG, WEBP, or GIF images only.",
     "imageTooLarge": "Images must be {max} or smaller.",
-    "imageBucketMissing": "Can't find the Supabase bucket \"{bucket}\". Check your buckets in Storage.",
+    "imageBucketMissing": "Can’t find the Supabase bucket “{bucket}.” Check your buckets in Storage.",
     "imageUploadFailedDetail": "Image upload failed: {detail}",
-    "imageUploadFailed": "Couldn't upload the image."
+    "imageUploadFailed": "Couldn’t upload the image."
   },
   "verification": {
-    "codeSendFailed": "Couldn't send the verification code.",
-    "schoolDomainUnsupported": "We don't support this school email domain yet. Ask the Misaeng team to add your school.",
-    "codeInvalid": "The verification code is wrong or has expired.",
+    "codeSendFailed": "Couldn’t send the verification code.",
+    "schoolDomainUnsupported": "We don’t support this school email domain yet. Ask the Misaeng team to add your school.",
+    "codeInvalid": "That code is wrong or has expired.",
     "schoolOtpDisabled": "School email verification is temporarily unavailable.",
-    "schoolEmailRequired": "Please enter your school email (.edu or a registered domain).",
-    "codeRequired": "Please enter the verification code.",
+    "schoolEmailRequired": "Enter your school email (.edu or a registered domain).",
+    "codeRequired": "Enter the verification code.",
     "schoolEmailError": "Something went wrong while verifying your school email.",
-    "companyNameRequired": "Please enter your company name.",
+    "companyNameRequired": "Enter your company name.",
     "companyNameTooLong": "Company name must be {max} characters or fewer.",
     "workEmail": {
-      "required": "Please enter your work email.",
-      "invalidFormat": "Please enter a valid email address.",
-      "personalDomain": "Personal email like Gmail can't be used. Please enter the email you use at work."
+      "required": "Enter your work email.",
+      "invalidFormat": "Enter a valid email address.",
+      "personalDomain": "Personal email like Gmail isn’t accepted. Enter the email you use at work."
     },
     "workplaceAlreadyApproved": "Your workplace is already verified.",
-    "workplacePending": "The Misaeng team is reviewing your workplace verification.",
-    "workplaceStorageMissing": "Workplace verification storage isn't configured.",
-    "workplaceSaveFailed": "Couldn't save the workplace verification request (HTTP {status})",
+    "workplacePending": "The Misaeng team is reviewing your work verification.",
+    "workplaceStorageMissing": "Work verification storage isn’t configured.",
+    "workplaceSaveFailed": "Couldn’t save the work verification request (HTTP {status})",
     "workEmailError": "Something went wrong while verifying your work email.",
-    "schoolAlreadyVerified": "You've already verified this school email.",
+    "schoolAlreadyVerified": "You’ve already verified this school email.",
     "schoolLimitReached": "You can verify up to {max} schools.",
-    "schoolNotVerified": "This school isn't one you've verified.",
+    "schoolNotVerified": "This school isn’t one you’ve verified.",
     "instagram": {
-      "noRequest": "You don't have an Instagram verification in progress.",
+      "noRequest": "You don’t have an Instagram verification in progress.",
       "invalidHandle": "Check your Instagram username. Only letters, numbers, periods and underscores are allowed.",
       "alreadyVerified": "This Instagram account is already verified.",
       "handleTaken": "This Instagram account is already verified, or being verified, by another Misaeng account.",
-      "tooManyRequests": "You can't get more codes today. Please try again tomorrow.",
-      "requestFailed": "Couldn't request Instagram verification.",
-      "saveFailed": "Couldn't save the Instagram verification request."
+      "tooManyRequests": "You can’t get more codes today. Please try again tomorrow.",
+      "requestFailed": "Couldn’t request Instagram verification.",
+      "saveFailed": "Couldn’t save the Instagram verification request."
     }
   },
   "consent": {
-    "termsRequired": "Please agree to the Terms to continue.",
-    "storageNotConfigured": "Consent storage isn't configured.",
+    "termsRequired": "Agree to the Terms to continue.",
+    "storageNotConfigured": "Consent storage isn’t configured.",
     "policyOutdated": "The Terms or Privacy Policy have been updated. Please refresh and agree again."
   },
   "referral": {
     "featureStorageMissing": "Referrals need storage to be configured.",
-    "loadFailed": "Couldn't load your referral info.",
-    "bindFailed": "Couldn't connect the referrer.",
-    "storageNotConfigured": "Referral code storage isn't configured.",
-    "saveFailed": "Couldn't save the referral code.",
-    "codeCreateFailed": "Couldn't create a referral code. Please try again in a moment.",
-    "codeInvalid": "Please check the 8-character referral code.",
+    "loadFailed": "Couldn’t load your referral info.",
+    "bindFailed": "Couldn’t connect the referrer.",
+    "storageNotConfigured": "Referral code storage isn’t configured.",
+    "saveFailed": "Couldn’t save the referral code.",
+    "codeCreateFailed": "Couldn’t create a referral code. Please try again in a moment.",
+    "codeInvalid": "Check the 8-character referral code.",
     "alreadyBound": "You already have a referrer.",
-    "ownCode": "You can't use your own referral code.",
-    "codeNotFound": "That referral code doesn't exist.",
-    "referrerNotFound": "We couldn't find that referrer.",
+    "ownCode": "You can’t use your own referral code.",
+    "codeNotFound": "That referral code doesn’t exist.",
+    "referrerNotFound": "We couldn’t find that referrer.",
     "maxUsesReached": "This referral code can be used by up to {max} people."
   },
   "credit": {
-    "loadFailed": "Couldn't load your Misaeng Points.",
-    "invalidUser": "That user isn't valid.",
-    "saveFailed": "Couldn't save Misaeng Points (HTTP {status})",
-    "reviewListLoadFailed": "Couldn't load the review list.",
-    "reviewRequestNotFound": "We couldn't find that request.",
+    "loadFailed": "Couldn’t load your Misaeng points.",
+    "invalidUser": "That user isn’t valid.",
+    "saveFailed": "Couldn’t save Misaeng points (HTTP {status})",
+    "reviewListLoadFailed": "Couldn’t load the review list.",
+    "reviewRequestNotFound": "We couldn’t find that request.",
     "reviewAlreadyProcessed": "This request has already been handled.",
     "reviewPostMissing": "The post is missing or has been deleted.",
-    "awardFailed": "Couldn't award Misaeng Points. Please check the storage settings.",
-    "processFailed": "Couldn't complete that action.",
-    "reviewSaveFailed": "Couldn't save the review request (HTTP {status})",
-    "reviewStatusLoadFailed": "Couldn't load the review request status.",
-    "reviewBoardIneligible": "Posts on this board can't request extra points.",
+    "awardFailed": "Couldn’t award Misaeng points. Please check the storage settings.",
+    "processFailed": "Couldn’t complete that action.",
+    "reviewSaveFailed": "Couldn’t save the review request (HTTP {status})",
+    "reviewStatusLoadFailed": "Couldn’t load the review request status.",
+    "reviewBoardIneligible": "Posts on this board can’t request extra points.",
     "reviewFinalResultRequired": "Add the final result to your timeline first (approved, card received, offer, rejected, etc.).",
     "reviewAlreadyAwarded": "This post has already received a review bonus.",
     "reviewAlreadyPending": "This is already waiting for review.",
-    "reviewRequestFailed": "Couldn't request extra points.",
+    "reviewRequestFailed": "Couldn’t request extra points.",
     "reviewBonusReplaced": "Since the points update, review points are paid after the team reviews each post instead of this bonus. Please use the points review queue in the ERP."
   },
   "postings": {
-    "loadFailed": "Couldn't load job postings.",
-    "notFound": "This posting isn't available. It may have closed or been taken down."
+    "loadFailed": "Couldn’t load job postings.",
+    "notFound": "This posting isn’t available. It may have closed or been taken down."
   },
   "comments": {
-    "bodyRequired": "Please write a comment.",
+    "bodyRequired": "Write a comment.",
     "bodyTooLong": "Comments can be up to {max} characters.",
-    "parentNotFound": "We couldn't find the comment you're replying to.",
-    "createFailed": "Couldn't post your comment.",
-    "editTargetRequired": "Please choose a comment to edit.",
-    "notFound": "We couldn't find that comment.",
+    "parentNotFound": "We couldn’t find the comment you’re replying to.",
+    "createFailed": "Couldn’t post your comment.",
+    "editTargetRequired": "Choose a comment to edit.",
+    "notFound": "We couldn’t find that comment.",
     "editOwnOnly": "You can only edit your own comments.",
-    "updateFailed": "Couldn't update the comment.",
-    "deleteTargetRequired": "Please choose a comment to delete.",
+    "updateFailed": "Couldn’t update the comment.",
+    "deleteTargetRequired": "Choose a comment to delete.",
     "deleteOwnOnly": "You can only delete your own comments.",
-    "deleteFailed": "Couldn't delete the comment.",
-    "saveFailedRetry": "Couldn't save the comment. Please try again in a moment."
+    "deleteFailed": "Couldn’t delete the comment.",
+    "saveFailedRetry": "Couldn’t save the comment. Please try again in a moment."
   },
   "community": {
-    "invalidBoard": "That board doesn't exist.",
-    "invalidPost": "That post isn't valid.",
-    "companyReselect": "Please choose the company again.",
-    "saveFailed": "Couldn't save your post.",
-    "saveFailedRetry": "Couldn't save your post. Please try again in a moment.",
-    "updateFailed": "Couldn't save your changes.",
-    "deleteFailed": "Couldn't delete it.",
-    "recommendFailed": "Couldn't update your like.",
-    "recommendSaveFailed": "Couldn't save your like. Please try again in a moment.",
-    "beenThereFoodOnly": "You can mark \"Been there\" on food posts only.",
-    "beenThereFailed": "Couldn't update \"Been there\".",
-    "beenThereSaveFailed": "Couldn't save \"Been there\". Please try again in a moment.",
-    "reportSaveFailed": "Couldn't save your report. Please try again in a moment.",
-    "notGuestPost": "This isn't a guest post.",
+    "invalidBoard": "That board doesn’t exist.",
+    "invalidPost": "That post isn’t valid.",
+    "companyReselect": "Choose the company again.",
+    "saveFailed": "Couldn’t save your post.",
+    "saveFailedRetry": "Couldn’t save your post. Please try again in a moment.",
+    "updateFailed": "Couldn’t save your changes.",
+    "deleteFailed": "Couldn’t delete it.",
+    "recommendFailed": "Couldn’t update your like.",
+    "recommendSaveFailed": "Couldn’t save your like. Please try again in a moment.",
+    "beenThereFoodOnly": "You can mark “Been there” on food posts only.",
+    "beenThereFailed": "Couldn’t update “Been there.”",
+    "beenThereSaveFailed": "Couldn’t save “Been there.” Please try again in a moment.",
+    "reportSaveFailed": "Couldn’t save your report. Please try again in a moment.",
+    "notGuestPost": "This isn’t a guest post.",
     "guestPostLinkedElsewhere": "This post is already linked to another account.",
-    "guestClaimFailed": "Couldn't link your guest posts.",
+    "guestClaimFailed": "Couldn’t link your guest posts.",
     "report": {
-      "reasonRequired": "Please choose a reason for reporting.",
+      "reasonRequired": "Choose a reason for reporting.",
       "detailTooLong": "Details can be up to {max} characters.",
-      "otherDetailRequired": "If you choose \"Other\", please describe the reason.",
-      "alreadyReported": "You've already reported this post or comment.",
-      "failed": "Couldn't submit your report."
+      "otherDetailRequired": "If you choose “Other,” tell us why.",
+      "alreadyReported": "You’ve already reported this post or comment.",
+      "failed": "Couldn’t submit your report."
     },
     "write": {
-      "titleBodyRequired": "Please enter a title and body.",
+      "titleBodyRequired": "Enter a title and body.",
       "bodyTooLong": "The body can be up to {max} characters.",
-      "roommateTypeRequired": "Please choose a type.",
+      "roommateTypeRequired": "Choose a type.",
       "roommateTitleTooLong": "The title can be up to {max} characters.",
       "roommateOnePerAccount": "You can have only one roommate or sublet post per account. Edit or delete your existing post, then try again.",
-      "endDateAfterStart": "Please choose an end date after the start date.",
-      "partySizeRequired": "Please enter your party size.",
-      "totalSpendRequired": "Please enter the total amount spent.",
-      "tipIncludedRequired": "Please choose whether the tip is included.",
-      "waitMinutesRequired": "Please enter the wait time (0 if there was none).",
-      "foodCategoryRequired": "Please choose a category (Must-try, Great value, Good vibes, Study spot).",
-      "placeRequired": "Please check the address and restaurant name.",
-      "cptOptTypeRequired": "Please choose a type: CPT, OPT, STEM OPT, visa, or green card.",
-      "cptOptTimelineRequired": "Please add at least one timeline step.",
-      "jobReviewTypeRequired": "Please choose a type: internship, entry-level, experienced, or contract.",
-      "jobReviewTimelineRequired": "Please add at least one hiring step.",
+      "endDateAfterStart": "Choose an end date after the start date.",
+      "partySizeRequired": "Enter your party size.",
+      "totalSpendRequired": "Enter the total amount spent.",
+      "tipIncludedRequired": "Choose whether the tip is included.",
+      "waitMinutesRequired": "Enter the wait time (0 if there was none).",
+      "foodCategoryRequired": "Choose a category (Must-try, Great value, Good vibes, Study spot).",
+      "placeRequired": "Check the address and restaurant name.",
+      "cptOptTypeRequired": "Choose a type: CPT, OPT, STEM OPT, visa, or green card.",
+      "cptOptTimelineRequired": "Add at least one timeline step.",
+      "jobReviewTypeRequired": "Choose a type: internship, entry-level, experienced, or contract.",
+      "jobReviewTimelineRequired": "Add at least one hiring step.",
       "jobReviewStageReviewRequired": "Fill in “How did it go?” for every timeline step. It helps the next applicants a lot.",
       "jobReviewTipsRequired": "Add “Things to watch out for.” It helps the next applicants a lot.",
-      "jobReviewSourceRequired": "Please choose how we reached you.",
-      "jobReviewOutcomeRequired": "Please choose the final result.",
-      "cityRequired": "Please check the city.",
-      "jobReviewCompanyRequired": "Please enter the company name.",
-      "jobReviewCompanyCategoryRequired": "Please choose the company category.",
-      "timelineDateRequired": "Please add a date to every step."
+      "jobReviewSourceRequired": "Choose how you were contacted.",
+      "jobReviewOutcomeRequired": "Choose the final result.",
+      "cityRequired": "Check the city.",
+      "jobReviewCompanyRequired": "Enter the company name.",
+      "jobReviewCompanyCategoryRequired": "Choose the company category.",
+      "timelineDateRequired": "Add a date to every step."
     },
     "roommate": {
       "required": {
         "has-room": {
-          "location": "Please enter your current neighborhood / location.",
-          "budget": "Please enter the roommate's monthly rent ($).",
-          "moveInStart": "Please choose the move-in date.",
-          "moveInEnd": "Please choose the move-out date."
+          "location": "Enter your current neighborhood or location.",
+          "budget": "Enter the roommate’s monthly rent ($).",
+          "moveInStart": "Choose the move-in date.",
+          "moveInEnd": "Choose the move-out date."
         },
         "together": {
-          "location": "Please enter your preferred neighborhood.",
-          "budget": "Please enter your max monthly budget ($).",
-          "moveInStart": "Please choose your preferred move-in date.",
-          "moveInEnd": "Please choose the move-out date."
+          "location": "Enter your preferred neighborhood.",
+          "budget": "Enter your max monthly budget ($).",
+          "moveInStart": "Choose your preferred move-in date.",
+          "moveInEnd": "Choose the move-out date."
         },
         "room": {
-          "location": "Please enter your preferred neighborhood.",
-          "budget": "Please enter your max monthly budget ($).",
-          "moveInStart": "Please choose your preferred move-in date.",
-          "moveInEnd": "Please choose the move-out date."
+          "location": "Enter your preferred neighborhood.",
+          "budget": "Enter your max monthly budget ($).",
+          "moveInStart": "Choose your preferred move-in date.",
+          "moveInEnd": "Choose the move-out date."
         },
         "sublet": {
-          "location": "Please enter the sublet location.",
-          "budget": "Please enter the monthly rent ($).",
-          "moveInStart": "Please choose the sublet start date.",
-          "moveInEnd": "Please choose the sublet end date."
+          "location": "Enter the sublet location.",
+          "budget": "Enter the monthly rent ($).",
+          "moveInStart": "Choose the sublet start date.",
+          "moveInEnd": "Choose the sublet end date."
         }
       }
     },
     "blocks": {
-      "loadFailed": "Couldn't load blocked users.",
-      "failed": "Couldn't block this user. Please try again in a moment.",
-      "unblockFailed": "Couldn't unblock this user. Please try again in a moment.",
-      "targetNotFound": "Couldn't find the post or comment to block.",
-      "self": "You can't block your own post or comment.",
+      "loadFailed": "Couldn’t load blocked users.",
+      "failed": "Couldn’t block this user. Please try again in a moment.",
+      "unblockFailed": "Couldn’t unblock this user. Please try again in a moment.",
+      "targetNotFound": "Couldn’t find the post or comment to block.",
+      "self": "You can’t block your own post or comment.",
       "limit": "You can block up to {max} users.",
-      "notFound": "This user is not in your blocked list.",
+      "notFound": "This user isn’t on your blocked list.",
       "blockedPost": "This post is from a user you blocked."
     },
     "contentBlocked": "Your text contains language that isn’t allowed (profanity, hate speech or sexual harassment). Please edit it and try again.",
     "moderation": {
-      "hidden": "This content was hidden after reports or is no longer available."
+      "hidden": "This post was hidden after reports or is no longer available."
     },
     "marketplace": {
       "zipRequired": "Enter a 5-digit ZIP code for the pickup area."
     },
     "parent": {
-      "boardNotAllowed": "Parent accounts can post on Q&A · Free."
+      "boardNotAllowed": "Parent accounts can post only in the feed."
     },
     "held": {
       "limit": "You can have up to {max} posts waiting for approval. They go public once your workplace is approved.",
-      "commentBlocked": "You can comment once your workplace verification is approved."
+      "commentBlocked": "You can comment once your work verification is approved."
     }
   },
   "guest": {
-    "invalidRequest": "Please check your request.",
-    "nicknameInvalid": "Please enter a display nickname of {min}–{max} characters (not an email address).",
-    "emailInvalid": "Please enter a valid email so we can send you gift card and points updates.",
-    "linkedinRequired": "Please enter your LinkedIn profile URL. Example: linkedin.com/in/your-name",
-    "guidelinesRequired": "Please agree to the community posting guidelines.",
-    "titleRequired": "Please enter a title.",
-    "bodyRequired": "Please share what others should watch out for.",
-    "bodyTooLong": "\"Watch out for\" can be up to {max} characters.",
-    "jobReviewTypeRequired": "Please choose a type: internship, entry-level, experienced, job change, or contract.",
-    "rateLimited": "Please try again in a moment. (Too many requests in a short time)"
+    "invalidRequest": "Check your request.",
+    "nicknameInvalid": "Enter a display nickname of {min}–{max} characters (no email addresses).",
+    "emailInvalid": "Enter a valid email so we can send you gift card and points updates.",
+    "linkedinRequired": "Enter your LinkedIn profile URL. Example: linkedin.com/in/your-name",
+    "guidelinesRequired": "Agree to the community posting guidelines.",
+    "titleRequired": "Enter a title.",
+    "bodyRequired": "Share what others should watch out for.",
+    "bodyTooLong": "“Watch out for” can be up to {max} characters.",
+    "jobReviewTypeRequired": "Choose a type: internship, entry-level, experienced, job change, or contract.",
+    "rateLimited": "Too many requests in a short time. Please try again in a moment."
   },
   "push": {
     "comment": {
       "title": "New comment",
       "body": "{name}: {preview}",
-      "onPost": "New comment on \"{title}\""
+      "onPost": "New comment on your post “{title}”"
     },
     "reply": {
       "title": "New reply",
@@ -322,7 +322,7 @@
       "body": "{title}"
     },
     "credit": {
-      "title": "+{amount} Misaeng Points",
+      "title": "+{amount} Misaeng points",
       "body": "{label} · Balance {balance}"
     },
     "anonymous": "Anonymous",
@@ -334,8 +334,8 @@
           "body": "Your posts now show the Instagram verified badge."
         },
         "rejected": {
-          "title": "Instagram verification wasn't approved",
-          "body": "See the reason on My Page and request again."
+          "title": "Instagram verification wasn’t approved",
+          "body": "See the reason in My page and request again."
         }
       }
     },
@@ -345,20 +345,20 @@
         "body": "Your verification documents were permanently deleted on {date}. Only the verification result is kept."
       },
       "expired": {
-        "title": "Please submit your documents again",
-        "body": "We couldn't review your documents within 7 days, so they were permanently deleted on {date}. You can verify again from your review."
+        "title": "Submit your documents again",
+        "body": "We couldn’t review your documents within 7 days, so they were permanently deleted on {date}. You can verify again from your review."
       },
       "approved": {
         "title": "Review verified",
         "body": "Your review is verified. Your documents will be permanently deleted within 72 hours."
       },
       "rejected": {
-        "title": "Your review couldn't be verified",
-        "body": "See the reason in Account > Verification History. Your documents will be permanently deleted within 72 hours."
+        "title": "Your review couldn’t be verified",
+        "body": "See the reason in My page > Verification history. Your documents will be permanently deleted within 72 hours."
       }
     },
     "postRecommend": {
-      "title": "Someone recommended your post",
+      "title": "Someone liked your post",
       "body": "{title}",
       "bodyNoTitle": "Tap to see your post."
     },
@@ -378,28 +378,28 @@
       },
       "declined": {
         "title": "Coffee chat request not accepted",
-        "body": "{name} couldn't accept your coffee chat request this time."
+        "body": "{name} couldn’t accept your coffee chat request this time."
       },
       "cancelled": {
-        "title": "Coffee chat cancelled",
-        "body": "{name} cancelled the coffee chat."
+        "title": "Coffee chat canceled",
+        "body": "{name} canceled the coffee chat."
       },
-      "refunded": "The {amount} points on hold have been returned.",
+      "refunded": "Your held points ({amount}) have been returned.",
       "times": {
-        "title": "Coffee chat times are here",
-        "body": "{name} sent the times that work for them. Pick one and add a link to confirm."
+        "title": "Coffee chat times are in",
+        "body": "{name} sent times that work for them. Pick one and add a meeting link to confirm."
       },
       "confirmed": {
         "title": "Coffee chat confirmed",
         "body": "{name} confirmed a time. Check the time and link in the app."
       },
       "retime": {
-        "title": "Other times requested",
-        "body": "{name} asked for other times. Please send new times that work for you."
+        "title": "Different times requested",
+        "body": "{name} asked for different times. Send new times that work for you."
       },
       "expired": {
-        "title": "Coffee chat request closed",
-        "body": "No time was set before the deadline, so the request was cancelled."
+        "title": "Coffee chat request expired",
+        "body": "No time was set before the deadline, so the request was canceled."
       }
     },
     "reviewQna": {
@@ -419,7 +419,7 @@
         "title": "Your question expired",
         "body": "There was no answer within 7 days."
       },
-      "refunded": "{amount}P refunded."
+      "refunded": "We’ve refunded {amount}P."
     },
     "marketplace": {
       "newInquiry": {
@@ -432,12 +432,12 @@
     "workplace": {
       "approved": {
         "title": "Workplace verified",
-        "body": "Your workplace is approved. Your posts and comments now go public right away.",
-        "bodyWithPosts": "Your workplace is approved and your {count} waiting post(s) are now public."
+        "body": "Your workplace is verified. Your posts and comments now go public right away.",
+        "bodyWithPosts": "Your workplace is verified, and your waiting posts ({count}) are now public."
       },
       "rejected": {
-        "title": "Workplace verification declined",
-        "body": "Submit again or verify your school instead. Waiting posts are deleted after 30 days.",
+        "title": "Work verification wasn’t approved",
+        "body": "Submit again or verify your school instead. Posts waiting for approval are deleted after 30 days.",
         "bodyWithReason": "Reason: {reason} · Submit again or verify your school instead."
       }
     },
@@ -449,7 +449,7 @@
       }
     },
     "newJobReview": {
-      "title": "Misaeng · Interview & Job Reviews",
+      "title": "Misaeng · Interview & job reviews",
       "body": "A new interview & job review is up!\nAsk the author anything you want to know."
     },
     "newBoardPost": {
@@ -459,18 +459,18 @@
       },
       "roommate": {
         "title": "Misaeng · Roommates & sublets",
-        "body": "A new roommate / sublet post is up."
+        "body": "A new roommate or sublet post is up."
       },
       "status": {
         "title": "Misaeng · CPT · OPT · Visa · Green card",
-        "body": "A new visa / green card review is up."
+        "body": "A new visa or green card review is up."
       },
       "jobReview": {
         "title": "Misaeng · Interview & job reviews",
-        "body": "A new interview / job review is up. Ask the author your questions!"
+        "body": "A new interview & job review is up! Ask the author anything you want to know."
       },
       "anonymous": {
-        "title": "Misaeng · Q&A",
+        "title": "Misaeng · Feed",
         "body": "A new post is up."
       },
       "feed": {
@@ -481,7 +481,7 @@
     "family": {
       "request": {
         "title": "Your parent wants to link accounts",
-        "body": "{name} asked to link as your parent. You can accept or decline."
+        "body": "{name} wants to link as your parent. You can accept or decline."
       },
       "linked": {
         "title": "Linked with your child",
@@ -489,35 +489,35 @@
       },
       "unlinked": {
         "title": "Accounts unlinked",
-        "parentBody": "You are no longer linked with {name}.",
-        "childBody": "You are no longer linked with {name}."
+        "parentBody": "You’re no longer linked with {name}.",
+        "childBody": "You’re no longer linked with {name}."
       },
       "appleCancel": {
         "title": "Cancel the App Store subscription yourself",
-        "body": "You are no longer linked with {name}. To stop the next charge, cancel the subscription in iPhone Settings."
+        "body": "You’re no longer linked with {name}. To stop the next charge, cancel the subscription in iPhone Settings."
       },
       "renewal": {
         "title": "Your child’s Premium renews soon",
         "body": "{name}’s Premium renews on {date} for {price}."
       },
       "trial": {
-        "title": "Your child’s free trial ends soon",
-        "body": "The first Premium charge for {name} ({price}) is on {date}."
+        "title": "Your child’s free Premium trial ends soon",
+        "body": "{name}’s first Premium charge ({price}) is on {date}."
       },
       "digest": {
         "title": "Today on Misaeng",
-        "body": "{postings} new job postings and {visaNews} new visa updates today.",
+        "body": "New job postings today: {postings} · New visa updates: {visaNews}",
         "lastTitle": "Your last Misaeng update",
-        "lastBody": "{postings} new job postings and {visaNews} visa updates today. Your child keeps receiving alerts."
+        "lastBody": "New job postings today: {postings} · Visa updates: {visaNews}. Your child will keep getting alerts."
       }
     },
     "agentLicense": {
       "approved": {
         "title": "You’re a verified Licensed Agent",
-        "body": "Your U.S. real estate license is verified (until {until}). You can now post listings."
+        "body": "Your US real estate license is verified (until {until}). You can now post listings."
       },
       "rejected": {
-        "title": "Agent verification not approved",
+        "title": "Agent verification wasn’t approved",
         "body": "Questions? Email info@misaeng.com. You can apply again anytime."
       }
     },
@@ -534,32 +534,32 @@
     }
   },
   "reviewDocs": {
-    "notReady": "Verification uploads are not available yet. Please try again later.",
-    "failed": "We couldn't process your documents. Please try again later.",
-    "invalidRequest": "Please check your request and try again.",
-    "consentRequired": "Please agree to how verification documents are handled before uploading.",
-    "fileRequired": "Please choose an image to upload.",
+    "notReady": "Verification uploads aren’t available yet. Please try again later.",
+    "failed": "We couldn’t process your documents. Please try again later.",
+    "invalidRequest": "Check your request and try again.",
+    "consentRequired": "Agree to how verification documents are handled before uploading.",
+    "fileRequired": "Choose an image to upload.",
     "tooManyFiles": "You can upload up to {max} files at a time.",
     "fileTooLarge": "Each file must be 10 MB or smaller.",
-    "heicNotSupported": "Please convert HEIC files to JPG before uploading.",
-    "invalidImage": "We couldn't read this image. Please try another file.",
+    "heicNotSupported": "Convert HEIC files to JPG before uploading.",
+    "invalidImage": "We couldn’t read this image. Please try another file.",
     "unsupportedType": "Only JPG, PNG and PDF files can be uploaded.",
     "boardNotEligible": "Only interview and job reviews and OPT, visa and green card posts can be verified.",
     "alreadyVerified": "This post is already verified.",
-    "alreadyPending": "We're already reviewing documents for this post.",
-    "dailyLimit": "You can't upload more verification documents today. Please try again tomorrow.",
-    "notFound": "We couldn't find this verification.",
-    "deleteFailed": "We couldn't delete the files right away. We'll keep retrying automatically.",
-    "workplaceNotDeletable": "Workplace documents can't be deleted while they're being reviewed."
+    "alreadyPending": "We’re already reviewing documents for this post.",
+    "dailyLimit": "You can’t upload more verification documents today. Please try again tomorrow.",
+    "notFound": "We couldn’t find this verification.",
+    "deleteFailed": "We couldn’t delete the files right away. We’ll keep retrying automatically.",
+    "workplaceNotDeletable": "Workplace documents can’t be deleted while they’re being reviewed."
   },
   "points": {
-    "notConfigured": "Points are not available yet. Please try again later.",
-    "notActive": "The new points features have not started yet.",
-    "loadFailed": "Could not load your points.",
-    "requestFailed": "Could not process your points request. Please try again later.",
-    "invalidCursor": "Invalid request. Please reload your history from the start.",
-    "insufficient": "Not enough points. (Needed {required}, available {available})",
-    "monthlyCap": "You've reached this month's limit.",
+    "notConfigured": "Points aren’t available yet. Please try again later.",
+    "notActive": "The new points features haven’t launched yet.",
+    "loadFailed": "Couldn’t load your points.",
+    "requestFailed": "Couldn’t process your points request. Please try again in a moment.",
+    "invalidCursor": "Something went wrong. Reload your history and try again.",
+    "insufficient": "Not enough points (need {required}, you have {available}).",
+    "monthlyCap": "You’ve reached this month’s limit.",
     "featureDisabled": "This feature is not available right now.",
     "identityRequired": "Verify your school or work email to use this.",
     "verificationRequired": "Verify your account (school or work email, or Instagram) to earn points.",
@@ -568,45 +568,45 @@
     "boost": {
       "notAllowed": "Only roommate and sublet posts can be pinned.",
       "notAuthor": "You can only pin your own posts.",
-      "active": "This post is already pinned (until {date}).",
-      "cooldown": "You can pin this post again from {date}.",
+      "active": "This post is already pinned until {date}.",
+      "cooldown": "You can pin this post again on {date}.",
       "monthlyCap": "You can pin posts up to {max} times a month.",
-      "slotsFull": "All top spots are taken right now. One opens on {date}."
+      "slotsFull": "All top spots are taken. One opens up on {date}."
     },
     "coffeeChat": {
-      "agreeRequired": "Please agree to the coffee chat notice.",
-      "topicRequired": "Please enter a coffee chat topic.",
+      "agreeRequired": "Agree to the coffee chat notice.",
+      "topicRequired": "Enter a coffee chat topic.",
       "topicTooLong": "The topic can be up to {max} characters.",
       "messageTooLong": "The message can be up to {max} characters.",
       "monthlyCap": "You can request up to {max} coffee chats a month.",
       "notFound": "Coffee chat request not found.",
-      "invalidTransition": "This request cannot be changed in its current state.",
-      "cannotCancel": "A scheduled coffee chat cannot be cancelled here. Please contact our team.",
-      "mentorConsent": "Mentor notice and consent\n· When you write an interview or job review with career questions or coffee chats on, you're registered as a mentor automatically. Once your offer verification is approved, the mentor list shows you as 'Career questions' / 'Coffee chats'. You can stop anytime by turning both off on your reviews or in mentor settings.\n· Your reviews on the boards stay anonymous. In a coffee chat, however, the other person may see your face and name.\n· Career questions are sent privately by juniors who read your review. You can reply in writing or decline within 7 days, and you earn Misaeng points for each answer.\n· Juniors always attach their LinkedIn when they send a career question or request a coffee chat. You can look at it before accepting or declining.\n· When a coffee chat request comes in, you send 1 to 3 times that work for you; the requester picks one and sends a Zoom or Google Meet link. Misaeng only helps you connect.\n· Your LinkedIn goes along with the coffee chat times you send and is shown to the requester once they confirm a time.\n· Coffee chat mentoring comes with no reward of any kind, including points. Company referral bonuses follow each company's own program.\n· Career advice is your personal opinion, and Misaeng is not responsible for what is said in conversations or answers.",
-      "mentorRequired": "Please choose a mentor for your coffee chat.",
-      "mentorUnavailable": "You can't request a coffee chat with this mentor right now.",
-      "selfRequest": "You can't request a coffee chat with yourself.",
+      "invalidTransition": "This can’t be changed right now.",
+      "cannotCancel": "You can’t cancel a scheduled coffee chat yourself. Please contact the Misaeng team.",
+      "mentorConsent": "Mentor notice and consent\n· Your reviews on the boards stay anonymous. In a coffee chat, however, the other person may see your face and name.\n· Mentoring comes with no reward of any kind, including points. Company referral bonuses follow each company’s own program.\n· When a request comes in, you send 1 to 3 times that work for you; the requester picks one and sends a Zoom or Google Meet link. Misaeng only helps you connect.\n· Career advice is your personal opinion, and Misaeng is not responsible for what is said in the conversation.\n· Your LinkedIn goes along with the times you send and is shown to the requester once they confirm a time.",
+      "mentorRequired": "Choose a mentor for your coffee chat.",
+      "mentorUnavailable": "You can’t request a coffee chat with this mentor right now.",
+      "selfRequest": "You can’t request a coffee chat with yourself.",
       "mentorBusy": "This mentor has many requests waiting for an answer. Please try again later.",
-      "duplicateOpen": "You already have a request waiting for this mentor's answer.",
-      "timesRequired": "Please choose 1 to 3 preferred times.",
+      "duplicateOpen": "You already have a request waiting for this mentor’s answer.",
+      "timesRequired": "Choose 1 to 3 preferred times.",
       "timesInvalid": "Times must be at least 6 hours from now and within 30 days.",
-      "scheduledAtInvalid": "Please pick one of the available times.",
-      "zoomLinkInvalid": "Please enter a valid Zoom or Google Meet link (starting with https://).",
-      "cancelTooLate": "A coffee chat can't be cancelled less than 6 hours before it starts.",
-      "invalidAction": "This request isn't supported.",
+      "scheduledAtInvalid": "Pick one of the available times.",
+      "zoomLinkInvalid": "Enter a valid Zoom or Google Meet link (starting with https://).",
+      "cancelTooLate": "You can’t cancel a coffee chat less than 6 hours before it starts.",
+      "invalidAction": "This request isn’t supported.",
       "reasonTooLong": "The reason can be up to {max} characters.",
-      "reportReasonRequired": "Please enter a reason for the report.",
-      "mentorNotEligible": "Only users with an approved offer (hired) review verification can become mentors.",
-      "mentorConsentRequired": "Please agree to the mentor notice.",
+      "reportReasonRequired": "Enter a reason for the report.",
+      "mentorNotEligible": "You can become a mentor only after your offer review is verified.",
+      "mentorConsentRequired": "Agree to the mentor notice.",
       "mentorConsentOutdated": "The notice has changed. Please review the latest version and agree again.",
-      "mentorRoleRequired": "Please enter your role or title.",
+      "mentorRoleRequired": "Enter your role or title.",
       "mentorRoleTooLong": "The role or title can be up to {max} characters.",
       "mentorIntroTooLong": "The intro can be up to {max} characters.",
       "mentorTopicsInvalid": "Add up to {max} topics, each up to {chars} characters.",
-      "nicknameRequired": "Please set a nickname before registering as a mentor.",
+      "nicknameRequired": "Set a nickname before registering as a mentor.",
       "linkedinRequired": "Enter your LinkedIn profile URL.",
       "linkedinInvalid": "Enter a valid LinkedIn profile URL (https://www.linkedin.com/in/…).",
-      "requestDisclaimer": "Coffee chats are voluntary conversations with mentors. Misaeng does not guarantee any referral, interview, or employment outcome. Any referral is made solely at the mentor's personal discretion and is subject to the policies of the mentor's employer. Misaeng does not receive any monetary benefit from coffee chats or referrals, and mentors are not compensated by Misaeng. When you send a request, your LinkedIn is shared with the mentor. When you send a request, points are put on hold; they are spent when you pick one of the mentor's times and confirm it with a Zoom or Google Meet link. Misaeng does not check whether the call took place. After confirming, points are refunded only if the mentor cancels or you cancel at least 24 hours before the start. If the mentor doesn't show up, please report it in the app."
+      "requestDisclaimer": "Coffee chats are voluntary conversations with mentors. Misaeng does not guarantee any referral, interview, or employment outcome. Any referral is made solely at the mentor’s personal discretion and is subject to the policies of the mentor’s employer. Misaeng does not receive any monetary benefit from coffee chats or referrals, and mentors are not compensated by Misaeng. When you send a request, your LinkedIn is shared with the mentor. When you send a request, points are put on hold; they are spent when you pick one of the mentor’s times and confirm it with a Zoom or Google Meet link. Misaeng does not check whether the call took place. After confirming, points are refunded only if the mentor cancels or you cancel at least 24 hours before the start. If the mentor doesn’t show up, please report it in the app."
     },
     "push": {
       "earned": {
@@ -620,39 +620,39 @@
       "coffeeChat": {
         "scheduled": {
           "title": "Your coffee chat is scheduled",
-          "body": "Check the details on your account page."
+          "body": "Check the details in My page."
         },
         "completed": {
           "title": "Coffee chat completed",
-          "body": "Your reserved {name} have been used."
+          "body": "Your held {name} have been spent."
         },
         "cancelled": {
-          "title": "Your coffee chat was cancelled",
-          "body": "Your reserved {name} were not used."
+          "title": "Your coffee chat was canceled",
+          "body": "Your held {name} weren’t spent."
         },
         "no_show": {
           "title": "Coffee chat marked as no-show",
-          "body": "You were marked as absent, so your reserved {name} have been used."
+          "body": "You were marked as a no-show, so your held {name} were spent."
         }
       }
     },
     "reviewQna": {
-      "tooShort": "Please write at least 5 characters.",
-      "postUnavailable": "You can't ask about this review.",
-      "ownReview": "You can't ask about your own review.",
-      "authorUnavailable": "You can't ask this author right now.",
+      "tooShort": "Your question needs at least 5 characters.",
+      "postUnavailable": "You can’t ask about this review.",
+      "ownReview": "You can’t ask about your own review.",
+      "authorUnavailable": "You can’t ask this author right now.",
       "notFound": "Question not found.",
-      "answerRequired": "Please write an answer.",
+      "answerRequired": "Write an answer.",
       "closed": "This question is already closed.",
-      "reportReasonRequired": "Please enter a reason for the report.",
+      "reportReasonRequired": "Enter a reason for the report.",
       "tooMany": "You can send up to 3 questions at once.",
-      "questionsClosed": "The author isn't taking questions on this review.",
+      "questionsClosed": "The author isn’t taking questions on this review.",
       "linkedinRequired": "Add your LinkedIn profile URL to send a question."
     },
-    "parentNotAllowed": "This is not available for parent accounts."
+    "parentNotAllowed": "This isn’t available for parent accounts."
   },
   "account": {
-    "deleted": "This account has been deleted. You can’t sign in with it again.",
+    "deleted": "This account has been deleted. You can’t log in with it again.",
     "deleteFailed": "We couldn’t delete your account. Please try again in a moment.",
     "deletedUser": "Deleted user"
   },
@@ -660,27 +660,27 @@
     "invalidTarget": "We couldn’t find the post to save.",
     "loadFailed": "Couldn’t load your saved posts. Please try again shortly.",
     "saveFailed": "Couldn’t save. Please try again shortly.",
-    "tooMany": "You can move up to {max} saves at once."
+    "tooMany": "You can move up to {max} saved posts at once."
   },
   "support": {
-    "disabled": "We can't take inquiries right now. Please try again later.",
-    "emptyMessage": "Please enter a message.",
+    "disabled": "We can’t take inquiries right now. Please try again later.",
+    "emptyMessage": "Enter a message.",
     "tooLong": "Messages can be up to 2,000 characters.",
-    "tooMany": "You're sending messages too quickly. Please wait a moment.",
-    "titleRequired": "Please enter a subject.",
-    "notFound": "We couldn't find this conversation.",
-    "verifyRequired": "Housing inquiries are available after school or work email verification.",
-    "profileInvalid": "Please check the required housing details.",
-    "failed": "We couldn't process your inquiry. Please try again later.",
+    "tooMany": "You’re sending messages too quickly. Please wait a moment.",
+    "titleRequired": "Enter a subject.",
+    "notFound": "We couldn’t find this conversation.",
+    "verifyRequired": "Verify your school or work email to send housing inquiries.",
+    "profileInvalid": "Check the required housing details.",
+    "failed": "We couldn’t process your inquiry. Please try again later.",
     "notConfigured": "Inquiries are not set up yet.",
     "push": {
       "housingTitle": "Reply from {name}",
       "inquiryTitle": "Your inquiry got a reply",
       "reportResolvedTitle": "We handled your report",
       "reportResolvedBody": "We reviewed it and took action. Thanks for keeping Misaeng safe.",
-      "reportDismissedBody": "We reviewed it and it doesn't break our rules. Thanks for letting us know.",
+      "reportDismissedBody": "We reviewed it and it doesn’t break our rules. Thanks for letting us know.",
       "feedbackShippedTitle": "Your feedback made it into Misaeng 🎉",
-      "feedbackShippedBody": "\"{title}\" — see it in Talking with Misaeng members."
+      "feedbackShippedBody": "“{title}” — see it in Talking with members."
     },
     "email": {
       "housingSubject": "[Misaeng] New reply to your housing inquiry",
@@ -688,20 +688,20 @@
       "housingLine": "Open the Misaeng app to read and reply.",
       "inquirySubject": "[Misaeng] Your inquiry got a reply",
       "inquiryTitle": "Your inquiry got a reply",
-      "inquiryLine": "The Misaeng team replied to \"{title}\".",
+      "inquiryLine": "The Misaeng team replied to “{title}.”",
       "openApp": "Open in the Misaeng app",
       "openWeb": "View reply",
-      "footer": "This is a send-only address. Please reply in the Misaeng app or website."
+      "footer": "This is a send-only address. To reply, use the Misaeng app or website."
     },
     "ellieoEmail": {
       "housingSubject": "[Ellieo] New reply to your housing inquiry",
       "housingTitle": "New reply to your housing inquiry",
-      "housingLine": "The Ellieo team replied about \"{title}\".",
+      "housingLine": "The Ellieo team replied about “{title}.”",
       "inquirySubject": "[Ellieo] Your inquiry got a reply",
       "inquiryTitle": "Your inquiry got a reply",
-      "inquiryLine": "The Ellieo team replied to \"{title}\".",
+      "inquiryLine": "The Ellieo team replied to “{title}.”",
       "openWeb": "View reply",
-      "footer": "This is a send-only address. Please reply on ellieo.com."
+      "footer": "This is a send-only address. To reply, go to ellieo.com."
     }
   },
   "companies": {
@@ -709,30 +709,30 @@
     "tooMany": "You can’t add more companies today. Please try again tomorrow."
   },
   "parents": {
-    "verificationNotAllowed": "Parent accounts do not verify a school or workplace.",
-    "notReady": "Parent invites are not ready yet. Please try again later.",
-    "parentCannotInvite": "Parent accounts cannot invite other parents.",
+    "verificationNotAllowed": "Parent accounts don’t need school or work verification.",
+    "notReady": "Parent invites aren’t ready yet. Please try again later.",
+    "parentCannotInvite": "Parent accounts can’t invite other parents.",
     "verifyFirst": "Verify your school (or workplace) to invite your parents.",
     "limit": "You can invite up to {max} parents.",
-    "inviteNotFound": "This invite link was not found.",
+    "inviteNotFound": "We couldn’t find this invite link.",
     "inviteUsed": "This invite link has already been used.",
     "inviteRevoked": "This invite link is no longer available.",
     "inviteExpired": "This invite link has expired. Ask your child for a new one.",
-    "ownInvite": "You cannot use your own invite link.",
+    "ownInvite": "You can’t use your own invite link.",
     "alreadyParent": "This account is already linked to a student as a parent.",
-    "accountIneligible": "Accounts with a school/workplace verification or their own parent invites cannot become parent accounts. Please sign up with a new account.",
-    "agreementRequired": "Please confirm the account link notice.",
-    "failed": "Could not process the parent invite. Please try again.",
-    "notParent": "This is not a parent account.",
-    "alreadyLinked": "This parent account is already linked to this student."
+    "accountIneligible": "Accounts that have verified a school or workplace, or invited a parent, can’t become parent accounts. Please sign up with a new account.",
+    "agreementRequired": "Confirm the account link notice.",
+    "failed": "Couldn’t process the parent invite. Please try again in a moment.",
+    "notParent": "This isn’t a parent account.",
+    "alreadyLinked": "This parent account is already linked to this child."
   },
   "quiz": {
-    "parentNotAllowed": "The quiz is not available for parent accounts.",
+    "parentNotAllowed": "The quiz isn’t available for parent accounts.",
     "verifyFirst": "Verify your school or workplace to take the quiz.",
-    "failed": "Could not save the quiz result. Please try again."
+    "failed": "Couldn’t save your quiz result. Please try again."
   },
   "family": {
-    "notReady": "Linking family accounts is not ready yet. Please try again later.",
+    "notReady": "Family account linking isn’t ready yet. Please try again later.",
     "failed": "Something went wrong. Please try again.",
     "notParent": "Only a parent account can do this.",
     "notLinked": "This member is not linked to you.",
@@ -741,8 +741,8 @@
     "tooManyPending": "You can have up to {max} pending requests.",
     "dailyLimit": "You can send up to {max} requests a day. Please try again tomorrow.",
     "alreadyLinked": "This child is already linked to you.",
-    "requestNotFound": "This link request was not found.",
-    "emailMismatch": "This account doesn’t use the email the request was sent to. Sign in with that email, or verify that school email, then open the request again.",
+    "requestNotFound": "We couldn’t find this link request.",
+    "emailMismatch": "This account doesn’t use the email the request was sent to. Log in with that email, or verify it as your school email, then open the request again.",
     "requestExpired": "This request has expired. Ask your parent to send a new one.",
     "requestClosed": "This request can no longer be accepted.",
     "childIsParent": "A parent account can’t be linked as a child.",
@@ -752,7 +752,7 @@
       "OWN_SUBSCRIPTION": "Your child already has their own Premium subscription.",
       "OTHER_PARENT": "Another parent already pays for this child’s Premium.",
       "ALREADY_PAID_BY_YOU": "You already pay for this child’s Premium.",
-      "IN_APP_LIMIT": "In the app you can pay for one child’s subscription. Please pay for other children on the web."
+      "IN_APP_LIMIT": "In the app, you can pay for only one child’s subscription. Pay for other children on the web."
     }
   },
   "familyMail": {
@@ -760,37 +760,37 @@
     "someone": "Someone",
     "child": "your child",
     "parent": "your parent",
-    "open": "Open Misaeng",
+    "open": "View on Misaeng",
     "manage": "Manage subscription",
-    "refundLine": "Within 7 days of the first charge you can get a full refund (Subscription & Refund Policy).",
+    "refundLine": "You can get a full refund within 7 days of your first charge (Subscription & Refund Policy).",
     "request": {
       "subject": "{name} wants to link as your parent on Misaeng",
       "title": "{name} wants to link as your parent",
-      "line1": "{name} would like to link their Misaeng parent account with yours.",
-      "line2": "Once linked, your parent sees only your nickname and your Premium status (plan and next charge date) — never your posts, comments or activity.",
+      "line1": "{name} wants to link to your Misaeng account as your parent.",
+      "line2": "Once linked, your parent can see only your nickname and Premium status (plan and next charge date), never your posts, comments or activity.",
       "line3": "Not a Misaeng member yet? Sign up, then open this link again to accept. The request is valid for 14 days, and nothing is linked until you accept.",
-      "button": "View the request"
+      "button": "View request"
     },
     "linked": {
-      "subject": "You are now linked with {name}",
-      "title": "You are now linked with {name}",
+      "subject": "You’re now linked with {name}",
+      "title": "You’re now linked with {name}",
       "line1": "{name} accepted your link request.",
-      "line2": "You can now buy or manage their Premium under “Children” on My Page."
+      "line2": "You can now buy or manage their Premium under “Children” in My page."
     },
     "unlinked": {
-      "subject": "You are no longer linked with {name}",
-      "title": "You are no longer linked with {name}",
-      "parentLine": "You are no longer linked with {name}.",
-      "childLine": "You are no longer linked with {name}.",
-      "renewalStopped": "The Premium you paid for your child will not renew. Your child keeps it until the end of the period already paid.",
-      "childKeeps": "The Premium your parent paid for stays on until the end of the period already paid."
+      "subject": "You’re no longer linked with {name}",
+      "title": "You’re no longer linked with {name}",
+      "parentLine": "You’re no longer linked with {name}.",
+      "childLine": "You’re no longer linked with {name}.",
+      "renewalStopped": "Your child’s Premium won’t renew. They can keep using it until the end of the paid period.",
+      "childKeeps": "The Premium your parent paid for stays active until the end of the paid period."
     },
     "appleCancel": {
-      "subject": "Please cancel the App Store subscription yourself",
-      "title": "App Store subscriptions must be canceled by you",
-      "line1": "You are no longer linked with {name}. Your child keeps Premium until {date}.",
+      "subject": "Please cancel your App Store subscription",
+      "title": "You need to cancel App Store subscriptions yourself",
+      "line1": "You’re no longer linked with {name}. Your child keeps Premium until {date}.",
       "line2": "Misaeng can’t cancel an App Store subscription for you. To stop the next charge, cancel it yourself.",
-      "line3": "How: iPhone Settings > your name (Apple Account) > Subscriptions > Misaeng Premium > Cancel Subscription"
+      "line3": "How to cancel: iPhone Settings > your name (Apple Account) > Subscriptions > Misaeng Premium > Cancel Subscription"
     },
     "renewal": {
       "subject": "{name}’s Misaeng Premium renews soon",
@@ -798,12 +798,12 @@
       "line": "{name}’s Premium ({plan}) renews automatically on {date} for {price}."
     },
     "trial": {
-      "subject": "{name}’s Premium free trial ends soon",
-      "title": "The first charge is on {date}",
-      "line": "When {name}’s free trial ends on {date}, {price} ({plan}) will be charged and the subscription renews automatically."
+      "subject": "{name}’s free Premium trial ends soon",
+      "title": "Your first charge is on {date}",
+      "line": "{name}’s free Premium trial ends on {date}. Then {price} ({plan}) will be charged, and the subscription renews automatically."
     },
     "cancel": {
-      "stripe": "To stop it, cancel before then in Misaeng My Page > Children > “Manage subscription”.",
+      "stripe": "To stop it, cancel before then in Misaeng: My page > Children > “Manage subscription.”",
       "apple": "To stop it, cancel before then in iPhone Settings > your name (Apple Account) > Subscriptions.",
       "google": "To stop it, cancel before then in the Google Play app > Profile > Payments & subscriptions > Subscriptions."
     },
@@ -818,19 +818,19 @@
       "title": "New on Misaeng today",
       "postings": "New job postings: {count}",
       "visaNews": "New visa updates: {count}",
-      "note": "For 14 days after you paid for your child’s Premium, we send the number of new updates across Misaeng each morning. We never share your child’s activity.",
-      "last": "This is the last update. Your child keeps receiving Premium alerts.",
-      "unsubscribe": "To stop these updates: {url}",
+      "note": "For 14 days after you pay for your child’s Premium, we email you each morning with how many new updates were posted on Misaeng. We never share your child’s activity.",
+      "last": "This is your last update. Your child will keep getting Premium alerts.",
+      "unsubscribe": "To stop these emails: {url}",
       "button": "Browse Misaeng"
     }
   },
   "translate": {
-    "invalid": "Please check the message and language to translate.",
-    "tooLong": "This message is too long. Up to {max} characters can be translated.",
+    "invalid": "Check the message and language to translate.",
+    "tooLong": "This message is too long to translate (max {max} characters).",
     "rateLimited": "Too many translation requests. Please try again in a moment.",
-    "unavailable": "Translation isn't available right now. Please try again later.",
-    "failed": "Couldn't translate this message. Please try again in a moment.",
-    "appOnly": "This works in the Misaeng app only.",
-    "notFound": "This message can't be translated."
+    "unavailable": "Translation isn’t available right now. Please try again later.",
+    "failed": "Couldn’t translate this message. Please try again in a moment.",
+    "appOnly": "This is only available in the Misaeng app.",
+    "notFound": "This message can’t be translated."
   }
 }
