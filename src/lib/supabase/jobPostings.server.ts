@@ -12,6 +12,7 @@ import { DEGREE_LABELS, JOB_FUNCTIONS, type DegreeLevel, type JobFunction } from
 import { previousPayFor, storedPay, type PayHistoryRow } from '@lib/company/postingPay'
 import { minDegreeOf } from '@lib/company/postingList'
 import { internTermFor } from '@lib/jobs/internTerm'
+import { isLinkOnlySummary, linkOnlyPostingSummary } from '@lib/jobs/linkOnly'
 
 /*
  * 채용 공고는 ellieo-erp 관리자 화면(Jobs → Postings)에서 검토하고 Supabase Postgres에 있다
@@ -71,6 +72,8 @@ type PostingRow = {
     minDegree?: unknown
     /** { unit, min, max } (ellieo-erp normalizePay) */
     pay?: unknown
+    /** 링크만 있는 공고 (국제기구, src/lib/jobs/linkOnly.ts): 요약은 { linkOnly: true } 뿐 */
+    linkOnly?: unknown
   } | null
   visa_sponsorship: string | null
   created_at: string
@@ -175,13 +178,19 @@ async function fetchPostingRows(filters: string): Promise<PostingRow[] | null> {
 
 type ListedCompany = Awaited<ReturnType<typeof listActiveCompanies>>[number]
 
-/** 공고 행 → 사용자에게 보이는 공고. 요약이 없거나 링크가 이상하거나 레벨이 다르면 null. */
+/**
+ * 공고 행 → 사용자에게 보이는 공고. 요약이 없거나 링크가 이상하거나 레벨이 다르면 null.
+ * 링크만 있는 공고(summary = { linkOnly: true }, 국제기구)는 요약 없이도 보이고, 요약·번역·급여는 비워 둔다.
+ */
 function toStoredPosting(row: PostingRow, company: ListedCompany | undefined, history: PayHistoryRow[]): StoredPosting | null {
-  const overview = lines(row.summary?.overview)
-  if (!company || !overview.length || !isHttpsUrl(row.source_url)) return null
+  if (!company || !isHttpsUrl(row.source_url)) return null
   if (!LEVELS.includes(row.level as PostingLevel)) return null
+  if (isLinkOnlySummary(row.summary)) return toLinkOnlyPosting(row, company)
+  const overview = lines(row.summary?.overview)
+  if (!overview.length) return null
   const qualifications = lines(row.summary?.qualifications)
   return {
+    linkOnly: false,
     id: row.id,
     company: {
       id: company.id,
@@ -230,6 +239,43 @@ function toStoredPosting(row: PostingRow, company: ListedCompany | undefined, hi
       { id: row.id, companyId: row.company_id, title: row.title, level: row.level, createdAt: new Date(row.created_at).getTime() },
       history,
     ),
+  }
+}
+
+/**
+ * 링크만 있는 공고: 기관이 쓴 영어 제목, 기관, 지역, 레벨, 마감일, 공식 링크만. 요약·번역이 없고
+ * (요약 항목은 모두 빈 값, 학력 'unspecified', 급여 null), 지난 시즌 급여 비교도 하지 않는다.
+ */
+function toLinkOnlyPosting(row: PostingRow, company: ListedCompany): StoredPosting {
+  return {
+    linkOnly: true,
+    id: row.id,
+    company: {
+      id: company.id,
+      slug: company.slug,
+      name: company.name,
+      logoUrl: company.logoUrl,
+      industry: company.industry,
+    },
+    title: row.title,
+    level: row.level as PostingLevel,
+    internTerm: internTermFor({ level: row.level, column: row.intern_term, title: row.title, workType: '' }),
+    jobFunction: JOB_FUNCTIONS.includes(row.job_function as JobFunction) ? (row.job_function as JobFunction) : null,
+    workArrangement: ARRANGEMENTS.includes(row.work_arrangement as WorkArrangement)
+      ? (row.work_arrangement as WorkArrangement)
+      : 'unknown',
+    regions: Array.isArray(row.regions) ? row.regions.filter((r) => typeof r === 'string') : [],
+    summary: linkOnlyPostingSummary(),
+    summaryTranslations: {},
+    noSponsorship: false,
+    applyBy: row.apply_by || null,
+    tags: Array.isArray(row.tags) ? row.tags.filter((t) => typeof t === 'string') : [],
+    applyUrl: row.source_url,
+    postedAt: new Date(row.created_at).getTime(),
+    pay: null,
+    // 제목에 학력이 있으면 그 값 ("Master's …"), 없으면 'any' (앱 필터에서 숨지 않게)
+    minDegree: minDegreeOf(row.title, []),
+    previousPay: [],
   }
 }
 

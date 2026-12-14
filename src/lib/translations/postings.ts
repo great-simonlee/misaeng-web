@@ -88,6 +88,8 @@ export function localizePosting(
   requested: Locale,
 ): PublicPosting & { i18n: ContentI18n } {
   const { summaryTranslations, ...rest } = posting
+  // 링크만 있는 공고: 번역할 요약이 없다. 기관이 쓴 영어 제목을 그대로 (번역 대기 안내도 띄우지 않게 'original')
+  if (rest.linkOnly) return { ...rest, i18n: { sourceLocale: 'en', displayLocale: 'en', state: 'original' } }
   const locale = POSTING_LOCALE_FALLBACK[requested] ?? requested
   const base = { sourceLocale: POSTING_SOURCE_LOCALE, displayLocale: locale }
   if (locale === POSTING_SOURCE_LOCALE) return { ...rest, i18n: { ...base, state: 'original' } }

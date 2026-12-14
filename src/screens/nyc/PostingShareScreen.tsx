@@ -9,7 +9,7 @@ import { BoardPageShell } from '@widgets/nyc/BoardPageShell'
 import { CompanyMark } from '@widgets/nyc/CompanyBrand'
 import { EmptyState } from '@widgets/nyc/EmptyState'
 import { MisaengStoreButtons } from '@widgets/nyc/MisaengStoreButtons'
-import { PostingChips } from '@widgets/nyc/PostingCard'
+import { DeadlineText, LinkOnlyNotice, PostingChips } from '@widgets/nyc/PostingCard'
 import { useTrackView } from '@lib/analytics/useTrackView'
 
 /** 공유 링크에서 바로 보이는 "어떤 일을 하나요" 줄 수. 나머지는 흐리게 가리고 앱으로 보낸다. */
@@ -18,6 +18,7 @@ const TEASER_LINES = 3
 /**
  * 앱에서 공유한 공고 하나 (/[city]/companies/postings/[id]). 회원이 아니어도 보이는 맛보기:
  * 회사·레벨·제목·지역과 업무 소개 앞 3줄까지. 전체 요약·지원 링크는 앱(misaeng://posting/<id>)에서.
+ * 링크만 있는 공고(posting.linkOnly, 국제기구)는 요약이 없어 마감일과 "공식 페이지에서 확인" 안내 · 공식 페이지 버튼만.
  * posting이 null이면 마감됐거나 내려간 공고.
  */
 export function PostingShareScreen({ posting }: { posting: PublicPosting | null }) {
@@ -56,16 +57,12 @@ function PostingTeaser({ posting }: { posting: PublicPosting }) {
   const href = useCityPath()
   const t = useT('companies')
   const format = useFormat()
-  const { summary } = posting
   // 보고 있는 도시(뉴욕 등)가 지역 목록 맨 앞에 오도록
   const regions = cityFirst(posting.regions, city)
   const postedDate =
     Number.isFinite(posting.postedAt) && posting.postedAt > 0
       ? format.date(posting.postedAt, { month: 'short', day: 'numeric' })
       : ''
-  const shown = summary.overview.slice(0, TEASER_LINES)
-  // 흐리게 보이는 부분: 남은 업무 소개 + 자격요건 앞부분 (내용은 앱에서)
-  const hidden = [...summary.overview.slice(TEASER_LINES), ...summary.qualifications].slice(0, 4)
 
   return (
     <article lang={posting.i18n?.state === 'pending' ? posting.i18n.sourceLocale : undefined}>
@@ -88,10 +85,36 @@ function PostingTeaser({ posting }: { posting: PublicPosting }) {
               <span>{regions.join(' · ')}</span>
             </p>
           ) : null}
+          {posting.linkOnly && posting.applyBy ? (
+            <p className='text-[12px]'>
+              <DeadlineText applyBy={posting.applyBy} />
+            </p>
+          ) : null}
           {postedDate ? <p className='text-[12px] text-[var(--muted)]'>{t('postings.postedOn', { date: postedDate })}</p> : null}
         </div>
       </section>
 
+      {posting.linkOnly ? (
+        // 링크만 있는 공고 (국제기구): 요약·앱 맛보기 없이 안내와 공식 페이지 버튼만
+        <section className='mt-4 rounded-[1.25rem] bg-white p-4 ring-1 ring-black/[0.06] sm:p-5'>
+          <LinkOnlyNotice posting={posting} />
+        </section>
+      ) : (
+        <PostingSummaryTeaser posting={posting} />
+      )}
+    </article>
+  )
+}
+
+/** 요약 맛보기 (업무 소개 앞 3줄 + 흐린 나머지)와 앱으로 보내는 버튼 */
+function PostingSummaryTeaser({ posting }: { posting: PublicPosting }) {
+  const t = useT('companies')
+  const { summary } = posting
+  const shown = summary.overview.slice(0, TEASER_LINES)
+  // 흐리게 보이는 부분: 남은 업무 소개 + 자격요건 앞부분 (내용은 앱에서)
+  const hidden = [...summary.overview.slice(TEASER_LINES), ...summary.qualifications].slice(0, 4)
+  return (
+    <>
       <section className='mt-5 px-1'>
         <h2 className='text-[15px] font-bold tracking-tight text-[var(--foreground)]'>{t('postings.overviewTitle')}</h2>
         <ul className='mt-2 space-y-1 text-[14px] leading-relaxed text-[var(--muted-foreground)]'>
@@ -135,7 +158,7 @@ function PostingTeaser({ posting }: { posting: PublicPosting }) {
           googlePlayLabel={t('postings.shared.googlePlay')}
         />
       </section>
-    </article>
+    </>
   )
 }
 

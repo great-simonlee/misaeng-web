@@ -106,7 +106,7 @@ function MetaLine({ items }: { items: (MetaItem | null)[] }) {
 /** 마감 7일 이내면 D-day 뱃지 */
 const URGENT_DAYS = 7
 
-function DeadlineText({ applyBy }: { applyBy: string }) {
+export function DeadlineText({ applyBy }: { applyBy: string }) {
   const t = useT('companies')
   const formatIsoDate = useIsoDate()
   const days = daysUntil(applyBy)
@@ -169,7 +169,8 @@ export function PostingChips({ posting, className }: { posting: PublicPosting; c
       {posting.jobFunction && posting.jobFunction !== 'other' ? (
         <span className={cn(TAG, FUNCTION_TAG)}>{t(JOB_FUNCTION_LABELS[posting.jobFunction])}</span>
       ) : null}
-      <span className={cn(TAG, DEGREE_TAG[degree])}>{t(DEGREE_LABELS[degree])}</span>
+      {/* 링크만 있는 공고는 학력을 모른다 ("학력 미명시"는 공고에 없다는 뜻이라 쓰지 않는다) */}
+      {posting.linkOnly ? null : <span className={cn(TAG, DEGREE_TAG[degree])}>{t(DEGREE_LABELS[degree])}</span>}
       {posting.tags
         .filter((tag) => TAG_LABEL[tag])
         .map((tag) => (
@@ -285,7 +286,9 @@ export function PostingRow({
         </button>
       </div>
 
-      {open ? (
+      {open && posting.linkOnly ? (
+        <LinkOnlyDetail id={detailId} posting={posting} />
+      ) : open ? (
         <div
           id={detailId}
           lang={posting.i18n?.state === 'pending' ? posting.i18n.sourceLocale : undefined}
@@ -386,6 +389,39 @@ export function PostingRow({
         </div>
       ) : null}
     </li>
+  )
+}
+
+/**
+ * 링크만 있는 공고 (국제기구)를 펼친 내용: 요약·번역 대신 "공식 페이지에서만 볼 수 있어요" 안내 한 줄과
+ * 공식 페이지 버튼만. Google 번역 링크·"미생 요약" 안내는 없다 (요약한 내용이 없으므로).
+ */
+export function LinkOnlyNotice({ posting, className }: { posting: PublicPosting; className?: string }) {
+  const t = useT('companies')
+  return (
+    <div className={cn('space-y-3', className)}>
+      <p className='rounded-xl bg-[#f4f5f7] px-3.5 py-3 text-[13px] leading-relaxed text-[var(--muted-foreground)] ring-1 ring-black/[0.05]'>
+        {t('postings.linkOnly.notice')}
+      </p>
+      <a
+        href={posting.applyUrl}
+        target='_blank'
+        rel='noopener noreferrer'
+        onClick={() => trackPostingClick(posting.id)}
+        className='inline-flex h-9 items-center gap-1 rounded-full bg-[var(--foreground)] px-4 text-[13px] font-semibold text-white transition hover:opacity-90 active:scale-[0.98]'
+      >
+        {t('postings.linkOnly.officialButton')}
+        <ExternalIcon className='size-3.5' />
+      </a>
+    </div>
+  )
+}
+
+function LinkOnlyDetail({ id, posting }: { id: string; posting: PublicPosting }) {
+  return (
+    <div id={id} className='px-4 pb-4 text-[13px] leading-relaxed sm:px-5 sm:text-[14px]'>
+      <LinkOnlyNotice posting={posting} />
+    </div>
   )
 }
 

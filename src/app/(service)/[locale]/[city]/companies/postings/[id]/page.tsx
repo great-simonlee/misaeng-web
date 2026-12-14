@@ -26,13 +26,19 @@ export async function generateMetadata({ params }: PostingPageProps): Promise<Me
     const share = await shareMetadata('postings', locale, { path })
     return { ...share, title: await cityPageTitle(locale, city, await pageName(locale, 'postings')), description: t('meta.postingsDescription', { brand: BRAND_CONFIG.name }) }
   }
-  const { summary, title, company } = localizePosting(posting, pageLocale(locale))
+  const { summary, title, company, linkOnly } = localizePosting(posting, pageLocale(locale))
   const share = await shareMetadata('posting', locale, {
     path,
     title: `${company.name} · ${title}`,
     logoUrl: company.logoUrl,
   })
-  return { ...share, title: await cityPageTitle(locale, city, `${company.name} · ${title}`), description: summary.overview[0] || t('meta.postingsDescription', { brand: BRAND_CONFIG.name }) }
+  // 링크만 있는 공고(국제기구)는 요약이 없다: 일반 설명("{brand}에서 요약했어요")은 사실이 아니므로 "공식 페이지에서 확인" 안내로.
+  // JobPosting JSON-LD 는 이 페이지에 없다. 넣게 되면 linkOnly 공고는 빼야 한다 — 설명·자격 같은 필수 항목을
+  // 우리가 갖고 있지 않고 (기관 약관상 내용을 옮기지 않음), 일부 항목만 넣으면 검색엔진에 잘못된 구조화 데이터가 된다.
+  const description = linkOnly
+    ? t('postings.linkOnly.notice')
+    : summary.overview[0] || t('meta.postingsDescription', { brand: BRAND_CONFIG.name })
+  return { ...share, title: await cityPageTitle(locale, city, `${company.name} · ${title}`), description }
 }
 
 export default async function PostingPage({ params }: PostingPageProps) {
