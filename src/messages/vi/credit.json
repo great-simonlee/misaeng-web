@@ -253,7 +253,7 @@
     }
   },
   "noEarn": {
-    "anonymous": "Bài viết và bình luận trên Bảng tin (không tính điểm để giữ ẩn danh)",
+    "anonymous": "Bài viết và bình luận ở chuyên mục ẩn danh (không tính điểm để giữ ẩn danh)",
     "otherBoards": "Các chuyên mục khác như bạn cùng phòng, sublet và mua bán (có thể bổ sung sau)",
     "editOnly": "Chỉnh sửa hoặc chỉ thay đổi metadata",
     "reactions": "Chỉ tương tác như thích, upvote hoặc chia sẻ",

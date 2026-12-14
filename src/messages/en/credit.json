@@ -253,7 +253,7 @@
     }
   },
   "noEarn": {
-    "anonymous": "Feed posts and comments (no points, to keep them anonymous)",
+    "anonymous": "Anonymous board posts and comments (no points, to keep them anonymous)",
     "otherBoards": "Other boards like roommates, sublets and marketplace (may be added later)",
     "editOnly": "Edits or metadata-only changes",
     "reactions": "Reactions only, like likes, upvotes or shares",

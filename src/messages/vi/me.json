@@ -117,7 +117,7 @@
       "pendingDescription": "Đội ngũ Misaeng đang xét duyệt. Trong lúc chờ, bạn vẫn viết được tối đa 3 bài (chỉ mình bạn thấy), bài sẽ công khai khi được duyệt. Bạn có thể bình luận sau khi được duyệt.",
       "formDescription": "Email công ty sẽ được liên kết với tài khoản bạn đang đăng nhập, kể cả khi khác với email đăng ký. Sau khi bạn nhập mã, đội ngũ Misaeng sẽ kiểm tra lại thông tin công ty.",
       "companyLabel": "Tên công ty",
-      "companyPlaceholder": "VD: Google",
+      "companyPlaceholder": "VD: Misaeng LLC",
       "emailLabel": "Email công ty",
       "confirmButton": "Xác minh email",
       "editForm": "Đổi công ty hoặc email",
@@ -549,7 +549,7 @@
       "detail": "Bạn có thể viết bài ngay (tối đa 3 bài, chỉ mình bạn thấy đến khi được duyệt). Bình luận mở sau khi duyệt."
     },
     "companyLabel": "Tên công ty",
-    "companyPlaceholder": "VD: Google",
+    "companyPlaceholder": "VD: Misaeng LLC",
     "uploadFailed": "Không tải được giấy tờ lên. Vui lòng thử lại."
   },
   "parentInvite": {

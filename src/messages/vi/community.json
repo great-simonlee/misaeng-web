@@ -126,7 +126,7 @@
     },
     "anonymous": {
       "writeLabel": "Đăng ẩn danh",
-      "listIntro": "Hỏi đáp và trò chuyện thoải mái ở {city}, không cần để lộ tên.",
+      "listIntro": "Bảng Hỏi đáp & Tự do {city}: hỏi bất cứ điều gì và trò chuyện thoải mái.",
       "locationLabel": "Chủ đề (không bắt buộc)",
       "locationPlaceholder": "Chọn chủ đề",
       "titlePlaceholder": "Một dòng về hôm nay của bạn",

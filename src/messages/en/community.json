@@ -126,7 +126,7 @@
     },
     "anonymous": {
       "writeLabel": "Post anonymously",
-      "listIntro": "Ask questions and talk freely in {city}, no names attached.",
+      "listIntro": "Ask anything and talk freely on the {city} Ask & Talk board.",
       "locationLabel": "Topic (optional)",
       "locationPlaceholder": "Choose a topic",
       "titlePlaceholder": "One line about your day",

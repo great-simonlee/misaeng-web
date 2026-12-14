@@ -117,7 +117,7 @@
       "pendingDescription": "The Misaeng team is reviewing it. You can already write up to 3 posts (only you can see them), and they go public once approved. You can comment after approval.",
       "formDescription": "Your work email will be linked to the account you’re logged in with, even if it’s different from your sign-up email. After you enter the code, the Misaeng team double-checks your company info.",
       "companyLabel": "Company name",
-      "companyPlaceholder": "e.g. Google",
+      "companyPlaceholder": "e.g. Misaeng LLC",
       "emailLabel": "Work email",
       "confirmButton": "Verify email",
       "editForm": "Change company or email",
@@ -577,7 +577,7 @@
       "detail": "You can post now (up to 3 posts, visible only to you until approved). Comments open after approval."
     },
     "companyLabel": "Company name",
-    "companyPlaceholder": "e.g. Google",
+    "companyPlaceholder": "e.g. Misaeng LLC",
     "uploadFailed": "Couldn’t upload your documents. Please try again."
   },
   "parentInvite": {
