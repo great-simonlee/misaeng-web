@@ -8,7 +8,7 @@
     "types": {
       "cpt": {
         "label": "CPT",
-        "description": "Internship or work authorization while in school",
+        "description": "Work authorization for internships while in school",
         "summary": "Apply through OGS and get a new I-20"
       },
       "opt": {
@@ -191,7 +191,7 @@
         "timelineRequired": "Please add at least 1 progress entry (date + details)"
       },
       "updated": "Your progress is updated. It's now at the top of the list",
-      "created": "Your review is posted. You can keep adding progress later.",
+      "created": "Review posted! You can add more progress anytime.",
       "moreSettingsTitle": "Edit post details",
       "moreSettingsHint": "Open this only if you want to change the title, place or \"Watch out for\"",
       "tipsTitle": "Things to watch out for",
@@ -458,11 +458,11 @@
         "companyCategoryRequired": "Please choose the company category"
       },
       "updated": "Your progress is updated. It's now at the top of the list",
-      "created": "Your review is posted. You can keep adding progress later.",
+      "created": "Review posted! You can add more progress anytime.",
       "moreSettingsTitle": "Edit post details",
       "moreSettingsHint": "Open this only if you want to change the title, company or \"Watch out for\"",
       "tipsTitle": "Things to watch out for",
-      "tipsDescription": "What you wish you’d known, so the next person doesn’t make the same mistakes. The more detail, the better. It really helps the next applicants.",
+      "tipsDescription": "What you wish you’d known, so the next person doesn’t make the same mistakes. The more detail, the more it helps.",
       "tipsPlaceholder": "e.g. Look up the team’s recent projects before your interview. LinkedIn referrals got a much better response rate than Handshake.",
       "outcomeSection": "What was the final result?",
       "outcomeEditHint": "If things change, update it here too",
@@ -533,7 +533,7 @@
       },
       "step3": {
         "title": "Tap “Save this entry”",
-        "body": "Entries stack up above. Then add the next date."
+        "body": "Each entry stacks up above — then add the next date."
       }
     },
     "guideButton": "Guidelines",
@@ -541,7 +541,7 @@
     "example": {
       "button": "See an example",
       "title": "A great review, step by step",
-      "intro": "A real member’s post, “Amazon Non-Tech Intern timeline + review,” as it looks in the app. The author is hidden.",
+      "intro": "Here’s a real member’s post, “Amazon Non-Tech Intern timeline + review,” just as it looks in the app. Author info is hidden.",
       "close": "Close",
       "s1": {
         "title": "① A timeline with dates",

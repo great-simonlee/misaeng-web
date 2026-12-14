@@ -7,8 +7,8 @@
     "mailRoom": "Phòng thư",
     "laundryRoom": "Phòng giặt",
     "residentLounge": "Lounge",
-    "rooftopOutdoorSpace": "Không gian ngoài trời trên sân thượng",
-    "rooftopLounge": "Lounge sân thượng",
+    "rooftopOutdoorSpace": "Khu ngoài trời trên sân thượng",
+    "rooftopLounge": "Lounge trên sân thượng",
     "petFriendly": "Cho nuôi thú cưng",
     "garageParking": "Gara đỗ xe",
     "sauna": "Phòng xông hơi",
@@ -64,10 +64,10 @@
   },
   "perks": {
     "roommate-waiting": "Có bạn cùng phòng đang chờ",
-    "no-broker-fee": "Không broker fee",
+    "no-broker-fee": "Không phí môi giới",
     "no-guarantor": "Không cần guarantor",
     "free-credit": "Tặng credit tiền nhà",
-    "doorman-24h": "Doorman 24 giờ",
+    "doorman-24h": "Doorman 24/7",
     "washer-dryer": "Máy giặt/máy sấy",
     "terrace": "Không gian ngoài trời",
     "gym": "Phòng gym",
@@ -124,7 +124,7 @@
   "income": {
     "personal": "Thu nhập {multiple}x tiền thuê",
     "guarantor": "Guarantor {multiple}x tiền thuê",
-    "guarantorCompany": "Nhận công ty guarantor"
+    "guarantorCompany": "Nhận công ty bảo lãnh"
   },
   "roommatePreferences": {
     "master-w-bath": "Muốn phòng Master",
@@ -158,7 +158,7 @@
     "floorPlanLabel": "Sơ đồ căn hộ {address}"
   },
   "roommateIntro": {
-    "title": "Bạn cùng phòng đang chờ bạn",
+    "title": "Bạn cùng phòng tương lai",
     "introFallback": "Liên hệ để biết thêm chi tiết nhé.",
     "male": "Nam",
     "female": "Nữ",
@@ -211,7 +211,7 @@
       "subway": "Tàu điện ngầm",
       "unitWasherDryer": "Máy giặt/máy sấy trong căn hộ",
       "unitOutdoor": "Không gian ngoài trời riêng",
-      "unitFlexWall": "Flex wall (vách ngăn)",
+      "unitFlexWall": "Vách ngăn (flex wall)",
       "yes": "Có",
       "no": "Không",
       "washerOnly": "Chỉ có máy giặt",
@@ -258,7 +258,7 @@
     "summaryAll_other": "{count} tin đăng",
     "summaryFiltered_other": "{filters} · {count} tin đăng",
     "empty": {
-      "title": "Không có tin nào phù hợp",
+      "title": "Không có tin nào khớp bộ lọc",
       "description": "Thử đổi bộ lọc xem sao nhé.",
       "action": "Đặt lại bộ lọc"
     },
@@ -398,7 +398,7 @@
         "moveInEndLabel": "Ngày kết thúc sublet",
         "photosHint": "Nên có ảnh phòng, nhà · Tối đa 6 ảnh · Ảnh đầu tiên là ảnh bìa",
         "titlePlaceholder": "VD: Sublet studio UES, tháng 9–11",
-        "bodyPlaceholder": "Mô tả thời gian, có sẵn nội thất không, đi lại, điện nước và tiền cọc."
+        "bodyPlaceholder": "Ghi rõ thời gian, có nội thất không, đi lại, điện nước và tiền cọc."
       }
     },
     "card": {
@@ -433,8 +433,8 @@
       "breadcrumb": "Bạn cùng phòng · Sublet",
       "empty": {
         "noPostsTitle": "Chưa có bài tìm bạn cùng phòng hay sublet nào",
-        "noMatchTitle": "Không có bài nào phù hợp",
-        "firstPost": "Hãy là người đăng bài đầu tiên!",
+        "noMatchTitle": "Không có bài nào khớp bộ lọc",
+        "firstPost": "Đăng bài đầu tiên nào!",
         "verifyToPost": "Xác minh là sinh viên hoặc người đi làm để đăng bài.",
         "loginToPost": "Đăng nhập để đăng bài."
       },
@@ -475,15 +475,15 @@
         "moveInPast": "Vui lòng chọn ngày vào ở từ hôm nay trở đi"
       },
       "updated": "Đã cập nhật bài viết",
-      "created": "Đã đăng bài viết",
+      "created": "Đã đăng bài",
       "draftSaved": "Đã lưu nháp",
       "checkingExisting": "Đang kiểm tra bài viết hiện có…",
       "backToPost": "Quay lại bài viết",
       "backToList": "Quay lại {board}",
-      "onePostNotice": "Mỗi tài khoản chỉ được đăng {limit} ở mục Bạn cùng phòng · Sublet. Nếu có thay đổi, hãy sửa hoặc xóa bài cũ rồi đăng lại.",
+      "onePostNotice": "Mỗi tài khoản chỉ được đăng {limit} ở mục Bạn cùng phòng · Sublet. Có gì thay đổi thì sửa hoặc xóa bài cũ rồi đăng lại nhé.",
       "onePostLimit": "một bài",
       "steps": {
-        "type": "Đây là loại bài viết nào?",
+        "type": "Bạn đăng loại bài nào?",
         "basics": "Thông tin cơ bản",
         "basicsDescription": "Thêm tiêu đề, vị trí, ngân sách và thời gian",
         "photos": "Ảnh",
@@ -511,7 +511,7 @@
       "updateHero": {
         "eyebrow": "Sửa bài viết",
         "title": "Sửa bài viết của bạn",
-        "description": "Nếu có thay đổi, hãy cập nhật loại, vị trí hoặc thời gian."
+        "description": "Có gì thay đổi thì cập nhật loại, vị trí hoặc thời gian nhé."
       },
       "untitled": "Chưa có tiêu đề",
       "perMonth": "/tháng",

@@ -8,7 +8,7 @@
     "types": {
       "cpt": {
         "label": "CPT",
-        "description": "Được phép thực tập, đi làm khi còn đang học",
+        "description": "Được thực tập, đi làm khi đang đi học",
         "summary": "Nộp đơn qua OGS và nhận I-20 mới"
       },
       "opt": {
@@ -196,7 +196,7 @@
       "moreSettingsHint": "Chỉ mở mục này nếu bạn muốn đổi tiêu đề, địa điểm hoặc \"Cần lưu ý\"",
       "tipsTitle": "Cần lưu ý",
       "tipsDescription": "Những mẹo bạn rất muốn người đi sau biết để khỏi mắc lỗi giống mình",
-      "tipsPlaceholder": "VD: Gửi giấy tờ cho OGS 2–3 tuần trước ngày bắt đầu làm. Cổng thông tin mỗi trường mỗi khác, nên hãy xem checklist của OGS trước.",
+      "tipsPlaceholder": "VD: Gửi giấy tờ cho OGS 2–3 tuần trước ngày bắt đầu làm. Cổng thông tin mỗi trường một khác, nên xem checklist của OGS trước nhé.",
       "updateSubmit": "Cập nhật tiến trình",
       "typeSection": "Đây là loại nào?",
       "basicSection": "Thông tin cơ bản",
@@ -237,7 +237,7 @@
       },
       "contract": {
         "label": "Hợp đồng",
-        "description": "Hợp đồng · Freelance",
+        "description": "Hợp đồng hoặc freelance",
         "summary": "Tuyển ngắn hạn và theo dự án"
       }
     },
@@ -416,7 +416,7 @@
       },
       "withdrew": {
         "label": "Tự rút lui",
-        "description": "Mình tự dừng quy trình"
+        "description": "Mình tự rút khỏi quy trình"
       }
     },
     "detail": {
@@ -428,7 +428,7 @@
       "emptyTitle": "Chưa có giai đoạn tuyển dụng nào",
       "emptyBody": "Tiến trình theo ngày của bạn, như ứng tuyển, phỏng vấn và kết quả, sẽ được xếp tại đây theo Bước 1, Bước 2, v.v.",
       "emptyCta": "Thêm giai đoạn tuyển dụng",
-      "tipsTitle": "Lời khuyên cho người ứng tuyển sau",
+      "tipsTitle": "Lời khuyên cho người đi sau",
       "timelineTitle_one": "{count} giai đoạn tuyển dụng",
       "askEyebrow": "Từ anh/chị đi trước đã viết bài này",
       "askHeadline": "Hỏi thẳng về {company} nhé",
@@ -464,7 +464,7 @@
       "tipsTitle": "Cần lưu ý",
       "tipsDescription": "Những mẹo bạn rất muốn người đi sau biết để khỏi mắc lỗi giống mình. Càng chi tiết càng giúp người ứng tuyển sau nhiều.",
       "tipsPlaceholder": "VD: Tìm hiểu các dự án gần đây của team trước khi phỏng vấn. Referral qua LinkedIn được phản hồi tốt hơn nhiều so với Handshake.",
-      "outcomeSection": "Kết quả cuối cùng là gì?",
+      "outcomeSection": "Kết quả cuối cùng thế nào?",
       "outcomeEditHint": "Nếu có thay đổi, hãy cập nhật cả ở đây",
       "outcomeSectionDescription": "Nếu vẫn đang chờ, chọn “Đang chờ”. Bạn có thể đổi sau.",
       "sourceSection": "Bạn được liên hệ qua đâu?",
@@ -505,7 +505,7 @@
     "saving": "Đang lưu…",
     "agree": "Đồng ý và bắt đầu viết",
     "backToList": "Quay lại danh sách",
-    "saveFailed": "Không lưu được xác nhận đồng ý. Vui lòng thử lại.",
+    "saveFailed": "Không lưu được xác nhận đồng ý. Bạn thử lại nhé.",
     "roommateEyebrow": "Bạn cùng phòng · Sublet",
     "anonymousEyebrow": "Bảng tin",
     "cptOpt": {
@@ -533,7 +533,7 @@
       },
       "step3": {
         "title": "Nhấn “Lưu bước này”",
-        "body": "Các mục đã thêm sẽ hiện ở danh sách phía trên; sau đó bạn viết tiếp cho ngày kế tiếp."
+        "body": "Các mục đã thêm sẽ xếp ở danh sách phía trên, rồi bạn viết tiếp cho ngày kế tiếp."
       }
     },
     "guideButton": "Hướng dẫn",
@@ -589,7 +589,7 @@
     "backToList": "Quay lại danh sách",
     "createEyebrow": "Bài viết mới",
     "updateIntro": "Giờ chỉ cần thêm ngày và chi tiết. Sau khi lưu, bài viết sẽ lên đầu danh sách.",
-    "untitled": "Chưa có tiêu đề",
+    "untitled": "Không có tiêu đề",
     "existingCount_other": "Đã có {count} mục",
     "restoredAutosave": "Đã khôi phục nội dung tự động lưu trước khi bạn gửi",
     "draftEmpty": "Chưa có gì để lưu",
@@ -740,7 +740,7 @@
       "referral": "Người quen giới thiệu",
       "other": "Cách khác"
     },
-    "organizationRequired": "Hãy chọn một",
+    "organizationRequired": "Chọn một mục nhé",
     "studentOrg": {
       "label": "Qua hội sinh viên",
       "description": "Hội sinh viên của trường đã liên hệ với mình",

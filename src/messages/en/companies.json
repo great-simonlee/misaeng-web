@@ -130,7 +130,7 @@
     "showMorePostings_one": "Show {count} more job",
     "showMorePostings_other": "Show {count} more jobs",
     "loadMore": "Show more ({count})",
-    "summaryNotice": "This is a summary by {brand}. Always check eligibility and deadlines in the original posting.",
+    "summaryNotice": "Summarized by {brand}. Always check eligibility and deadlines in the original posting.",
     "postedOn": "Posted {date}",
     "resultCount_one": "{count} job",
     "resultCount_other": "{count} jobs",

@@ -96,7 +96,7 @@
     "2b2b": "2B2B",
     "3b1b": "3B1B",
     "3b2b": "3B2B",
-    "4-plus": "4+ Bedrooms",
+    "4-plus": "4+ bedrooms",
     "unknown": "Type TBD"
   },
   "credit": {
@@ -105,7 +105,7 @@
     "dollarCredit": "${amount} credit"
   },
   "amenityFee": {
-    "unknown": "Unknown",
+    "unknown": "Not sure yet",
     "free": "None",
     "mandatoryPersonMonthly": "Required · ${amount}/mo per person",
     "mandatoryPersonYearly": "Required · ${amount}/yr per person",
@@ -330,7 +330,7 @@
       },
       "seek": {
         "label": "Find a roommate",
-        "description": "Find someone to search with, or a room to move into"
+        "description": "Find a roommate to search with, or a room to move into"
       }
     },
     "lookingFor": {
@@ -396,9 +396,9 @@
         "budgetPlaceholder": "e.g. 2200",
         "moveInStartLabel": "Sublet start date",
         "moveInEndLabel": "Sublet end date",
-        "photosHint": "Room photos recommended · Up to 6 · First one is the cover",
+        "photosHint": "Room photos recommended · up to 6 · first one is the cover",
         "titlePlaceholder": "e.g. UES studio sublet, Sep–Nov",
-        "bodyPlaceholder": "Share the dates, furnishing, transit, utilities and deposit."
+        "bodyPlaceholder": "Dates, furnished or not, transit, utilities and deposit"
       }
     },
     "card": {
@@ -475,7 +475,7 @@
         "moveInPast": "Choose a move-in date from today onward"
       },
       "updated": "Post updated",
-      "created": "Post published",
+      "created": "Your post is up",
       "draftSaved": "Draft saved",
       "checkingExisting": "Checking for an existing post…",
       "backToPost": "Back to post",
