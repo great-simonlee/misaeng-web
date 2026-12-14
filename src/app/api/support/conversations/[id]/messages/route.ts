@@ -5,6 +5,7 @@ import { staffAvatars } from '@lib/support/staffAvatars.server'
 import { supportErrorResponse, supportJson, toUserConversation, toUserMessage } from '@lib/support/http.server'
 import { addUserMessage, getConversation, listMessages, markUserRead } from '@lib/support/service.server'
 import { getSupportSettings, supportFeatureOn } from '@lib/support/settings.server'
+import { webChatRefusal } from '@lib/auth/appOnly.server'
 
 import { resolveAuthenticatedUser } from '../../../../agent-auth/lib/authHelpers'
 
@@ -30,7 +31,7 @@ export async function GET(request: Request, context: Context) {
   }
 }
 
-/** POST { body } → 201 { message }. A closed conversation opens again. */
+/** POST { body } → 201 { message }. A closed conversation opens again. Housing chat: app only (web cookie session → 403 APP_ONLY). */
 export async function POST(request: Request, context: Context) {
   const t = await getRequestT(request, 'api')
   try {
@@ -41,6 +42,11 @@ export async function POST(request: Request, context: Context) {
     const { id } = await context.params
     const row = await getConversation(id)
     if (!row || row.user_uid !== user.uid || supportBrand(row.brand) !== SERVER_SUPPORT_BRAND) return supportJson({ error: t('support.notFound') }, 404)
+    // 하우징 채팅 답장은 앱에서만 (owner 12-14); 문의/건의 답장은 웹에서도
+    if (row.kind === 'housing') {
+      const webOnly = await webChatRefusal(t)
+      if (webOnly) return webOnly
+    }
     const settings = await getSupportSettings(supportBrand(row.brand))
     const enabled = supportFeatureOn(settings, row.kind === 'housing' ? 'support.enabled' : 'inquiry.enabled', user.email)
     if (!enabled) return supportJson({ error: t('support.disabled'), code: 'SUPPORT_DISABLED' }, 403)

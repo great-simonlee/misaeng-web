@@ -59,6 +59,7 @@ export function ReviewVerificationFlow({
   upload: uploadOverride,
   notice,
   done,
+  limits,
 }: {
   postId: string
   kinds: ReviewDocKind[]
@@ -72,6 +73,8 @@ export function ReviewVerificationFlow({
   /** 안내·완료 문구 바꾸기 (이미 번역된 문장) */
   notice?: { body: string; tips: string[] }
   done?: { body: string; detail: string }
+  /** 직장 인증 서류: 문서당 용량과 그 안내 문구 (이미 번역된 문장). 없으면 후기 서류 기준 (REVIEW_DOC_MAX_BYTES) */
+  limits?: { maxBytes: number; hint: string; tooLarge: string }
 }) {
   const t = useT('me.reviewDocs')
   const { error: toastError } = useToast()
@@ -83,6 +86,8 @@ export function ReviewVerificationFlow({
   const [busy, setBusy] = useState(false)
   const inputRef = useRef<HTMLInputElement>(null)
   const itemsRef = useRef(items)
+  const maxBytes = limits?.maxBytes ?? REVIEW_DOC_MAX_BYTES
+  const tooLargeText = limits?.tooLarge ?? t('pick.tooLarge')
 
   // Nothing picked survives the sheet: decoded images and previews are released on unmount.
   useEffect(() => {
@@ -100,8 +105,8 @@ export function ReviewVerificationFlow({
     }
     const next: PickedItem[] = []
     for (const file of files) {
-      if (file.size > REVIEW_DOC_MAX_BYTES) {
-        toastError(t('pick.tooLarge'))
+      if (file.size > maxBytes) {
+        toastError(tooLargeText)
         continue
       }
       const isPdf = file.type === 'application/pdf' || /\.pdf$/i.test(file.name)
@@ -109,7 +114,8 @@ export function ReviewVerificationFlow({
         next.push({ id: newPickId(), type: 'pdf', file, name: file.name, confirmed: false })
         continue
       }
-      if (!/^image\//.test(file.type) && !/\.(jpe?g|png|heic|heif)$/i.test(file.name)) {
+      // Documents only: JPG, PNG, HEIC (flattened to JPEG below) — no GIF, WebP or other files.
+      if (!/^image\/(jpeg|png|heic|heif)$/.test(file.type) && !/\.(jpe?g|png|heic|heif)$/i.test(file.name)) {
         toastError(t('pick.unsupported'))
         continue
       }
@@ -174,6 +180,12 @@ export function ReviewVerificationFlow({
         if (item.type === 'image') files.push({ blob: await renderMaskedJpeg(item.image, item.boxes), name: `document-${n}.jpg` })
         else files.push({ blob: item.file, name: `document-${n}.pdf` })
         n += 1
+      }
+      // Each rendered file must still fit the per-document limit.
+      if (files.some((f) => f.blob.size > maxBytes)) {
+        toastError(tooLargeText)
+        setStep('files')
+        return
       }
       if (uploadOverride) await uploadOverride({ kind, files })
       else await submitReviewDocs({ postId, kind, files }, t('uploadFailed'))
@@ -270,7 +282,7 @@ export function ReviewVerificationFlow({
 
         {step === 'files' ? (
           <div className='space-y-3'>
-            <p className='text-[13px] text-[var(--muted)]'>{t('pick.hint', { max: REVIEW_DOC_MAX_FILES })}</p>
+            <p className='text-[13px] text-[var(--muted)]'>{limits?.hint ?? t('pick.hint', { max: REVIEW_DOC_MAX_FILES })}</p>
             {kindMask ? (
               <p className='rounded-xl bg-amber-50 px-3 py-2 text-[12.5px] font-medium text-amber-900'>{kindMask}</p>
             ) : null}

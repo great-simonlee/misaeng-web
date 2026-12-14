@@ -550,7 +550,8 @@
     "dailyLimit": "Hôm nay bạn không thể tải thêm giấy tờ xác minh. Vui lòng thử lại vào ngày mai.",
     "notFound": "Không tìm thấy lịch sử xác minh.",
     "deleteFailed": "Không thể xóa tệp ngay. Hệ thống sẽ tự động thử lại.",
-    "workplaceNotDeletable": "Không thể xóa giấy tờ xác minh nơi làm việc khi chưa xét duyệt xong."
+    "workplaceNotDeletable": "Không thể xóa giấy tờ xác minh nơi làm việc khi chưa xét duyệt xong.",
+    "workplaceFileTooLarge": "Mỗi tài liệu tối đa 5 MB."
   },
   "points": {
     "notConfigured": "Tính năng điểm chưa sẵn sàng. Vui lòng thử lại sau.",

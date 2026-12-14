@@ -12,6 +12,7 @@ import {
 import { resolveAuthenticatedUser } from '../../agent-auth/lib/authHelpers'
 import { isVerificationGateOn, requireVerifiedMember } from '@lib/verification/memberGate.server'
 import { getRequestT } from '@lib/i18n/server'
+import { webChatRefusal } from '@lib/auth/appOnly.server'
 
 export const runtime = 'nodejs'
 export const dynamic = 'force-dynamic'
@@ -46,6 +47,7 @@ type StartBody = {
  * POST { kind: 'housing', listingId, message, profile, skipConfirm? } → 201 { conversation } (200 when an open chat about
  * the same listing continued) · POST { kind: 'question' | 'suggestion', title, message } → 201 { conversation }.
  * Housing needs school or work email verification (spec §3.2); 문의/건의 only needs a login.
+ * Misaeng housing chat is app only (owner 12-14): a web cookie session gets 403 APP_ONLY. 문의/건의 stay on the web.
  * Ellieo (ellieo.com board): housing only needs a login too, and the details form is optional.
  * The conversation brand is this server's brand (SERVER_SUPPORT_BRAND), never a body field.
  */
@@ -62,6 +64,9 @@ export async function POST(request: Request) {
 
     const brand = SERVER_SUPPORT_BRAND
     if (body.kind === 'housing') {
+      // 하우징 채팅은 앱에서만 (owner 12-14): 웹 쿠키 세션은 403 APP_ONLY (Ellieo 게시판은 그대로)
+      const webOnly = await webChatRefusal(t)
+      if (webOnly) return webOnly
       const ellieo = brand === 'ellieo'
       if (!ellieo) {
         const profileRecord = await getSupabaseProfile(user.uid)

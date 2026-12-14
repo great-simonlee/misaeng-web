@@ -5,6 +5,7 @@ import { resolveAuthenticatedUser } from '../../agent-auth/lib/authHelpers'
 import { CONTENT_BLOCKED_CODE, findBlockedContent } from '@lib/community/contentFilter'
 import { getRequestT } from '@lib/i18n/server'
 import { accountSuspendedResponse } from '@lib/supabase/profile.server'
+import { webChatRefusal } from '@lib/auth/appOnly.server'
 import { requireVerifiedMember } from '@lib/verification/memberGate.server'
 
 export const runtime = 'nodejs'
@@ -15,6 +16,7 @@ export const dynamic = 'force-dynamic'
  *   GET  ?box=all|buying|selling[&postId=] → { threads } the viewer's threads (all = 보낸 + 받은, newest first)
  *   GET  ?unread=1                       → { unread }    unread messages in all threads
  *   POST { postId, body }                → { inquiryId } buyer → seller (opens the thread on first contact)
+ * Sending is app only on Misaeng (owner 12-14): a web cookie session gets 403 APP_ONLY; reading stays open.
  */
 export async function GET(request: Request) {
   const user = await resolveAuthenticatedUser()
@@ -36,6 +38,9 @@ export async function POST(request: Request) {
   const body = ((await request.json().catch(() => null)) || {}) as { postId?: unknown; body?: unknown }
   // Same rules as comments: suspended accounts can't write, objectionable words are refused
   const t = await getRequestT(request, 'api')
+  // 채팅은 앱에서만 (owner 12-14): 웹 쿠키 세션은 403 APP_ONLY
+  const webOnly = await webChatRefusal(t)
+  if (webOnly) return webOnly
   const suspended = await accountSuspendedResponse(user.uid, t)
   if (suspended) return suspended
   // 인증 게이트 (owner 12-11): 학교·직장 인증 회원만 (src/lib/verification/memberGate.server.ts)

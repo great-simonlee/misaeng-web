@@ -578,7 +578,9 @@
     },
     "companyLabel": "Company name",
     "companyPlaceholder": "e.g. Misaeng LLC",
-    "uploadFailed": "Couldn’t upload your documents. Please try again."
+    "uploadFailed": "Couldn’t upload your documents. Please try again.",
+    "pickHint": "Up to {max} files · 5 MB each · PDF, JPG, PNG",
+    "tooLarge": "This file is too large. Each document can be up to 5 MB."
   },
   "parentInvite": {
     "title": "Invite your parents for {amount}P each (up to {max})",

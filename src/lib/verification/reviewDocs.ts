@@ -29,6 +29,8 @@ export function isWorkplaceDocKind(value: unknown): value is (typeof WORKPLACE_D
  * 안내 문구(me.workplaceDocs.notice)를 바꾸면 같이 올린다.
  */
 export const WORKPLACE_DOC_CONSENT_VERSION = 'workplace-docs-2026-11'
+/** 직장 인증 서류는 문서당 5MB (owner 12-14). 후기 서류(REVIEW_DOC_MAX_BYTES)와 따로 둔다. 앱(iOS/Android)도 같은 값 */
+export const WORKPLACE_DOC_MAX_BYTES = 5 * 1024 * 1024
 
 /** Boards whose authors can verify a review, and the document kinds that fit each board. */
 export const REVIEW_DOC_KINDS_BY_BOARD = {

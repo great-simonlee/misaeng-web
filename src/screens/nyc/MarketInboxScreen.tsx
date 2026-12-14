@@ -4,28 +4,31 @@ import { useSearchParams } from 'next/navigation'
 import { useCallback, useEffect, useRef, useState } from 'react'
 
 import { LoadingState } from '@components'
+import { AppHandoffButton, AppHandoffSheet } from '@components/AppHandoff'
 import { useCityPath } from '@hooks/useCity'
 import { useRequireAuth } from '@hooks/useRequireAuth'
 import { cn } from '@lib'
 import { useT } from '@lib/i18n/client'
 import { listMarketThreads, type MarketThread } from '@lib/marketplace/inquiries.client'
 import { BoardPageShell } from '@widgets/nyc/BoardPageShell'
-import { MarketChat } from '@widgets/nyc/MarketChat'
 
 /**
  * 마이페이지 → 중고거래 문의 (web, owner 11-23): every conversation as buyer and seller, the same threads as the app.
- * Desktop: list on the left, conversation on the right. Phones: list, then the conversation full screen.
- * `?post=<id>` (from the seller's listing) shows only that listing's conversations; `?thread=<id>` opens one.
+ * 채팅은 미생 앱에서만 (owner 12-14): the web keeps the list (who wrote, last message, unread) but a conversation opens
+ * the app hand-off sheet (misaeng://messages) instead of a chat window. Desktop: list on the left, an app card on the right.
+ * `?post=<id>` (from the seller's listing) shows only that listing's conversations; `?thread=<id>` opens the sheet.
  */
 export function MarketInboxScreen() {
   const t = useT('community')
+  const tCommon = useT('common')
   const href = useCityPath()
   const { user, loading: authLoading } = useRequireAuth(href('/me/market'))
   const params = useSearchParams()
   const postFilter = params.get('post')
   const [box, setBox] = useState<'all' | 'selling' | 'buying'>(postFilter ? 'selling' : 'all')
   const [threads, setThreads] = useState<MarketThread[] | null>(null)
-  const [selected, setSelected] = useState<string | null>(params.get('thread'))
+  // A tapped conversation → the app hand-off sheet (no chat on the web)
+  const [handoff, setHandoff] = useState(Boolean(params.get('thread')))
 
   // Only the newest request may fill the list (a slow "all" answer must not replace "selling")
   const loadSeq = useRef(0)
@@ -50,11 +53,11 @@ export function MarketInboxScreen() {
     }
   }, [user, load])
 
-  function pick(id: string | null) {
-    setSelected(id)
+  function closeHandoff() {
+    setHandoff(false)
     const url = new URL(window.location.href)
-    if (id) url.searchParams.set('thread', id)
-    else url.searchParams.delete('thread')
+    if (!url.searchParams.has('thread')) return
+    url.searchParams.delete('thread')
     window.history.replaceState(null, '', url)
   }
 
@@ -75,7 +78,7 @@ export function MarketInboxScreen() {
 
         <div className='mt-5 grid overflow-hidden rounded-[1.375rem] bg-white ring-1 ring-[var(--card-ring)] lg:h-[calc(100dvh-14rem)] lg:min-h-[520px] lg:grid-cols-[360px_minmax(0,1fr)]'>
           {/* List */}
-          <div className={cn('min-h-0 flex-col border-black/[0.06] lg:flex lg:border-r', selected ? 'hidden' : 'flex')}>
+          <div className='flex min-h-0 flex-col border-black/[0.06] lg:border-r'>
             <div className='flex gap-1.5 border-b border-black/[0.06] p-3'>
               {(['all', 'selling', 'buying'] as const).map((id) => (
                 <button
@@ -101,11 +104,8 @@ export function MarketInboxScreen() {
                   <button
                     key={thread.id}
                     type='button'
-                    onClick={() => pick(thread.id)}
-                    className={cn(
-                      'flex w-full items-center gap-3 border-b border-black/[0.04] px-4 py-3.5 text-left transition hover:bg-[#fafbfc]',
-                      selected === thread.id && 'bg-[#FFF6F1]',
-                    )}
+                    onClick={() => setHandoff(true)}
+                    className='flex w-full items-center gap-3 border-b border-black/[0.04] px-4 py-3.5 text-left transition hover:bg-[#fafbfc]'
                   >
                     <span className='size-12 shrink-0 overflow-hidden rounded-xl bg-[#f1f2f4]'>
                       {thread.listing?.photo ? (
@@ -136,16 +136,14 @@ export function MarketInboxScreen() {
             </div>
           </div>
 
-          {/* Conversation */}
-          <div className={cn('min-h-0 lg:flex', selected ? 'flex h-[calc(100dvh-10rem)] lg:h-auto' : 'hidden')}>
-            {selected ? (
-              <MarketChat key={selected} inquiryId={selected} onBack={() => (pick(null), void load())} className='h-full w-full' />
-            ) : (
-              <p className='m-auto text-[14px] text-[var(--muted)]'>{t('market.pickThread')}</p>
-            )}
+          {/* Conversation → the app (desktop card; phones get the sheet when they tap a conversation) */}
+          <div className='hidden min-h-0 flex-col items-center justify-center gap-4 px-8 text-center lg:flex'>
+            <p className='text-[14px] text-[var(--muted-foreground)]'>{tCommon('appHandoff.message.title')}</p>
+            <AppHandoffButton appPath='messages' action='message' variant='primary' label={tCommon('appHandoff.buttons.openInApp')} />
           </div>
         </div>
       </div>
+      <AppHandoffSheet open={handoff} onClose={closeHandoff} appPath='messages' action='message' />
     </BoardPageShell>
   )
 }

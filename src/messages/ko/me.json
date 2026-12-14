@@ -573,7 +573,9 @@
     },
     "companyLabel": "회사 이름",
     "companyPlaceholder": "예: Misaeng LLC",
-    "uploadFailed": "서류를 올리지 못했어요. 다시 시도해 주세요."
+    "uploadFailed": "서류를 올리지 못했어요. 다시 시도해 주세요.",
+    "pickHint": "최대 {max}개 · 문서당 5MB · PDF, JPG, PNG",
+    "tooLarge": "파일이 너무 커요. 문서 하나당 5MB 이하로 올려 주세요."
   },
   "parentInvite": {
     "title": "부모님 초대하고 {amount}P 받기 · 최대 {max}명",

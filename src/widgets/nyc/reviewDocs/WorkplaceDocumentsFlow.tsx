@@ -4,7 +4,12 @@ import { useState } from 'react'
 
 import { WORKPLACE_COMPANY_MAX } from '@lib/constants/workplace'
 import { useT } from '@lib/i18n/client'
-import { WORKPLACE_DOC_CONSENT_VERSION, WORKPLACE_DOC_KINDS } from '@lib/verification/reviewDocs'
+import {
+  REVIEW_DOC_MAX_FILES,
+  WORKPLACE_DOC_CONSENT_VERSION,
+  WORKPLACE_DOC_KINDS,
+  WORKPLACE_DOC_MAX_BYTES,
+} from '@lib/verification/reviewDocs'
 
 import { ReviewVerificationFlow } from './ReviewVerificationFlow'
 
@@ -43,6 +48,11 @@ export function WorkplaceDocumentsFlow({
         tips: [t('notice.examples'), t('notice.hide'), t('notice.deletion')],
       }}
       done={{ body: t('done.body'), detail: t('done.detail') }}
+      limits={{
+        maxBytes: WORKPLACE_DOC_MAX_BYTES,
+        hint: t('pickHint', { max: REVIEW_DOC_MAX_FILES }),
+        tooLarge: t('tooLarge'),
+      }}
       kindExtraReady={company.length >= 2 && company.length <= WORKPLACE_COMPANY_MAX}
       kindExtra={
         <label className='block space-y-1.5'>

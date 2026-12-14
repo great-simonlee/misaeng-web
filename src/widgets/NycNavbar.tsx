@@ -45,7 +45,7 @@ const ACCOUNT_LINKS = [
   },
 ] as const
 
-/** 중고거래 대화 on the web (Misaeng only, owner 11-23) */
+/** 중고거래 문의 목록 on the web (Misaeng only, owner 11-23; the conversations themselves are app only since 12-14) */
 const MARKET_INBOX_LINK = { path: '/me/market', key: 'marketInbox', match: 'prefix' as const }
 
 /** Shown when the 문의/건의 switch is on (support settings inquiry.enabled). */

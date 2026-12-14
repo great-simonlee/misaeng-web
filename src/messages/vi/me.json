@@ -550,7 +550,9 @@
     },
     "companyLabel": "Tên công ty",
     "companyPlaceholder": "VD: Misaeng LLC",
-    "uploadFailed": "Không tải được giấy tờ lên. Vui lòng thử lại."
+    "uploadFailed": "Không tải được giấy tờ lên. Vui lòng thử lại.",
+    "pickHint": "Tối đa {max} tệp · mỗi tệp 5 MB · PDF, JPG, PNG",
+    "tooLarge": "Tệp quá lớn. Mỗi tài liệu tối đa 5 MB."
   },
   "parentInvite": {
     "title": "Mời bố mẹ, nhận {amount}P · tối đa {max}",

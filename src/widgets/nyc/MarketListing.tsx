@@ -4,12 +4,10 @@ import Link from 'next/link'
 import { useState, type ReactNode } from 'react'
 
 import { AuthorBadges, PhotoLightbox } from '@components'
-import { useAuth } from '@hooks/useAuth'
 import { useCity, useCityPath } from '@hooks/useCity'
 import { cn } from '@lib'
 import { MARKET_CATEGORIES } from '@lib/community/marketplace'
-import { canComment } from '@lib/community/schoolGate'
-import { cityLoginPath, hrefForCommunityPost } from '@lib/constants/cities'
+import { hrefForCommunityPost } from '@lib/constants/cities'
 import { useT } from '@lib/i18n/client'
 import type { CommunityPost } from '@/types/nyc'
 import { BoardSurface } from '@widgets/nyc/BoardPageShell'
@@ -111,7 +109,6 @@ export function MarketDetailContent({
   const format = useCommunityFormat()
   const city = useCity()
   const href = useCityPath()
-  const { user, profile } = useAuth()
   const photos = marketPhotos(post)
   const [index, setIndex] = useState(0)
   const [lightbox, setLightbox] = useState<number | null>(null)
@@ -234,10 +231,6 @@ export function MarketDetailContent({
             <MarketInquiryLauncher
               post={post}
               isAuthor={isAuthor}
-              signedIn={Boolean(user)}
-              canInquire={canComment(profile)}
-              loginHref={cityLoginPath(city, hrefForCommunityPost(post, city))}
-              verifyHref={href('/me')}
               inboxHref={`${href('/me/market')}?post=${encodeURIComponent(post.id)}`}
             />
             <p className='mt-3 rounded-xl bg-[#FFF4E5] px-3.5 py-2.5 text-[12.5px] leading-relaxed text-[#9A5B00]'>{t('market.safety')}</p>

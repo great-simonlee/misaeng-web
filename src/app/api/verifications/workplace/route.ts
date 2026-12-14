@@ -27,11 +27,11 @@ import {
 } from '@lib/supabase/workplaceVerification.server'
 import {
   REVIEW_DOC_DAILY_LIMIT,
-  REVIEW_DOC_MAX_BYTES,
   REVIEW_DOC_MAX_FILES,
   REVIEW_DOC_MIME_TYPES,
   WORKPLACE_DOC_BOARD,
   WORKPLACE_DOC_CONSENT_VERSION,
+  WORKPLACE_DOC_MAX_BYTES,
 } from '@lib/verification/reviewDocs'
 import { DocumentRejectedError, sanitizeDocument, type SanitizedDocument } from '@lib/verification/sanitizeDocument.server'
 import { onWorkplaceRequestSubmitted } from '@lib/verification/workplace.server'
@@ -40,10 +40,20 @@ import { resolveAuthenticatedUser } from '../../agent-auth/lib/authHelpers'
 
 export const runtime = 'nodejs'
 export const dynamic = 'force-dynamic'
-// 3 files × 10 MB + re-encoding
+// 3 files × 5 MB + re-encoding
 export const maxDuration = 60
 
 const DAY = 24 * 60 * 60 * 1000
+const WORKPLACE_DOC_EXTENSIONS = /\.(pdf|jpe?g|png)$/i
+
+/** 파일 이름에 확장자가 있으면 pdf/jpg/png, 형식이 있으면 REVIEW_DOC_MIME_TYPES (없거나 octet-stream이면 바이트 확인에 맡김) */
+function isWorkplaceDocFile(file: File): boolean {
+  const name = file.name || ''
+  if (/\.[a-z0-9]+$/i.test(name) && !WORKPLACE_DOC_EXTENSIONS.test(name)) return false
+  const type = (file.type || '').toLowerCase()
+  if (!type || type === 'application/octet-stream') return true
+  return (REVIEW_DOC_MIME_TYPES as readonly string[]).includes(type)
+}
 
 function storeErrorResponse(error: unknown, t: Translate) {
   if (error instanceof ReviewDocStoreError && error.setupRequired) {
@@ -58,7 +68,7 @@ export async function GET() {
   return NextResponse.json({
     limits: {
       maxFiles: REVIEW_DOC_MAX_FILES,
-      maxBytes: REVIEW_DOC_MAX_BYTES,
+      maxBytes: WORKPLACE_DOC_MAX_BYTES,
       consentVersion: WORKPLACE_DOC_CONSENT_VERSION,
       mimeTypes: REVIEW_DOC_MIME_TYPES,
       companyMax: WORKPLACE_COMPANY_MAX,
@@ -69,7 +79,7 @@ export async function GET() {
 /**
  * POST /api/verifications/workplace (multipart/form-data) — 재직·전 직장 서류로 직장 인증 (1.0.7)
  *   workplaceKind=current|former, companyName, consent=true, consentVersion=<WORKPLACE_DOC_CONSENT_VERSION>,
- *   files (1–3; jpg/png/pdf ≤ 10 MB each), source=web|ios|android
+ *   files (1–3; jpg/png/pdf ≤ 5 MB each), source=web|ios|android
  * → 201 { ok, profile: { workplaceStatus: 'pending', workplaceKind, workplaceMethod: 'documents', ... }, requestId, submissionId }
  * 같은 파이프라인 (verification-private, 메타데이터 제거, 하루 5번, 결정 72시간 뒤 / 최대 7일 삭제). 결정은 ERP 직장 인증 대기열.
  */
@@ -85,8 +95,8 @@ export async function POST(request: Request) {
   }
 
   const contentLength = Number(request.headers.get('content-length') || 0)
-  if (contentLength > REVIEW_DOC_MAX_FILES * REVIEW_DOC_MAX_BYTES + 512 * 1024) {
-    return NextResponse.json({ error: t('reviewDocs.fileTooLarge') }, { status: 413 })
+  if (contentLength > REVIEW_DOC_MAX_FILES * WORKPLACE_DOC_MAX_BYTES + 512 * 1024) {
+    return NextResponse.json({ error: t('reviewDocs.workplaceFileTooLarge') }, { status: 413 })
   }
 
   let form: FormData
@@ -117,8 +127,12 @@ export async function POST(request: Request) {
   if (files.length > REVIEW_DOC_MAX_FILES) {
     return NextResponse.json({ error: t('reviewDocs.tooManyFiles', { max: REVIEW_DOC_MAX_FILES }) }, { status: 400 })
   }
-  if (files.some((f) => f.size > REVIEW_DOC_MAX_BYTES)) {
-    return NextResponse.json({ error: t('reviewDocs.fileTooLarge') }, { status: 413 })
+  if (files.some((f) => f.size > WORKPLACE_DOC_MAX_BYTES)) {
+    return NextResponse.json({ error: t('reviewDocs.workplaceFileTooLarge') }, { status: 413 })
+  }
+  // 서류만 (PDF, JPG, PNG): 이름·형식으로 먼저 거르고, 아래 sanitizeDocument가 바이트로 다시 확인한다
+  if (files.some((f) => !isWorkplaceDocFile(f))) {
+    return NextResponse.json({ error: t('reviewDocs.unsupportedType') }, { status: 415 })
   }
 
   try {
@@ -141,14 +155,14 @@ export async function POST(request: Request) {
     const cleaned: SanitizedDocument[] = []
     for (const file of files) {
       try {
-        cleaned.push(await sanitizeDocument(Buffer.from(await file.arrayBuffer()), REVIEW_DOC_MAX_BYTES))
+        cleaned.push(await sanitizeDocument(Buffer.from(await file.arrayBuffer()), WORKPLACE_DOC_MAX_BYTES))
       } catch (error) {
         if (error instanceof DocumentRejectedError) {
           const key =
             error.code === 'heic'
               ? 'reviewDocs.heicNotSupported'
               : error.code === 'tooLarge'
-                ? 'reviewDocs.fileTooLarge'
+                ? 'reviewDocs.workplaceFileTooLarge'
                 : error.code === 'invalidImage'
                   ? 'reviewDocs.invalidImage'
                   : 'reviewDocs.unsupportedType'
