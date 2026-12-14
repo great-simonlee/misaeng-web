@@ -11,7 +11,7 @@
 drop table if exists pg_temp.seed_firms;
 create temporary table seed_firms (slug text, name text, industry text, page_url text);
 insert into seed_firms (slug, name, industry, page_url) values
-  ('jpmorgan', 'J.P. Morgan', 'finance', 'https://www.jpmorganchase.com/careers/explore-opportunities/programs/investment-banking-summer-analyst'),
+  ('jpmorgan-chase', 'J.P. Morgan', 'finance', 'https://www.jpmorganchase.com/careers/explore-opportunities/programs/investment-banking-summer-analyst'),
   ('bank-of-america', 'Bank of America', 'finance', 'https://careers.bankofamerica.com/en-us/students/programs/global-corporate-investment-banking'),
   ('citi', 'Citi', 'finance', 'https://jobs.citi.com/early-career-programs-internships'),
   ('deutsche-bank', 'Deutsche Bank', 'finance', 'https://careers.db.com/students-graduates/internship-programme/'),
@@ -73,6 +73,12 @@ insert into seed_firms (slug, name, industry, page_url) values
   ('accenture', 'Accenture', 'consulting', 'https://www.accenture.com/us-en/careers/life-at-accenture/internships-students'),
   ('booz-allen-hamilton', 'Booz Allen Hamilton', 'consulting', 'https://www.boozallen.com/careers/internships-and-early-careers.html'),
   ('cornerstone-research', 'Cornerstone Research', 'consulting', 'https://www.cornerstone.com/careers/analyst/');
+
+-- Prod 12-14 preview: J.P. Morgan is the existing company jpmorgan-chase (JPMorgan Chase) — its seed row uses that slug,
+-- so nothing new is created for it; the name is added as an alias so name matching finds it too.
+update public.companies
+set aliases = array_append(aliases, 'J.P. Morgan'), updated_at = now()
+where slug = 'jpmorgan-chase' and deleted_at is null and not ('J.P. Morgan' = any(aliases));
 
 insert into public.companies (slug, name, industry, careers_url, students_url, country, internal_notes)
 select f.slug, f.name, f.industry, f.page_url, f.page_url, 'US',
