@@ -39,7 +39,22 @@ export type PublicProgram = {
   seasonYear: number
   lastCheckedAt: string | null
   visaNote: string | null
+  /** Last cycle's opening date (supabase/programs_last_opened.sql) with its source and confidence */
+  lastOpenedOn: string | null
+  lastOpenedSource: string | null
+  lastOpenedConfidence: 'high' | 'medium' | 'low' | null
+  /** Not open yet (opening soon / not announced) + a last-year date → that date one year on, as month + part */
+  estimatedOpen: EstimatedOpen | null
   updatedAt: string
+}
+
+export type EstimatedOpen = {
+  /** last_opened_on + 1 year (for "days until" / the apps' This week strip) */
+  date: string
+  year: number
+  month: number
+  /** days 1–10 early, 11–20 mid, 21+ late */
+  part: 'early' | 'mid' | 'late'
 }
 
 type ProgramRow = {
@@ -61,6 +76,9 @@ type ProgramRow = {
   last_checked_at: string | null
   visa_note: string | null
   updated_at: string
+  last_opened_on?: string | null
+  last_opened_source?: string | null
+  last_opened_confidence?: string | null
 }
 
 const PUBLIC_COLUMNS = [
@@ -68,6 +86,20 @@ const PUBLIC_COLUMNS = [
   'opens_on', 'opens_on_estimated', 'closes_on', 'closes_on_estimated', 'season_year', 'last_checked_at', 'visa_note',
   'updated_at',
 ].join(',')
+const LAST_OPENED_COLUMNS = 'last_opened_on,last_opened_source,last_opened_confidence'
+
+/** "2025-01-14" → { date: "2026-01-14", year: 2026, month: 1, part: "mid" } (Feb 29 → Feb 28) */
+export function estimateFromLastOpened(lastOpenedOn: string | null | undefined): EstimatedOpen | null {
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(lastOpenedOn || ''))
+  if (!m) return null
+  const year = Number(m[1]) + 1
+  const month = Number(m[2])
+  let day = Number(m[3])
+  if (month < 1 || month > 12 || day < 1 || day > 31) return null
+  if (month === 2 && day === 29) day = 28
+  const date = `${year}-${String(month).padStart(2, '0')}-${String(day).padStart(2, '0')}`
+  return { date, year, month, part: day <= 10 ? 'early' : day <= 20 ? 'mid' : 'late' }
+}
 
 const CACHE_TTL_MS = 60_000
 const listCache = new TtlCache<PublicProgram[]>(CACHE_TTL_MS, 4)
@@ -144,6 +176,14 @@ function toPublic(row: ProgramRow, companies: Map<string, PublicCompany>, today:
     seasonYear: row.season_year,
     lastCheckedAt: row.last_checked_at,
     visaNote: row.visa_note || null,
+    lastOpenedOn: row.last_opened_on || null,
+    lastOpenedSource: row.last_opened_source && /^https:\/\//.test(row.last_opened_source) ? row.last_opened_source : null,
+    lastOpenedConfidence:
+      row.last_opened_confidence === 'high' || row.last_opened_confidence === 'medium' || row.last_opened_confidence === 'low'
+        ? row.last_opened_confidence
+        : null,
+    // Only while it isn't open yet: an open or closed program has its real status
+    estimatedOpen: row.status === 'opening_soon' || row.status === 'unknown' ? estimateFromLastOpened(row.last_opened_on) : null,
     updatedAt: row.updated_at,
   }
 }
@@ -157,7 +197,8 @@ const STATUS_ORDER: Record<ProgramStatus, number> = { open: 0, opening_soon: 1, 
 export function compareProgramsForList(a: PublicProgram, b: PublicProgram) {
   const s = STATUS_ORDER[a.status] - STATUS_ORDER[b.status]
   if (s) return s
-  const key = (p: PublicProgram) => (p.status === 'opening_soon' ? p.opensOn : p.status === 'open' ? p.closesOn : null)
+  const key = (p: PublicProgram) =>
+    p.status === 'open' ? p.closesOn : p.status === 'opening_soon' || p.status === 'unknown' ? p.opensOn ?? p.estimatedOpen?.date ?? null : null
   const ka = key(a)
   const kb = key(b)
   if (ka !== kb) {
@@ -171,9 +212,15 @@ export function compareProgramsForList(a: PublicProgram, b: PublicProgram) {
 async function loadPrograms(): Promise<PublicProgram[]> {
   let rows: ProgramRow[] | null
   try {
-    rows = await rest<ProgramRow[]>(
-      `programs?select=${PUBLIC_COLUMNS}&deleted_at=is.null&is_active=eq.true&order=company_name.asc&limit=2000`,
-    )
+    const read = (columns: string) =>
+      rest<ProgramRow[]>(`programs?select=${columns}&deleted_at=is.null&is_active=eq.true&order=company_name.asc&limit=2000`)
+    try {
+      rows = await read(`${PUBLIC_COLUMNS},${LAST_OPENED_COLUMNS}`)
+    } catch (error) {
+      // programs_last_opened.sql not run yet: the list without last year's dates
+      if (!(error instanceof ProgramStoreError && (error.code === '42703' || error.code === 'PGRST204'))) throw error
+      rows = await read(PUBLIC_COLUMNS)
+    }
   } catch (error) {
     if (error instanceof ProgramStoreError && error.setupRequired) return []
     throw error
