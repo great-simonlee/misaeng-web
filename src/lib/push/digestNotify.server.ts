@@ -4,6 +4,8 @@ import { notifyUsersInChunks } from './notify.server'
 import { isVerificationGateOn } from '@lib/verification/memberGate.server'
 
 import { verifiedAlertAudience } from './postingAlerts.server'
+import { COMMUNITY_SPACES, type CommunitySpace } from '@lib/community/space'
+import { getViewerCommunitySpace } from '@lib/community/space.server'
 import { claimFirstTime } from './postEngagementNotify.server'
 import { listPushUserIds, type PushType } from './store.server'
 import {
@@ -24,7 +26,11 @@ import {
  *   visa_news_digest "H-1B 추첨 등록 기간 발표 … 외 새 소식 2건"        (switch `visa_news`, Mon / Fri 17:00)
  *   visa_bulletin    "3월 Visa Bulletin이 나왔어요 · EB-2 한국 2주 …"    (switch `visa_news`)
  * The ERP sends the text in ko + en (vi devices get en). Once per dedupeKey (notification_dedupe), so a retried ERP
- * step never sends it twice. Data keys are `type` / `…Id` only (Android keeps just those when FCM shows the alert).
+ * step never sends it twice.
+ * postings_digest per community (owner 2026-12-14): the ERP also sends `spaces: { ko: { title, body, postingId? }, … }`
+ * counting only the postings that space sees (misaeng-web lib/jobs/postingSpace.ts, ellieo-erp postingSpaceRules); each
+ * member gets their own space's text, and a space missing from the map (nothing new for it) gets no push. Without
+ * `spaces` (older ERP) everyone gets the one text. Data keys are `type` / `…Id` only (Android keeps just those when FCM shows the alert).
  */
 
 export type DigestKind = 'postings_digest' | 'visa_news_digest' | 'visa_bulletin'
@@ -36,6 +42,35 @@ const SWITCH: Record<DigestKind, PushType> = {
 }
 
 type Text = { ko: string; en: string }
+
+type SpaceDigest = { title: Text; body: Text; postingId: string }
+
+/** body.spaces → per-space texts (null when the ERP sent none: one text for everyone). */
+function spaceDigests(value: unknown): Map<CommunitySpace, SpaceDigest> | null {
+  if (!value || typeof value !== 'object') return null
+  const out = new Map<CommunitySpace, SpaceDigest>()
+  for (const space of COMMUNITY_SPACES) {
+    const v = (value as Record<string, unknown>)[space] as Record<string, unknown> | undefined
+    const title = text(v?.title, 60)
+    const body = text(v?.body, 160)
+    if (title && body) {
+      const postingId = typeof v?.postingId === 'string' ? v.postingId.trim().slice(0, 120) : ''
+      out.set(space, { title, body, postingId })
+    }
+  }
+  return out
+}
+
+/** userIds grouped by community space (guests / unpicked → ko), 20 profile reads at a time (15-second space cache). */
+async function usersBySpace(userIds: string[]): Promise<Map<CommunitySpace, string[]>> {
+  const out = new Map<CommunitySpace, string[]>()
+  for (let i = 0; i < userIds.length; i += 20) {
+    const chunk = userIds.slice(i, i + 20)
+    const spaces = await Promise.all(chunk.map((uid) => getViewerCommunitySpace(uid).catch(() => 'ko' as CommunitySpace)))
+    chunk.forEach((uid, k) => out.set(spaces[k], [...(out.get(spaces[k]) || []), uid]))
+  }
+  return out
+}
 
 function text(value: unknown, max: number): Text | null {
   const v = (value || {}) as Record<string, unknown>
@@ -79,6 +114,28 @@ export async function broadcastDigest(kind: DigestKind, body: Record<string, unk
 
   const pick = (t: Text, locale: Locale) => (locale === 'ko' ? t.ko : t.en)
   const userIds = await listPushUserIds()
+  const perSpace = kind === 'postings_digest' ? spaceDigests(body.spaces) : null
+  if (perSpace) {
+    const groups = await usersBySpace(userIds)
+    let users = 0
+    for (const [space, digest] of perSpace) {
+      const ids = groups.get(space) || []
+      if (!ids.length) continue
+      users += ids.length
+      notifyUsersInChunks({
+        type: SWITCH[kind],
+        userIds: ids,
+        audience,
+        build: (_t, locale) => ({
+          title: pick(digest.title, locale),
+          body: pick(digest.body, locale),
+          data: { type: kind, ...(digest.postingId ? { postingId: digest.postingId } : {}) },
+          threadId: 'postings-digest',
+        }),
+      })
+    }
+    return { sent: true, users, audience: 'verified+paid-premium', spaces: [...perSpace.keys()] }
+  }
   // Sent in the background, 100 users at a time (`sent` means queued). Every digest kind (postings, visa news, Visa
   // Bulletin) goes to verified + paid Premium members (owner 12-13, verifiedAlertAudience in postingAlerts.server.ts), checked
   // in that background job: `users` is then the app users it was checked for.
@@ -114,7 +171,24 @@ async function sendTieredPostings(
   const paid = userIds.filter((uid) => premium.has(uid))
   const free = userIds.filter((uid) => !premium.has(uid))
 
-  if (paid.length) {
+  const perSpace = spaceDigests(body.spaces)
+  if (paid.length && perSpace) {
+    // per community (owner 12-14): each paying member gets their space's text; no text for the space → no push
+    for (const [space, ids] of await usersBySpace(paid)) {
+      const digest = perSpace.get(space)
+      if (!digest) continue
+      notifyUsersInChunks({
+        type: 'posting',
+        userIds: ids,
+        build: (_t, locale) => ({
+          title: pick(digest.title, locale),
+          body: pick(digest.body, locale),
+          data: { type: 'postings_digest', ...(digest.postingId ? { postingId: digest.postingId } : {}) },
+          threadId: 'postings-digest',
+        }),
+      })
+    }
+  } else if (paid.length) {
     notifyUsersInChunks({
       type: 'posting',
       userIds: paid,
