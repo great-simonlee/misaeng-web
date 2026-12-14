@@ -45,11 +45,11 @@ export function deletedUserLabel(locale: ContentLocale) {
 }
 
 /**
- * 그 언어 번역이 없을 때 대신 보여 줄 언어: 앱 전용 언어(zh-Hans·zh-Hant·ja)는 영어. misaeng의 vi는 서비스 언어가
+ * 그 언어 번역이 없을 때 대신 보여 줄 언어: 앱 전용 언어(zh-Hans·zh-Hant·ja·th)는 영어. misaeng의 vi는 서비스 언어가
  * 아니라서 (웹 화면은 en/ko) 앱의 베트남 커뮤니티 요청만 vi로 온다 — 예전처럼 영어를 대신 보여 준다.
  */
 function fallbackLocaleFor(locale: ContentLocale): ContentLocale | null {
-  if (locale === 'zh-Hans' || locale === 'zh-Hant' || locale === 'ja') return 'en'
+  if (locale === 'zh-Hans' || locale === 'zh-Hant' || locale === 'ja' || locale === 'th') return 'en'
   if (locale === 'vi' && BRAND === 'misaeng') return 'en'
   return null
 }

@@ -133,7 +133,7 @@ export async function PATCH(request: Request) {
 
   if (body.preferredLocale !== undefined) {
     const raw = asTrimmedString(body.preferredLocale)
-    // en·ko·vi + the app-only zh-Hans·zh-Hant·ja (owner 12-11). Other removed languages (id) from old apps clear
+    // en·ko·vi + the app-only zh-Hans·zh-Hant·ja (owner 12-11) and th (12-14). Other removed languages (id) from old apps clear
     // the preference instead of failing → the brand's default language
     const preferredLocale = parseAppLocale(raw)
     if (body.preferredLocale && !preferredLocale && !isRemovedLocale(raw)) {
@@ -146,7 +146,7 @@ export async function PATCH(request: Request) {
   }
 
   // Community space + language (owner 2026-12-10/11): ko → ko|en, vi → vi|en, cn → zh-Hans|en, tw → zh-Hant|en,
-  // ja → ja|en.
+  // ja → ja|en, th → th|en (12-14).
   // Sent together or separately.
   if (body.communitySpace !== undefined || (typeof patch.preferredLocale === 'string' && patch.preferredLocale)) {
     const current = await getSupabaseProfile(user.uid)
@@ -155,7 +155,7 @@ export async function PATCH(request: Request) {
       const picked = parseCommunitySpace(body.communitySpace)
       if (!picked) {
         return NextResponse.json(
-          { error: 'Unsupported community. Choose ko, vi, cn, tw or ja.', code: 'COMMUNITY_SPACE_INVALID' },
+          { error: 'Unsupported community. Choose ko, vi, cn, tw, ja, th or global.', code: 'COMMUNITY_SPACE_INVALID' },
           { status: 400 },
         )
       }

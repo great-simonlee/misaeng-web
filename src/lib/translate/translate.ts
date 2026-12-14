@@ -4,7 +4,7 @@
  */
 import { createHash } from 'node:crypto'
 
-export const TRANSLATE_TARGETS = ['ko', 'en', 'vi', 'zh-Hans', 'zh-Hant', 'ja'] as const
+export const TRANSLATE_TARGETS = ['ko', 'en', 'vi', 'zh-Hans', 'zh-Hant', 'ja', 'th'] as const
 export type TranslateTarget = (typeof TRANSLATE_TARGETS)[number]
 
 /** Longest stored chat message is 2000 (support) / 1000 (중고거래); anything longer is not a real message. */
@@ -43,6 +43,7 @@ const TARGET_NAMES: Record<TranslateTarget, string> = {
   'zh-Hans': 'Simplified Chinese',
   'zh-Hant': 'Traditional Chinese',
   ja: 'Japanese',
+  th: 'Thai',
 }
 
 export function isTranslateTarget(value: unknown): value is TranslateTarget {

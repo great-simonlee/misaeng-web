@@ -18,8 +18,8 @@ import {
   translateSystemPrompt,
 } from './translate.ts'
 
-test('accepts only the six app languages', () => {
-  for (const t of ['ko', 'en', 'vi', 'zh-Hans', 'zh-Hant', 'ja']) assert.equal(isTranslateTarget(t), true, t)
+test('accepts only the seven app languages', () => {
+  for (const t of ['ko', 'en', 'vi', 'zh-Hans', 'zh-Hant', 'ja', 'th']) assert.equal(isTranslateTarget(t), true, t)
   for (const t of ['zh', 'KO', '', null, 'fr']) assert.equal(isTranslateTarget(t), false, String(t))
 })
 
@@ -29,6 +29,7 @@ test('system prompt names the target language and the keep-as-is rules', () => {
   assert.match(prompt, /H-1B/)
   assert.match(prompt, /Output only the translation/)
   assert.match(translateSystemPrompt('vi'), /Vietnamese/)
+  assert.match(translateSystemPrompt('th'), /Thai/)
 })
 
 test('cache key is sha256 of target + text and differs per target', () => {

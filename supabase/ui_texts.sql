@@ -36,7 +36,7 @@ alter table public.ui_text_catalog add column if not exists search_text text
 
 create table if not exists public.ui_text_values (
   catalog_id text not null references public.ui_text_catalog (id) on delete cascade,
-  locale text not null check (locale in ('ko', 'en', 'vi', 'zh-Hans', 'zh-Hant', 'ja')),
+  locale text not null check (locale in ('ko', 'en', 'vi', 'zh-Hans', 'zh-Hant', 'ja', 'th')),
   value text not null check (char_length(value) <= 20000),
   status text not null default 'pending_release' check (status in ('pending_release', 'released')),
   updated_by text,
@@ -62,7 +62,7 @@ create index if not exists ui_text_history_key_idx on public.ui_text_history (ca
 create table if not exists public.ui_text_review_links (
   id uuid primary key default gen_random_uuid(),
   token text not null unique check (char_length(token) between 20 and 80),
-  locale text not null check (locale in ('ko', 'en', 'vi', 'zh-Hans', 'zh-Hant', 'ja')),
+  locale text not null check (locale in ('ko', 'en', 'vi', 'zh-Hans', 'zh-Hant', 'ja', 'th')),
   label text check (label is null or char_length(label) <= 100),
   expires_at timestamptz,
   revoked_at timestamptz,
@@ -74,7 +74,7 @@ create table if not exists public.ui_text_review_links (
 create table if not exists public.ui_text_suggestions (
   id uuid primary key default gen_random_uuid(),
   catalog_id text not null references public.ui_text_catalog (id) on delete cascade,
-  locale text not null check (locale in ('ko', 'en', 'vi', 'zh-Hans', 'zh-Hant', 'ja')),
+  locale text not null check (locale in ('ko', 'en', 'vi', 'zh-Hans', 'zh-Hant', 'ja', 'th')),
   link_id uuid references public.ui_text_review_links (id) on delete set null,
   reviewer_name text not null check (char_length(reviewer_name) between 1 and 60),
   kind text not null check (kind in ('confirm', 'edit')),

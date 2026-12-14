@@ -37,7 +37,7 @@ if (!URL_BASE || !KEY) {
   process.exit(1)
 }
 
-const SPACES = ['ko', 'vi', 'cn', 'tw', 'ja', 'global']
+const SPACES = ['ko', 'vi', 'cn', 'tw', 'ja', 'th', 'global']
 const KO_LOCALES = ['ko', 'en']
 const headers = { apikey: KEY, Authorization: `Bearer ${KEY}` }
 

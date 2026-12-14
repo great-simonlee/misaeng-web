@@ -7,7 +7,7 @@
 create table if not exists public.message_translations (
   kind text not null check (kind in ('support', 'market', 'text')),
   message_id text not null,
-  target text not null check (target in ('ko', 'en', 'vi', 'zh-Hans', 'zh-Hant', 'ja')),
+  target text not null check (target in ('ko', 'en', 'vi', 'zh-Hans', 'zh-Hant', 'ja', 'th')),
   translated text not null,
   model text,
   created_at timestamptz not null default now(),

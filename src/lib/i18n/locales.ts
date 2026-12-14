@@ -24,11 +24,12 @@ export function isLocale(value: unknown): value is Locale {
 }
 
 /**
- * 앱에서만 쓰는 언어 (owner 2026-12-11): 중국어 커뮤니티(zh)의 简体中文·繁體中文, 일본 커뮤니티(ja)의 日本語.
+ * 앱에서만 쓰는 언어 (owner 2026-12-11): 중국어 커뮤니티(zh)의 简体中文·繁體中文, 일본 커뮤니티(ja)의 日本語,
+ * 태국 커뮤니티(th)의 ไทย (owner 2026-12-14).
  * 웹 UI·서버 문구는 en/ko/vi만 있어서 이 언어로 온 요청·푸시·메일은 영어로 보낸다 (`textLocale`).
  * 프로필 preferredLocale과 푸시 기기 locale에는 그대로 저장한다 (앱이 언어를 되살릴 때 쓴다).
  */
-export const APP_ONLY_LOCALES = ['zh-Hans', 'zh-Hant', 'ja'] as const
+export const APP_ONLY_LOCALES = ['zh-Hans', 'zh-Hant', 'ja', 'th'] as const
 export type AppOnlyLocale = (typeof APP_ONLY_LOCALES)[number]
 /** 앱 언어 = 웹 언어 + 앱 전용 언어 */
 export type AppLocale = Locale | AppOnlyLocale
@@ -44,21 +45,22 @@ export function isAppLocale(value: unknown): value is AppLocale {
   return isLocale(value) || isAppOnlyLocale(value)
 }
 
-/** `zh-Hans`·`zh-CN`·`zh_SG` → zh-Hans, `zh-Hant`·`zh-TW`·`zh-HK`·`zh-MO` → zh-Hant, `ja`·`ja-JP` → ja, 그 밖은 parseLocale */
+/** `zh-Hans`·`zh-CN`·`zh_SG` → zh-Hans, `zh-Hant`·`zh-TW`·`zh-HK`·`zh-MO` → zh-Hant, `ja`·`ja-JP` → ja, `th`·`th-TH` → th, 그 밖은 parseLocale */
 export function parseAppLocale(value: string | null | undefined): AppLocale | null {
   const raw = String(value || '').trim().replace(/_/g, '-').toLowerCase()
   if (!raw) return null
   const [base, ...rest] = raw.split('-')
   if (base === 'ja') return 'ja'
+  if (base === 'th') return 'th'
   if (base === 'zh') {
     return rest.some((part) => part === 'hant' || part === 'tw' || part === 'hk' || part === 'mo') ? 'zh-Hant' : 'zh-Hans'
   }
   return parseLocale(raw)
 }
 
-/** 서버 문구(API 오류·푸시·메일)를 쓸 언어: 웹 언어는 그대로, 앱 전용·삭제한 언어(zh·ja·id)는 영어 */
+/** 서버 문구(API 오류·푸시·메일)를 쓸 언어: 웹 언어는 그대로, 앱 전용·삭제한 언어(zh·ja·th·id)는 영어 */
 export function textLocale(value: string | null | undefined): Locale | null {
-  return parseLocale(value) ?? (isRemovedLocale(value) ? 'en' : null)
+  return parseLocale(value) ?? (isRemovedLocale(value) || parseAppLocale(value) ? 'en' : null)
 }
 
 /** 대소문자·구분자가 달라도 (`VI`, `en_US`) 같은 언어로 읽는다. */
@@ -115,9 +117,10 @@ const APP_ONLY_NATIVE_NAMES: Record<AppOnlyLocale, string> = {
   'zh-Hans': '简体中文',
   'zh-Hant': '繁體中文',
   ja: '日本語',
+  th: 'ไทย',
 }
 
-/** `localeDisplayName('vi', 'ko')` → `베트남어`. 원문 언어가 앱 전용(zh-Hans·zh-Hant·ja)이어도 이름을 준다 */
+/** `localeDisplayName('vi', 'ko')` → `베트남어`. 원문 언어가 앱 전용(zh-Hans·zh-Hant·ja·th)이어도 이름을 준다 */
 export function localeDisplayName(locale: AppLocale, inLocale: Locale): string {
   const fallback = isAppOnlyLocale(locale) ? APP_ONLY_NATIVE_NAMES[locale] : LOCALE_NATIVE_NAMES[locale]
   try {

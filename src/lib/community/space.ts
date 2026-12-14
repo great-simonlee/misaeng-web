@@ -8,6 +8,7 @@
  *   cn (China)   → UI zh-Hans | en (app only; the website has no Chinese UI)
  *   tw (Taiwan)  → UI zh-Hant | en (app only)
  *   ja (Japan)   → UI ja | en (app only; the website has no Japanese UI)
+ *   th (Thailand) → UI th | en (owner 2026-12-14, app only; the website has no Thai UI)
  *   global       → UI en (owner 2026-12-12: every other country, one English community)
  *
  * Stored on the profile JSON as `communitySpace` (Storage {uid}/profile.json — profiles are not a SQL table) and on
@@ -17,19 +18,20 @@
 import { isFeedBoard } from '@lib/constants/nyc'
 import type { AppLocale } from '@lib/i18n/locales'
 
-export const COMMUNITY_SPACES = ['ko', 'vi', 'cn', 'tw', 'ja', 'global'] as const
+export const COMMUNITY_SPACES = ['ko', 'vi', 'cn', 'tw', 'ja', 'th', 'global'] as const
 export type CommunitySpace = (typeof COMMUNITY_SPACES)[number]
 
 /** The space guests and posts from before the split belong to */
 export const DEFAULT_COMMUNITY_SPACE: CommunitySpace = 'ko'
 
-/** UI languages allowed in each space, native first (zh-Hans / zh-Hant / ja exist in the app only) */
+/** UI languages allowed in each space, native first (zh-Hans / zh-Hant / ja / th exist in the app only) */
 export const SPACE_LOCALES: Record<CommunitySpace, readonly AppLocale[]> = {
   ko: ['ko', 'en'],
   vi: ['vi', 'en'],
   cn: ['zh-Hans', 'en'],
   tw: ['zh-Hant', 'en'],
   ja: ['ja', 'en'],
+  th: ['th', 'en'],
   global: ['en'],
 }
 
@@ -49,7 +51,7 @@ export function isLocaleAllowedInSpace(space: CommunitySpace, locale: string | n
   return Boolean(locale) && (SPACE_LOCALES[space] as readonly string[]).includes(String(locale))
 }
 
-/** The language to switch to when the current one is not allowed in the space (ko → ko, vi → vi, cn → zh-Hans, tw → zh-Hant, ja → ja) */
+/** The language to switch to when the current one is not allowed in the space (ko → ko, vi → vi, cn → zh-Hans, tw → zh-Hant, ja → ja, th → th) */
 export function nativeLocaleOfSpace(space: CommunitySpace): AppLocale {
   return SPACE_LOCALES[space][0]
 }
