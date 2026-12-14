@@ -178,6 +178,12 @@
     "loadFailed": "Không tải được tin tuyển dụng.",
     "notFound": "Không tìm thấy tin tuyển dụng. Có thể tin đã hết hạn hoặc bị gỡ."
   },
+  "programs": {
+    "loadFailed": "Không tải được danh sách chương trình. Vui lòng thử lại sau.",
+    "notFound": "Chương trình này không còn nữa.",
+    "reportUrlInvalid": "Hãy nhập đường link bắt đầu bằng https://.",
+    "reportTooMany": "Hôm nay bạn đã gửi khá nhiều báo cáo. Vui lòng thử lại vào ngày mai."
+  },
   "comments": {
     "bodyRequired": "Nhập nội dung bình luận.",
     "bodyTooLong": "Bình luận tối đa {max} ký tự.",
@@ -531,6 +537,10 @@
         "title": "Thông báo việc làm mới",
         "body": "Xác minh trường hoặc nơi làm việc để tiếp tục nhận thông báo việc làm mới."
       }
+    },
+    "programOpen": {
+      "title": "{company} đã mở đơn ứng tuyển",
+      "body": "{title} đang nhận hồ sơ."
     }
   },
   "reviewDocs": {

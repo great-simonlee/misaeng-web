@@ -10,6 +10,8 @@ import { sendStaffPush } from '@lib/support/staffPush.server'
 import { listCompanyFollowers } from '@lib/push/store.server'
 import { broadcastDigest, type DigestKind } from '@lib/push/digestNotify.server'
 import { isEmailConfigured, sendEmail } from '@lib/email/send.server'
+import { getPublicProgram, invalidateProgramsCache, listProgramFollowers } from '@lib/supabase/programs.server'
+import { claimFirstTime } from '@lib/push/postEngagementNotify.server'
 
 export const runtime = 'nodejs'
 export const dynamic = 'force-dynamic'
@@ -26,6 +28,9 @@ export const dynamic = 'force-dynamic'
  *   users (school / approved workplace) + paid Premium members (lib/push/digestNotify.server.ts, verifiedAlertAudience)
  * { type: 'staff_email', to, subject, text, html } — a report mail from the ERP (scheduled runs) to a @misaeng.com
  *   address only, through Resend (answers { sent })
+ * { type: 'program_open', programId, openKey, companyFollowers? } — a program tracker program flipped to open (ERP Jobs →
+ *   Programs) → its followers ("notify me"), + the company's followers when companyFollowers is true. One push per
+ *   open: openKey (the ERP's open_notified_at) is claimed once. Answers { sent, users }
  * { type: 'staff_alert', emails, title, body, data } — an ERP team alert (tour scheduled, new client, …) to the Misaeng
  *   ERP app; the ERP picks the recipients (internal staff only, never partners) and also sends it as Web Push
  */
@@ -134,6 +139,37 @@ export async function POST(request: Request) {
       }),
     })
     return NextResponse.json({ sent: true, followers: followers.length })
+  }
+
+  if (body.type === 'program_open') {
+    const programId = String(body.programId || '').trim()
+    const openKey = String(body.openKey || '').trim()
+    if (!programId || !openKey) return NextResponse.json({ error: 'programId and openKey are required.' }, { status: 400 })
+    // The ERP changed it just now: read past the one-minute cache
+    invalidateProgramsCache()
+    const program = await getPublicProgram(programId)
+    if (!program) return NextResponse.json({ sent: false, reason: 'not public' })
+    if (program.status !== 'open') return NextResponse.json({ sent: false, reason: 'not open' })
+    if (!(await claimFirstTime(`program-open:${program.id}:${openKey}`))) {
+      return NextResponse.json({ sent: false, reason: 'already sent' })
+    }
+    const followers = await listProgramFollowers(program.id)
+    const companyFollowers = body.companyFollowers === true && program.companyId ? await listCompanyFollowers(program.companyId) : []
+    const userIds = [...new Set([...followers, ...companyFollowers])]
+    const gateOn = await isVerificationGateOn()
+    notifyUsersInChunks({
+      // Same switch as job posting alerts (Settings → Notifications → new postings)
+      type: 'posting',
+      userIds,
+      audience: (ids) => postingFollowerAudience(ids, gateOn),
+      build: (t) => ({
+        title: t('api.push.programOpen.title', { company: program.companyName }),
+        body: t('api.push.programOpen.body', { title: program.title }),
+        data: { type: 'program', programId: program.id },
+        threadId: `program-${program.id}`,
+      }),
+    })
+    return NextResponse.json({ sent: true, users: userIds.length, followers: followers.length })
   }
 
   if (body.type === 'credit') {

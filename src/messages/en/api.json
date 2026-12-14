@@ -178,6 +178,12 @@
     "loadFailed": "Couldn’t load job postings.",
     "notFound": "This posting isn’t available. It may have closed or been taken down."
   },
+  "programs": {
+    "loadFailed": "Couldn’t load programs. Please try again in a moment.",
+    "notFound": "This program isn’t available anymore.",
+    "reportUrlInvalid": "Enter a link that starts with https://.",
+    "reportTooMany": "You’ve sent a lot of reports today. Please try again tomorrow."
+  },
   "comments": {
     "bodyRequired": "Write a comment.",
     "bodyTooLong": "Comments can be up to {max} characters.",
@@ -531,6 +537,10 @@
         "title": "New job alerts",
         "body": "Verify your school or workplace to keep getting new job alerts."
       }
+    },
+    "programOpen": {
+      "title": "{company}: applications are open",
+      "body": "{title} is now accepting applications."
     }
   },
   "reviewDocs": {

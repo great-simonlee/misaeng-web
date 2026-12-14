@@ -5,6 +5,7 @@ import { forgetReporterEmail } from '@lib/community/reports.server'
 import { pointsRest, PointsStoreError } from '@lib/points/rest.server'
 import { deleteNotificationsForUser } from '@lib/push/inbox.server'
 import { deletePushDataForUser } from '@lib/push/store.server'
+import { deleteProgramDataForUser } from '@lib/supabase/programs.server'
 import { isSupabaseStorageConfigured } from '@lib/supabase/avatar.server'
 import { deletePostSavesForUser } from '@lib/supabase/postSaves.server'
 import {
@@ -328,6 +329,7 @@ export async function deleteMisaengAccount(input: {
     return result.failed > 0 ? `failed (${result.failed} of ${result.deleted + result.failed})` : 'ok'
   })
   await step(report, 'push', () => deletePushDataForUser(uid))
+  await step(report, 'programs', () => deleteProgramDataForUser(uid))
   await step(report, 'notifications', () => deleteNotificationsForUser(uid))
   await step(report, 'saves', () => deletePostSavesForUser(uid))
   // analytics events lose the account id after the 30-day grace (supabase/analytics.sql analytics_nightly)
