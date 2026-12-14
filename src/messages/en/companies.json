@@ -174,6 +174,10 @@
       "both": "Undergrad & Grad",
       "unspecified": "Degree not specified"
     },
+    "linkOnly": {
+      "notice": "This organization shares its job details only on its official site. Please check the full posting and apply there.",
+      "officialButton": "View on official site"
+    },
     "shared": {
       "openInAppFull": "See the full posting in the Misaeng app",
       "teaserNote": "Qualifications, preferred skills, apply tips and the original posting link are in the Misaeng app.",

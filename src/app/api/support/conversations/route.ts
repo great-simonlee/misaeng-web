@@ -41,11 +41,14 @@ type StartBody = {
   /** housing: "일주일 동안 묻지 않기" */
   skipConfirm?: boolean
   city?: string | null
+  /** housing: 전문가 상담 (Housing tab, owner 12-14) — no listing, only a few basics (move-in, budget, room), details optional */
+  consult?: boolean
 }
 
 /**
  * POST { kind: 'housing', listingId, message, profile, skipConfirm? } → 201 { conversation } (200 when an open chat about
- * the same listing continued) · POST { kind: 'question' | 'suggestion', title, message } → 201 { conversation }.
+ * the same listing continued) · POST { kind: 'housing', consult: true, message, profile } → 201 (전문가 상담 from the
+ * Housing tab: no listing, partial profile allowed, the saved profile is left alone; staff push says "Expert consult") · POST { kind: 'question' | 'suggestion', title, message } → 201 { conversation }.
  * Housing needs school or work email verification (spec §3.2); 문의/건의 only needs a login.
  * Misaeng housing chat is app only (owner 12-14): a web cookie session gets 403 APP_ONLY. 문의/건의 stay on the web.
  * Ellieo (ellieo.com board): housing only needs a login too, and the details form is optional.
@@ -82,12 +85,14 @@ export async function POST(request: Request) {
           return supportJson({ error: t('support.verifyRequired'), code: 'VERIFICATION_REQUIRED' }, 403)
         }
       }
-      const profile = parseHousingProfile(body.profile, { required: !ellieo })
+      // 전문가 상담 (owner 12-14): no listing; the short form's basics are optional like Ellieo's board details
+      const consult = body.consult === true
+      const profile = parseHousingProfile(body.profile, { required: !ellieo && !consult })
       if (!profile) {
         if (process.env.NODE_ENV === 'development') console.warn('[support] invalid housing profile', JSON.stringify(body.profile))
         return supportJson({ error: t('support.profileInvalid'), code: 'PROFILE_INVALID' }, 400)
       }
-      const listingId = typeof body.listingId === 'string' && body.listingId.trim() ? body.listingId.trim().slice(0, 200) : null
+      const listingId = consult ? null : typeof body.listingId === 'string' && body.listingId.trim() ? body.listingId.trim().slice(0, 200) : null
       const result = await startHousingConversation({
         user: { ...startUser, email: email ?? profile.email ?? null },
         listingId,
@@ -95,9 +100,10 @@ export async function POST(request: Request) {
         profile,
         city: body.city,
         brand,
+        consult,
       })
-      // Ellieo's optional board details never overwrite the full Misaeng app housing profile
-      if (!ellieo) await saveHousingProfile(user.uid, profile, body.skipConfirm ? 7 : 0)
+      // Ellieo's optional board details (and a consult's partial basics) never overwrite the full Misaeng app housing profile
+      if (!ellieo && !consult) await saveHousingProfile(user.uid, profile, body.skipConfirm ? 7 : 0)
       return supportJson({ conversation: toUserConversation(result.conversation) }, result.created ? 201 : 200)
     }
 

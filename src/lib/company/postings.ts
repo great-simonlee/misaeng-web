@@ -13,6 +13,11 @@ export type WorkArrangement = 'onsite' | 'hybrid' | 'remote' | 'unknown'
 
 export type PublicPosting = {
   id: string
+  /**
+   * 링크만 있는 공고 (국제기구, owner 2026-12-14, src/lib/jobs/linkOnly.ts): 기관의 영어 제목·지역·레벨·마감일·공식 링크만
+   * 있고 요약·번역이 없다 (summary 항목은 모두 비어 있음). 화면은 요약 대신 "공식 페이지에서 확인" 안내를 보여 준다.
+   */
+  linkOnly: boolean
   company: { id: string; slug: string; name: string; logoUrl: string | null; industry: string }
   title: string
   level: PostingLevel
@@ -25,6 +30,8 @@ export type PublicPosting = {
   jobFunction: JobFunction | null
   workArrangement: WorkArrangement
   regions: string[]
+  /** ISO countries of `regions` ("US", "KR", "GB" …; HK / Macau → CN) for the apps' country filter, owner 12-14 */
+  countries: string[]
   summary: {
     overview: string[]
     qualifications: string[]

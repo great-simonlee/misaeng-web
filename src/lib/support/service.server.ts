@@ -283,6 +283,8 @@ export async function startHousingConversation(input: {
   city?: string | null
   /** The server's brand (SERVER_SUPPORT_BRAND), never the request body. Default Misaeng. */
   brand?: SupportBrand
+  /** 전문가 상담 from the Housing tab (owner 12-14): no listing; the staff push says so. */
+  consult?: boolean
 }) {
   const brand = supportBrand(input.brand)
   const settings = await getSupportSettings(brand)
@@ -336,7 +338,12 @@ export async function startHousingConversation(input: {
       signalConversation(conversation, 'message'),
       // Owner 12-11: every new housing lead also alerts the support admins and always the Super Admin (ERP app push)
       sendStaffPush([assignee.email, ...(settings.admins ?? []), SUPER_ADMIN_EMAIL], {
-        ...housingLeadPush({ userName, listingTitle: conversation.listing_snapshot?.title, profile: input.profile, message: text }),
+        ...housingLeadPush({
+          userName,
+          listingTitle: input.consult ? 'Expert consult (Housing tab)' : conversation.listing_snapshot?.title,
+          profile: input.profile,
+          message: text,
+        }),
         data: { type: 'support', conversationId: conversation.id },
         threadId: `support-${conversation.id}`,
         sound: 'lead',

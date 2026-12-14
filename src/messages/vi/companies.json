@@ -169,6 +169,10 @@
       "both": "Đại học & Sau đại học",
       "unspecified": "Không ghi rõ bằng cấp"
     },
+    "linkOnly": {
+      "notice": "Tổ chức này chỉ đăng chi tiết tuyển dụng trên trang chính thức. Vui lòng xem đầy đủ thông tin và ứng tuyển tại đó.",
+      "officialButton": "Xem trên trang chính thức"
+    },
     "shared": {
       "openInAppFull": "Xem đầy đủ tin trong app Misaeng",
       "teaserNote": "Yêu cầu, điểm cộng, mẹo ứng tuyển và link tin gốc có trong app Misaeng.",

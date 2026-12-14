@@ -14,6 +14,8 @@ import {
 import { forClientLevels, listPublicPostings } from '@lib/supabase/jobPostings.server'
 import { daysUntil, todayInNewYork } from '@lib/company/postings'
 import { requireVerifiedMember } from '@lib/verification/memberGate.server'
+import { getRequestViewerSpace } from '@lib/community/space.server'
+import { forCommunitySpace } from '@lib/jobs/postingSpace'
 
 /** "신규 공고": 이 시간 안에 등록된 공고 */
 const NEW_POSTING_MS = 48 * 60 * 60 * 1000
@@ -35,19 +37,20 @@ export async function GET(request: Request) {
     const q = searchParams.get('q')?.trim() || ''
     const city = searchParams.get('city') ? resolveCityId(searchParams.get('city')) : undefined
 
-    const [companies, counts, industries, postings] = await Promise.all([
+    const [companies, counts, industries, postings, space] = await Promise.all([
       listActiveCompanies(),
       countReviewsByCompany(city),
       listIndustries(),
       listPublicPostings().catch(() => []),
+      getRequestViewerSpace(),
     ])
     const postingCounts: Record<string, number> = {}
     const newCounts: Record<string, number> = {}
     const closingCounts: Record<string, number> = {}
     const now = Date.now()
     const today = todayInNewYork()
-    // 공고 수: 이 클라이언트가 보는 공고만 (?levels=all)
-    for (const p of forClientLevels(postings, request)) {
+    // 공고 수: 이 클라이언트가 보는 공고만 (?levels=all, 회원의 커뮤니티에 보이는 나라)
+    for (const p of forCommunitySpace(forClientLevels(postings, request), space)) {
       const id = p.company.id
       postingCounts[id] = (postingCounts[id] || 0) + 1
       if (now - p.postedAt <= NEW_POSTING_MS) newCounts[id] = (newCounts[id] || 0) + 1

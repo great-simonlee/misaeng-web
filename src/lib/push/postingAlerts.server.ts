@@ -1,5 +1,8 @@
 import { isAccountSuspended } from '@lib/community/schoolGate'
 import { getSupabaseProfile, type SupabaseProfileRecord } from '@lib/supabase/profile.server'
+import { COMMUNITY_SPACES } from '@lib/community/space'
+import { getViewerCommunitySpace } from '@lib/community/space.server'
+import { isPostingVisibleInSpace } from '@lib/jobs/postingSpace'
 import { inPostingAlertGrace, verifiedUidsAmong } from '@lib/verification/memberGate.server'
 
 import { listPremiumUids } from './alertTiers.server'
@@ -110,6 +113,24 @@ export async function postingFollowerAudience(userIds: string[], gateOn: boolean
   if (!inPostingAlertGrace()) return userIds.filter((uid) => verified.has(uid))
   await sendPostingAlertGraceNotice(unverified)
   return [...userIds.filter((uid) => verified.has(uid)), ...unverified]
+}
+
+/**
+ * Followers whose community space sees this posting (lib/jobs/postingSpace.ts). A posting every space sees costs no
+ * profile reads; otherwise each follower's space is read (15-second cache, guests and unpicked → ko).
+ */
+export async function followersWhoSeePosting(userIds: string[], posting: { regions?: string[] | null }): Promise<string[]> {
+  if (COMMUNITY_SPACES.every((space) => isPostingVisibleInSpace(posting, space))) return userIds
+  const out: string[] = []
+  for (let i = 0; i < userIds.length; i += 20) {
+    const chunk = userIds.slice(i, i + 20)
+    const spaces = await Promise.all(chunk.map((uid) => getViewerCommunitySpace(uid).catch(() => null)))
+    chunk.forEach((uid, k) => {
+      const space = spaces[k]
+      if (space && isPostingVisibleInSpace(posting, space)) out.push(uid)
+    })
+  }
+  return out
 }
 
 /** Once per member, ever: "verify to keep getting new job posting alerts" (push + in-app inbox). */

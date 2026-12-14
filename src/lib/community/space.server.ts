@@ -1,3 +1,4 @@
+import { resolveAuthenticatedUser } from '@/app/api/agent-auth/lib/authHelpers'
 import { getSupabaseProfile } from '@lib/supabase/profile.server'
 import { viewerSpaceCache } from '@lib/supabase/listCache.server'
 import {
@@ -34,4 +35,10 @@ export async function isPostInViewerSpace(
   if (!isSpaceScopedBoard(post.categoryId)) return true
   if (uid && post.authorUid && uid === post.authorUid) return true
   return isPostVisibleInSpace(post, { uid, space: await getViewerCommunitySpace(uid) })
+}
+
+/** The space of whoever sent this request (app Bearer token or web session; guests → ko). Job postings use it. */
+export async function getRequestViewerSpace(): Promise<CommunitySpace> {
+  const user = await resolveAuthenticatedUser().catch(() => null)
+  return getViewerCommunitySpace(user?.uid)
 }
