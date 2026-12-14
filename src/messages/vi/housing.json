@@ -72,7 +72,7 @@
     "terrace": "Không gian ngoài trời",
     "gym": "Phòng gym",
     "pool": "Hồ bơi",
-    "wall-ok": "Được dựng vách flex",
+    "wall-ok": "Được dựng vách ngăn",
     "package-storage": "Phòng nhận bưu kiện",
     "mail-room": "Phòng thư",
     "rooftop": "Sân thượng",
@@ -124,7 +124,7 @@
   "income": {
     "personal": "Thu nhập {multiple}x tiền thuê",
     "guarantor": "Guarantor {multiple}x tiền thuê",
-    "guarantorCompany": "Nhận guarantor là công ty"
+    "guarantorCompany": "Nhận công ty guarantor"
   },
   "roommatePreferences": {
     "master-w-bath": "Muốn phòng Master",
@@ -330,7 +330,7 @@
       },
       "seek": {
         "label": "Tìm roommate",
-        "description": "Tìm người cùng tìm nhà, hoặc tìm phòng để dọn vào"
+        "description": "Tìm người cùng thuê nhà hoặc tìm phòng để ở"
       }
     },
     "lookingFor": {
@@ -392,11 +392,11 @@
       "sublet": {
         "locationLabel": "Vị trí sublet",
         "locationPlaceholder": "VD: Upper East Side",
-        "budgetLabel": "Tiền thuê hàng tháng ($)",
+        "budgetLabel": "Tiền thuê hằng tháng ($)",
         "budgetPlaceholder": "VD: 2200",
         "moveInStartLabel": "Ngày bắt đầu sublet",
         "moveInEndLabel": "Ngày kết thúc sublet",
-        "photosHint": "Nên có ảnh phòng · Tối đa 6 ảnh · Ảnh đầu là ảnh bìa",
+        "photosHint": "Nên có ảnh phòng, nhà · Tối đa 6 ảnh · Ảnh đầu tiên là ảnh bìa",
         "titlePlaceholder": "VD: Sublet studio UES, tháng 9–11",
         "bodyPlaceholder": "Mô tả thời gian, có sẵn nội thất không, đi lại, điện nước và tiền cọc."
       }

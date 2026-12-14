@@ -78,12 +78,12 @@
     "views_other": "{views} lượt xem",
     "metrics": {
       "party": "Số người",
-      "totalSpend": "Tổng",
+      "totalSpend": "Tổng chi",
       "spend": "${amount}",
       "spendWithTip": "${amount} · gồm tip",
       "spendWithoutTip": "${amount} · chưa gồm tip",
       "wait": "Chờ bàn",
-      "waitNone": "Không",
+      "waitNone": "Không chờ",
       "waitMinutes": "{minutes} phút"
     },
     "location": "Vị trí",

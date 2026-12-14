@@ -93,7 +93,7 @@
       "placeholder": "Vui lòng chọn",
       "title": "Chọn MBTI",
       "clear": "Không chọn",
-      "result": "Nhóm của bạn",
+      "result": "Kết quả",
       "selectAll": "Chọn đủ 4 mục",
       "groups": {
         "analyst": {
@@ -133,9 +133,9 @@
       },
       "dimensions": {
         "ei": "Năng lượng",
-        "ns": "Tư duy",
-        "tf": "Bản chất",
-        "jp": "Chiến thuật"
+        "ns": "Nhận thức",
+        "tf": "Phán đoán",
+        "jp": "Lối sống"
       },
       "options": {
         "E": "Hướng ngoại",

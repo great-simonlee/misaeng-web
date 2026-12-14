@@ -5,7 +5,7 @@
   "agreePrivacyAria": "Privacy Policy checkbox",
   "termsLink": "Terms of Use",
   "privacyLink": "Privacy Policy",
-  "arbitrationNotice": "The Terms include an arbitration clause, and you can opt out within 30 days. Details are in the {terms}.",
+  "arbitrationNotice": "The Terms include an arbitration clause, and you can opt out within 30 days. See the {terms} for details.",
   "languageNotice": "The English versions of the Terms of Use and Privacy Policy are the official and controlling versions. Translations into other languages are for reference only; if they differ, the English version prevails.",
   "agreeError": "Please agree to the Terms of Use and Privacy Policy to continue.",
   "signUp": "Sign up",

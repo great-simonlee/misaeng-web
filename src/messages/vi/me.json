@@ -13,7 +13,7 @@
     },
     "reset": {
       "title": "Chọn biệt danh mới",
-      "body": "Từ nay biệt danh chỉ được dùng chữ cái tiếng Anh, chữ số và dấu “.”. Biệt danh hiện tại “{nickname}” không còn dùng được, hãy chọn biệt danh mới để tiếp tục.",
+      "body": "Từ nay, biệt danh chỉ được dùng chữ cái tiếng Anh, chữ số và dấu chấm (.). Biệt danh hiện tại “{nickname}” không còn hợp lệ, hãy chọn biệt danh mới để tiếp tục.",
       "label": "Biệt danh mới",
       "placeholder": "VD: linh.tran",
       "save": "Lưu và tiếp tục",
@@ -173,8 +173,8 @@
       "step2": "Trong khung chat, nhấn giữ ô nhập tin, chọn “Dán” rồi gửi.",
       "step3": "Gửi xong thì nhấn nút bên dưới nhé.",
       "sent": "Mình đã gửi rồi",
-      "sentToast": "Đã nhận! Chúng mình thường kiểm tra trong vòng 3 ngày làm việc.",
-      "inReview": "Đang xem xét · thường trong 3 ngày làm việc",
+      "sentToast": "Đã gửi yêu cầu. Chúng mình thường kiểm tra trong vòng 3 ngày làm việc.",
+      "inReview": "Đang xét duyệt · thường trong 3 ngày làm việc",
       "inReviewDescription": "Đội ngũ Misaeng đang kiểm tra DM gửi tới @{account}. Có kết quả, chúng mình sẽ báo bạn.",
       "noteOtherAccount": "Gửi từ tài khoản khác sẽ không được xác minh",
       "notePrivate": "Tài khoản riêng tư vẫn được nhé",
@@ -209,11 +209,11 @@
       "school": "Xác minh sinh viên bằng email trường",
       "workplace": "Xác minh người đi làm bằng email công việc",
       "descriptionV2": "Email trường là nhanh nhất. Nếu dùng email công ty hoặc giấy tờ công việc, bài viết sẽ công khai sau khi đội ngũ Misaeng duyệt.",
-      "schoolHint": "Xong ngay bằng mã · bài viết công khai liền",
+      "schoolHint": "Nhập mã là xong · bài viết hiện ngay",
       "workEmail": "Xác minh bằng email công ty",
       "approvalHint": "Công khai sau khi duyệt · trước đó chỉ mình bạn thấy bài",
       "documents": "Xác minh bằng giấy tờ công việc",
-      "documentsHint": "Thư xác nhận công việc, offer letter, W-2, phiếu lương… · công khai sau khi duyệt",
+      "documentsHint": "Thư xác nhận việc làm, offer letter, W-2, phiếu lương… · công khai sau khi duyệt",
       "fastest": "Nhanh nhất"
     },
     "clearInputAria": "Xóa nội dung đã nhập",
@@ -263,7 +263,7 @@
   },
   "logout": {
     "title": "Đăng xuất",
-    "descriptionMobile": "Đăng xuất tài khoản trên thiết bị này",
+    "descriptionMobile": "Đăng xuất khỏi thiết bị này",
     "descriptionDesktop": "Đăng xuất tài khoản"
   },
   "loadingAria": "Đang tải Trang của tôi",
@@ -343,7 +343,7 @@
     },
     "bound": "Đã liên kết người giới thiệu",
     "title": "Giới thiệu bạn bè",
-    "description": "Mỗi khi có người dùng mã của bạn, bạn nhận {credits}. Tối đa {max} người, không tự dùng mã của mình.",
+    "description": "Mỗi khi có người dùng mã của bạn, bạn nhận {credits}. Tối đa {max} người và không thể dùng mã của chính bạn.",
     "creditsAmount_other": "{count} điểm",
     "copying": "Đang sao chép…",
     "shareButton": "Mời bạn bè",
@@ -407,14 +407,14 @@
       "pending": "Chúng mình đang xét duyệt giấy tờ của bạn và sẽ báo khi có kết quả.",
       "approved": "Review này đã được xác minh.",
       "rejected": "Lần xác minh trước chưa được duyệt. Bạn có thể gửi lại.",
-      "dailyLimit": "Hôm nay bạn đã tải lên tối đa. Vui lòng thử lại vào ngày mai.",
+      "dailyLimit": "Hôm nay bạn đã đạt giới hạn tải lên. Vui lòng thử lại vào ngày mai.",
       "history": "Lịch sử xác minh"
     },
     "notice": {
       "title": "Đọc kỹ trước khi tải lên",
       "body": "Giấy tờ xác minh chỉ dùng để xác nhận review và cộng điểm thưởng. Hãy che các thông tin nhạy cảm như lương, A-number, SEVIS ID, số biên nhận (receipt number), ngày sinh và địa chỉ trước khi tải lên. Tệp sẽ bị xóa vĩnh viễn trong vòng 72 giờ sau khi xét duyệt, chậm nhất 7 ngày sau khi tải lên. Chỉ lưu kết quả xác minh (đã xác minh hay chưa, tên công ty hoặc loại visa). Đừng gửi giấy tờ qua email hay tin nhắn.",
       "agree": "Tôi đã đọc nội dung trên và đồng ý với cách xử lý giấy tờ xác minh. (Bắt buộc)",
-      "screenshotTip": "Nên dùng ảnh chụp màn hình email nhé, cần che ít thông tin hơn nhiều so với ảnh thẻ hay giấy tờ.",
+      "screenshotTip": "Nên dùng ảnh chụp màn hình email: cần che ít thông tin hơn nhiều so với ảnh chụp thẻ hay giấy tờ thật.",
       "maskTip": "Bạn sẽ tự che từng ảnh ở bước tiếp theo và chỉ bản đã che được gửi đi. Dữ liệu ảnh như vị trí cũng được xóa trên máy chủ.",
       "continue": "Đồng ý và tiếp tục"
     },
@@ -519,13 +519,13 @@
       "deleting": "Đang xóa…",
       "files": "{count} tệp",
       "result": "Kết quả: {label}",
-      "reason": "Lý do: {reason}",
+      "reason": "Lý do không duyệt: {reason}",
       "deleteNow": "Xóa ngay",
       "deleteConfirmTitle": "Xóa tệp ngay bây giờ?",
       "deleteConfirmBody": "Tệp của bạn sẽ bị xóa vĩnh viễn ngay. Nếu đang xét duyệt, yêu cầu xác minh sẽ bị hủy. Kết quả đã có vẫn được giữ.",
       "deleteConfirm": "Xóa ngay",
       "deletedToast": "Đã xóa vĩnh viễn tệp của bạn.",
-      "deleteFailed": "Không thể xóa ngay. Hệ thống sẽ tự động thử lại.",
+      "deleteFailed": "Chưa xóa được ngay. Chúng mình sẽ tự động thử lại.",
       "viewPost": "Xem bài viết",
       "loadFailed": "Không tải được lịch sử xác minh.",
       "retry": "Thử lại"
@@ -546,11 +546,11 @@
     },
     "done": {
       "body": "Đã nhận giấy tờ của bạn. Chúng mình sẽ báo khi đội ngũ Misaeng xem xét xong.",
-      "detail": "Bạn có thể viết bài ngay (tối đa 3, chỉ mình bạn thấy đến khi được duyệt). Bình luận mở sau khi duyệt."
+      "detail": "Bạn có thể viết bài ngay (tối đa 3 bài, chỉ mình bạn thấy đến khi được duyệt). Bình luận mở sau khi duyệt."
     },
     "companyLabel": "Tên công ty",
     "companyPlaceholder": "VD: Google",
-    "uploadFailed": "Không thể tải giấy tờ lên. Vui lòng thử lại."
+    "uploadFailed": "Không tải được giấy tờ lên. Vui lòng thử lại."
   },
   "parentInvite": {
     "title": "Mời bố mẹ, nhận {amount}P · tối đa {max}",
@@ -606,8 +606,9 @@
     "tryAgain": "Chọn đáp án khác nhé.",
     "next": "Câu tiếp theo",
     "finish": "Hoàn thành",
-    "startRetry": "Sai thì chọn lại ngay được",
-    "startSubtitle": "Bí quyết dùng Misaeng an toàn, vui vẻ\nqua {total} câu hỏi"
+    "startRetry": "Sai cũng chọn lại được ngay",
+    "startSubtitle": "Cách dùng Misaeng an toàn, vui vẻ\nqua {total} câu hỏi",
+    "startReward": "Đúng hết để nhận {amount}P"
   },
   "parentAccount": {
     "title": "Tài khoản phụ huynh",

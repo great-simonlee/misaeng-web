@@ -133,9 +133,9 @@
       },
       "dimensions": {
         "ei": "Energy",
-        "ns": "Mind",
-        "tf": "Nature",
-        "jp": "Tactics"
+        "ns": "Information",
+        "tf": "Decisions",
+        "jp": "Lifestyle"
       },
       "options": {
         "E": "Extraverted",
@@ -145,7 +145,7 @@
         "T": "Thinking",
         "F": "Feeling",
         "J": "Judging",
-        "P": "Prospecting"
+        "P": "Perceiving"
       }
     },
     "nickname": {

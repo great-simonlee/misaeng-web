@@ -8,12 +8,12 @@
     "types": {
       "cpt": {
         "label": "CPT",
-        "description": "Được phép đi làm khi còn đang học",
+        "description": "Được phép thực tập, đi làm khi còn đang học",
         "summary": "Nộp đơn qua OGS và nhận I-20 mới"
       },
       "opt": {
         "label": "OPT",
-        "description": "1 năm được phép làm việc sau khi tốt nghiệp",
+        "description": "Được phép làm việc 1 năm sau khi tốt nghiệp",
         "summary": "OGS đề xuất, sau đó nộp I-765 lên USCIS và nhận EAD"
       },
       "stem-opt": {
@@ -415,7 +415,7 @@
         "description": "Mình vẫn đang chờ kết quả"
       },
       "withdrew": {
-        "label": "Tự rút",
+        "label": "Tự rút lui",
         "description": "Mình tự dừng quy trình"
       }
     },
@@ -529,11 +529,11 @@
       },
       "step2": {
         "title": "Ngày → mục → chi tiết",
-        "body": "Chọn ngày, chỉ chọn các mục cần thiết rồi viết."
+        "body": "Chọn ngày, chọn những mục cần thiết rồi viết."
       },
       "step3": {
         "title": "Bấm “Thêm mục này”",
-        "body": "Mục đã thêm sẽ nằm ở danh sách phía trên, rồi bạn viết tiếp ngày sau."
+        "body": "Các mục đã thêm sẽ hiện ở danh sách phía trên; sau đó bạn viết tiếp cho ngày kế tiếp."
       }
     },
     "guideButton": "Hướng dẫn",
@@ -604,7 +604,7 @@
     "finishEdit": "Sửa xong",
     "addEntry": "Thêm mục này",
     "clearDraft": "Xóa form",
-    "limitReached": "Bạn đã đạt giới hạn số mục. Hãy xóa một mục để thêm mục mới.",
+    "limitReached": "Đã đạt số mục tối đa. Xóa bớt một mục để thêm mục mới.",
     "updateGuide": {
       "editingTitle": "Đang sửa mục hiện có",
       "addTitle": "Thêm tiến trình",

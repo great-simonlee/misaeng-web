@@ -25,7 +25,7 @@
     "badRequest": "Yêu cầu không hợp lệ.",
     "postNotFound": "Không tìm thấy bài viết này.",
     "accountSuspended": "Tài khoản này đang bị tạm khóa.",
-    "identityVerificationRequired": "Để viết bài và bình luận, vui lòng xác minh trường học hoặc nơi làm việc trước.",
+    "identityVerificationRequired": "Hãy xác minh trường học hoặc nơi làm việc để viết bài và bình luận.",
     "requestFailed": "Không thể hoàn tất yêu cầu. Vui lòng thử lại.",
     "verificationRequired": "Chỉ thành viên đã xác minh trường học hoặc nơi làm việc mới dùng được tính năng này.",
     "verificationPending": "Yêu cầu xác minh của bạn đang chờ duyệt. Bạn có thể dùng ngay khi được duyệt.",
@@ -96,11 +96,11 @@
     "fileRequired": "Vui lòng chọn tệp để tải lên.",
     "avatarUploadError": "Đã xảy ra lỗi khi tải ảnh đại diện lên.",
     "avatarBucketMissing": "Không tìm thấy bucket Supabase “{bucket}”. Hãy tạo một bucket public trong Storage.",
-    "storageUploadFailed": "Tải lên Storage thất bại: {detail}",
+    "storageUploadFailed": "Không thể tải lên Storage: {detail}",
     "imageTypeUnsupported": "Chỉ có thể tải lên ảnh JPG, PNG, WEBP hoặc GIF.",
-    "imageTooLarge": "Ảnh phải có dung lượng tối đa {max}.",
+    "imageTooLarge": "Dung lượng ảnh tối đa {max}.",
     "imageBucketMissing": "Không tìm thấy bucket Supabase “{bucket}”. Hãy kiểm tra các bucket trong Storage.",
-    "imageUploadFailedDetail": "Tải ảnh lên thất bại: {detail}",
+    "imageUploadFailedDetail": "Không thể tải ảnh lên: {detail}",
     "imageUploadFailed": "Không thể tải ảnh lên."
   },
   "verification": {
@@ -172,7 +172,7 @@
     "reviewAlreadyAwarded": "Bài viết này đã nhận thưởng review rồi.",
     "reviewAlreadyPending": "Yêu cầu này đang chờ xét duyệt.",
     "reviewRequestFailed": "Không thể yêu cầu thêm điểm.",
-    "reviewBonusReplaced": "Sau khi cập nhật hệ thống điểm, điểm cho review được cộng sau khi đội ngũ xét duyệt từng bài thay cho khoản thưởng này. Vui lòng dùng hàng chờ xét duyệt điểm trong ERP."
+    "reviewBonusReplaced": "Sau khi cập nhật hệ thống điểm, đội ngũ vận hành sẽ duyệt và cộng điểm cho review thay cho khoản thưởng này. Vui lòng dùng màn hình duyệt điểm trong ERP."
   },
   "postings": {
     "loadFailed": "Không thể tải tin tuyển dụng.",
@@ -223,7 +223,7 @@
       "roommateTitleTooLong": "Tiêu đề tối đa {max} ký tự.",
       "roommateOnePerAccount": "Mỗi tài khoản chỉ được có một bài viết tìm bạn cùng phòng hoặc sublet. Hãy sửa hoặc xóa bài viết hiện có rồi thử lại.",
       "endDateAfterStart": "Vui lòng chọn ngày kết thúc sau ngày bắt đầu.",
-      "partySizeRequired": "Vui lòng nhập số người.",
+      "partySizeRequired": "Vui lòng nhập số người đi ăn.",
       "totalSpendRequired": "Vui lòng nhập tổng số tiền đã chi.",
       "tipIncludedRequired": "Vui lòng chọn đã gồm tip hay chưa.",
       "waitMinutesRequired": "Vui lòng nhập thời gian chờ (nhập 0 nếu không phải chờ).",
@@ -245,26 +245,26 @@
     "roommate": {
       "required": {
         "has-room": {
-          "location": "Vui lòng nhập khu vực / vị trí hiện tại.",
-          "budget": "Vui lòng nhập tiền thuê hàng tháng của bạn cùng phòng ($).",
+          "location": "Vui lòng nhập khu phố / vị trí hiện tại.",
+          "budget": "Vui lòng nhập tiền thuê hằng tháng của bạn cùng phòng ($).",
           "moveInStart": "Vui lòng chọn ngày dọn vào.",
           "moveInEnd": "Vui lòng chọn ngày dọn ra."
         },
         "together": {
-          "location": "Vui lòng nhập khu vực mong muốn.",
-          "budget": "Vui lòng nhập ngân sách tối đa hàng tháng ($).",
+          "location": "Vui lòng nhập khu phố mong muốn.",
+          "budget": "Vui lòng nhập ngân sách tối đa hằng tháng ($).",
           "moveInStart": "Vui lòng chọn ngày dọn vào mong muốn.",
           "moveInEnd": "Vui lòng chọn ngày dọn ra."
         },
         "room": {
-          "location": "Vui lòng nhập khu vực mong muốn.",
-          "budget": "Vui lòng nhập ngân sách tối đa hàng tháng ($).",
+          "location": "Vui lòng nhập khu phố mong muốn.",
+          "budget": "Vui lòng nhập ngân sách tối đa hằng tháng ($).",
           "moveInStart": "Vui lòng chọn ngày dọn vào mong muốn.",
           "moveInEnd": "Vui lòng chọn ngày dọn ra."
         },
         "sublet": {
           "location": "Vui lòng nhập vị trí sublet.",
-          "budget": "Vui lòng nhập tiền thuê hàng tháng ($).",
+          "budget": "Vui lòng nhập tiền thuê hằng tháng ($).",
           "moveInStart": "Vui lòng chọn ngày bắt đầu sublet.",
           "moveInEnd": "Vui lòng chọn ngày kết thúc sublet."
         }
@@ -303,7 +303,7 @@
     "guidelinesRequired": "Vui lòng đồng ý với nguyên tắc đăng bài của cộng đồng.",
     "titleRequired": "Vui lòng nhập tiêu đề.",
     "bodyRequired": "Vui lòng chia sẻ những điều người khác cần lưu ý.",
-    "bodyTooLong": "Phần “Cần lưu ý” tối đa {max} ký tự.",
+    "bodyTooLong": "Phần “Những điều cần lưu ý” tối đa {max} ký tự.",
     "jobReviewTypeRequired": "Vui lòng chọn loại: thực tập, mới đi làm, có kinh nghiệm, chuyển việc hoặc hợp đồng.",
     "rateLimited": "Vui lòng thử lại sau giây lát. (Quá nhiều yêu cầu trong thời gian ngắn)"
   },
@@ -351,7 +351,7 @@
     "coffeeChat": {
       "request": {
         "title": "Yêu cầu coffee chat mới",
-        "body": "{name} đã đăng ký coffee chat: {topic}"
+        "body": "{name} đã gửi yêu cầu coffee chat: {topic}"
       },
       "accepted": {
         "title": "Coffee chat đã được xác nhận",
@@ -365,9 +365,9 @@
         "title": "Coffee chat đã bị hủy",
         "body": "{name} đã hủy coffee chat."
       },
-      "refunded": "{amount} điểm đang tạm giữ đã được hoàn lại.",
+      "refunded": "Đã hoàn lại {amount} điểm đang tạm giữ.",
       "times": {
-        "title": "Đã có khung giờ coffee chat",
+        "title": "Đã nhận khung giờ coffee chat",
         "body": "{name} đã gửi các khung giờ rảnh. Chọn một giờ và thêm link để xác nhận nhé."
       },
       "confirmed": {
@@ -375,11 +375,11 @@
         "body": "{name} đã chốt thời gian. Xem thời gian và link trong app nhé."
       },
       "retime": {
-        "title": "Có yêu cầu khung giờ khác",
+        "title": "Yêu cầu đổi khung giờ",
         "body": "{name} đã yêu cầu khung giờ khác. Hãy gửi lại các khung giờ phù hợp với bạn."
       },
       "expired": {
-        "title": "Yêu cầu coffee chat đã đóng",
+        "title": "Yêu cầu coffee chat đã hết hạn",
         "body": "Không chốt được thời gian trước hạn nên yêu cầu đã bị hủy."
       }
     },
@@ -414,7 +414,7 @@
       "approved": {
         "title": "Đã xác minh nơi làm việc",
         "body": "Nơi làm việc của bạn đã được xác minh. Từ giờ bài viết và bình luận sẽ hiện ngay.",
-        "bodyWithPosts": "Nơi làm việc của bạn đã được xác minh, {count} bài đang chờ đã được đăng."
+        "bodyWithPosts": "Nơi làm việc của bạn đã được xác minh và {count} bài đang chờ đã được đăng."
       },
       "rejected": {
         "title": "Xác minh nơi làm việc chưa được duyệt",
@@ -513,12 +513,12 @@
     },
     "agentLicense": {
       "approved": {
-        "title": "Bạn đã được xác minh là Licensed Agent",
+        "title": "Đã xác minh môi giới bất động sản",
         "body": "Giấy phép bất động sản Mỹ của bạn đã được xác minh (đến {until}). Giờ bạn có thể đăng tin."
       },
       "rejected": {
-        "title": "Chưa duyệt xác minh agent",
-        "body": "Nếu có thắc mắc, hãy email info@misaeng.com. Bạn có thể gửi lại bất cứ lúc nào."
+        "title": "Yêu cầu xác minh môi giới bị từ chối",
+        "body": "Nếu có thắc mắc, hãy email info@misaeng.com. Bạn có thể đăng ký lại bất cứ lúc nào."
       }
     },
     "answerAdopted": {
@@ -540,7 +540,7 @@
     "consentRequired": "Vui lòng đồng ý với cách xử lý giấy tờ xác minh trước khi tải lên.",
     "fileRequired": "Vui lòng chọn ảnh để tải lên.",
     "tooManyFiles": "Bạn có thể tải lên tối đa {max} tệp mỗi lần.",
-    "fileTooLarge": "Mỗi tệp phải nhỏ hơn hoặc bằng 10 MB.",
+    "fileTooLarge": "Mỗi tệp tối đa 10 MB.",
     "heicNotSupported": "Vui lòng chuyển tệp HEIC sang JPG trước khi tải lên.",
     "invalidImage": "Không đọc được ảnh này. Vui lòng thử tệp khác.",
     "unsupportedType": "Chỉ có thể tải lên tệp JPG, PNG và PDF.",
@@ -550,7 +550,7 @@
     "dailyLimit": "Hôm nay bạn không thể tải thêm giấy tờ xác minh. Vui lòng thử lại vào ngày mai.",
     "notFound": "Không tìm thấy lịch sử xác minh.",
     "deleteFailed": "Không thể xóa tệp ngay. Hệ thống sẽ tự động thử lại.",
-    "workplaceNotDeletable": "Không thể xóa giấy tờ xác minh nơi làm việc khi đang được xem xét."
+    "workplaceNotDeletable": "Không thể xóa giấy tờ xác minh nơi làm việc khi chưa xét duyệt xong."
   },
   "points": {
     "notConfigured": "Tính năng điểm chưa sẵn sàng. Vui lòng thử lại sau.",
@@ -559,7 +559,7 @@
     "requestFailed": "Không thể xử lý yêu cầu về điểm. Vui lòng thử lại sau.",
     "invalidCursor": "Yêu cầu không hợp lệ. Vui lòng tải lại lịch sử từ đầu.",
     "insufficient": "Không đủ điểm (cần {required}, bạn đang có {available}).",
-    "monthlyCap": "Bạn đã đạt giới hạn của tháng này.",
+    "monthlyCap": "Bạn đã dùng hết hạn mức của tháng này.",
     "featureDisabled": "Tính năng này hiện không khả dụng.",
     "identityRequired": "Hãy xác minh email trường hoặc email công ty để sử dụng.",
     "verificationRequired": "Hãy xác minh tài khoản (email trường, email công ty hoặc Instagram) để tích điểm.",
@@ -574,7 +574,7 @@
       "slotsFull": "Các vị trí ghim đang kín. Sẽ có chỗ trống vào {date}."
     },
     "coffeeChat": {
-      "agreeRequired": "Vui lòng đồng ý với thông báo về coffee chat.",
+      "agreeRequired": "Vui lòng đồng ý với các lưu ý về coffee chat.",
       "topicRequired": "Vui lòng nhập chủ đề coffee chat.",
       "topicTooLong": "Chủ đề tối đa {max} ký tự.",
       "messageTooLong": "Tin nhắn tối đa {max} ký tự.",
@@ -596,9 +596,9 @@
       "invalidAction": "Yêu cầu này không được hỗ trợ.",
       "reasonTooLong": "Lý do tối đa {max} ký tự.",
       "reportReasonRequired": "Vui lòng nhập lý do báo cáo.",
-      "mentorNotEligible": "Bạn chỉ đăng ký làm mentor được sau khi review nhận offer được xác minh.",
-      "mentorConsentRequired": "Vui lòng đồng ý với thông báo dành cho mentor.",
-      "mentorConsentOutdated": "Thông báo đã thay đổi. Vui lòng xem nội dung mới nhất và đồng ý lại.",
+      "mentorNotEligible": "Bạn chỉ đăng ký làm mentor được sau khi review đậu/nhận việc được xác minh.",
+      "mentorConsentRequired": "Vui lòng đồng ý với các lưu ý dành cho mentor.",
+      "mentorConsentOutdated": "Các lưu ý đã được cập nhật. Vui lòng xem nội dung mới nhất và đồng ý lại.",
       "mentorRoleRequired": "Vui lòng nhập vị trí hoặc chức danh.",
       "mentorRoleTooLong": "Vị trí hoặc chức danh tối đa {max} ký tự.",
       "mentorIntroTooLong": "Phần giới thiệu tối đa {max} ký tự.",
@@ -606,7 +606,7 @@
       "nicknameRequired": "Vui lòng đặt biệt danh trước khi đăng ký làm mentor.",
       "linkedinRequired": "Hãy nhập link hồ sơ LinkedIn của bạn.",
       "linkedinInvalid": "Hãy nhập link hồ sơ LinkedIn hợp lệ (https://www.linkedin.com/in/…).",
-      "requestDisclaimer": "Coffee chat là cuộc trò chuyện tự nguyện với mentor. Misaeng không đảm bảo bất kỳ kết quả giới thiệu, phỏng vấn hay việc làm nào. Mọi sự giới thiệu hoàn toàn do mentor tự quyết định và tuân theo chính sách của công ty mentor. Misaeng không nhận bất kỳ lợi ích tài chính nào từ coffee chat hay việc giới thiệu, và mentor không được Misaeng trả thù lao. Khi gửi yêu cầu, LinkedIn của bạn sẽ được chia sẻ với mentor. Khi gửi yêu cầu, điểm sẽ được tạm giữ; điểm bị trừ khi bạn chọn một khung giờ mentor gửi và xác nhận bằng link Zoom hoặc Google Meet. Misaeng không kiểm tra cuộc trò chuyện có diễn ra hay không. Sau khi xác nhận, điểm chỉ được hoàn lại nếu mentor hủy hoặc bạn hủy trước giờ bắt đầu ít nhất 24 giờ. Nếu mentor không xuất hiện, hãy báo cáo trong app."
+      "requestDisclaimer": "Coffee chat là cuộc trò chuyện tự nguyện với mentor. Misaeng không đảm bảo bất kỳ kết quả giới thiệu, phỏng vấn hay việc làm nào. Mọi sự giới thiệu hoàn toàn do mentor tự quyết định và tuân theo chính sách của công ty mentor. Misaeng không nhận bất kỳ lợi ích tài chính nào từ coffee chat hay việc giới thiệu, và mentor không được Misaeng trả thù lao. Khi bạn gửi yêu cầu, LinkedIn của bạn sẽ được chia sẻ với mentor và điểm sẽ được tạm giữ; điểm chỉ bị trừ khi bạn chọn một khung giờ mentor gửi, thêm link Zoom hoặc Google Meet và xác nhận. Misaeng không kiểm tra cuộc trò chuyện có diễn ra hay không. Sau khi xác nhận, điểm chỉ được hoàn lại nếu mentor hủy hoặc bạn hủy trước giờ bắt đầu ít nhất 24 giờ. Nếu mentor không xuất hiện, hãy báo cáo trong app."
     },
     "push": {
       "earned": {
@@ -614,8 +614,8 @@
         "body": "{reason} · Số dư {balance}"
       },
       "clawback": {
-        "title": "-{amount} {name} bị thu hồi",
-        "body": "Điểm đã bị thu hồi theo nguyên tắc cộng đồng · Số dư {balance}"
+        "title": "Bị thu hồi {amount} {name}",
+        "body": "Điểm đã bị thu hồi theo chính sách của Misaeng · Số dư {balance}"
       },
       "coffeeChat": {
         "scheduled": {
@@ -631,7 +631,7 @@
           "body": "Số {name} đang tạm giữ không bị trừ."
         },
         "no_show": {
-          "title": "Coffee chat: ghi nhận vắng mặt",
+          "title": "Coffee chat bị ghi nhận vắng mặt",
           "body": "Bạn bị ghi nhận vắng mặt nên số {name} tạm giữ đã bị trừ."
         }
       }
@@ -654,7 +654,7 @@
   "account": {
     "deleted": "Tài khoản này đã bị xóa nên không thể đăng nhập lại.",
     "deleteFailed": "Chưa xóa được tài khoản. Bạn thử lại sau nhé.",
-    "deletedUser": "Người dùng đã xóa"
+    "deletedUser": "Người dùng đã xóa tài khoản"
   },
   "saves": {
     "invalidTarget": "Không tìm thấy bài viết để lưu.",
@@ -680,7 +680,7 @@
       "inquiryTitle": "Câu hỏi của bạn đã có phản hồi",
       "inquiryLine": "Đội ngũ Ellieo đã trả lời “{title}”.",
       "openWeb": "Xem phản hồi",
-      "footer": "Đây là địa chỉ chỉ dùng để gửi. Vui lòng trả lời trên ellieo.com."
+      "footer": "Đây là email chỉ dùng để gửi. Để trả lời, hãy truy cập ellieo.com."
     },
     "disabled": "Hiện chưa thể nhận câu hỏi. Vui lòng thử lại sau.",
     "emptyMessage": "Vui lòng nhập nội dung.",

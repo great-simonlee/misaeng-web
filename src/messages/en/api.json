@@ -13,7 +13,7 @@
     "venuesLoadFailed": "Couldn’t load the list of restaurants."
   },
   "common": {
-    "loginRequired": "Log in first.",
+    "loginRequired": "Log in to continue.",
     "supabaseNotConfigured": "Supabase isn’t configured.",
     "supabaseNotConfiguredDetail": "Supabase isn’t configured. Check NEXT_PUBLIC_SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY.",
     "supabaseNotConfiguredLocal": "Supabase isn’t configured. Locally, this is saved in your browser for now.",
@@ -303,7 +303,7 @@
     "guidelinesRequired": "Agree to the community posting guidelines.",
     "titleRequired": "Enter a title.",
     "bodyRequired": "Share what others should watch out for.",
-    "bodyTooLong": "“Watch out for” can be up to {max} characters.",
+    "bodyTooLong": "“Things to watch out for” can be up to {max} characters.",
     "jobReviewTypeRequired": "Choose a type: internship, entry-level, experienced, job change, or contract.",
     "rateLimited": "Too many requests in a short time. Please try again in a moment."
   },
@@ -433,10 +433,10 @@
       "approved": {
         "title": "Workplace verified",
         "body": "Your workplace is verified. Your posts and comments now go public right away.",
-        "bodyWithPosts": "Your workplace is verified, and your waiting posts ({count}) are now public."
+        "bodyWithPosts": "Your workplace is verified, and {count} pending posts are now public."
       },
       "rejected": {
-        "title": "Work verification wasn’t approved",
+        "title": "Workplace verification wasn’t approved",
         "body": "Submit again or verify your school instead. Posts waiting for approval are deleted after 30 days.",
         "bodyWithReason": "Reason: {reason} · Submit again or verify your school instead."
       }
@@ -606,7 +606,7 @@
       "nicknameRequired": "Set a nickname before registering as a mentor.",
       "linkedinRequired": "Enter your LinkedIn profile URL.",
       "linkedinInvalid": "Enter a valid LinkedIn profile URL (https://www.linkedin.com/in/…).",
-      "requestDisclaimer": "Coffee chats are voluntary conversations with mentors. Misaeng does not guarantee any referral, interview, or employment outcome. Any referral is made solely at the mentor’s personal discretion and is subject to the policies of the mentor’s employer. Misaeng does not receive any monetary benefit from coffee chats or referrals, and mentors are not compensated by Misaeng. When you send a request, your LinkedIn is shared with the mentor. When you send a request, points are put on hold; they are spent when you pick one of the mentor’s times and confirm it with a Zoom or Google Meet link. Misaeng does not check whether the call took place. After confirming, points are refunded only if the mentor cancels or you cancel at least 24 hours before the start. If the mentor doesn’t show up, please report it in the app."
+      "requestDisclaimer": "Coffee chats are voluntary conversations with mentors. Misaeng does not guarantee any referral, interview, or employment outcome. Any referral is made solely at the mentor’s personal discretion and is subject to the policies of the mentor’s employer. Misaeng does not receive any monetary benefit from coffee chats or referrals, and mentors are not compensated by Misaeng. When you send a request, your LinkedIn is shared with the mentor and your points are put on hold. The points are spent when you pick one of the mentor’s times and confirm it with a Zoom or Google Meet link. Misaeng does not check whether the call took place. Once a chat is confirmed, points are refunded only if the mentor cancels or you cancel at least 24 hours before it starts. If the mentor doesn’t show up, please report it in the app."
     },
     "push": {
       "earned": {

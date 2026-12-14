@@ -3,17 +3,17 @@
     "checkFailed": "Couldn’t check that nickname.",
     "available": "This nickname is available",
     "taken": "That nickname is already taken.",
-    "ruleHint": "English letters, numbers and “.” only, 3–20 characters",
+    "ruleHint": "English letters, numbers and periods only · 3–20 characters",
     "errors": {
       "tooShort": "Use at least {min} characters",
       "tooLong": "Use {max} characters or fewer",
-      "invalidChars": "Use only English letters, numbers and “.”",
-      "dotEdge": "Your nickname can’t start or end with “.”",
-      "doubleDot": "Your nickname can’t have “..” in a row"
+      "invalidChars": "Use only English letters, numbers and periods (.)",
+      "dotEdge": "Your nickname can’t start or end with a period",
+      "doubleDot": "Your nickname can’t have two periods in a row"
     },
     "reset": {
       "title": "Choose a new nickname",
-      "body": "Nicknames can now use only English letters, numbers and “.”. Your current nickname “{nickname}” is no longer allowed, so choose a new one to continue.",
+      "body": "Nicknames can now use only English letters, numbers and periods (.). Your current nickname “{nickname}” is no longer allowed, so please choose a new one to continue.",
       "label": "New nickname",
       "placeholder": "e.g. alex.kim",
       "save": "Save and continue",
@@ -113,7 +113,7 @@
       "submittedToast": "Email confirmed. You can post now, and your posts go public after the Misaeng team approves.",
       "approvedTitle": "Work verification complete",
       "pendingTitle": "Work verification in review",
-      "approvedDescription": "The Misaeng team has confirmed your work verification.",
+      "approvedDescription": "The Misaeng team approved your work verification.",
       "pendingDescription": "The Misaeng team is reviewing it. You can already write up to 3 posts (only you can see them), and they go public once approved. You can comment after approval.",
       "formDescription": "Your work email will be linked to the account you’re logged in with, even if it’s different from your sign-up email. After you enter the code, the Misaeng team double-checks your company info.",
       "companyLabel": "Company name",
@@ -206,7 +206,7 @@
     "chooser": {
       "title": "Get verified",
       "description": "Verify with your school or work email, whichever is easier. It links to this account even if it's different from the email you signed up with.",
-      "school": "Verify as a student with school email",
+      "school": "Verify as a student with your school email",
       "workplace": "Verify as a professional with work email",
       "descriptionV2": "A school email is the fastest. With a work email or job documents, your posts go public after the Misaeng team approves.",
       "schoolHint": "Instant with a code · posts go public right away",
@@ -242,7 +242,7 @@
     "profileSaved": "Profile saved",
     "profileFailed": "Couldn’t save your profile"
   },
-  "title": "My page",
+  "title": "Profile",
   "suspendedNotice": "This account is suspended. You can’t post, comment or request Misaeng points.",
   "nicknameSheet": {
     "title": "Set nickname",
@@ -343,13 +343,13 @@
     },
     "bound": "Referrer linked",
     "title": "Referrals",
-    "description": "You get {credits} each time someone uses your code. Up to {max} people, and you can’t use your own code.",
+    "description": "You get {credits} each time someone uses your code. Up to {max} people. You can’t use your own code.",
     "creditsAmount_other": "{count} points",
     "copying": "Copying…",
     "shareButton": "Invite your friends",
     "myCode": "My referral code",
     "loading": "Loading…",
-    "usedCount": "{used} of {max} used",
+    "usedCount": "Used by {used} of {max}",
     "enterReferrer": "Enter a referral code",
     "boundTo": "Linked to referral code {code}.",
     "codePlaceholder": "8-character referral code",
@@ -489,9 +489,9 @@
     "next": "Next",
     "cancel": "Cancel",
     "done": {
-      "title": "We received your documents securely",
+      "title": "Documents received securely",
       "body": "They will be permanently deleted within 72 hours after review, and no later than 7 days after upload.",
-      "detail": "We’ll notify you when they’re deleted. You can delete them yourself anytime in My page > Verification history.",
+      "detail": "We’ll notify you when they’re deleted. You can delete them yourself anytime in Profile > Verification history.",
       "close": "OK"
     },
     "status": {
@@ -510,7 +510,7 @@
     },
     "history": {
       "title": "Review verification history",
-      "empty": "You haven’t submitted any verification documents yet. You can verify from your own interview, job or visa posts.",
+      "empty": "You haven’t submitted any verification documents yet. You can verify from your interview & job reviews or visa posts.",
       "note": "Files are permanently deleted within 72 hours after review, and no later than 7 days after upload. Only the result is kept.",
       "uploaded": "Submitted",
       "decided": "Reviewed",
@@ -522,7 +522,7 @@
       "reason": "Reason: {reason}",
       "deleteNow": "Delete now",
       "deleteConfirmTitle": "Delete the files now?",
-      "deleteConfirmBody": "Your files will be permanently deleted right away. If they’re still in review, the verification will be canceled. Any result already given stays.",
+      "deleteConfirmBody": "Your files will be permanently deleted right away. If they’re still in review, the verification will be canceled. Any result you’ve already received will stay.",
       "deleteConfirm": "Delete now",
       "deletedToast": "Your files were permanently deleted.",
       "deleteFailed": "We couldn’t delete them right away. We’ll keep retrying automatically.",
@@ -637,7 +637,7 @@
     "startButton": "Start quiz",
     "startRetry": "Got one wrong? Just pick again",
     "startReward": "Get them all right for {amount}P",
-    "startSubtitle": "How to enjoy Misaeng safely,\nin {total} questions"
+    "startSubtitle": "How to use Misaeng safely and have fun,\nin {total} questions"
   },
   "parentAccount": {
     "title": "Parent account",

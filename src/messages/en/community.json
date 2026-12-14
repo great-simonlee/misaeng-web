@@ -25,7 +25,7 @@
       "description": "Interview, job search, and workplace stories"
     },
     "roommate": {
-      "title": "Roommates · Sublets",
+      "title": "Roommates & Sublets",
       "description": "Find roommates, rooms, and sublets"
     },
     "anonymous": {
@@ -112,7 +112,7 @@
       "detailLabel": "Monthly budget / rent ($)",
       "detailPlaceholder": "1500",
       "titlePlaceholder": "Looking for a roommate in Brooklyn",
-      "descriptionPlaceholder": "Your lifestyle, budget, and move-in date."
+      "descriptionPlaceholder": "Your lifestyle, budget and move-in date."
     },
     "green-card": {
       "writeLabel": "Share your story",
@@ -140,7 +140,7 @@
     "mockEditBlocked": "Sample posts can't be edited.",
     "mockDeleteBlocked": "Sample posts can't be deleted.",
     "updateFailed": "Couldn’t save your changes.",
-    "deleteFailed": "Couldn’t delete the post.",
+    "deleteFailed": "Couldn’t delete. Please try again.",
     "uploadFailed": "Couldn't upload the image.",
     "commentRequired": "Please write a comment.",
     "loginRequired": "Please log in first.",
@@ -235,7 +235,7 @@
     "action": "Report",
     "title": "Report",
     "cancel": "Cancel",
-    "submitting": "Sending…",
+    "submitting": "Submitting…",
     "submit": "Submit report",
     "intro": {
       "post": "You're reporting this post. Our admins will review it and take action.",
@@ -262,8 +262,8 @@
     "companyPageFallback": "Company page",
     "loadFailed": "Couldn’t load this post.",
     "deleteConfirm": "Delete “{title}”?\nThis can’t be undone.",
-    "deletePointsClawback": "You’ll lose the {points}P Misaeng points you earned from this post.",
-    "deletePointsPending": "The {points}P Misaeng points pending for this post will be canceled.",
+    "deletePointsClawback": "The {points}P you earned from this post will be taken back.",
+    "deletePointsPending": "The {points}P pending for this post will be canceled.",
     "deleted": "Post deleted",
     "loading": "Loading…",
     "notFoundTitle": "Post not found",
@@ -431,7 +431,7 @@
       "imagesOnly": "Only image files can be selected.",
       "menuMaxPartial_one": "You can add up to {max} menu items. Only {count} photo will be added.",
       "menuMaxPartial_other": "You can add up to {max} menu items. Only {count} photos will be added.",
-      "uploadPartial": "{success} added, {failed} failed.",
+      "uploadPartial": "{success} photos added, {failed} failed.",
       "menuUploadFailed": "Couldn’t upload the menu photos.",
       "galleryMaxReached": "You can add up to {max} vibe photos.",
       "galleryMaxPartial_one": "You can add up to {max} vibe photos. Only {count} photo will be added.",
@@ -557,7 +557,7 @@
     "blocked": "User blocked. You won’t see their posts and comments anymore.",
     "failed": "Couldn’t block this user. Please try again in a moment.",
     "blockedPostTitle": "This post is from a user you blocked",
-    "blockedPostDescription": "Unblock them in My page > Blocked users to see it again.",
+    "blockedPostDescription": "Unblock them in Profile > Blocked users to see it again.",
     "listTitle": "Blocked users",
     "listHint": "You won’t see posts or comments from people you’ve blocked.",
     "empty": "You haven’t blocked anyone",

@@ -178,7 +178,7 @@
       "authorBody": "When there's a new date, just add one entry on the update screen. Once you save, your post moves to the top of the list.",
       "addEntry": "Add new entry",
       "timelineTitle_other": "{count} progress entries",
-      "tipsTitle": "Watch out for",
+      "tipsTitle": "Things to watch out for",
       "timelineTitle_one": "{count} progress entry"
     },
     "write": {
@@ -408,7 +408,7 @@
       },
       "rejected": {
         "label": "Rejected",
-        "description": "I didn’t make it, partway or in the final round"
+        "description": "I was rejected in an earlier or final round"
       },
       "in-progress": {
         "label": "In progress",
@@ -532,7 +532,7 @@
         "body": "Pick a date, choose only the fields you need, then write."
       },
       "step3": {
-        "title": "Tap “Add this entry”",
+        "title": "Tap “Save this entry”",
         "body": "Entries stack up above. Then add the next date."
       }
     },
@@ -582,7 +582,7 @@
     "titleLabel": "Title",
     "updating": "Updating…",
     "updateFootnote": "Once you save, your post moves to the top of the list and everyone sees your latest progress.",
-    "timelineSectionDescription": "Add, edit, or delete entries by date.",
+    "timelineSectionDescription": "Add, edit or delete entries by date.",
     "submitting": "Posting…",
     "selectTypeFirst": "Please choose a type",
     "submit": "Post review",

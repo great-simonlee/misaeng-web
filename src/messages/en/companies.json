@@ -45,7 +45,7 @@
     "parentLabel": "Parent",
     "subsidiariesLabel": "Subsidiaries",
     "careersButton": "Official careers page",
-    "studentsButton": "Students & interns",
+    "studentsButton": "Student & intern jobs",
     "careersNotice": "You'll go to the company's official careers site. Please check the posting details and eligibility on their site.",
     "reviewsTitle": "Interview & Job Reviews",
     "includeSubsidiaries": "Include subsidiary reviews",
@@ -62,7 +62,7 @@
     "h1b": "H-1B sponsor",
     "eVerify": "E-Verify",
     "optCpt": "OPT · CPT",
-    "notice": "This can vary by company. Please check with the company before you apply.",
+    "notice": "This may change. Please confirm with the company before you apply.",
     "source": "View source",
     "sourceChecked": "View source (checked {date})",
     "status": {
@@ -121,8 +121,8 @@
     "earlyApply": "Apply early",
     "alwaysOpen": "Always open",
     "earlyApplyNote": "Applications are reviewed on a rolling basis, so applying early helps.",
-    "deadline": "Due {date}",
-    "dueToday": "Due today",
+    "deadline": "Closes {date}",
+    "dueToday": "Closes today",
     "daysLeft_one": "{count} day left",
     "daysLeft_other": "{count} days left",
     "regionsMore_one": "{regions} + {count} more",
@@ -170,7 +170,7 @@
     },
     "degree": {
       "undergraduate": "Undergrad",
-      "graduate": "Graduate",
+      "graduate": "Grad",
       "both": "Undergrad & Grad",
       "unspecified": "Degree not specified"
     },

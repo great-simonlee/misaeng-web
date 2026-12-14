@@ -10,7 +10,7 @@
     "restaurant": "Places you have to try",
     "value": "Worth every dollar",
     "vibe": "Places with a great atmosphere",
-    "study": "Cafés good for studying or working",
+    "study": "Cafes for studying or working",
     "honest": "The good and the not-so-good"
   },
   "cuisines": {
@@ -78,7 +78,7 @@
     "views_one": "{views} view",
     "views_other": "{views} views",
     "metrics": {
-      "party": "Party",
+      "party": "Party size",
       "totalSpend": "Total",
       "spend": "${amount}",
       "spendWithTip": "${amount} · tip incl.",
