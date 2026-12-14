@@ -3,7 +3,7 @@ import { NextResponse } from 'next/server'
 
 import { invalidatePublicPostingsCache, listPublicPostings } from '@lib/supabase/jobPostings.server'
 import { notifyUsers, notifyUsersInChunks } from '@lib/push/notify.server'
-import { postingFollowerAudience } from '@lib/push/postingAlerts.server'
+import { followersWhoSeePosting, postingFollowerAudience } from '@lib/push/postingAlerts.server'
 import { isVerificationGateOn } from '@lib/verification/memberGate.server'
 import { sendJobReviewTestPush } from '@lib/erp/notifyJobReview'
 import { sendStaffPush } from '@lib/support/staffPush.server'
@@ -125,7 +125,8 @@ export async function POST(request: Request) {
     notifyUsersInChunks({
       type: 'posting',
       userIds: followers,
-      audience: (ids) => postingFollowerAudience(ids, gateOn),
+      // A job in Korea / Vietnam / Japan / Thailand / China / Taiwan: only followers in that country's space (+ Global)
+      audience: async (ids) => postingFollowerAudience(await followersWhoSeePosting(ids, posting), gateOn),
       build: (t) => ({
         title: t('api.push.posting.title', { company: posting.company.name }),
         body: t('api.push.posting.body', { title: posting.title }),

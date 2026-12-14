@@ -10,6 +10,8 @@ import { isModerationHidden } from '@lib/community/moderation'
 import { getCommunityPostsByIds, listStoredOpenBoardPosts } from '@lib/supabase/community.server'
 import { listAllStoredHousingListings, getStoredHousingListing } from '@lib/supabase/housing.server'
 import { getPublicPosting, listPublicPostings, type StoredPosting } from '@lib/supabase/jobPostings.server'
+import { forCommunitySpace } from '@lib/jobs/postingSpace'
+import type { CommunitySpace } from '@lib/community/space'
 import { getViewerBlockedUids } from '@lib/community/blocks.server'
 import { getViewerReportedKeys } from '@lib/community/reports.server'
 import { reportKey } from '@lib/community/moderation'
@@ -334,8 +336,10 @@ export async function searchAttachables(input: {
   q: string
   locale: Locale
   city?: CityId
+  /** The writer's community space: job postings of other countries' spaces are left out (lib/jobs/postingSpace.ts) */
+  space?: CommunitySpace
 }): Promise<Extract<AttachmentView, { title: string }>[]> {
-  const { kind, locale, city } = input
+  const { kind, locale, city, space } = input
   if (kind === 'post') return []
   const q = input.q.trim().slice(0, 80)
   const out: AttachmentView[] = []
@@ -358,7 +362,8 @@ export async function searchAttachables(input: {
       if (out.length >= SEARCH_LIMIT) break
     }
   } else if (kind === 'job') {
-    const postings = await listPublicPostings().catch(() => [] as StoredPosting[])
+    const all = await listPublicPostings().catch(() => [] as StoredPosting[])
+    const postings = space ? forCommunitySpace(all, space) : all
     for (const posting of [...postings].sort((a, b) => b.postedAt - a.postedAt)) {
       if (matches(q, posting.title, posting.company.name, posting.company.slug, posting.summary?.location)) {
         out.push(jobView(posting))

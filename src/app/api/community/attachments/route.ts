@@ -3,6 +3,7 @@ import { getRequestLocale } from '@lib/i18n/server'
 import { parseCityId } from '@lib/constants/cities'
 import { isAttachmentKind, normalizeStoredAttachment } from '@lib/community/attachment'
 import { resolveOne, searchAttachables } from '@lib/community/attachment.server'
+import { getRequestViewerSpace } from '@lib/community/space.server'
 
 export const runtime = 'nodejs'
 export const dynamic = 'force-dynamic'
@@ -33,6 +34,7 @@ export async function GET(request: Request) {
       q: params.get('q') ?? '',
       locale,
       city: parseCityId(params.get('city')) ?? undefined,
+      space: kind === 'job' ? await getRequestViewerSpace() : undefined,
     })
     return NextResponse.json({ items })
   } catch (error) {
