@@ -62,12 +62,12 @@
     },
     "industries": {
       "tech": "IT & software",
-      "finance": "Finance & fintech",
-      "consulting": "Consulting",
-      "healthcare": "Healthcare & biotech",
-      "accounting": "Accounting & tax",
-      "engineering": "Manufacturing & engineering",
-      "marketing": "Marketing"
+      "finance": "finance & fintech",
+      "consulting": "consulting",
+      "healthcare": "healthcare & biotech",
+      "accounting": "accounting & tax",
+      "engineering": "manufacturing & engineering",
+      "marketing": "marketing"
     }
   },
   "verification": {
@@ -212,7 +212,7 @@
       "schoolHint": "Instant with a code · posts go public right away",
       "workEmail": "Verify with a work email",
       "approvalHint": "Public after Misaeng team approval · until then, only you see your posts",
-      "documents": "Verify with work documents",
+      "documents": "Verify with work documents (current or past)",
       "documentsHint": "Employment letter, offer letter, W-2, pay stub, etc. · public after approval",
       "fastest": "Fastest"
     },
@@ -627,7 +627,7 @@
     "loadFailed": "Couldn’t load the quiz.",
     "parentNotAllowed": "The quiz isn’t available for parent accounts.",
     "verifyFirst": "Verify your school or workplace to take the quiz.",
-    "backToMe": "Back to My page",
+    "backToMe": "Back to Profile",
     "doneTitle": "Quiz complete!",
     "doneAwarded": "You earned {amount}P.",
     "doneNoPoints": "All correct! Quiz points can only be earned once per account.",
@@ -639,7 +639,7 @@
     "startButton": "Start quiz",
     "startRetry": "Got one wrong? Just pick again",
     "startReward": "Get them all right for {amount}P",
-    "startSubtitle": "How to use Misaeng safely and have fun,\nin {total} questions"
+    "startSubtitle": "How to enjoy Misaeng safely,\nin {total} questions"
   },
   "parentAccount": {
     "title": "Parent account",

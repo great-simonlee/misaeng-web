@@ -45,7 +45,7 @@
     "parentLabel": "Công ty mẹ",
     "subsidiariesLabel": "Công ty con",
     "careersButton": "Trang tuyển dụng chính thức",
-    "studentsButton": "Tuyển sinh viên & thực tập",
+    "studentsButton": "Việc làm sinh viên & thực tập",
     "careersNotice": "Bạn sẽ được chuyển tới trang tuyển dụng chính thức của công ty. Vui lòng kiểm tra chi tiết tin tuyển dụng và điều kiện ứng tuyển trên trang đó.",
     "reviewsTitle": "Review phỏng vấn & việc làm",
     "includeSubsidiaries": "Bao gồm review của công ty con",
@@ -145,9 +145,9 @@
       "korea_based": "Làm việc tại Hàn Quốc"
     },
     "work": {
-      "remote": "Remote",
+      "remote": "Làm từ xa",
       "hybrid": "Hybrid",
-      "onsite": "Làm tại văn phòng"
+      "onsite": "Tại văn phòng"
     },
     "jobFunction": {
       "tech": "Công nghệ & Kỹ thuật",

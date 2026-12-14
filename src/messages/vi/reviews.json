@@ -525,19 +525,19 @@
     "jobReview": {
       "step1": {
         "title": "Ghi lại theo ngày",
-        "body": "Mỗi ngày một mục, từ lúc ứng tuyển đến khi nhận offer."
+        "body": "Từ lúc nộp hồ sơ đến khi nhận offer, mỗi mốc ngày ghi một mục."
       },
       "step2": {
         "title": "Ngày → mục → chi tiết",
         "body": "Chọn ngày, chọn những mục cần thiết rồi viết."
       },
       "step3": {
-        "title": "Bấm “Thêm mục này”",
+        "title": "Nhấn “Lưu bước này”",
         "body": "Các mục đã thêm sẽ hiện ở danh sách phía trên; sau đó bạn viết tiếp cho ngày kế tiếp."
       }
     },
     "guideButton": "Hướng dẫn",
-    "close": "Hiểu rồi",
+    "close": "Đã hiểu",
     "example": {
       "button": "Xem ví dụ",
       "title": "Ví dụ một bài review hay",

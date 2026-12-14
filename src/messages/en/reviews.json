@@ -8,12 +8,12 @@
     "types": {
       "cpt": {
         "label": "CPT",
-        "description": "Work permission while you’re in school",
+        "description": "Internship or work authorization while in school",
         "summary": "Apply through OGS and get a new I-20"
       },
       "opt": {
         "label": "OPT",
-        "description": "1 year of work permission after graduation",
+        "description": "1 year of work authorization after graduation",
         "summary": "OGS recommendation, then USCIS I-765 and your EAD"
       },
       "stem-opt": {
@@ -39,7 +39,7 @@
       },
       "prepared": {
         "label": "What you prepared",
-        "shortLabel": "Prepared",
+        "shortLabel": "Prep",
         "hint": "Documents you gathered and requirements you checked"
       },
       "submitted": {
@@ -177,9 +177,9 @@
       "authorTitle": "This is an ongoing record",
       "authorBody": "When there's a new date, just add one entry on the update screen. Once you save, your post moves to the top of the list.",
       "addEntry": "Add new entry",
-      "timelineTitle_other": "{count} progress entries",
+      "timelineTitle_other": "{count} progress updates",
       "tipsTitle": "Things to watch out for",
-      "timelineTitle_one": "{count} progress entry"
+      "timelineTitle_one": "{count} progress update"
     },
     "write": {
       "errors": {

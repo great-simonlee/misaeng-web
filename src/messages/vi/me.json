@@ -9,7 +9,7 @@
       "tooLong": "Biệt danh tối đa {max} ký tự",
       "invalidChars": "Chỉ dùng chữ cái tiếng Anh, chữ số và dấu “.”",
       "dotEdge": "Biệt danh không được bắt đầu hoặc kết thúc bằng dấu “.”",
-      "doubleDot": "Biệt danh không được có hai dấu “..” liền nhau"
+      "doubleDot": "Biệt danh không được có hai dấu “.” liền nhau"
     },
     "reset": {
       "title": "Chọn biệt danh mới",
@@ -53,12 +53,12 @@
     "categoryTitle": "Loại công ty",
     "categoryPlaceholder": "Chọn danh mục",
     "noSelection": "Không chọn",
-    "option": "Công ty {industry} {origin}",
+    "option": "{origin} · {industry}",
     "other": "Khác",
     "origins": {
-      "korean": "Hàn Quốc",
-      "us": "Mỹ",
-      "foreign": "nước ngoài"
+      "korean": "Công ty Hàn Quốc",
+      "us": "Công ty Mỹ",
+      "foreign": "Công ty nước ngoài"
     },
     "industries": {
       "tech": "IT & phần mềm",
@@ -478,7 +478,7 @@
       "hint": "Kéo qua phần muốn ẩn để vẽ ô đen. Chỉ ảnh đã che được gửi đi.",
       "undo": "Hoàn tác",
       "clear": "Xóa hết",
-      "done": "Che xong",
+      "done": "Xong",
       "noBoxes": "Bạn chưa che chỗ nào. Thật sự không có gì cần che chứ?",
       "noBoxesConfirm": "Không có gì cần che"
     },

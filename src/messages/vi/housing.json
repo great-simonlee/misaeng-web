@@ -158,7 +158,7 @@
     "floorPlanLabel": "Sơ đồ căn hộ {address}"
   },
   "roommateIntro": {
-    "title": "Bạn cùng phòng hiện tại",
+    "title": "Bạn cùng phòng đang chờ bạn",
     "introFallback": "Liên hệ để biết thêm chi tiết nhé.",
     "male": "Nam",
     "female": "Nữ",
@@ -182,7 +182,7 @@
       "description": "Tin đăng có thể đã đóng hoặc bị xóa.",
       "action": "Quay lại Nhà ở"
     },
-    "mailSubject": "[{brand} Nhà ở] {address}",
+    "mailSubject": "[{brand} Housing] {address}",
     "backToList": "Nhà ở",
     "noPhotos": "Chưa có ảnh",
     "previousPhoto": "Ảnh trước",

@@ -78,7 +78,7 @@
       "tooLong": "Biệt danh tối đa {max} ký tự",
       "invalidChars": "Chỉ dùng chữ cái tiếng Anh, chữ số và dấu “.”",
       "dotEdge": "Biệt danh không được bắt đầu hoặc kết thúc bằng dấu “.”",
-      "doubleDot": "Biệt danh không được có hai dấu “..” liền nhau"
+      "doubleDot": "Biệt danh không được có hai dấu “.” liền nhau"
     },
     "nicknameTaken": "Biệt danh này đã có người dùng. Vui lòng thử biệt danh khác.",
     "nicknameTakenShort": "Biệt danh này đã có người dùng.",
@@ -114,7 +114,7 @@
     "companyNameRequired": "Vui lòng nhập tên công ty.",
     "companyNameTooLong": "Tên công ty tối đa {max} ký tự.",
     "workEmail": {
-      "required": "Vui lòng nhập email công việc.",
+      "required": "Vui lòng nhập email công ty.",
       "invalidFormat": "Vui lòng nhập địa chỉ email hợp lệ.",
       "personalDomain": "Không thể dùng email cá nhân như Gmail. Vui lòng nhập email bạn dùng ở nơi làm việc."
     },
@@ -122,7 +122,7 @@
     "workplacePending": "Đội ngũ Misaeng đang xem xét yêu cầu xác minh nơi làm việc của bạn.",
     "workplaceStorageMissing": "Bộ lưu trữ xác minh nơi làm việc chưa được cấu hình.",
     "workplaceSaveFailed": "Không thể lưu yêu cầu xác minh nơi làm việc (HTTP {status})",
-    "workEmailError": "Đã xảy ra lỗi khi xác minh email công việc.",
+    "workEmailError": "Đã xảy ra lỗi khi xác minh email công ty.",
     "schoolAlreadyVerified": "Bạn đã xác minh email trường này rồi.",
     "schoolLimitReached": "Bạn có thể xác minh tối đa {max} trường.",
     "schoolNotVerified": "Đây không phải trường bạn đã xác minh.",
@@ -227,7 +227,7 @@
       "totalSpendRequired": "Vui lòng nhập tổng số tiền đã chi.",
       "tipIncludedRequired": "Vui lòng chọn đã gồm tip hay chưa.",
       "waitMinutesRequired": "Vui lòng nhập thời gian chờ (nhập 0 nếu không phải chờ).",
-      "foodCategoryRequired": "Hãy chọn danh mục (Phải thử · Đáng tiền · Chill, đẹp · Chỗ học bài).",
+      "foodCategoryRequired": "Hãy chọn danh mục (Phải thử · Đáng tiền · Chill · Chỗ học bài).",
       "placeRequired": "Vui lòng kiểm tra địa chỉ và tên nhà hàng.",
       "cptOptTypeRequired": "Vui lòng chọn loại: CPT, OPT, STEM OPT, visa hoặc thẻ xanh.",
       "cptOptTimelineRequired": "Vui lòng thêm ít nhất một bước vào timeline.",
@@ -414,7 +414,7 @@
       "approved": {
         "title": "Đã xác minh nơi làm việc",
         "body": "Nơi làm việc của bạn đã được xác minh. Từ giờ bài viết và bình luận sẽ hiện ngay.",
-        "bodyWithPosts": "Nơi làm việc của bạn đã được xác minh và {count} bài đang chờ đã được đăng."
+        "bodyWithPosts": "Nơi làm việc của bạn đã được xác minh và {count} bài đang chờ đã được công khai."
       },
       "rejected": {
         "title": "Xác minh nơi làm việc chưa được duyệt",
@@ -513,11 +513,11 @@
     },
     "agentLicense": {
       "approved": {
-        "title": "Đã xác minh môi giới bất động sản",
+        "title": "Bạn đã được xác minh là Môi giới có giấy phép",
         "body": "Giấy phép bất động sản Mỹ của bạn đã được xác minh (đến {until}). Giờ bạn có thể đăng tin."
       },
       "rejected": {
-        "title": "Yêu cầu xác minh môi giới bị từ chối",
+        "title": "Xác minh môi giới chưa được duyệt",
         "body": "Nếu có thắc mắc, hãy email info@misaeng.com. Bạn có thể đăng ký lại bất cứ lúc nào."
       }
     },

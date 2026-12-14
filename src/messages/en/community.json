@@ -25,7 +25,7 @@
       "description": "Interview, job search, and workplace stories"
     },
     "roommate": {
-      "title": "Roommates & Sublets",
+      "title": "Roommates & sublets",
       "description": "Find roommates, rooms, and sublets"
     },
     "anonymous": {
@@ -139,7 +139,7 @@
     "myPostsLoadFailed": "Couldn't load your posts.",
     "mockEditBlocked": "Sample posts can't be edited.",
     "mockDeleteBlocked": "Sample posts can't be deleted.",
-    "updateFailed": "Couldn’t save your changes.",
+    "updateFailed": "Couldn’t save your changes. Please try again.",
     "deleteFailed": "Couldn’t delete. Please try again.",
     "uploadFailed": "Couldn't upload the image.",
     "commentRequired": "Please write a comment.",
@@ -196,7 +196,7 @@
     "finance": "Money, taxes & insurance",
     "investing": "Finance & investing",
     "bank": "Banking",
-    "hospital": "Hospitals",
+    "hospital": "Healthcare",
     "relationships": "Relationships",
     "mentalHealth": "Mental health & worries",
     "transportation": "Driving & transit",
@@ -320,7 +320,7 @@
   },
   "comments": {
     "title": "Comments",
-    "loadFailed": "Couldn’t load comments.",
+    "loadFailed": "Couldn’t load comments",
     "bodyRequired": "Please write a comment.",
     "posted": "Comment posted",
     "replyPosted": "Reply posted",
@@ -473,9 +473,9 @@
       "partySizeUnit": "people",
       "totalSpend": "Total spent",
       "totalSpendHint": "$0 to {max}, whole dollars",
-      "tipAria": "Tip included",
+      "tipAria": "Tip included?",
       "tipIncluded": "Tip included",
-      "tipExcluded": "No tip",
+      "tipExcluded": "Tip not included",
       "wait": "Wait",
       "waitHint": "0 if none · up to {max} min",
       "waitUnit": "min",

@@ -189,19 +189,19 @@
   "anonymousTopics": {
     "opt": "OPT · CPT · STEM OPT",
     "visa": "Visa & cư trú",
-    "jobs": "Việc làm",
+    "jobs": "Việc làm & thực tập",
     "housing": "Nhà ở & bạn cùng phòng",
     "campusLife": "Đời sống sinh viên",
     "classes": "Học tập",
     "finance": "Tiền bạc, thuế & bảo hiểm",
-    "investing": "Đầu tư",
+    "investing": "Tài chính & đầu tư",
     "bank": "Ngân hàng",
     "hospital": "Bệnh viện",
     "relationships": "Mối quan hệ",
-    "mentalHealth": "Tâm sự",
+    "mentalHealth": "Tâm lý & tâm sự",
     "transportation": "Lái xe & đi lại",
     "lifeTips": "Mẹo vặt",
-    "secondhand": "Đồ cũ & pass đồ",
+    "secondhand": "Đồ cũ & cho tặng",
     "daily": "Đời thường",
     "other": "Khác"
   },
@@ -253,7 +253,7 @@
     "board": "Bảng tin",
     "title": "Cùng nhau giữ Bảng tin an toàn",
     "body": "Để {brand} luôn là cộng đồng lành mạnh, hữu ích, hãy tôn trọng nhau và tuân thủ quy tắc ở đây nhé!",
-    "confirm": "Hiểu rồi",
+    "confirm": "Đã hiểu",
     "snooze24h": "Không hiện lại trong 24 giờ"
   },
   "detail": {
@@ -468,7 +468,7 @@
       "partySizeHint": "Tối đa {max} người",
       "partySizeUnit": "người",
       "totalSpend": "Tổng chi",
-      "totalSpendHint": "$0 ~ {max} · số nguyên",
+      "totalSpendHint": "Từ $0 đến {max} · không nhập số lẻ",
       "tipAria": "Đã gồm tip hay chưa",
       "tipIncluded": "Đã gồm tip",
       "tipExcluded": "Chưa gồm tip",
@@ -595,7 +595,7 @@
     "commentBlocked": "Bạn có thể bình luận sau khi xác minh nơi làm việc được duyệt",
     "bannerTitle": "Đang duyệt · chỉ mình bạn thấy bài này",
     "bannerBody": "Bài sẽ được công khai khi xác minh nơi làm việc được duyệt.",
-    "bannerRejected": "Xác minh nơi làm việc bị từ chối. Hãy gửi lại hoặc xác minh bằng trường để công khai; nếu không bài sẽ bị xóa sau 30 ngày."
+    "bannerRejected": "Xác minh nơi làm việc bị từ chối. Hãy gửi lại hoặc xác minh trường học để công khai bài viết; nếu không, bài sẽ bị xóa sau 30 ngày."
   },
   "rail": {
     "writeTitle": "Đăng bài trong {board}",

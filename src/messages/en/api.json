@@ -78,7 +78,7 @@
       "tooLong": "Your nickname can be up to {max} characters",
       "invalidChars": "Use only English letters, numbers and “.”",
       "dotEdge": "Your nickname can’t start or end with “.”",
-      "doubleDot": "Your nickname can’t have “..” in a row"
+      "doubleDot": "Your nickname can’t have two periods in a row"
     },
     "nicknameTaken": "That nickname is already taken. Please try another one.",
     "nicknameTakenShort": "That nickname is already taken.",
@@ -335,7 +335,7 @@
         },
         "rejected": {
           "title": "Instagram verification wasn’t approved",
-          "body": "See the reason in My page and request again."
+          "body": "See the reason in Profile and request again."
         }
       }
     },
@@ -354,7 +354,7 @@
       },
       "rejected": {
         "title": "Your review couldn’t be verified",
-        "body": "See the reason in My page > Verification history. Your documents will be permanently deleted within 72 hours."
+        "body": "See the reason in Profile > Verification. Your documents will be permanently deleted within 72 hours."
       }
     },
     "postRecommend": {
@@ -621,7 +621,7 @@
       "coffeeChat": {
         "scheduled": {
           "title": "Your coffee chat is scheduled",
-          "body": "Check the details in My page."
+          "body": "Check the details in Profile."
         },
         "completed": {
           "title": "Coffee chat completed",
