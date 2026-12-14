@@ -184,7 +184,7 @@
       "loginRequired": "Bạn cần đăng nhập để có thể sửa hoặc xóa bài viết. Đội ngũ Misaeng có thể kiểm tra người đăng khi xử lý báo cáo."
     },
     "commonTitle": "Nguyên tắc cộng đồng",
-    "anonymousTitle": "Nguyên tắc Hỏi đáp & Tự do"
+    "anonymousTitle": "Nguyên tắc Bảng tin"
   },
   "anonymousTopics": {
     "opt": "OPT · CPT · STEM OPT",
@@ -250,7 +250,7 @@
   "anonymousNotice": {
     "close": "Đóng",
     "eyebrow": "Trước khi bắt đầu",
-    "board": "Hỏi đáp & Tự do",
+    "board": "Bảng tin",
     "title": "Cùng nhau giữ Bảng tin an toàn",
     "body": "Để {brand} luôn là cộng đồng lành mạnh, hữu ích, hãy tôn trọng nhau và tuân thủ quy tắc ở đây nhé!",
     "confirm": "Hiểu rồi",
@@ -526,7 +526,7 @@
   "anonymousWrite": {
     "topicTitle": "Chủ đề là gì?",
     "topicDescription": "Bạn có thể bỏ qua mục này.",
-    "topicAria": "Chủ đề Hỏi đáp & Tự do",
+    "topicAria": "Chủ đề Bảng tin",
     "titleDescription": "Viết tiêu đề ngắn để mọi người lướt qua là hiểu.",
     "bodyDescription": "Nghĩ gì cứ viết nấy. Bạn sẽ hiển thị là ẩn danh.",
     "createTitle": "Đăng bài lên Bảng tin",

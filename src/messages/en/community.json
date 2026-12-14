@@ -184,7 +184,7 @@
       "loginRequired": "Login is required so you can edit or delete your posts. Our team may see who posted when handling a report."
     },
     "commonTitle": "Community rules",
-    "anonymousTitle": "Ask & Talk guidelines"
+    "anonymousTitle": "Feed guidelines"
   },
   "anonymousTopics": {
     "opt": "OPT · CPT · STEM OPT",
@@ -250,7 +250,7 @@
   "anonymousNotice": {
     "close": "Close",
     "eyebrow": "Before you start",
-    "board": "Ask & Talk",
+    "board": "Feed",
     "title": "Keeping the feed safe together",
     "body": "To keep {brand} a healthy, helpful community, please treat each other with respect and follow the rules here too.",
     "confirm": "Got it",
@@ -528,7 +528,7 @@
   "anonymousWrite": {
     "topicTitle": "What’s it about?",
     "topicDescription": "You can skip this.",
-    "topicAria": "Ask & Talk topic",
+    "topicAria": "Feed topic",
     "titleDescription": "Write a short title people can read at a glance.",
     "bodyDescription": "Write whatever’s on your mind. You’ll be shown as anonymous.",
     "createTitle": "New feed post",
