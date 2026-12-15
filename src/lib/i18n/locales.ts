@@ -135,6 +135,21 @@ const APP_ONLY_NATIVE_NAMES: Record<AppOnlyLocale, string> = {
   th: 'ไทย',
 }
 
+/** Flag of a content language for "🇰🇷 한국어에서 번역됨" (owner 12-15); '' for an unknown code */
+const LOCALE_FLAGS: Record<string, string> = {
+  ko: '🇰🇷',
+  en: '🇺🇸',
+  vi: '🇻🇳',
+  'zh-Hans': '🇨🇳',
+  'zh-Hant': '🇹🇼',
+  ja: '🇯🇵',
+  th: '🇹🇭',
+}
+
+export function localeFlag(locale: string | null | undefined): string {
+  return LOCALE_FLAGS[String(locale || '')] ?? ''
+}
+
 /** `localeDisplayName('vi', 'ko')` → `베트남어`. 원문 언어가 앱 전용(zh-Hans·zh-Hant·ja·th)이어도 이름을 준다 */
 export function localeDisplayName(locale: AppLocale, inLocale: Locale): string {
   const fallback = isAppOnlyLocale(locale) ? APP_ONLY_NATIVE_NAMES[locale] : LOCALE_NATIVE_NAMES[locale]

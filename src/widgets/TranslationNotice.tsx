@@ -4,7 +4,7 @@ import { useMemo, useState, type ReactNode } from 'react'
 
 import { cn } from '@lib'
 import { useLocale, useT } from '@lib/i18n/client'
-import { localeDisplayName } from '@lib/i18n/locales'
+import { localeDisplayName, localeFlag } from '@lib/i18n/locales'
 import { restoreOriginal, type ContentI18n, type ContentKind } from '@lib/translations/content'
 
 /**
@@ -50,12 +50,15 @@ export function TranslationNotice({
   showingOriginal,
   onToggle,
   variant = 'post',
+  hidePending = false,
   className,
 }: {
   i18n: ContentI18n | undefined
   showingOriginal: boolean
   onToggle: () => void
   variant?: 'post' | 'comment'
+  /** No "번역 준비 중" line: the label shows only once a translation is there */
+  hidePending?: boolean
   className?: string
 }) {
   const t = useT('common.translation')
@@ -77,6 +80,7 @@ export function TranslationNotice({
   )
 
   if (i18n.state === 'pending') {
+    if (hidePending) return null
     return wrap(
       <>
         {icon}
@@ -107,7 +111,9 @@ export function TranslationNotice({
   return wrap(
     <>
       {icon}
-      <span>{showingOriginal ? t('original') : t('translatedFrom', { language })}</span>
+      <span>
+        {showingOriginal ? t('original') : [localeFlag(i18n.sourceLocale), t('translatedFrom', { language })].filter(Boolean).join(' ')}
+      </span>
       <span aria-hidden>·</span>
       {toggle}
     </>,

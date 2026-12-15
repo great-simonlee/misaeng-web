@@ -253,6 +253,8 @@ export function CommunityDetailScreen({
   const translationNotice = (
     <TranslationNotice
       i18n={post.i18n}
+      // 맛집 · 중고거래 (owner 12-15): a label only on a translated version — nothing while it is still coming
+      hidePending={isFood || boardId === 'marketplace'}
       showingOriginal={translated.showingOriginal}
       onToggle={translated.toggle}
     />

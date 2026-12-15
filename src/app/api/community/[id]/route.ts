@@ -2,6 +2,7 @@ import { isStatusEmployerCategoryLabel } from '@lib/constants/statusEmployer'
 import { withCompanyLogos } from '@lib/supabase/companies.server'
 import { after, NextResponse } from 'next/server'
 import { finalizePost, localizePost } from '@lib/translations/localize.server'
+import { autoTranslateAfterSave } from '@lib/translations/autoTranslate.server'
 
 import { apiErrorMessage } from '@lib/i18n/apiError'
 import { formatNumber } from '@lib/i18n/format'
@@ -781,6 +782,8 @@ export async function PATCH(request: Request, context: RouteContext) {
     } catch (creditError) {
       console.error('Community credit award (post update) error:', creditError)
     }
+    // 맛집 · 중고거래: re-translate only the text that changed (owner 12-15)
+    after(() => autoTranslateAfterSave(saved, existing))
     // 판매완료: the listing's inquiry threads become read only; back on sale: they open again
     if (saved.categoryId === 'marketplace') {
       if (saved.marketStatus === 'sold') await closeThreadsForPost(saved.id)

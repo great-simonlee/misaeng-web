@@ -837,6 +837,29 @@ export async function patchStoredCommunityPost(
   return ok
 }
 
+/**
+ * Writes translations onto one post only while its source text is still what was translated (auto translation,
+ * src/lib/translations/autoTranslate.server.ts). `update` gets the stored post (normalized, with its translations)
+ * and returns the fields to set, or null to leave it. Raw JSON is patched, so admin-only and unknown fields stay.
+ */
+export async function updateStoredCommunityPostIf(
+  id: string,
+  update: (post: CommunityPost) => Record<string, unknown> | null,
+): Promise<boolean> {
+  if (!isCommunityStorageConfigured()) return false
+  const postId = String(id || '').trim()
+  if (!postId) return false
+  const bucket = await resolveBucket()
+  const raw = await fetchRawPostJson(bucket, objectPath(postId))
+  const post = normalizeCommunityPost(raw)
+  if (!raw || !post) return false
+  const patch = update(post)
+  if (!patch) return false
+  const ok = await writeRawPostJson(bucket, postId, { ...raw, ...patch })
+  if (ok) invalidateAllPosts()
+  return ok
+}
+
 /** 직장 인증 대기 보류 글 전부 (작성자 지정 시 그 사람 것만), Storage에서 새로 읽는다 — src/lib/community/heldPosts.server.ts */
 export async function listStoredHeldPosts(authorUid?: string): Promise<CommunityPost[]> {
   const uid = String(authorUid || '').trim()

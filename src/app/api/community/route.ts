@@ -1,5 +1,6 @@
 import { after, NextResponse } from 'next/server'
 import { finalizePost, localizePosts } from '@lib/translations/localize.server'
+import { autoTranslateAfterSave } from '@lib/translations/autoTranslate.server'
 
 import { apiErrorMessage } from '@lib/i18n/apiError'
 import { formatNumber } from '@lib/i18n/format'
@@ -1045,6 +1046,8 @@ export async function POST(request: Request) {
       after(() => syncAutoMentor(authorUid))
     }
     after(() => notifyBoardPostCreated(saved))
+    // 맛집 · 중고거래: every app language, filled in a few seconds after the post is up (owner 12-15)
+    after(() => autoTranslateAfterSave(saved))
     // 새 글 알림: only users who turned this board on (default off, owner 11-23)
     after(() => notifyNewBoardPost(saved))
     const share: ShareToFeedResult | null = shareInput

@@ -15,6 +15,8 @@ export const USAGE_METRICS = {
   mapViewFoodPosts: 'map_view.food_posts',
   /** Fresh Claude translations from the message Translate button (stored ones are free) */
   messageTranslate: 'claude.message_translate',
+  /** 맛집 · 중고거래 auto translation calls (src/lib/translations/autoTranslate.server.ts) */
+  postTranslate: 'claude.post_translate',
 } as const
 
 export type UsageMetric = (typeof USAGE_METRICS)[keyof typeof USAGE_METRICS]
