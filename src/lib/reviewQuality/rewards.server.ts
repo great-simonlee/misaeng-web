@@ -320,7 +320,7 @@ export async function runReviewRewards(options: { dryRun?: boolean } = {}): Prom
     }
   }
 
-  // 2. Offer bonus: job reviews of the last 90 days whose offer step was verified (합격 인증 approved)
+  // 2. Offer bonus: job reviews of the last 90 days scored ≥ 4 whose offer step was verified (합격 인증 approved)
   try {
     const since = new Date(now - 90 * 24 * 60 * 60 * 1000).toISOString()
     const quality = await select(`kind=eq.quality&board=eq.job-review&created_at=gte.${encodeURIComponent(since)}&order=created_at.desc&limit=500`)
@@ -336,7 +336,10 @@ export async function runReviewRewards(options: { dryRun?: boolean } = {}): Prom
         const placed = q.status === 'pending' || q.status === 'granted'
         const limit = placed ? null : limitProblem({ postId: q.post_id, companyKey: q.company_key }, others)
         const verified = await memberVerified(q.user_uid)
-        const status: RewardStatus = !verified || limit ? 'ineligible' : 'pending'
+        // Owner 12-15: the offer bonus needs the review's AI score ≥ 4 too (still being scored → next run)
+        if (q.score == null) continue
+        const reason = q.score < 4 ? 'score_below_4' : !verified ? 'not_verified' : limit
+        const status: RewardStatus = reason ? 'ineligible' : 'pending'
         report.offersAdded += 1
         if (!dryRun) {
           await insert({
@@ -349,7 +352,7 @@ export async function runReviewRewards(options: { dryRun?: boolean } = {}): Prom
             company_label: q.company_label,
             score: q.score,
             status,
-            reason: !verified ? 'not_verified' : limit,
+            reason,
             due_at: new Date(Math.max(now, Date.parse(q.due_at || q.created_at))).toISOString(),
             decided_at: new Date().toISOString(),
           })

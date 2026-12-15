@@ -4,7 +4,7 @@
  *
  *   quality  AI score ≥ 4 on a NEW interview / visa review → 3 months of Premium. Below 4 → nothing. Likes → nothing.
  *   offer    the review's offer step verified with proof (the existing 합격 인증 flow: the member uploads the offer, the
- *            team approves it in the ERP → Verifications) → +3 more months. Job reviews only; independent of the score.
+ *            team approves it in the ERP → Verifications) → +3 more months. Job reviews only; the review's AI score must be ≥ 4 too (owner 12-15).
  * Guards
  *   - paid only after a 72-hour hold; a review removed / hidden by then doesn't pay (hidden by reports: waits until
  *     the team decides, up to 14 days after the hold)
