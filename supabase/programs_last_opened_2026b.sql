@@ -130,3 +130,14 @@ where deleted_at is null and lower(title) = lower('2027 Summer Analyst — Banki
 --   Green Climate Fund — 2027 GCF Internship Programme  (open now; opens_on 2026-12-07 is already set)
 -- Every other program: JavaScript-rendered pages (Workday, Oracle, Phenom, Eightfold …), year-less copy, no captures in the
 -- window, or archive.org excludes the URL (pjtpartners.wd1.myworkdayjobs.com → 403).
+
+-- WBG Pioneers Winter/Fall (owner 12-15): exact 2026 window from the official page — "Applications for the Fall/Winter
+-- Cycle will be open from July 13 to August 12, 2026." (Wayback 2026-08-01). Replaces the month-only 2026-07-01 low.
+update public.programs
+set last_opened_on = '2026-07-13',
+    last_opened_source = 'https://web.archive.org/web/20260801023957/https://www.worldbank.org/ext/en/careers/talent-programs/wbg-pioneers',
+    last_opened_confidence = 'high',
+    updated_at = now()
+where deleted_at is null
+  and lower(title) = lower('2027 WBG Pioneers Internship — Winter/Fall Cycle')
+  and (last_opened_on is null or last_opened_on = '2026-07-01');
