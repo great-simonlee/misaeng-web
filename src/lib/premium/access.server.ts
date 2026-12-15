@@ -55,9 +55,10 @@ export type PremiumState = {
 export const LAUNCH_FREE_SINCE = '2026-11-23T05:00:00.000Z'
 export const LAUNCH_FREE_UNTIL = '2027-01-01T04:59:59.000Z'
 /**
- * Verified-student bonus (owner 2026-12-07): members who verified a school by the end of 2026-12-31 New York time
- * (verifying needs an account, so they also joined by then) keep the launch gift until the end of 2027-03-31 New
- * York time (EDT by then). Shown as soon as they qualify, so the "N일 남음" bar already counts to Mar 31.
+ * Verified bonus (owner 2026-12-07 school; 2026-12-15 also an approved workplace): members who verified a school, or
+ * whose workplace was approved, by the end of 2026-12-31 New York time (verifying needs an account, so they also
+ * joined by then) keep the launch gift until the end of 2027-03-31 New York time (EDT by then). Shown as soon as they
+ * qualify, so the "N일 남음" bar already counts to Mar 31.
  */
 export const LAUNCH_VERIFIED_UNTIL = '2027-04-01T03:59:59.000Z'
 
@@ -73,6 +74,13 @@ export function verifiedSchoolByLaunchEnd(schools: VerifiedSchoolEntry[]): boole
   return schools.some((s) => s.verifiedAt === null || s.verifiedAt <= Date.parse(LAUNCH_FREE_UNTIL))
 }
 
+/** A workplace approved by the end of 2026 (approval time unknown on old profiles: counted while approved). */
+export function approvedWorkplaceByLaunchEnd(profile: { workplaceStatus?: string | null; workplaceReviewedAt?: number | null }): boolean {
+  if (profile.workplaceStatus !== 'approved') return false
+  const at = Number(profile.workplaceReviewedAt) || 0
+  return !at || at <= Date.parse(LAUNCH_FREE_UNTIL)
+}
+
 // Once a member qualifies it never changes, so only "not yet" answers expire.
 const verifiedBonus = new Map<string, { at: number; ok: boolean }>()
 
@@ -81,7 +89,7 @@ async function launchGiftUntil(uid: string): Promise<string> {
   if (hit && (hit.ok || Date.now() - hit.at < CACHE_MS)) return hit.ok ? LAUNCH_VERIFIED_UNTIL : LAUNCH_FREE_UNTIL
   const profile = await getSupabaseProfile(uid).catch(() => null)
   if (!profile) return LAUNCH_FREE_UNTIL // unknown this time: ask again next request
-  const ok = verifiedSchoolByLaunchEnd(listVerifiedSchools(profile))
+  const ok = verifiedSchoolByLaunchEnd(listVerifiedSchools(profile)) || approvedWorkplaceByLaunchEnd(profile)
   verifiedBonus.set(uid, { at: Date.now(), ok })
   return ok ? LAUNCH_VERIFIED_UNTIL : LAUNCH_FREE_UNTIL
 }
