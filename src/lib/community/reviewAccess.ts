@@ -1,6 +1,12 @@
 import type { CommunityPost } from '@/types/nyc'
 import { COMPANY_REVIEW_BOARD } from '@lib/constants/company'
 import { isStatusCommunityBoard } from '@lib/constants/nyc'
+import {
+  isReviewSpaceLocked,
+  lockedReviewPatch,
+  PREMIUM_LOCK_REASON,
+  type ReviewSpaceViewer,
+} from '@lib/community/reviewSpaceLock'
 
 /**
  * 면접/취업 후기 본문 열람 판단은 이 파일 한 곳에서만 한다.
@@ -10,12 +16,26 @@ import { isStatusCommunityBoard } from '@lib/constants/nyc'
  * 면접·취업 후기와 CPT/OPT/비자 후기(status 게시판) 본문을 볼 수 없다 — 포인트 열람은 없다.
  * 잠글지(`verificationLocked`)는 라우트가 reviewBodiesLockedFor(request, user)로 정해서 넘긴다
  * (src/lib/verification/memberGate.server.ts). 웹 요청·게이트 꺼짐 → 누구나 본문을 본다 (예전과 같음).
+ *
+ * 다른 커뮤니티 후기 (owner 2026-12-15, src/lib/community/reviewSpaceLock.ts): 다른 커뮤니티 회원이 쓴 면접·취업 /
+ * 비자 후기는 Premium 전용 — `spaceViewer`(getReviewSpaceViewer)를 넘기면 잠근다 (웹·앱 요청 모두). 잠긴 후기는
+ * 회사·직무·결과·날짜만 남고 본문·단계 내용·팁·작성자(닉네임·id·학교)가 빠진다 (lockReason 'premium').
  */
 export type ReviewViewer = { uid: string; email?: string | null } | null
 
 export type ReviewAccessOptions = {
   /** viewer is not verified and the gate is on (app request) */
   verificationLocked?: boolean
+  /** other-community reviews: the viewer (community, Premium, author map) — omitted = no space lock */
+  spaceViewer?: ReviewSpaceViewer | null
+}
+
+/** Locked because it is another community's review and the viewer is not Premium */
+export function isPremiumLockedReview(
+  review: Pick<CommunityPost, 'categoryId' | 'authorUid'> & { authorSpace?: unknown },
+  options: ReviewAccessOptions = {},
+): boolean {
+  return isReviewSpaceLocked(review, options.spaceViewer)
 }
 
 export function isGatedReviewBoard(categoryId: string): boolean {
@@ -29,6 +49,7 @@ export function canViewReviewBody(
 ): boolean {
   if (!isGatedReviewBoard(review.categoryId)) return true
   if (viewer?.uid && viewer.uid === review.authorUid) return true
+  if (isPremiumLockedReview(review, options)) return false
   return !options.verificationLocked
 }
 
@@ -39,8 +60,19 @@ export function applyReviewBodyAccess(
   post: CommunityPost,
   viewer: ReviewViewer,
   options: ReviewAccessOptions = {},
-): CommunityPost & { bodyLocked?: boolean; lockReason?: 'verification' } {
+): CommunityPost & { bodyLocked?: boolean; lockReason?: 'verification' | 'premium'; premiumLocked?: boolean } {
   if (canViewReviewBody(viewer, post, options)) return post
+  if (isPremiumLockedReview(post, options)) {
+    // 다른 커뮤니티 후기: 본문·단계 내용·팁·작성자까지 비운다 (번역·원문 segments 포함)
+    const { translations: _translations, ...rest } = post
+    void _translations
+    return {
+      ...rest,
+      i18n: rest.i18n ? { ...rest.i18n, original: undefined } : undefined,
+      ...lockedReviewPatch(rest),
+      lockReason: PREMIUM_LOCK_REASON,
+    } as CommunityPost & { bodyLocked: true; lockReason: 'premium'; premiumLocked: true }
+  }
   // 잠긴 본문은 번역·원문으로도 새지 않게 비운다
   const { translations: _translations, ...rest } = post
   void _translations
@@ -62,6 +94,39 @@ export function applyReviewBodyAccess(
 /** 공개 메타데이터와 본문을 나눠서 돌려준다 (회사별 후기 API). */
 export function splitReviewForViewer(post: CommunityPost, viewer: ReviewViewer, options: ReviewAccessOptions = {}) {
   const canViewBody = canViewReviewBody(viewer, post, options)
+  const premiumLocked = !canViewBody && isPremiumLockedReview(post, options)
+  if (premiumLocked) {
+    // 다른 커뮤니티 후기: 회사·직무·결과·날짜만 (작성자 없음)
+    const locked = lockedReviewPatch(post)
+    return {
+      meta: {
+        id: post.id,
+        title: post.title,
+        jobReviewType: post.jobReviewType,
+        typeLabel: post.detail || null,
+        jobReviewIndustry: post.jobReviewIndustry,
+        jobReviewOutcome: post.jobReviewOutcome ?? null,
+        jobReviewTimeline: locked.jobReviewTimeline,
+        companyId: post.companyId ?? null,
+        companyText: post.location || null,
+        city: post.city ?? null,
+        createdAt: post.createdAt,
+        updatedAt: post.updatedAt,
+        viewCount: post.viewCount,
+        commentCount: post.commentCount,
+        recommendCount: post.recommendCount,
+        authorNickname: null,
+        authorSchoolId: null,
+        authorSchoolName: null,
+        i18n: post.i18n ? { ...post.i18n, original: undefined } : undefined,
+        lockReason: PREMIUM_LOCK_REASON,
+        premiumLocked: true,
+      },
+      body: null,
+      canViewBody: false,
+      premiumLocked: true,
+    }
+  }
   const meta = {
     id: post.id,
     title: post.title,

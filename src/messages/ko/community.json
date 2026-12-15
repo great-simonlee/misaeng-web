@@ -275,7 +275,12 @@
     "perMonthValue": "{value}/월",
     "roommateMoveIn": "입주 · 이사",
     "views": "조회 {n}",
-    "ownerPanelTitle": "내 후기 관리"
+    "ownerPanelTitle": "내 후기 관리",
+    "premiumLocked": {
+      "title": "다른 커뮤니티 회원의 후기예요",
+      "body": "Premium으로 모든 커뮤니티의 면접·취업 · 비자 후기를 볼 수 있어요.",
+      "cta": "Premium 알아보기"
+    }
   },
   "like": {
     "like": "좋아요",

@@ -275,7 +275,12 @@
     "perMonthValue": "{value}/tháng",
     "roommateMoveIn": "Dọn vào / dọn ra",
     "views": "{n} lượt xem",
-    "ownerPanelTitle": "Quản lý review của bạn"
+    "ownerPanelTitle": "Quản lý review của bạn",
+    "premiumLocked": {
+      "title": "Bài review từ cộng đồng khác",
+      "body": "Với Premium, bạn có thể đọc review phỏng vấn, việc làm và visa của mọi cộng đồng.",
+      "cta": "Xem Premium"
+    }
   },
   "like": {
     "like": "Thích",

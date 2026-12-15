@@ -275,7 +275,12 @@
     "perMonthValue": "{value}/mo",
     "roommateMoveIn": "Move-in / move-out",
     "views": "{n} views",
-    "ownerPanelTitle": "Manage your review"
+    "ownerPanelTitle": "Manage your review",
+    "premiumLocked": {
+      "title": "A review from another community",
+      "body": "With Premium you can read interview, job and visa reviews from every community.",
+      "cta": "See Premium"
+    }
   },
   "like": {
     "like": "Like",

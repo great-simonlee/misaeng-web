@@ -375,6 +375,12 @@ export interface CommunityPost extends TranslationFields {
   showAuthor?: boolean
   /** 질문·자유: community space of the post (src/lib/community/space.ts). Missing = 'ko' (posts before the split) */
   space?: 'ko' | 'vi' | 'cn' | 'tw' | 'ja' | 'th' | 'global'
+  /**
+   * 면접·취업 / 비자 후기 (owner 2026-12-15): the author's community space when the review was written. Missing on
+   * older reviews (the author's current community counts then). Reviews of another community are Premium
+   * (src/lib/community/reviewSpaceLock.ts). Never sent for locked reviews.
+   */
+  authorSpace?: 'ko' | 'vi' | 'cn' | 'tw' | 'ja' | 'th' | 'global'
   /** 질문·자유 feed poll (src/lib/community/poll.ts): fixed once created; votes live in Postgres */
   poll?: import('@lib/community/poll').StoredPoll | null
   /** 질문·자유 feed attachment (src/lib/community/attachment.ts): stored { kind, id }; reads expand it to a snapshot */

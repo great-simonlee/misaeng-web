@@ -281,6 +281,10 @@ function normalizeCommunityPost(raw: unknown): CommunityPost | null {
     ...(isAnonymousBoard(categoryId) ? { showNickname: data.showNickname === true } : {}),
     // 피드 board (12-10): the post's space (missing = 'ko') and the "always shows the author" mark of feed posts
     ...(isFeedBoard(categoryId) && isCommunitySpace(data.space) ? { space: data.space } : {}),
+    // 면접·취업 / 비자 후기 (12-15): the author's community when written — read back so edits keep it
+    ...((categoryId === 'job-review' || isStatusCommunityBoard(categoryId)) && isCommunitySpace(data.authorSpace)
+      ? { authorSpace: data.authorSpace }
+      : {}),
     ...(isFeedBoard(categoryId) && data.showAuthor === true ? { showAuthor: true, showNickname: true } : {}),
     // 피드 투표 (12-10): options / multi / endsAt — fixed once created, read back so saves never drop it
     ...(isFeedBoard(categoryId) && normalizeStoredPoll(data.poll) ? { poll: normalizeStoredPoll(data.poll) } : {}),

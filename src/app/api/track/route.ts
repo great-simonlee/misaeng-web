@@ -3,6 +3,7 @@ import { NextResponse } from 'next/server'
 import { resolveAuthenticatedUser } from '../agent-auth/lib/authHelpers'
 import { allowEvents, storeEvents, toRow, TRACK_MAX_BYTES, TRACK_MAX_EVENTS } from '@lib/analytics/track.server'
 import { trackSpaceOf } from '@lib/analytics/userSpace.server'
+import { recordAccountDevice } from '@lib/community/reviewSpaceLock.server'
 import { isPointsStoreConfigured, PointsStoreError } from '@lib/points/rest.server'
 
 export const runtime = 'nodejs'
@@ -39,6 +40,11 @@ export async function POST(request: Request) {
     return NextResponse.json({ ok: false, error: 'Too many events.' }, { status: 429 })
   }
 
+  // Same phone, several accounts (owner 12-15, supabase/account_devices.sql): the app install id of a signed-in event
+  if (uid) {
+    const app = rows.find((row) => (row.platform === 'ios' || row.platform === 'android') && row.anonymous_id)
+    if (app) recordAccountDevice(uid, `a:${app.anonymous_id}`, app.platform)
+  }
   try {
     await storeEvents(rows)
   } catch (error) {

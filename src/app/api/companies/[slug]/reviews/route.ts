@@ -9,6 +9,7 @@ import { withoutModeratedPosts } from '@lib/community/moderation'
 import { getViewerReportedKeys } from '@lib/community/reports.server'
 import { splitReviewForViewer } from '@lib/community/reviewAccess'
 import { reviewBodiesLockedFor } from '@lib/verification/memberGate.server'
+import { getReviewSpaceViewer } from '@lib/community/reviewSpaceLock.server'
 import { withLiveAuthors } from '@lib/supabase/community.server'
 import {
   getActiveCompanyBySlug,
@@ -58,7 +59,11 @@ export async function GET(request: Request, context: RouteContext) {
     ])
     const locale = await getRequestLocale(request)
     // 인증 게이트 (owner 12-11): 앱 요청 + 미인증 → 본문 없이 (canViewBody false)
-    const verificationLocked = await reviewBodiesLockedFor(request, viewer)
+    // 다른 커뮤니티 후기 (owner 12-15): Premium 전용 — meta 만 (작성자 없이), premiumLocked true
+    const [verificationLocked, spaceViewer] = await Promise.all([
+      reviewBodiesLockedFor(request, viewer),
+      getReviewSpaceViewer(viewer),
+    ])
     // 신고로 숨겨진 후기·내가 신고한 후기는 뺀다
     const matching = withoutModeratedPosts(withoutBlockedAuthors(posts, blocked), reported)
       .filter((post) => post.companyId && ids.has(post.companyId))
@@ -67,7 +72,7 @@ export async function GET(request: Request, context: RouteContext) {
     const reviews = localizePosts(await withLiveAuthors(matching), locale)
       .sort((a, b) => b.createdAt - a.createdAt)
       .map((post) =>
-        splitReviewForViewer(sanitizeAnonymousCommunityPost(post, viewer?.uid), viewer, { verificationLocked }),
+        splitReviewForViewer(sanitizeAnonymousCommunityPost(post, viewer?.uid), viewer, { verificationLocked, spaceViewer }),
       )
 
     return NextResponse.json({ reviews })

@@ -122,7 +122,9 @@ function priceParam(value: string | null) {
 }
 
 /** 검색어가 찾는 칸: 웹 목록이 클라이언트에서 찾던 것과 같다 (CommunityListScreen 예전 필터) */
-function keywordHaystack(post: CommunityPost, board: string | undefined) {
+function keywordHaystack(post: CommunityPost, board: string | undefined, locked = false) {
+  // 잠긴 다른 커뮤니티 후기 (owner 12-15): 보이는 칸(제목·회사·직무)만 — 본문·단계·팁·학교로는 찾지 않는다
+  if (locked) return [post.title, post.location, post.detail].filter(Boolean).join(' ').toLowerCase()
   const parts: (string | null | undefined)[] = [post.title, post.description, post.location, post.detail]
   if (board === 'food') parts.push(...cuisineSearchLabels(post))
   if (board === 'status') {
@@ -155,7 +157,16 @@ export function sortForList<T extends CommunityPost>(posts: T[], board: string |
   return [...posts].sort((a, b) => (sort === 'oldest' ? time(a) - time(b) : time(b) - time(a)))
 }
 
-export function matchesListFilters(post: CommunityPost, board: string | undefined, filters: ListFilters): boolean {
+/**
+ * `locked`: the post is another community's review the viewer can't read (reviewSpaceLock.ts) — the keyword search
+ * only looks at what the locked card shows, and the school filter never matches it (the author's school is hidden).
+ */
+export function matchesListFilters(
+  post: CommunityPost,
+  board: string | undefined,
+  filters: ListFilters,
+  locked = false,
+): boolean {
   if (filters.topic && post.location !== filters.topic) return false
   if (board === 'marketplace') {
     // 판매완료는 목록에 안 나온다 (상세·문의는 그대로). "free" 탭 = 가격 0 (나눔), 카테고리와 상관없이
@@ -178,7 +189,7 @@ export function matchesListFilters(post: CommunityPost, board: string | undefine
           : statusTypeOf(post) === filters.type || normalizeCptOptType(post.cptOptType, post.detail) === filters.type
     if (!matches) return false
   }
-  if (filters.school && post.authorSchoolId !== filters.school) return false
+  if (filters.school && (locked || post.authorSchoolId !== filters.school)) return false
   if (board === 'marketplace') {
     const price = typeof post.price === 'number' ? post.price : null
     if (filters.free && price !== 0) return false
@@ -194,7 +205,7 @@ export function matchesListFilters(post: CommunityPost, board: string | undefine
   }
   if (filters.q) {
     const q = filters.q.toLowerCase()
-    if (!keywordHaystack(post, board).includes(q)) return false
+    if (!keywordHaystack(post, board, locked).includes(q)) return false
   }
   return true
 }

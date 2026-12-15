@@ -14,6 +14,7 @@ import { getContactSourceConfig } from '@lib/supabase/contactSources.server'
 import { resolveAuthenticatedUser } from '../../agent-auth/lib/authHelpers'
 import { applyReviewBodyAccess, isGatedReviewBoard } from '@lib/community/reviewAccess'
 import { reviewBodiesLockedFor } from '@lib/verification/memberGate.server'
+import { getReviewSpaceViewer } from '@lib/community/reviewSpaceLock.server'
 import { getOfferVerifiedPostIds } from '@lib/supabase/reviewVerification.server'
 import { resolveReviewCompanyId } from '@lib/supabase/companies.server'
 import { accountSuspendedResponse } from '@lib/supabase/profile.server'
@@ -210,13 +211,14 @@ export async function GET(request: Request, context: RouteContext) {
         )
       }
     }
-    const [detailPolls, detailAttachments, verificationLocked] = await Promise.all([
+    const reviewOfOther = isGatedReviewBoard(post.categoryId) && user?.uid !== post.authorUid
+    const [detailPolls, detailAttachments, verificationLocked, spaceViewer] = await Promise.all([
       pollViewsFor([post], user?.uid),
       attachmentViewsFor([post], locale, user?.uid),
       // 인증 게이트 (owner 12-11): 앱 요청 + 미인증 → 면접·취업 / 비자 후기 본문 잠금 (작성자 본인은 항상 본다)
-      isGatedReviewBoard(post.categoryId) && user?.uid !== post.authorUid
-        ? reviewBodiesLockedFor(request, user)
-        : Promise.resolve(false),
+      reviewOfOther ? reviewBodiesLockedFor(request, user) : Promise.resolve(false),
+      // 다른 커뮤니티 후기 (owner 12-15): Premium 전용 (src/lib/community/reviewSpaceLock.ts)
+      reviewOfOther ? getReviewSpaceViewer(user) : Promise.resolve(null),
     ])
     const visible = withAttachmentView(
       withPollView(
@@ -228,7 +230,7 @@ export async function GET(request: Request, context: RouteContext) {
                 user?.uid,
               ),
               user,
-              { verificationLocked },
+              { verificationLocked, spaceViewer },
             ),
           ),
         ),

@@ -40,7 +40,19 @@ import { moderateComments } from '@lib/community/moderation'
 import { getViewerReportedKeys } from '@lib/community/reports.server'
 import { isMisaengEmail } from '@lib/constants/nyc'
 import { isPostInViewerSpace } from '@lib/community/space.server'
+import { isReviewSpaceLocked, isSpaceLockedReviewBoard, REVIEW_PREMIUM_REQUIRED_CODE } from '@lib/community/reviewSpaceLock'
+import { getReviewSpaceViewer } from '@lib/community/reviewSpaceLock.server'
 import { isVerificationGateOn, requireVerifiedMember } from '@lib/verification/memberGate.server'
+
+/** Another community's interview / visa review and the viewer is not Premium (src/lib/community/reviewSpaceLock.ts) */
+async function isReviewLockedForViewer(
+  post: { categoryId: string; authorUid?: string | null; authorSpace?: unknown },
+  user: { uid?: string | null; email?: string | null } | null | undefined,
+): Promise<boolean> {
+  if (!isSpaceLockedReviewBoard(post.categoryId)) return false
+  if (user?.uid && post.authorUid === user.uid) return false
+  return isReviewSpaceLocked(post, await getReviewSpaceViewer(user))
+}
 
 export const runtime = 'nodejs'
 export const dynamic = 'force-dynamic'
@@ -67,6 +79,10 @@ export async function GET(request: Request, context: RouteContext) {
     // 질문·자유 feed (12-10): comments of a post in another community space → not found
     if (post && !(await isPostInViewerSpace(post, user?.uid))) {
       return NextResponse.json({ comments: [], error: 'Not found' }, { status: 404 })
+    }
+    // 다른 커뮤니티 후기 (owner 12-15): Premium 이 아니면 댓글도 없다 (본문처럼 잠긴다)
+    if (post && (await isReviewLockedForViewer(post, user))) {
+      return NextResponse.json({ comments: [], locked: true, code: REVIEW_PREMIUM_REQUIRED_CODE })
     }
     const stored = isCommunityCommentStorageConfigured()
       ? await listStoredCommunityComments(postId)
@@ -318,6 +334,12 @@ export async function POST(request: Request, context: RouteContext) {
 
   if (!postExists || (targetPost && !(await isPostInViewerSpace(targetPost, user.uid)))) {
     return NextResponse.json({ error: t('common.postNotFound') }, { status: 404 })
+  }
+  if (targetPost && (await isReviewLockedForViewer(targetPost, user))) {
+    return NextResponse.json(
+      { error: 'Premium is needed to read reviews from other communities.', code: REVIEW_PREMIUM_REQUIRED_CODE },
+      { status: 403 },
+    )
   }
 
   const payload = (await request.json().catch(() => null)) as CreateBody | null

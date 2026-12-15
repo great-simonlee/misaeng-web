@@ -3,6 +3,9 @@ import { getRequestT } from '@lib/i18n/server'
 import { pointsErrorResponse, pointsJson } from '@lib/points/http.server'
 import { askQuestion, askQuestions, listQuestions, questionsForPost, type AskInput } from '@lib/points/reviewQuestions.server'
 import { requireVerifiedMember } from '@lib/verification/memberGate.server'
+import { getStoredCommunityPost } from '@lib/supabase/community.server'
+import { isReviewSpaceLocked, REVIEW_PREMIUM_REQUIRED_CODE } from '@lib/community/reviewSpaceLock'
+import { getReviewSpaceViewer } from '@lib/community/reviewSpaceLock.server'
 
 export const runtime = 'nodejs'
 export const dynamic = 'force-dynamic'
@@ -48,6 +51,14 @@ export async function POST(request: Request) {
       requestKey?: unknown
       questions?: unknown
       linkedin?: unknown
+    }
+    // 다른 커뮤니티 후기 (owner 12-15): Premium 이 아니면 그 후기 작성자에게 묻지 못한다 (후기가 잠겨 있다)
+    const target = body.postId ? await getStoredCommunityPost(String(body.postId)).catch(() => null) : null
+    if (target && target.authorUid !== user.uid && isReviewSpaceLocked(target, await getReviewSpaceViewer(user))) {
+      return pointsJson(
+        { error: 'Premium is needed to read reviews from other communities.', code: REVIEW_PREMIUM_REQUIRED_CODE },
+        403,
+      )
     }
     // 1.0.7: { postId, questions: [{ question, topic?, context?, requestKey? }] } — 최대 3개, 질문마다 30P 홀드
     if (Array.isArray(body.questions)) {

@@ -1,6 +1,7 @@
 'use client'
 
 import { useRouter, useSearchParams } from 'next/navigation'
+import Link from 'next/link'
 import { useCallback, useEffect, useState } from 'react'
 
 import { LoadingState, PullToRefresh, AuthorBadges } from '@components'
@@ -311,6 +312,20 @@ export function CommunityDetailScreen({
               <p className='mt-0.5 text-amber-800'>
                 {post.heldRejectedAt ? t('held.bannerRejected') : t('held.bannerBody')}
               </p>
+            </div>
+          ) : null}
+
+          {/* 다른 커뮤니티 후기 (owner 12-15): Premium 전용 — 서버가 본문·작성자를 비워 보낸다 */}
+          {(post as { premiumLocked?: boolean }).premiumLocked ? (
+            <div className='mb-4 rounded-2xl bg-[var(--surface)] px-4 py-4 text-center ring-1 ring-[var(--border)]'>
+              <p className='text-[15px] font-semibold text-[var(--foreground)]'>👑 {t('detail.premiumLocked.title')}</p>
+              <p className='mt-1 text-[13px] leading-relaxed text-[var(--muted-foreground)]'>{t('detail.premiumLocked.body')}</p>
+              <Link
+                href={href('/premium')}
+                className='mt-3 inline-flex min-h-[40px] items-center rounded-xl bg-[var(--brand)] px-4 text-[14px] font-semibold text-white'
+              >
+                {t('detail.premiumLocked.cta')}
+              </Link>
             </div>
           ) : null}
 

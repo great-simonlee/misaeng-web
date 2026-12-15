@@ -4,6 +4,7 @@ import { getRequestT } from '@lib/i18n/server'
 import { parseAppLocale } from '@lib/i18n/locales'
 import { deletePushDevice, PushStoreError, savePushDevice } from '@lib/push/store.server'
 import { resolveAuthenticatedUser } from '../../../agent-auth/lib/authHelpers'
+import { recordAccountDevice } from '@lib/community/reviewSpaceLock.server'
 
 export const runtime = 'nodejs'
 export const dynamic = 'force-dynamic'
@@ -45,6 +46,8 @@ export async function POST(request: Request) {
       locale: parseAppLocale(String(body.locale || '')) ?? 'ko',
       notificationsEnabled: notificationsEnabledFrom(body),
     })
+    // Same phone, several accounts (owner 12-15, supabase/account_devices.sql): the push token marks this install
+    recordAccountDevice(user.uid, `p:${token}`, platform)
     return NextResponse.json({ ok: true })
   } catch (error) {
     return storeError(error)

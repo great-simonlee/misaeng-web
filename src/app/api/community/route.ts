@@ -10,7 +10,13 @@ import { BRAND_CONFIG } from '@lib/brand'
 import { parseContactSourceInput } from '@lib/community/contactSources'
 import { getContactSourceConfig } from '@lib/supabase/contactSources.server'
 import { resolveAuthenticatedUser } from '../agent-auth/lib/authHelpers'
-import { applyReviewBodyAccess, isGatedReviewBoard, type ReviewAccessOptions } from '@lib/community/reviewAccess'
+import {
+  applyReviewBodyAccess,
+  isGatedReviewBoard,
+  isPremiumLockedReview,
+  type ReviewAccessOptions,
+} from '@lib/community/reviewAccess'
+import { getReviewSpaceViewer } from '@lib/community/reviewSpaceLock.server'
 import { isVerificationGateOn, requireVerifiedMember, reviewBodiesLockedFor } from '@lib/verification/memberGate.server'
 import { resolveReviewCompanyId, withCompanyLogos } from '@lib/supabase/companies.server'
 import { getOfferVerifiedPostIds } from '@lib/supabase/reviewVerification.server'
@@ -264,9 +270,13 @@ export async function GET(request: Request) {
     const locale = await getRequestLocale(request)
     const contentLocale = await getRequestContentLocale(request)
     // 인증 게이트 (owner 12-11): 앱 요청 + 미인증 → 면접·취업 / 비자 후기 본문을 잠근다 (src/lib/verification/memberGate.server.ts)
-    const reviewAccess: ReviewAccessOptions = {
-      verificationLocked: !board || isGatedReviewBoard(board) ? await reviewBodiesLockedFor(request, user) : false,
-    }
+    // 다른 커뮤니티 후기 (owner 12-15): Premium 전용 — 웹·앱 모두 (src/lib/community/reviewSpaceLock.ts)
+    const reviewBoards = !board || isGatedReviewBoard(board)
+    const [verificationLocked, spaceViewer] = await Promise.all([
+      reviewBoards ? reviewBodiesLockedFor(request, user) : Promise.resolve(false),
+      reviewBoards ? getReviewSpaceViewer(user) : Promise.resolve(null),
+    ])
+    const reviewAccess: ReviewAccessOptions = { verificationLocked, spaceViewer }
     // 피드 board (12-10): only the viewer's community space (guests / no space picked yet → ko), newest first,
     // no topic filter. 질문·자유 ('anonymous') keeps its topic filter and has no spaces (live apps).
     const space = isSpaceScopedBoard(board) ? await getViewerCommunitySpace(user?.uid) : null
@@ -460,6 +470,9 @@ export async function POST(request: Request) {
       { status: 409 },
     )
   }
+  // 면접·취업 / 비자 후기 (owner 12-15): stamp the author's community at writing time — reviews of another community
+  // are Premium (src/lib/community/reviewSpaceLock.ts). Not picked yet → nothing (their community later counts).
+  const authorSpace = isGatedReviewBoard(categoryId) ? profileCommunitySpace(profile) : null
   if (isParentAccount(profile) && !canWriteOnBoard(profile, categoryId)) {
     return NextResponse.json(
       { error: t('community.parent.boardNotAllowed'), code: PARENT_BOARD_NOT_ALLOWED_CODE },
@@ -899,6 +912,7 @@ export async function POST(request: Request) {
     ...(isAnonymousBoard(categoryId) ? { showNickname } : {}),
     ...(isFeedBoard(categoryId) && showNickname ? { showAuthor: true } : {}),
     ...(space ? { space } : {}),
+    ...(authorSpace ? { authorSpace } : {}),
     ...(poll ? { poll } : {}),
     ...(attachment ? { attachment } : {}),
     ...(isQuestion ? { isQuestion: true, adoptedCommentId: null, adoptedAt: null } : {}),
@@ -1141,7 +1155,11 @@ async function communityListPage(input: {
       ]),
     )
   } else {
-    filtered = sortForList(ordered.filter((post) => matchesListFilters(post, board, filters)), board, filters.sort)
+    filtered = sortForList(
+      ordered.filter((post) => matchesListFilters(post, board, filters, isPremiumLockedReview(post, reviewAccess ?? {}))),
+      board,
+      filters.sort,
+    )
     if (feed) {
       filtered = filtered.filter((post) => matchesFeedFilters(post, feed))
       if (feed.sort === 'popular') {
@@ -1184,8 +1202,10 @@ async function communityListPage(input: {
   })
   const facets = status
     ? {
+        // 잠긴 다른 커뮤니티 후기는 학교별 개수에서 뺀다 (작성자 학교를 숨긴다)
         schools: ordered.reduce<Record<string, number>>((counts, post) => {
-          if (post.authorSchoolId) counts[post.authorSchoolId] = (counts[post.authorSchoolId] || 0) + 1
+          if (post.authorSchoolId && !isPremiumLockedReview(post, reviewAccess ?? {}))
+            counts[post.authorSchoolId] = (counts[post.authorSchoolId] || 0) + 1
           return counts
         }, {}),
       }
