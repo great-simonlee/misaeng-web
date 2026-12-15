@@ -89,12 +89,15 @@ for (const locale of APP_LOCALES.filter((l) => l !== 'en')) {
   })
 }
 
+/** Data labels the API localizes for the app's language (owner 2026-12-15: company industry; companyIndustries.test.mjs) */
+const API_LABEL_PATHS = ['companies.industries']
+
 test('app-only files hold only push subtrees (no web UI texts creep in)', () => {
   for (const locale of APP_ONLY_LOCALES) {
     for (const key of leaves(treeFor(locale), '').keys()) {
       const path = key.slice(1)
       assert.ok(
-        PUSH_PATHS.some((p) => path === p || path.startsWith(`${p}.`)),
+        [...PUSH_PATHS, ...API_LABEL_PATHS].some((p) => path === p || path.startsWith(`${p}.`)),
         `${locale}: ${path} is not a push key — add its subtree to PUSH_PATHS (and messages.server.ts docs) or remove it`,
       )
     }

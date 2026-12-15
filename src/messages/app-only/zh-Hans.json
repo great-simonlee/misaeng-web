@@ -342,5 +342,36 @@
       "onboarding_quiz": "Misaeng 小测验",
       "accepted_answer": "回答被采纳"
     }
+  },
+  "companies": {
+    "industries": {
+      "tech": "科技",
+      "gaming": "游戏",
+      "telecom": "电信",
+      "finance": "金融",
+      "insurance": "保险",
+      "accounting": "会计",
+      "consulting": "咨询",
+      "law": "法律",
+      "consumer": "消费与零售",
+      "fashion": "时尚与美妆",
+      "food": "食品饮料",
+      "hospitality": "酒店与旅游",
+      "media": "媒体与娱乐",
+      "advertising": "营销与广告",
+      "healthcare": "医疗健康",
+      "pharma": "制药与生物科技",
+      "energy": "能源",
+      "manufacturing": "制造业",
+      "automotive": "汽车",
+      "logistics": "物流与运输",
+      "trading": "贸易",
+      "real_estate": "房地产",
+      "architecture": "建筑与工程",
+      "government": "政府",
+      "nonprofit": "非营利组织",
+      "education": "教育",
+      "other": "其他"
+    }
   }
 }

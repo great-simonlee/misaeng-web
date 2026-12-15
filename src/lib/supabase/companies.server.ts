@@ -3,11 +3,14 @@ import {
   COMPANY_INDUSTRIES,
   COMPANY_REVIEW_BOARD,
   industryLabel,
+  isCompanyIndustry,
   toVisaStatus,
   type CompanyClickKind,
   type VisaStatus,
 } from '@lib/constants/company'
 import { listStoredOpenBoardPosts } from '@lib/supabase/community.server'
+import { getT } from '@lib/i18n/server'
+import type { AppLocale } from '@lib/i18n/locales'
 import { companyKeys, normalizeCompanyKey } from '@lib/company/companyRules'
 
 /*
@@ -182,7 +185,20 @@ export async function listIndustries(): Promise<CompanyIndustryItem[]> {
   return industriesCache.value
 }
 
-/** 코드 → 한국어 이름. 목록에 없는 코드는 기본 라벨(없으면 코드)로. */
+/**
+ * 업계 목록을 요청 언어로 (owner 2026-12-15: 앱 언어가 일본어·중국어 등이어도 "테크"가 보이던 버그).
+ * 한국어는 관리자 표의 이름 그대로, 다른 언어는 알려진 코드면 `companies.industries.<code>` 번역
+ * (앱 전용 언어는 src/messages/app-only/{locale}.json), 모르는 코드(관리자가 새로 추가)는 표의 이름.
+ * 예전 앱 빌드도 서버 배포만으로 고쳐지도록 API가 industryLabel·industries를 이 목록으로 채운다.
+ */
+export async function listIndustriesFor(locale: AppLocale): Promise<CompanyIndustryItem[]> {
+  const industries = await listIndustries()
+  if (locale === 'ko') return industries
+  const t = await getT(locale, 'companies')
+  return industries.map((item) => (isCompanyIndustry(item.code) ? { ...item, label: t(`industries.${item.code}`) } : item))
+}
+
+/** 코드 → 이름 (목록의 언어). 목록에 없는 코드는 기본 라벨(없으면 코드)로. */
 export function industryLabelFrom(industries: CompanyIndustryItem[], code: string): string {
   return industries.find((i) => i.code === code)?.label ?? industryLabel(code)
 }

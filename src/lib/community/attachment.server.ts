@@ -20,7 +20,7 @@ import {
   getActiveCompanyById,
   industryLabelFrom,
   listActiveCompanies,
-  listIndustries,
+  listIndustriesFor,
   type CompanyIndustryItem,
   type PublicCompany,
 } from '@lib/supabase/companies.server'
@@ -235,7 +235,7 @@ async function resolveOneFresh(item: StoredAttachment, locale: Locale): Promise<
       return posting ? jobView(posting) : null
     }
     case 'company': {
-      const [companies, industries] = await Promise.all([listActiveCompanies(), listIndustries()])
+      const [companies, industries] = await Promise.all([listActiveCompanies(), listIndustriesFor(locale)])
       const company = companies.find((c) => c.slug === item.id)
       return company ? companyView(company, industries) : null
     }
@@ -371,7 +371,7 @@ export async function searchAttachables(input: {
       if (out.length >= SEARCH_LIMIT) break
     }
   } else if (kind === 'company') {
-    const [companies, industries] = await Promise.all([listActiveCompanies(), listIndustries()])
+    const [companies, industries] = await Promise.all([listActiveCompanies(), listIndustriesFor(locale)])
     for (const company of companies) {
       if (companyMatchesQuery(company, q)) out.push(companyView(company, industries))
       if (out.length >= SEARCH_LIMIT) break

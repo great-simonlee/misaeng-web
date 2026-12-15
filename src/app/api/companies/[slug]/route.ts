@@ -1,6 +1,6 @@
 import { NextResponse } from 'next/server'
 import { resolveAuthenticatedUser } from '../../agent-auth/lib/authHelpers'
-import { getRequestT } from '@lib/i18n/server'
+import { getRequestContentLocale, getRequestT } from '@lib/i18n/server'
 import { hasPremiumAccess } from '@lib/premium/access.server'
 import { resolveCityId } from '@lib/constants/cities'
 import {
@@ -9,7 +9,7 @@ import {
   industryLabelFrom,
   isCompanyStorageConfigured,
   listActiveCompanies,
-  listIndustries,
+  listIndustriesFor,
   type CompanyIndustryItem,
   type PublicCompany,
 } from '@lib/supabase/companies.server'
@@ -50,7 +50,7 @@ export async function GET(request: Request, context: RouteContext) {
     const [companies, counts, industries, user] = await Promise.all([
       listActiveCompanies(),
       countReviewsByCompany(city),
-      listIndustries(),
+      listIndustriesFor(await getRequestContentLocale(request)),
       resolveAuthenticatedUser().catch(() => null),
     ])
     // Visa & sponsorship is Premium: free members get visa null (apps and web hide it; the summary + lock come

@@ -1,5 +1,5 @@
 import { NextResponse } from 'next/server'
-import { getRequestT } from '@lib/i18n/server'
+import { getRequestContentLocale, getRequestT } from '@lib/i18n/server'
 import { resolveCityId } from '@lib/constants/cities'
 import { companyMatchesQuery } from '@lib/company/companyRules'
 import { resolveAuthenticatedUser } from '../agent-auth/lib/authHelpers'
@@ -9,7 +9,7 @@ import {
   industryLabelFrom,
   isCompanyStorageConfigured,
   listActiveCompanies,
-  listIndustries,
+  listIndustriesFor,
 } from '@lib/supabase/companies.server'
 import { forClientLevels, listPublicPostings } from '@lib/supabase/jobPostings.server'
 import { daysUntil, todayInNewYork } from '@lib/company/postings'
@@ -40,7 +40,7 @@ export async function GET(request: Request) {
     const [companies, counts, industries, postings, space] = await Promise.all([
       listActiveCompanies(),
       countReviewsByCompany(city),
-      listIndustries(),
+      listIndustriesFor(await getRequestContentLocale(request)),
       listPublicPostings().catch(() => []),
       getRequestViewerSpace(),
     ])

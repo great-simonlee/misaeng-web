@@ -342,5 +342,36 @@
       "onboarding_quiz": "Misaengクイズ",
       "accepted_answer": "ベストアンサーに選ばれた回答"
     }
+  },
+  "companies": {
+    "industries": {
+      "tech": "テック",
+      "gaming": "ゲーム",
+      "telecom": "通信",
+      "finance": "金融",
+      "insurance": "保険",
+      "accounting": "会計",
+      "consulting": "コンサルティング",
+      "law": "法律",
+      "consumer": "消費財・小売",
+      "fashion": "ファッション・ビューティー",
+      "food": "食品・飲料",
+      "hospitality": "ホテル・旅行",
+      "media": "メディア・エンタメ",
+      "advertising": "マーケティング・広告",
+      "healthcare": "ヘルスケア",
+      "pharma": "製薬・バイオ",
+      "energy": "エネルギー",
+      "manufacturing": "製造",
+      "automotive": "自動車",
+      "logistics": "物流・運輸",
+      "trading": "商社・貿易",
+      "real_estate": "不動産",
+      "architecture": "建築・エンジニアリング",
+      "government": "政府・公共機関",
+      "nonprofit": "非営利団体",
+      "education": "教育",
+      "other": "その他"
+    }
   }
 }

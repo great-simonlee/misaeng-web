@@ -52,6 +52,7 @@ async function loadLocale(locale: Locale): Promise<MessageTree> {
  * `api.points.push`, `credit.ledger.reasons`, `points.reasons` …). 이 파일이 서버 쪽 원본이다: 처음엔 misaeng-app
  * shared/messages/{locale}/web.json의 같은 키를 옮겨 왔고, 새 푸시 문구는 ko/en/vi와 함께 여기에 쓴다
  * (pushMessages.test.mjs가 7개 언어 모두 있는지 본다). 웹 화면에는 이 언어가 없다.
+ * 예외: API가 앱 언어로 바꿔 주는 데이터 라벨 `companies.industries` (회사 업계, owner 2026-12-15).
  */
 async function loadAppOnly(locale: AppOnlyLocale): Promise<MessageTree> {
   try {
