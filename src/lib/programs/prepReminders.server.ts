@@ -1,9 +1,8 @@
 import { todayInNewYork } from '@lib/company/postings'
 import type { Locale } from '@lib/i18n/locales'
-import { hasPremiumAccess } from '@lib/premium/access.server'
+import { listPremiumUids } from '@lib/push/alertTiers.server'
 import { notifyUsersInChunks } from '@lib/push/notify.server'
 import { claimFirstTime } from '@lib/push/postEngagementNotify.server'
-import { getSupabaseProfile } from '@lib/supabase/profile.server'
 import { invalidateProgramsCache, listProgramFollowers, listPublicPrograms } from '@lib/supabase/programs.server'
 
 import { assignRecipients, dedupeKey, prepReminderText, runKey, selectDuePrograms } from './prepReminders'
@@ -15,8 +14,8 @@ import { assignRecipients, dedupeKey, prepReminderText, runKey, selectDueProgram
  * have Premium get ONE push + inbox item: "{company} {program} 지원 준비할 때예요 / 작년엔 1월 15일에 열렸어요. 이력서 ·
  * 커버레터를 미리 준비해 두세요." Tapping it opens the program's sheet (data.type 'program', same as program_open).
  *
- * Premium = hasPremiumAccess, the visa sponsor / last-year-date check (any active Premium: paid, code, gift, staff
- * preview, the launch gift) — the members who can see last year's date in the app get the reminder about it.
+ * Premium = PAID Premium only (owner 2026-12-15: listPremiumUids paidOnly — Stripe / App Store / Play), not the launch
+ * gift, codes, gifts or staff preview, even though those members can see last year's date in the app.
  * Switch: the 'posting' push type (Settings → Notifications → new postings), like program_open; the inbox item is
  * always written.
  * Dedupe (table notification_dedupe, supabase/post_saves.sql): `program-prep-run:<day>` (one run a day) and
@@ -76,18 +75,13 @@ async function claimKeys(keys: string[]): Promise<Set<string>> {
   return out
 }
 
-/** Premium per member, 8 at a time (the email is needed for staff preview / the review-account exclusion). */
+/**
+ * PAID Premium members among these uids (owner 2026-12-15: the reminder goes to paying members only — an active
+ * Stripe / App Store / Play subscription; launch gift, codes, gifts and staff preview don't count). Read once per run.
+ */
 async function premiumMembers(uids: string[]): Promise<Set<string>> {
-  const out = new Set<string>()
-  for (let i = 0; i < uids.length; i += 8) {
-    await Promise.all(
-      uids.slice(i, i + 8).map(async (uid) => {
-        const profile = await getSupabaseProfile(uid).catch(() => null)
-        if (await hasPremiumAccess({ uid, email: profile?.email ?? null }).catch(() => false)) out.add(uid)
-      }),
-    )
-  }
-  return out
+  const paid = await listPremiumUids({ paidOnly: true })
+  return new Set(uids.filter((uid) => paid.has(uid)))
 }
 
 export type PrepReminderReport = {
