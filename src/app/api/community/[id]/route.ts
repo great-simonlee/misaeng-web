@@ -65,6 +65,8 @@ import { sanitizeAnonymousCommunityPost, withFeedAuthor } from '@lib/community/a
 import { isPostInViewerSpace } from '@lib/community/space.server'
 import { BLOCKED_USER_CODE, getViewerBlockedUids } from '@lib/community/blocks.server'
 import { CONTENT_BLOCKED_CODE, findBlockedContent } from '@lib/community/contentFilter'
+import { reviewQualityError } from '@lib/reviewQuality/score.server'
+import { isQualityRuledReview } from '@lib/reviewQuality/rewards.server'
 import { guardContentRead, noteMissingContent } from '@lib/protect/readGuard.server'
 import { withReviewFreshness } from '@lib/protect/reviewList'
 import { personalInfoResponse, personalInfoScopeForBoard } from '@lib/protect/personalInfoGuard.server'
@@ -690,6 +692,16 @@ export async function PATCH(request: Request, context: RouteContext) {
       { error: t('community.write.jobReviewSourceRequired') },
       { status: 400 },
     )
+  }
+
+  // 후기 최소 기준 (owner 12-15): only reviews written under these rules (they have a review_rewards row); older
+  // reviews are edited as before. Edits never re-score the review (src/lib/reviewQuality/rewardRules.ts).
+  if ((isJobReview || isCptOpt) && (await isQualityRuledReview(existing.id))) {
+    const quality = reviewQualityError(
+      { categoryId: existing.categoryId, jobReviewTimeline, jobReviewTips, cptOptTimeline, cptOptTips },
+      await getRequestContentLocale(request),
+    )
+    if (quality) return NextResponse.json(quality, { status: 400 })
   }
 
   const companyResult = isJobReview

@@ -20,6 +20,8 @@ import { getReviewSpaceViewer } from '@lib/community/reviewSpaceLock.server'
 import { isVerificationGateOn, requireVerifiedMember, reviewBodiesLockedFor } from '@lib/verification/memberGate.server'
 import { resolveReviewCompanyId, withCompanyLogos } from '@lib/supabase/companies.server'
 import { getOfferVerifiedPostIds } from '@lib/supabase/reviewVerification.server'
+import { reviewQualityError } from '@lib/reviewQuality/score.server'
+import { recordReviewForRewards } from '@lib/reviewQuality/rewards.server'
 import {
   normalizeCptOptTimeline,
   normalizeCptOptTips,
@@ -885,6 +887,16 @@ export async function POST(request: Request) {
     )
   }
 
+  // 후기 최소 기준 (owner 12-15, src/lib/reviewQuality/rules.ts): new interview / visa reviews only, after the
+  // personal-info guard; answers in the app language (7)
+  if (isJobReview || isCptOpt) {
+    const quality = reviewQualityError(
+      { categoryId, jobReviewTimeline, jobReviewTips, cptOptTimeline, cptOptTips },
+      await getRequestContentLocale(request),
+    )
+    if (quality) return NextResponse.json(quality, { status: 400 })
+  }
+
   const authorNickname = isAnonymous
     ? null
     : profile?.nickname?.trim() ||
@@ -1082,6 +1094,12 @@ export async function POST(request: Request) {
       console.error('Community credit award (post) error:', creditError)
     }
     if (isJobReview && jobReviewSource) after(() => notifyJobReviewCreated(saved, jobReviewSource))
+    // 후기 보상 (owner 12-15): the AI score (pre-post check or now) and the Premium reward decision
+    if (isJobReview || isCptOpt) {
+      const checkId = (body as Record<string, unknown> | null)?.reviewQualityCheckId
+      const contentLocale = await getRequestContentLocale(request)
+      after(() => recordReviewForRewards(saved, { checkId, locale: contentLocale }))
+    }
     if (isJobReview && saved.jobReviewMentorConsent && saved.authorUid) {
       const authorUid = saved.authorUid
       after(() => syncAutoMentor(authorUid))

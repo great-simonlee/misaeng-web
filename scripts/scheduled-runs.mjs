@@ -9,6 +9,8 @@
  *              asks misaeng-web's POST /api/internal/programs/prep-reminders, which runs once a New York day (later calls
  *              answer { already: true }) — Premium followers get one push ~30 days before last year's opening date
  *              (src/lib/programs/prepReminders*.ts). A failure is logged and never stops the postings run.
+ *   + review rewards (owner 2026-12-15): each postings call also asks POST /api/internal/review-rewards/run (pays
+ *              Premium rewards whose 72-hour hold ended, offer bonuses, clawbacks; idempotent, every 15 minutes).
  * (The ERP Crawl URL runs, crawl-tfc / crawl-rockrose, moved to Vercel Cron in ellieo-erp on 2026-12-07: not run from
  * here any more.)
  * The work itself is in ellieo-erp (lib/scheduledRuns.js): this script starts today's run and calls its next step
@@ -137,6 +139,26 @@ async function prepReminders(secret) {
   }
 }
 
+/** Review rewards (owner 2026-12-15): pays rewards whose 72-hour hold ended, offer bonuses, clawbacks (idempotent). */
+async function reviewRewards(secret) {
+  const web = (process.env.MISAENG_WEB_BASE_URL || process.env.NEXT_PUBLIC_SITE_URL || 'https://misaeng.com').trim().replace(/\/+$/, '')
+  try {
+    const res = await fetch(`${web}/api/internal/review-rewards/run`, {
+      method: 'POST',
+      headers: { 'x-internal-secret': secret, 'Content-Type': 'application/json' },
+      body: '{}',
+      signal: AbortSignal.timeout(300_000),
+    })
+    const data = await res.json().catch(() => ({}))
+    if (!res.ok) throw new Error(data.error || `HTTP ${res.status}`)
+    if (data.granted || data.clawedBack || data.offersAdded || data.errors?.length) {
+      log(`review rewards: granted ${data.granted}, offers ${data.offersAdded}, clawed back ${data.clawedBack}, waiting ${data.waiting}${data.errors?.length ? `, errors: ${data.errors.join('; ')}` : ''}`)
+    }
+  } catch (error) {
+    log(`review rewards failed: ${error.message}`)
+  }
+}
+
 async function main() {
   loadEnv()
   const base = process.env.ELLIEO_ERP_BASE_URL?.trim().replace(/\/+$/, '')
@@ -150,6 +172,7 @@ async function main() {
   if (!now && !anyDay && ((plan.days && !plan.days.has(ny.day)) || ny.minutes < toMin(plan.start) || ny.minutes >= toMin(plan.until))) return
 
   if (job === 'postings') await prepReminders(secret)
+  if (job === 'postings') await reviewRewards(secret)
 
   const notifyAt = now ? new Date().toISOString() : newYorkTime(ny.date, plan.notify)
   // --now / --any-day test runs always push
