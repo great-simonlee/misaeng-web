@@ -30,7 +30,7 @@ export type PublicPosting = {
   jobFunction: JobFunction | null
   workArrangement: WorkArrangement
   regions: string[]
-  /** ISO countries of `regions` ("US", "KR", "GB" …; HK / Macau → CN) for the apps' country filter, owner 12-14 */
+  /** ISO countries of `regions` ("US", "KR", "GB" …; HK / Macau → CN) for the apps' country filter, owner 12-14; covered countries only (12-15) */
   countries: string[]
   summary: {
     overview: string[]

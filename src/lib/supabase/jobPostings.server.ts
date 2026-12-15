@@ -1,5 +1,5 @@
 import { listActiveCompanies } from '@lib/supabase/companies.server'
-import { postingCountries } from '@lib/jobs/postingSpace'
+import { isPostingCountryCovered, postingFilterCountries } from '@lib/jobs/postingSpace'
 import {
   STUDENT_POSTING_LEVELS,
   todayInNewYork,
@@ -185,6 +185,10 @@ type ListedCompany = Awaited<ReturnType<typeof listActiveCompanies>>[number]
  */
 function toStoredPosting(row: PostingRow, company: ListedCompany | undefined, history: PayHistoryRow[]): StoredPosting | null {
   if (!company || !isHttpsUrl(row.source_url)) return null
+  // 다루는 나라만 (owner 2026-12-15): 미국 전체 · 한국 · 중국(홍콩) · 일본 · 대만 · 싱가포르 · 베트남 · 태국 · 필리핀 · 아일랜드 ·
+  // 영국 · 프랑스 · 독일. 그 밖의 나라에만 있는 공고와 원격 전용 공고는 숨긴다 (나라를 알 수 없는 공고는 보인다).
+  // 목록 · 회사 · 상세 · 마감 공고 · 새 공고 알림 모두 여기를 지난다.
+  if (!isPostingCountryCovered(row.regions)) return null
   if (!LEVELS.includes(row.level as PostingLevel)) return null
   if (isLinkOnlySummary(row.summary)) return toLinkOnlyPosting(row, company)
   const overview = lines(row.summary?.overview)
@@ -211,7 +215,7 @@ function toStoredPosting(row: PostingRow, company: ListedCompany | undefined, hi
       ? (row.work_arrangement as WorkArrangement)
       : 'unknown',
     regions: Array.isArray(row.regions) ? row.regions : [],
-    countries: postingCountries(Array.isArray(row.regions) ? row.regions : []),
+    countries: postingFilterCountries(Array.isArray(row.regions) ? row.regions : []),
     summary: {
       overview,
       qualifications,
@@ -267,7 +271,7 @@ function toLinkOnlyPosting(row: PostingRow, company: ListedCompany): StoredPosti
       ? (row.work_arrangement as WorkArrangement)
       : 'unknown',
     regions: Array.isArray(row.regions) ? row.regions.filter((r) => typeof r === 'string') : [],
-    countries: postingCountries(Array.isArray(row.regions) ? row.regions.filter((r) => typeof r === 'string') : []),
+    countries: postingFilterCountries(Array.isArray(row.regions) ? row.regions.filter((r) => typeof r === 'string') : []),
     summary: linkOnlyPostingSummary(),
     summaryTranslations: {},
     noSponsorship: false,
@@ -440,7 +444,7 @@ export function forClientLevels<T extends { level: PostingLevel }>(postings: T[]
 
 /**
  * 열려 있는 공고 수와 그 공고를 낸 회사 수 (앱 홈 배너, /api/stats — 10분 캐시).
- * listPublicPostings 와 같은 기준이지만 요약·번역 없이 company_id, source_url 두 열만 1000개씩 끝까지 읽는다.
+ * listPublicPostings 와 같은 기준이지만 요약·번역 없이 company_id, source_url, regions 열만 1000개씩 끝까지 읽는다.
  * 공고가 수천 개가 돼도 가볍고, 목록의 1000개 제한에 걸리지 않는다. 읽지 못하면 null.
  */
 export async function countOpenPostings(): Promise<{ companies: number; postings: number } | null> {
@@ -450,7 +454,7 @@ export async function countOpenPostings(): Promise<{ companies: number; postings
   const today = todayInNewYork()
   const base = `&status=eq.approved&closed_at=is.null&level=in.(${LEVELS.join(',')})&summary_status=eq.ok&order=id.asc`
   const read = (filters: string, offset: number) =>
-    fetch(`${url}/rest/v1/job_postings?select=company_id,source_url${filters}&limit=${PAGE_SIZE}&offset=${offset}`, {
+    fetch(`${url}/rest/v1/job_postings?select=company_id,source_url,regions${filters}&limit=${PAGE_SIZE}&offset=${offset}`, {
       headers: { apikey: key, Authorization: `Bearer ${key}` },
       cache: 'no-store',
       signal: AbortSignal.timeout(15000),
@@ -473,9 +477,12 @@ export async function countOpenPostings(): Promise<{ companies: number; postings
       if (res && res.status !== 404) console.error('Job postings count error:', res.status, await res.text().catch(() => ''))
       return null
     }
-    const rows = ((await res.json().catch(() => null)) as { company_id: string; source_url: string }[] | null) ?? []
+    const rows =
+      ((await res.json().catch(() => null)) as { company_id: string; source_url: string; regions?: unknown }[] | null) ?? []
     for (const row of rows) {
       if (!active.has(row.company_id) || !isHttpsUrl(row.source_url)) continue
+      // 다루지 않는 나라의 공고는 세지 않는다 (listPublicPostings 와 같은 기준)
+      if (!isPostingCountryCovered(Array.isArray(row.regions) ? row.regions : null)) continue
       postings += 1
       hiring.add(row.company_id)
     }
