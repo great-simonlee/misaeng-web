@@ -127,7 +127,7 @@ test('covered countries only (owner 2026-12-15): same rule as ellieo-erp util/po
   assert.ok(isPostingCountryCovered(['Geneva, Switzerland', 'Paris, France'])) // one covered place is enough
   assert.ok(isPostingCountryCovered(['Some Town'])) // unknown stays visible
   assert.ok(isPostingCountryCovered([]))
-  assert.ok(!isPostingCountryCovered(['Geneva, Switzerland']))
+  assert.ok(!isPostingCountryCovered(['Cairo, Egypt']))
   assert.ok(!isPostingCountryCovered(['Nairobi, Kenya']))
   assert.ok(!isPostingCountryCovered(['Copenhagen, Denmark']))
   assert.ok(!isPostingCountryCovered(['Toronto, Canada']))

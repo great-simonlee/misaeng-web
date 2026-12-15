@@ -79,6 +79,8 @@ export const ALLOWED_POSTING_COUNTRIES: readonly string[] = [
   'GB',
   'FR',
   'DE',
+  // owner 2026-12-15: Switzerland too (Geneva / Zurich)
+  'CH',
 ]
 const ALLOWED = new Set<string>(ALLOWED_POSTING_COUNTRIES)
 
