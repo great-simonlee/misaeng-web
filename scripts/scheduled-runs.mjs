@@ -5,6 +5,10 @@
  *              the run gets there, if later)
  *   visa-news  Mon–Fri — starts 16:30 New York time; app push at 17:00 on Mon / Fri only (other days publish without a
  *              push, and the next push includes what they published)
+ *   + internship prep reminders (owner 2026-12-15): each postings call inside its window (10:00–16:00 New York) first
+ *              asks misaeng-web's POST /api/internal/programs/prep-reminders, which runs once a New York day (later calls
+ *              answer { already: true }) — Premium followers get one push ~30 days before last year's opening date
+ *              (src/lib/programs/prepReminders*.ts). A failure is logged and never stops the postings run.
  * (The ERP Crawl URL runs, crawl-tfc / crawl-rockrose, moved to Vercel Cron in ellieo-erp on 2026-12-07: not run from
  * here any more.)
  * The work itself is in ellieo-erp (lib/scheduledRuns.js): this script starts today's run and calls its next step
@@ -21,6 +25,7 @@
  * Env (read from the environment, else .env.local / .env.production / .env in this folder):
  *   ELLIEO_ERP_BASE_URL (e.g. https://erp.ellieo.com), INTERNAL_POINTS_SECRET (or INTERNAL_PUSH_SECRET) — the same
  *   secret the ERP uses for misaeng-web's internal routes.
+ *   MISAENG_WEB_BASE_URL (optional, prep reminders; else NEXT_PUBLIC_SITE_URL, else https://misaeng.com).
  * Options:
  *   --now           ignore the day / time window, push right away (manual run)
  *   --any-day       ignore the day / time window but keep today's push time (a test run on another day; started after
@@ -111,6 +116,27 @@ async function call(base, secret, method, body) {
   return data
 }
 
+/** Internship prep reminders: once a New York day on misaeng-web itself (idempotent; never throws). */
+async function prepReminders(secret) {
+  const web = (process.env.MISAENG_WEB_BASE_URL || process.env.NEXT_PUBLIC_SITE_URL || 'https://misaeng.com').trim().replace(/\/+$/, '')
+  try {
+    const res = await fetch(`${web}/api/internal/programs/prep-reminders`, {
+      method: 'POST',
+      headers: { 'x-internal-secret': secret, 'Content-Type': 'application/json' },
+      body: '{}',
+      signal: AbortSignal.timeout(300_000),
+    })
+    const data = await res.json().catch(() => ({}))
+    if (!res.ok) throw new Error(data.error || `HTTP ${res.status}`)
+    if (!data.already) {
+      const sent = (data.programs || []).filter((p) => p.sent > 0).map((p) => `${p.company} ${p.title} (${p.sent})`)
+      log(`prep reminders: ${data.programs?.length || 0} programs due, ${data.users || 0} members${sent.length ? ` · ${sent.join(', ')}` : ''}`)
+    }
+  } catch (error) {
+    log(`prep reminders failed: ${error.message}`)
+  }
+}
+
 async function main() {
   loadEnv()
   const base = process.env.ELLIEO_ERP_BASE_URL?.trim().replace(/\/+$/, '')
@@ -122,6 +148,8 @@ async function main() {
   const toMin = ([h, m]) => h * 60 + m
   if (from && ny.date < from) return
   if (!now && !anyDay && ((plan.days && !plan.days.has(ny.day)) || ny.minutes < toMin(plan.start) || ny.minutes >= toMin(plan.until))) return
+
+  if (job === 'postings') await prepReminders(secret)
 
   const notifyAt = now ? new Date().toISOString() : newYorkTime(ny.date, plan.notify)
   // --now / --any-day test runs always push
