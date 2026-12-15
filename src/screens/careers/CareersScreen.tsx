@@ -184,13 +184,7 @@ function JobDetailModal({ job, onClose }: { job: JobPosition; onClose: () => voi
           </div>
 
           <div className='mt-8 flex flex-wrap gap-3'>
-            <Link
-              href={`/applicants/${job.slug}`}
-              onClick={onClose}
-              className='inline-flex min-h-[44px] items-center justify-center rounded-xl bg-brand px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-brand-hover'
-            >
-              Apply & book an interview
-            </Link>
+            {/* No public apply button (owner 12-15): /applicants is reached only from a link Misaeng sends. */}
             <Link
               href='/contact'
               onClick={onClose}
@@ -336,15 +330,6 @@ export function CareersScreen({ data }: { data: CareersData }) {
               </span>
             </div>
           </div>
-          {positions.length > 0 && (
-            <Link
-              href='/applicants'
-              className='mt-5 inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-xl bg-brand px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-brand-hover sm:w-auto'
-            >
-              Apply & book an interview
-              <span aria-hidden>→</span>
-            </Link>
-          )}
         </div>
       </section>
     </div>
