@@ -2,7 +2,7 @@ import { TtlCache } from '@lib/supabase/listCache.server'
 import { getSupabaseServiceClient } from '@lib/supabase/server'
 import type { HousingListedBy, HousingListing } from '@/types/nyc'
 
-import { licenseTypeLabel } from './agentLicense.server'
+import { licenseTypeLabel, type AgentProfileByEmail } from './agentLicense.server'
 
 /**
  * Misaeng's own (ERP) listings are advertised by its brokerage, so every one shows who lists it (NY 19 NYCRR 175.25):
@@ -87,8 +87,9 @@ export function misaengDisclosure(listing: HousingListing, brokerage: BrokerageS
   if (erp?.source === 'agent') return erp
   // The agent's Misaeng profile (by their email): photo (owner 2026-12-09) and current business phone (owner 2026-12-15)
   const profile = erp?.email ? profiles.get(String(erp.email).trim().toLowerCase()) : undefined
-  const agentName = erp?.agentName || brokerage.responsibleBroker || null
-  const licenseType = erp?.agentName ? erp.licenseType : erp?.licenseType || (brokerage.responsibleBroker ? 'broker' : null)
+  // The license's display name ("Seunghoon (Simon) Lee", owner 2026-12-15) over the name copied when it was published
+  const agentName = profile?.displayName || erp?.agentName || brokerage.responsibleBroker || null
+  const licenseType = erp?.agentName || profile?.displayName ? erp?.licenseType ?? null : erp?.licenseType || (brokerage.responsibleBroker ? 'broker' : null)
   return {
     brokerage: brokerage.name,
     agentName,
@@ -111,11 +112,11 @@ export function withMisaengDisclosure<T extends HousingListing>(listings: T[], b
   )
 }
 
-type AgentProfiles = Map<string, { photoUrl: string | null; phone: string | null }>
+type AgentProfiles = Map<string, AgentProfileByEmail>
 
 const photoCache = new TtlCache<AgentProfiles>(60_000, 50)
 
-/** Profile photo + business phone of the agents named on these Misaeng listings (by email), cached a minute. Never throws. */
+/** Display name, profile photo + business phone of the agents named on these Misaeng listings (by email), cached a minute. Never throws. */
 export async function agentPhotosForListings(listings: HousingListing[]): Promise<AgentProfiles> {
   const emails = [
     ...new Set(

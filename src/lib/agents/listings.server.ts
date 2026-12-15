@@ -648,7 +648,8 @@ async function withBroker<T extends ReturnType<typeof toPublic>>(
       listedBy: agent
         ? {
             brokerage: brokerage || agent.brokerage,
-            agentName: agent.holderName,
+            // "Seunghoon (Simon) Lee": license name + the name they go by (owner 12-15)
+            agentName: agent.displayName || agent.holderName,
             licenseType: agent.licenseType,
             licenseLabel: licenseTypeLabel(agent.licenseType),
             // Both (owner 11-26: business phone + email required; older rows may have one).

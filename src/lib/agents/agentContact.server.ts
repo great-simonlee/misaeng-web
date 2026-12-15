@@ -1,6 +1,7 @@
 import { EmailCodeError, issueEmailCode, verifyEmailCode } from '@lib/auth/emailCodes.server'
 import { codeEmail, EmailSendError, isEmailConfigured, sendEmail } from '@lib/email/send.server'
 
+import { normalizePreferredName } from './agentDisplayName'
 import {
   activeLicense,
   AgentLicenseError,
@@ -36,6 +37,23 @@ export async function updateAgentPhone(uid: string, phone: unknown) {
     throw new AgentLicenseError('전화번호를 10자리 이상 입력해 주세요. / Enter a phone number with at least 10 digits.', 'CONTACT_PHONE_INVALID')
   }
   const { application } = await editAgentLicense({ id: license.id, contactPhone: String(phone), editor: uid })
+  return { application }
+}
+
+/**
+ * The name the agent goes by (owner 2026-12-15): "Simon" → listings show "Seunghoon (Simon) Lee"; empty clears it.
+ * Saved at once → the saved application (toMember). 503 SETUP_REQUIRED before supabase/agent_preferred_name.sql.
+ */
+export async function updateAgentPreferredName(uid: string, name: unknown) {
+  const license = await ownLicense(uid)
+  const preferred = normalizePreferredName(name)
+  if (!preferred.ok) {
+    throw new AgentLicenseError(
+      "영어 이름은 30자 이내 영문으로 입력해 주세요 (공백 . - ' 가능). / Preferred name: up to 30 English letters (spaces . - ' allowed).",
+      preferred.code,
+    )
+  }
+  const { application } = await editAgentLicense({ id: license.id, preferredName: preferred.value ?? '', editor: uid })
   return { application }
 }
 

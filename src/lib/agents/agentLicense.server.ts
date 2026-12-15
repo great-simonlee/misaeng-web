@@ -6,6 +6,8 @@ import { notifyUsers } from '@lib/push/notify.server'
 import { sendStaffPush, SUPER_ADMIN_EMAIL } from '@lib/support/staffPush.server'
 import { BRAND_CONFIG } from '@lib/brand'
 
+import { agentDisplayName, normalizePreferredName } from './agentDisplayName'
+
 /**
  * Misaeng "Licensed Agent" accounts for New York real-estate agents (owner 2026-11-26, ported from Ellieo). Table
  * misaeng_agent_licenses and the private bucket misaeng-agent-licenses come from supabase/agent_accounts.sql.
@@ -30,6 +32,11 @@ import { BRAND_CONFIG } from '@lib/brand'
  * Profile photo (owner 11-28): profile_photo_path (supabase/agent_profile_photo.sql) is a PUBLIC photo in the listing
  * bucket (agents/<uid>/profile-<ms>.jpg) that the agent sets themselves and that the listing disclosure shows. It is
  * not one of the three private verification photos. Before that SQL has run the photo just reads as absent.
+ *
+ * Preferred name (owner 12-15): preferred_name (supabase/agent_preferred_name.sql) is the name the agent goes by
+ * ("Simon"); every public place shows agentDisplayName(holder_name, preferred_name) → "Seunghoon (Simon) Lee", the
+ * license name kept for NY 175.25. The agent sets it on their profile (agentContact.server.ts), staff in the ERP.
+ * Before that SQL has run it reads as absent and saving it answers 503 SETUP_REQUIRED.
  *
  * Status: none → pending → approved | rejected; an approved license past expires_on reads as "expired" (badge hidden,
  * the member applies again). Only `approved` and not expired counts as a Licensed Agent.
@@ -88,6 +95,8 @@ type Row = {
   selfie_path: string | null
   /** supabase/agent_profile_photo.sql; missing before it runs. Public bucket path. */
   profile_photo_path?: string | null
+  /** supabase/agent_preferred_name.sql; missing before it runs. "Simon" → shown as "Seunghoon (Simon) Lee". */
+  preferred_name?: string | null
   status: 'pending' | 'approved' | 'rejected'
   expires_on: string | null
   reject_reason: string | null
@@ -126,9 +135,22 @@ export async function hasProfilePhotoColumn() {
   return photoColumn.ok
 }
 
+/** Has supabase/agent_preferred_name.sql run (preferred_name exists)? Same caching as hasSplitColumns. */
+let preferredColumn: { ok: boolean; at: number } | null = null
+export async function hasPreferredNameColumn() {
+  if (preferredColumn && (preferredColumn.ok || Date.now() - preferredColumn.at < 60_000)) return preferredColumn.ok
+  const { error } = await db().from(TABLE).select('preferred_name').limit(1)
+  const missing = Boolean(error && (error.code === '42703' || error.code === 'PGRST204' || /column|schema cache/i.test(error.message ?? '')))
+  if (error && !missing) return false
+  preferredColumn = { ok: !error, at: Date.now() }
+  return preferredColumn.ok
+}
+
 async function columns() {
-  const base = (await hasSplitColumns()) ? `${BASE_COLUMNS}, ${SPLIT_COLUMNS}` : BASE_COLUMNS
-  return (await hasProfilePhotoColumn()) ? `${base}, profile_photo_path` : base
+  const [split, photo, preferred] = await Promise.all([hasSplitColumns(), hasProfilePhotoColumn(), hasPreferredNameColumn()])
+  return [BASE_COLUMNS, split ? SPLIT_COLUMNS : '', photo ? 'profile_photo_path' : '', preferred ? 'preferred_name' : '']
+    .filter(Boolean)
+    .join(', ')
 }
 
 /**
@@ -166,7 +188,12 @@ function toMember(row: Row | null) {
   return {
     status,
     brokerage: row?.brokerage ?? null,
+    /** The name on the license (legal; the status page shows it). */
     holderName: row?.holder_name ?? null,
+    /** The name the agent goes by ("Simon"), or null. */
+    preferredName: row?.preferred_name ?? null,
+    /** What listings show: "Seunghoon (Simon) Lee" (= holderName without a preferred name). */
+    displayName: row ? agentDisplayName(row.holder_name, row.preferred_name) || null : null,
     licenseNumber: row?.license_number ?? null,
     licenseType: row?.license_type ?? null,
     /** "phone · email" (older app builds show this one line). */
@@ -225,6 +252,8 @@ export async function licensedOwners(uids: string[]) {
     {
       brokerage: string
       holderName: string
+      /** "Seunghoon (Simon) Lee": what the listing shows. */
+      displayName: string
       licenseType: string | null
       phone: string | null
       email: string | null
@@ -233,12 +262,11 @@ export async function licensedOwners(uids: string[]) {
     }
   >()
   if (uids.length === 0) return out
-  const split = await hasSplitColumns()
-  const photo = await hasProfilePhotoColumn()
+  const [split, photo, preferred] = await Promise.all([hasSplitColumns(), hasProfilePhotoColumn(), hasPreferredNameColumn()])
   const { data, error } = await db()
     .from(TABLE)
     .select(
-      `user_id, brokerage, holder_name, license_type, contact, expires_on${split ? `, ${SPLIT_COLUMNS}` : ''}${photo ? ', profile_photo_path' : ''}`,
+      `user_id, brokerage, holder_name, license_type, contact, expires_on${split ? `, ${SPLIT_COLUMNS}` : ''}${photo ? ', profile_photo_path' : ''}${preferred ? ', preferred_name' : ''}`,
     )
     .in('user_id', [...new Set(uids)].slice(0, 200))
     .eq('status', 'approved')
@@ -249,7 +277,15 @@ export async function licensedOwners(uids: string[]) {
     .returns<
       (Pick<
         Row,
-        'user_id' | 'brokerage' | 'holder_name' | 'license_type' | 'contact' | 'contact_email' | 'contact_phone' | 'profile_photo_path'
+        | 'user_id'
+        | 'brokerage'
+        | 'holder_name'
+        | 'license_type'
+        | 'contact'
+        | 'contact_email'
+        | 'contact_phone'
+        | 'profile_photo_path'
+        | 'preferred_name'
       > & {
         expires_on: string
       })[]
@@ -260,6 +296,7 @@ export async function licensedOwners(uids: string[]) {
     out.set(row.user_id, {
       brokerage: row.brokerage,
       holderName: row.holder_name,
+      displayName: agentDisplayName(row.holder_name, row.preferred_name) || row.holder_name,
       licenseType: row.license_type,
       ...contactOf(row),
       inHouse: inHouse.has(row.user_id),
@@ -296,37 +333,44 @@ export async function activeLicenseEmail(uid: string) {
 }
 
 /**
- * Profile photo and business phone of approved agents by business email (the ERP names a Misaeng listing's agent by
+ * Display name ("Seunghoon (Simon) Lee", owner 2026-12-15), profile photo and business phone of approved agents by business email (the ERP names a Misaeng listing's agent by
  * email only): a Misaeng listing shows its agent's photo (owner 2026-12-09) and the phone the agent keeps on their
  * Misaeng profile, not the copy saved when the listing was published (owner 2026-12-15). Newest row per email wins.
  * Never throws.
  */
 export async function agentProfilesByEmail(
   emails: string[],
-): Promise<Map<string, { photoUrl: string | null; phone: string | null }>> {
-  const out = new Map<string, { photoUrl: string | null; phone: string | null }>()
+): Promise<Map<string, AgentProfileByEmail>> {
+  const out = new Map<string, AgentProfileByEmail>()
   const wanted = new Set(emails.map(normalizeAgentEmail).filter((e): e is string => Boolean(e)))
   if (!wanted.size) return out
   try {
-    const [split, photo] = await Promise.all([hasSplitColumns(), hasProfilePhotoColumn()])
+    const [split, photo, preferred] = await Promise.all([hasSplitColumns(), hasProfilePhotoColumn(), hasPreferredNameColumn()])
     const { data, error } = await db()
       .from(TABLE)
-      .select(`contact${photo ? ', profile_photo_path' : ''}${split ? `, ${SPLIT_COLUMNS}` : ''}`)
+      .select(`holder_name, contact${photo ? ', profile_photo_path' : ''}${split ? `, ${SPLIT_COLUMNS}` : ''}${preferred ? ', preferred_name' : ''}`)
       .eq('status', 'approved')
       .gte('expires_on', todayNY())
       .order('created_at', { ascending: false })
     if (error) return out
-    for (const row of (data ?? []) as unknown as Pick<Row, 'contact' | 'contact_email' | 'contact_phone' | 'profile_photo_path'>[]) {
+    type ProfileRow = Pick<Row, 'holder_name' | 'contact' | 'contact_email' | 'contact_phone' | 'profile_photo_path' | 'preferred_name'>
+    for (const row of (data ?? []) as unknown as ProfileRow[]) {
       const { email, phone } = contactOf(row)
       const key = normalizeAgentEmail(email)
       if (!key || !wanted.has(key) || out.has(key)) continue
-      out.set(key, { photoUrl: agentProfilePhotoUrl(row.profile_photo_path ?? null), phone })
+      out.set(key, {
+        photoUrl: agentProfilePhotoUrl(row.profile_photo_path ?? null),
+        phone,
+        displayName: agentDisplayName(row.holder_name, row.preferred_name) || null,
+      })
     }
   } catch {
     // The listing's own copy rather than no listing
   }
   return out
 }
+
+export type AgentProfileByEmail = { photoUrl: string | null; phone: string | null; displayName: string | null }
 
 /** Is this member in-house right now (adds a qualifying member, see inHouse.server.ts)? Never throws. */
 export async function isInHouseAgent(uid: string) {
@@ -671,6 +715,8 @@ export async function listForReview(filter: ReviewFilter, limit = 200) {
       licenseType: row.license_type,
       licenseTypeLabel: row.license_type ? licenseTypeLabel(row.license_type) : null,
       holderName: row.holder_name,
+      preferredName: row.preferred_name ?? null,
+      displayName: agentDisplayName(row.holder_name, row.preferred_name),
       brokerage: row.brokerage,
       contact: row.contact,
       contactEmail: contactOf(row).email,
@@ -788,6 +834,8 @@ async function editHistories(ids: string[]) {
 export type AgentLicenseEditInput = {
   id: string
   holderName?: string | null
+  /** "" clears it; null / omitted leaves it. */
+  preferredName?: string | null
   brokerage?: string | null
   contactEmail?: string | null
   contactPhone?: string | null
@@ -798,8 +846,8 @@ export type AgentLicenseEditInput = {
 }
 
 /**
- * ERP: change the display details of a pending or approved (incl. expired) license — holder name, brokerage, contact,
- * license type. Omitted fields stay. In-house agents always get the configured brokerage. The listing disclosure
+ * ERP: change the display details of a pending or approved (incl. expired) license — holder name, preferred name,
+ * brokerage, contact, license type (the agent's own profile edits use it too). Omitted fields stay. In-house agents always get the configured brokerage. The listing disclosure
  * reads the license row on every request, so /api/housing and listing detail change at once.
  */
 export async function editAgentLicense(input: AgentLicenseEditInput) {
@@ -815,6 +863,7 @@ export async function editAgentLicense(input: AgentLicenseEditInput) {
   const current = contactOf(row)
   const before = {
     holder_name: row.holder_name,
+    preferred_name: row.preferred_name ?? null,
     brokerage: row.brokerage,
     contact_phone: current.phone,
     contact_email: current.email,
@@ -825,6 +874,15 @@ export async function editAgentLicense(input: AgentLicenseEditInput) {
     const holderName = clean(input.holderName)
     if (holderName.length < 2 || holderName.length > 80) fail('Name must be 2–80 characters.')
     next.holder_name = holderName
+  }
+  const preferredColumn = await hasPreferredNameColumn()
+  if (input.preferredName != null) {
+    if (!preferredColumn) throw new AgentLicenseError('Preferred names are not set up yet.', 'SETUP_REQUIRED', 503)
+    const preferred = normalizePreferredName(input.preferredName)
+    if (!preferred.ok) {
+      throw new AgentLicenseError("Preferred name: up to 30 English letters (spaces . - ' allowed).", preferred.code)
+    }
+    next.preferred_name = preferred.value
   }
   if (input.brokerage != null) {
     const brokerage = clean(input.brokerage)
@@ -868,6 +926,7 @@ export async function editAgentLicense(input: AgentLicenseEditInput) {
     .from(TABLE)
     .update({
       holder_name: next.holder_name,
+      ...(preferredColumn ? { preferred_name: next.preferred_name } : {}),
       brokerage: next.brokerage,
       license_type: next.license_type,
       contact: joinContact(next.contact_phone, next.contact_email) || row.contact,
