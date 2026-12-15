@@ -28,6 +28,7 @@ import {
   type NycCommunityBoardId,
 } from '@lib/constants/nyc'
 import { useT } from '@lib/i18n/client'
+import { getFoodCuisineLabel } from '@lib/community/food'
 import type { Translate } from '@lib/i18n/translate'
 import { cn } from '@lib'
 import { byBrand } from '@lib/brand/design'
@@ -94,14 +95,14 @@ export function MyPostsScreen() {
     setLoadingPosts(true)
     try {
       const community = await fetchMyCommunityPosts()
-      setPosts(mapCommunity(community, city, t))
+      setPosts(mapCommunity(community, city, t, tRoot))
     } catch (err) {
       toastError(getErrorMessage(localizeCommunityError(err, tCommunity), t('posts.loadFailed')))
       setPosts([])
     } finally {
       setLoadingPosts(false)
     }
-  }, [user, toastError, city, t, tCommunity])
+  }, [user, toastError, city, t, tRoot, tCommunity])
 
   useEffect(() => {
     if (loading || !user) return
@@ -358,6 +359,7 @@ function mapCommunity(
   posts: CommunityPost[],
   city: CityId,
   t: Translate,
+  tRoot: Translate,
 ): MyPostItem[] {
   return posts.map((post) => {
     const mergedId =
@@ -369,7 +371,12 @@ function mapCommunity(
       id: post.id,
       title: post.title,
       meta:
-        [categoryId === 'status' ? null : post.location, post.detail].filter(Boolean).join(' · ') ||
+        [
+          categoryId === 'status' ? null : post.location,
+          categoryId === 'food' ? getFoodCuisineLabel(post.detail, (key, params) => tRoot(`food.${key}`, params)) : post.detail,
+        ]
+          .filter(Boolean)
+          .join(' · ') ||
         t('list.viewDetail'),
       href: hrefForCommunityPost(post, city),
       editHref: isMock ? null : hrefForCommunityPost(post, city, 'edit'),

@@ -200,25 +200,54 @@ export function getFoodCuisine(
   return FOOD_CUISINES.find((item) => item.id === id) ?? null
 }
 
-/** t는 `useT('food')` / `getT(locale, 'food')`. 없으면 한국어 원문 */
+/** Older / hand-typed cuisine values seen on posts (same list as the apps' CommunityPost.cuisineId). */
+const FOOD_CUISINE_ALIASES: Record<string, FoodCuisineId> = {
+  한국: 'korean',
+  한국식: 'korean',
+  일본: 'japanese',
+  일본식: 'japanese',
+  중국: 'chinese',
+  중국식: 'chinese',
+  미국: 'american',
+  아메리칸: 'american',
+  프렌치: 'french',
+  이탈리아: 'italian',
+  멕시코: 'mexican',
+  타이: 'thai',
+  베트남식: 'vietnamese',
+  인도식: 'indian',
+  디저트: 'cafe',
+  커피: 'cafe',
+  western: 'american',
+  coffee: 'cafe',
+  etc: 'other',
+}
+
+/**
+ * The stored cuisine (`detail`) as its id: the id itself (any case), the Korean label every composer stores, or an
+ * older variant. Null for anything else (free text).
+ */
+export function normalizeFoodCuisine(raw: unknown): FoodCuisineId | null {
+  const value = String(raw || '').trim()
+  const lower = value.toLowerCase()
+  if (isFoodCuisineId(lower)) return lower
+  const byLabel = FOOD_CUISINES.find((item) => item.label === value)
+  return byLabel?.id ?? FOOD_CUISINE_ALIASES[value] ?? FOOD_CUISINE_ALIASES[lower] ?? null
+}
+
+/**
+ * The cuisine in the viewer's language. t는 `useT('food')` / `getT(locale, 'food')`; 없으면 한국어 라벨.
+ * Unknown text comes back as stored.
+ */
 export function getFoodCuisineLabel(
   idOrLabel: string | null | undefined,
   t?: Translate,
 ): string | null {
   const value = String(idOrLabel || '').trim()
   if (!value) return null
-  const meta = isFoodCuisineId(value)
-    ? getFoodCuisine(value)
-    : FOOD_CUISINES.find((item) => item.label === value) ?? null
+  const meta = getFoodCuisine(normalizeFoodCuisine(value))
   if (!meta) return value
   return t ? t(`cuisines.${meta.id}`) : meta.label
-}
-
-export function normalizeFoodCuisine(raw: unknown): FoodCuisineId | null {
-  const value = String(raw || '').trim()
-  if (isFoodCuisineId(value)) return value
-  const byLabel = FOOD_CUISINES.find((item) => item.label === value)
-  return byLabel?.id ?? null
 }
 
 /** 맛집 방문 정보 — 정수만 */

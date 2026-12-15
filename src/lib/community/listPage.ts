@@ -1,6 +1,9 @@
 import type { CommunityPost, FoodCategoryId } from '@/types/nyc'
 import { normalizeCptOptType } from '@lib/community/cptOpt'
-import { foodCategoriesOf } from '@lib/community/food'
+import { foodCategoriesOf, normalizeFoodCuisine } from '@lib/community/food'
+import enFood from '@/messages/en/food.json'
+import koFood from '@/messages/ko/food.json'
+import viFood from '@/messages/vi/food.json'
 import { normalizeJobReviewType } from '@lib/community/jobReview'
 import { resolvePostCity } from '@lib/constants/cities'
 import { isFeedBoard } from '@lib/constants/nyc'
@@ -22,26 +25,16 @@ export function pageLimit(value: string | null): number | null {
   return Math.min(n, LIST_PAGE_MAX)
 }
 
-/** 맛집 요리 종류 (detail 에 한국어 이름이나 id 로 저장돼 있다) */
-const CUISINE_IDS: Record<string, string> = {
-  브런치: 'brunch',
-  카페: 'cafe',
-  한식: 'korean',
-  일식: 'japanese',
-  중식: 'chinese',
-  양식: 'american',
-  프랑스: 'french',
-  이탈리안: 'italian',
-  멕시칸: 'mexican',
-  태국: 'thai',
-  베트남: 'vietnamese',
-  인도: 'indian',
-  기타: 'other',
+/** 맛집 요리 종류 id (detail 에 한국어 이름이나 id 로 저장돼 있다; 모르는 글은 저장된 그대로) */
+export function cuisineIdOf(post: Pick<CommunityPost, 'detail'>): string {
+  return normalizeFoodCuisine(post.detail) ?? String(post.detail || '')
 }
 
-export function cuisineIdOf(post: Pick<CommunityPost, 'detail'>): string {
-  const detail = String(post.detail || '')
-  return CUISINE_IDS[detail] ?? detail
+/** A food post's cuisine in every web language, so "Món Nhật" / "Japanese" / "일식" all find it. */
+function cuisineSearchLabels(post: CommunityPost): string[] {
+  const id = normalizeFoodCuisine(post.detail)
+  if (!id) return []
+  return [koFood, enFood, viFood].map((messages) => (messages.cuisines as Record<string, string>)[id] ?? '').concat(id)
 }
 
 const ROOMMATE_TYPES = ['has-room', 'sublet', 'together', 'room']
@@ -131,6 +124,7 @@ function priceParam(value: string | null) {
 /** 검색어가 찾는 칸: 웹 목록이 클라이언트에서 찾던 것과 같다 (CommunityListScreen 예전 필터) */
 function keywordHaystack(post: CommunityPost, board: string | undefined) {
   const parts: (string | null | undefined)[] = [post.title, post.description, post.location, post.detail]
+  if (board === 'food') parts.push(...cuisineSearchLabels(post))
   if (board === 'status') {
     parts.push(post.authorSchoolName, post.cptOptTips)
     for (const entry of post.cptOptTimeline ?? []) {

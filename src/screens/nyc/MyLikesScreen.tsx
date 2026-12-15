@@ -15,6 +15,7 @@ import {
   type CityId,
 } from '@lib/constants/cities'
 import { fetchCommunityPost } from '@lib/community/client'
+import { getFoodCuisineLabel } from '@lib/community/food'
 import {
   getHousingUnitRent,
   getListingArea,
@@ -415,7 +416,11 @@ function mapCommunity(
     [
       typeLabel,
       location,
-      boardId === 'job-review' ? post.jobReviewIndustry : post.detail,
+      boardId === 'job-review'
+        ? post.jobReviewIndustry
+        : boardId === 'food'
+          ? getFoodCuisineLabel(post.detail, (key, params) => t(`food.${key}`, params))
+          : post.detail,
     ]
       .filter(Boolean)
       .join(' · ') || t('me.list.viewDetail')
