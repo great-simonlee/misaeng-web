@@ -299,6 +299,16 @@
     "held": {
       "limit": "승인 대기 중인 글은 최대 {max}개까지 쓸 수 있어요. 직장 인증이 승인되면 공개돼요.",
       "commentBlocked": "직장 인증 승인 후 댓글을 쓸 수 있어요."
+    },
+    "personalInfo": {
+      "blocked": "개인정보가 들어 있어요 ({kinds}). 지우거나 가린 뒤 (예: 010-****-5678, 김OO 면접관) 다시 올려 주세요.",
+      "kinds": {
+        "phone": "전화번호",
+        "email": "이메일",
+        "ssn": "주민 · 사회보장번호",
+        "address": "집 주소",
+        "name": "실명 (면접관 등)"
+      }
     }
   },
   "guest": {
@@ -691,7 +701,15 @@
       "reportResolvedBody": "검토 후 조치했어요. 미생을 깨끗하게 지켜 주셔서 고마워요.",
       "reportDismissedBody": "검토했지만 운영 정책 위반은 아니었어요. 알려 주셔서 고마워요.",
       "feedbackShippedTitle": "보내 주신 의견이 반영됐어요 🎉",
-      "feedbackShippedBody": "\"{title}\" — 미생 멤버들과의 대화에서 확인해 보세요."
+      "feedbackShippedBody": "\"{title}\" — 미생 멤버들과의 대화에서 확인해 보세요.",
+      "editRequestTitle": "글을 수정해 주세요",
+      "editRequestBody": "운영팀이 「{title}」 수정을 요청했어요: {reason}. 수정하면 다시 검토해요.",
+      "editRequestReasons": {
+        "defamation": "사실이 아니거나 명예를 훼손할 수 있는 내용",
+        "confidential": "회사 기밀로 보이는 내용",
+        "personal_info": "개인정보가 들어 있어요",
+        "other": "커뮤니티 가이드에 맞지 않는 내용"
+      }
     },
     "email": {
       "housingSubject": "[미생] 하우징 문의에 답장이 왔어요",

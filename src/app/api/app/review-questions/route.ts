@@ -3,6 +3,7 @@ import { getRequestT } from '@lib/i18n/server'
 import { pointsErrorResponse, pointsJson } from '@lib/points/http.server'
 import { askQuestion, askQuestions, listQuestions, questionsForPost, type AskInput } from '@lib/points/reviewQuestions.server'
 import { requireVerifiedMember } from '@lib/verification/memberGate.server'
+import { personalInfoResponse } from '@lib/protect/personalInfoGuard.server'
 import { getStoredCommunityPost } from '@lib/supabase/community.server'
 import { isReviewSpaceLocked, REVIEW_PREMIUM_REQUIRED_CODE } from '@lib/community/reviewSpaceLock'
 import { getReviewSpaceViewer } from '@lib/community/reviewSpaceLock.server'
@@ -60,6 +61,9 @@ export async function POST(request: Request) {
         403,
       )
     }
+    // 개인정보 (owner 12-15, src/lib/protect/personalInfo.ts): 질문·맥락에 전화번호 · 이메일 · 면접관 실명 등
+    const personalInfo = personalInfoResponse(t, 'qna', body.question, body.context, body.questions)
+    if (personalInfo) return personalInfo
     // 1.0.7: { postId, questions: [{ question, topic?, context?, requestKey? }] } — 최대 3개, 질문마다 30P 홀드
     if (Array.isArray(body.questions)) {
       const result = await askQuestions({

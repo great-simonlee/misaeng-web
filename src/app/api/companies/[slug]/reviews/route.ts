@@ -11,6 +11,8 @@ import { splitReviewForViewer } from '@lib/community/reviewAccess'
 import { reviewBodiesLockedFor } from '@lib/verification/memberGate.server'
 import { getReviewSpaceViewer } from '@lib/community/reviewSpaceLock.server'
 import { withLiveAuthors } from '@lib/supabase/community.server'
+import { guardContentRead } from '@lib/protect/readGuard.server'
+import { demoteStaleReviews, reviewFreshness, toExcerptReviewBody } from '@lib/protect/reviewShape'
 import {
   getActiveCompanyBySlug,
   isCompanyStorageConfigured,
@@ -53,6 +55,9 @@ export async function GET(request: Request, context: RouteContext) {
       resolveAuthenticatedUser(),
       listCompanyReviewPosts(city),
     ])
+    // 후기 데이터 보호 (owner 12-15, src/lib/protect/readGuard.ts): 목록 요청 횟수 제한 → 429
+    const readLimited = guardContentRead(request, { kind: 'list', user: viewer })
+    if (readLimited) return readLimited
     const [blocked, reported] = await Promise.all([
       getViewerBlockedUids(viewer?.uid),
       getViewerReportedKeys(viewer?.uid),
@@ -69,11 +74,17 @@ export async function GET(request: Request, context: RouteContext) {
       .filter((post) => post.companyId && ids.has(post.companyId))
       .filter((post) => !type || post.jobReviewType === type)
     // 작성자의 지금 닉네임·사진 (바꾸면 예전 후기에도 바로 보인다). 이 회사 후기만 보강한다
-    const reviews = localizePosts(await withLiveAuthors(matching), locale)
-      .sort((a, b) => b.createdAt - a.createdAt)
-      .map((post) =>
-        splitReviewForViewer(sanitizeAnonymousCommunityPost(post, viewer?.uid), viewer, { verificationLocked, spaceViewer }),
-      )
+    // 오래된 후기 (owner 12-15): 2년 지난 후기는 뒤로 + meta.freshness. 본문은 요약만 (전체는 상세 /api/community/{id})
+    const reviews = demoteStaleReviews(
+      localizePosts(await withLiveAuthors(matching), locale).sort((a, b) => b.createdAt - a.createdAt),
+    ).map((post) => {
+      const split = splitReviewForViewer(sanitizeAnonymousCommunityPost(post, viewer?.uid), viewer, {
+        verificationLocked,
+        spaceViewer,
+      })
+      const { year, stale } = reviewFreshness(post)
+      return { ...split, meta: { ...split.meta, freshness: { year, stale } }, body: toExcerptReviewBody(split.body) }
+    })
 
     return NextResponse.json({ reviews })
   } catch (error) {

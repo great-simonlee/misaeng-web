@@ -747,5 +747,21 @@
       "question": "Which student organization?",
       "required": "Choose the student organization"
     }
+  },
+  "guidelines": {
+    "title": "Before you post",
+    "ownExperience": "Share only your own experience",
+    "noConfidential": "No confidential or internal company information",
+    "noPersonalInfo": "No personal info: interviewers' names, contact details",
+    "noDefamation": "False claims or insults may be removed",
+    "terms": "Terms of use"
+  },
+  "freshness": {
+    "stale": "Older review ({year})",
+    "staleHint": "This review is over two years old. The process may have changed.",
+    "period": "Interview / application period",
+    "lockTitle": "Only verified members can read reviews",
+    "lockBody": "Verify your school email or workplace to read every review.",
+    "lockCta": "Get verified"
   }
 }

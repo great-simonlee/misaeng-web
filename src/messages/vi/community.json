@@ -227,6 +227,14 @@
         "label": "Lộ thông tin cá nhân",
         "description": "Thông tin liên lạc, ảnh hoặc thông tin cá nhân bị chia sẻ khi chưa được đồng ý"
       },
+      "defamation": {
+        "label": "Sai sự thật, bôi nhọ danh dự",
+        "description": "Nội dung không đúng sự thật làm tổn hại uy tín của cá nhân hoặc công ty"
+      },
+      "confidential": {
+        "label": "Lộ bí mật công ty",
+        "description": "Bí mật kinh doanh, tài liệu nội bộ hoặc thông tin chưa công khai của công ty"
+      },
       "other": {
         "label": "Khác",
         "description": "Lý do không có trong danh sách trên"

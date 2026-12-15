@@ -57,6 +57,7 @@ import {
   matchesListFilters,
   sortForList,
   pageAfter,
+  LIST_PAGE_MAX,
   pageLimit,
   readListFilters,
   toListPost,
@@ -163,6 +164,9 @@ import { PointsError } from '@lib/points/errors'
 import { syncAutoMentor } from '@lib/points/coffeeChatMentors.server'
 import { COFFEE_CHAT_MENTOR_CONSENT_VERSION } from '@lib/points/defaults'
 import { notifyBoardPostCreated } from '@lib/erp/notifyBoardPost'
+import { guardContentRead } from '@lib/protect/readGuard.server'
+import { personalInfoResponse, personalInfoScopeForBoard } from '@lib/protect/personalInfoGuard.server'
+import { isForcedPagedBoard, protectListItem, rankReviewsByFreshness } from '@lib/protect/reviewList'
 import type {
   CommunityPost,
   CptOptTimelineEntry,
@@ -263,6 +267,9 @@ export async function GET(request: Request) {
     }
 
     const user = await resolveAuthenticatedUser()
+    // 후기 데이터 보호 (owner 12-15, src/lib/protect/readGuard.ts): 회원·IP별 목록 / 검색 횟수 제한 → 429
+    const readLimited = guardContentRead(request, { kind: searchParams.get('q')?.trim() ? 'search' : 'list', user })
+    if (readLimited) return readLimited
     // 피드 (owner 12-12): every city in one feed like 취업/비자 — `city=all` (new apps' default) leaves the city out, a
     // city id narrows to that city (the feed's city filter). Older apps keep sending their own city.
     const city: CityId | undefined =
@@ -281,7 +288,8 @@ export async function GET(request: Request) {
     // no topic filter. 질문·자유 ('anonymous') keeps its topic filter and has no spaces (live apps).
     const space = isSpaceScopedBoard(board) ? await getViewerCommunitySpace(user?.uid) : null
     // 앱이 ?limit= 을 보내면 페이지 단위로 (예전 앱은 지금처럼 전체 목록)
-    const limit = pageLimit(searchParams.get('limit'))
+    // 후기 데이터 보호 (12-15): 면접·취업 / 비자 후기와 게시판 없는 요청은 늘 페이지 단위 + 요약만 (전체 목록을 한 번에 주지 않는다)
+    const limit = pageLimit(searchParams.get('limit')) ?? (isForcedPagedBoard(board) ? LIST_PAGE_MAX : null)
     if (limit != null) {
       return NextResponse.json(
         await communityListPage({
@@ -298,7 +306,7 @@ export async function GET(request: Request) {
           space,
           // 피드 필터 (12-10): topic / topics / type / sort=popular — src/lib/community/feedFilters.ts
           feed: isFeedBoard(board) ? readFeedFilters(searchParams) : null,
-          light: searchParams.get('view') === 'list',
+          light: searchParams.get('view') === 'list' || isForcedPagedBoard(board),
           roommate: board === 'roommate' ? readRoommateFilters(searchParams) : null,
           reviewAccess,
         }),
@@ -345,7 +353,8 @@ export async function GET(request: Request) {
         )
         const boostedUntil = boosts?.get(item.id)
         const withBoost = boostedUntil ? { ...withFeedAuthor(finalized), boostedUntil } : withFeedAuthor(finalized)
-        const shaped = withAttachmentView(withPollView(withBoost, listPolls), listAttachments)
+        // 후기 데이터 보호 (12-15): 맛집·중고거래도 목록에는 요약만 (src/lib/protect/reviewList.ts)
+        const shaped = withAttachmentView(withPollView(protectListItem(withBoost), listPolls), listAttachments)
         return offerVerified ? { ...shaped, offerVerified: offerVerified.has(item.id) } : shaped
       }),
     })
@@ -537,6 +546,24 @@ export async function POST(request: Request) {
       { status: 400 },
     )
   }
+
+  // 개인정보 (owner 12-15, src/lib/protect/personalInfo.ts): 전화번호 · 이메일 · 주민/SSN · 집 주소 · 면접관 실명 → 지우거나 가린 뒤 다시
+  const personalInfo = personalInfoResponse(
+    t,
+    personalInfoScopeForBoard(categoryId),
+    title,
+    contentHtml,
+    body?.detail,
+    body?.menuItems,
+    body?.galleryPhotos,
+    body?.cptOptTimeline,
+    body?.cptOptTips,
+    body?.jobReviewTimeline,
+    body?.jobReviewTips,
+    isFeedBoard(categoryId) ? pollOptionTexts(body?.poll) : undefined,
+    isShareToFeedBoard(categoryId) && body?.shareToFeed && typeof body.shareToFeed === 'object' ? body.shareToFeed.text : undefined,
+  )
+  if (personalInfo) return personalInfo
 
   const now = Date.now()
   // 피드 투표 (owner 12-10): only on the 피드 board ('feed'); 2–4 unique options ≤ 40 chars, 1 / 3 / 7 days. A poll post
@@ -1160,6 +1187,8 @@ async function communityListPage(input: {
       board,
       filters.sort,
     )
+    // 오래된 후기 (owner 12-15): 2년 지난 후기는 기본·인기순에서 뒤로 (최신순·오래된순은 날짜 그대로)
+    filtered = rankReviewsByFreshness(filtered, board, filters.sort)
     if (feed) {
       filtered = filtered.filter((post) => matchesFeedFilters(post, feed))
       if (feed.sort === 'popular') {
@@ -1193,7 +1222,7 @@ async function communityListPage(input: {
   const posts = localizePosts(board === 'job-review' ? await withCompanyLogos(enriched) : enriched, contentLocale).map((item) => {
     const finalized = finalizePost(applyReviewBodyAccess(sanitizeAnonymousCommunityPost(item, user?.uid), user, reviewAccess))
     const shaped = withAttachmentView(
-      withPollView(withFeedAuthor(light ? toListPost(finalized) : finalized), pagePolls),
+      withPollView(withFeedAuthor(protectListItem(light ? toListPost(finalized) : finalized)), pagePolls),
       pageAttachments,
     )
     const boostedUntil = boosts?.get(item.id)

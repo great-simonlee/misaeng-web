@@ -69,6 +69,7 @@ import {
   inputClass,
   Field,
 } from './job-review-write/parts'
+import { PostingGuidelines } from '@widgets/nyc/protect/ReviewProtection'
 
 type JobReviewWriteDraft = {
   postTitle: string
@@ -749,6 +750,7 @@ export function JobReviewWriteScreen({
           ) : null}
         </WritePageHeader>
         <form onSubmit={(e) => void handleSubmit(e)} onFocus={handleSectionFocus}>
+          <PostingGuidelines className='mb-5' />
           <WriteColumns
             main={isEdit ? <>{editSections}</> : <>{createSections}</>}
             aside={
@@ -835,6 +837,7 @@ export function JobReviewWriteScreen({
           onFocus={handleSectionFocus}
           className='mt-6 space-y-8'
         >
+          <PostingGuidelines className='mb-5' />
           <AutosaveNotice savedAt={draftSavedAt} />
           {isEdit ? (
             <>

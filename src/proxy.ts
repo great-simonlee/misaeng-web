@@ -45,6 +45,7 @@ const CORPORATE_PATHS = new Set([
   'careers',
   'contact',
   'credit',
+  'legal',
   'our-service',
   'privacy',
   'roadmap',

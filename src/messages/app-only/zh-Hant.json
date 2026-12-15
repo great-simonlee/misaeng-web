@@ -238,7 +238,15 @@
         "reportResolvedBody": "我們已確認並處理，謝謝你一起守護 Misaeng。",
         "reportDismissedBody": "我們確認過了，該內容沒有違反社群規範。謝謝你告訴我們。",
         "feedbackShippedTitle": "你的建議已經在 Misaeng 實現了 🎉",
-        "feedbackShippedBody": "「{title}」——到「與 Misaeng 會員的對話」看看吧。"
+        "feedbackShippedBody": "「{title}」——到「與 Misaeng 會員的對話」看看吧。",
+        "editRequestTitle": "請修改你的貼文",
+        "editRequestBody": "營運團隊請你修改「{title}」：{reason}。修改後我們會重新審核。",
+        "editRequestReasons": {
+          "defamation": "可能不實或涉及誹謗的內容",
+          "confidential": "疑似公司機密的內容",
+          "personal_info": "包含個人資料",
+          "other": "不符合社群準則的內容"
+        }
       }
     },
     "points": {

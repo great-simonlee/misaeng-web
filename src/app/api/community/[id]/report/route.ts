@@ -17,6 +17,7 @@ import {
 import { AUTO_HIDE_REPORTERS, isModerationHidden } from '@lib/community/moderation'
 import { countDistinctReporters, createCommunityReport } from '@lib/community/reports.server'
 import { notifyTeamOfCommunityReport } from '@lib/erp/notifyCommunityReport'
+import { logModeration } from '@lib/protect/moderationLog.server'
 import type {
   CommunityComment,
   CommunityEngagementTargetType,
@@ -171,6 +172,21 @@ export async function POST(request: Request, context: RouteContext) {
       }
     } catch (moderationError) {
       console.error('Community report auto-hide error:', moderationError)
+    }
+
+    // moderation log (12-15, supabase/review_protection.sql): an auto-hide is one entry with the reason that crossed it
+    if (autoHidden) {
+      after(() =>
+        logModeration({
+          targetType,
+          targetId,
+          postId,
+          action: 'auto_hide',
+          reason: String(reason),
+          note: `${reportCount} reporters`,
+          reportId: created.report?.id ?? null,
+        }),
+      )
     }
 
     after(() =>

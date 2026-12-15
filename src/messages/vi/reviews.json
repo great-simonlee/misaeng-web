@@ -747,5 +747,21 @@
       "question": "Hội sinh viên nào?",
       "required": "Chọn hội sinh viên"
     }
+  },
+  "guidelines": {
+    "title": "Trước khi đăng",
+    "ownExperience": "Chỉ chia sẻ trải nghiệm của chính bạn",
+    "noConfidential": "Không đăng thông tin mật hay tài liệu nội bộ của công ty",
+    "noPersonalInfo": "Không đăng thông tin cá nhân: tên người phỏng vấn, liên hệ",
+    "noDefamation": "Nội dung sai sự thật hoặc xúc phạm có thể bị gỡ",
+    "terms": "Điều khoản sử dụng"
+  },
+  "freshness": {
+    "stale": "Review cũ ({year})",
+    "staleHint": "Review này đã hơn hai năm. Quy trình hiện tại có thể đã khác.",
+    "period": "Thời gian phỏng vấn / ứng tuyển",
+    "lockTitle": "Chỉ thành viên đã xác minh mới đọc được review",
+    "lockBody": "Xác minh email trường hoặc nơi làm việc để đọc mọi review.",
+    "lockCta": "Xác minh ngay"
   }
 }

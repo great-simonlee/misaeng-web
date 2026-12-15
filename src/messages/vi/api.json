@@ -299,6 +299,16 @@
     "held": {
       "limit": "Bạn chỉ có tối đa {max} bài chờ duyệt. Khi nơi làm việc được duyệt, các bài này sẽ công khai.",
       "commentBlocked": "Bạn có thể bình luận sau khi xác minh nơi làm việc được duyệt."
+    },
+    "personalInfo": {
+      "blocked": "Nội dung có thông tin cá nhân ({kinds}). Hãy xóa hoặc che đi (ví dụ 010-****-5678, \"người phỏng vấn anh K\") rồi đăng lại.",
+      "kinds": {
+        "phone": "số điện thoại",
+        "email": "email",
+        "ssn": "số an sinh xã hội, số định danh",
+        "address": "địa chỉ nhà",
+        "name": "tên người (ví dụ người phỏng vấn)"
+      }
     }
   },
   "guest": {
@@ -681,7 +691,15 @@
       "inquiryTitle": "Câu hỏi của bạn đã có phản hồi",
       "reportResolvedTitle": "Chúng mình đã xử lý báo cáo của bạn",
       "reportResolvedBody": "Chúng mình đã xem xét và xử lý. Cảm ơn bạn đã giúp Misaeng an toàn hơn.",
-      "reportDismissedBody": "Chúng mình đã xem xét và nội dung này không vi phạm quy định. Cảm ơn bạn đã báo cho chúng mình."
+      "reportDismissedBody": "Chúng mình đã xem xét và nội dung này không vi phạm quy định. Cảm ơn bạn đã báo cho chúng mình.",
+      "editRequestTitle": "Vui lòng chỉnh sửa bài viết",
+      "editRequestBody": "Đội ngũ đã yêu cầu bạn chỉnh sửa \"{title}\": {reason}. Chúng mình sẽ xem lại sau khi bạn sửa.",
+      "editRequestReasons": {
+        "defamation": "nội dung có thể sai sự thật hoặc bôi nhọ",
+        "confidential": "nội dung có vẻ là thông tin mật của công ty",
+        "personal_info": "bài có thông tin cá nhân",
+        "other": "nội dung chưa phù hợp với nguyên tắc cộng đồng"
+      }
     },
     "ellieoEmail": {
       "housingSubject": "[Ellieo] Có phản hồi mới cho câu hỏi về nhà ở",

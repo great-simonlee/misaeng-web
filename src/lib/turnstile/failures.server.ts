@@ -6,7 +6,7 @@
 
 const TURNSTILE_VERIFY_URL = 'https://challenges.cloudflare.com/turnstile/v0/siteverify'
 
-export type TurnstilePage = 'applicants' | 'contact'
+export type TurnstilePage = 'applicants' | 'contact' | 'takedown'
 
 export async function recordTurnstileFailure(input: {
   page: TurnstilePage

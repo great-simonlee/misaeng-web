@@ -19,7 +19,7 @@ type TurnstileApi = {
 export type TurnstileHandle = { reset: () => void }
 
 /** Which form the widget sits on (the server's turnstile_failures.page). */
-export type TurnstilePage = 'applicants' | 'contact'
+export type TurnstilePage = 'applicants' | 'contact' | 'takedown'
 
 /**
  * A widget failure in this browser → misaeng-web /api/turnstile/failure (owner 2026-12-08: find out why some people

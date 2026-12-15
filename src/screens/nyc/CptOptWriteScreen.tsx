@@ -61,6 +61,7 @@ import { CommunityWritingGuidelines } from '@widgets/nyc/CommunityWritingGuideli
 import { WriteAsideCard, WriteColumns, WritePageHeader, WriteStepCard, WriteSubmitCard, writeSubmitClass } from '@widgets/nyc/WriteFormLayout'
 import { ContactSourcePicker } from '@widgets/nyc/ContactSourcePicker'
 import { isContactSourceComplete } from '@lib/community/contactSources'
+import { PostingGuidelines } from '@widgets/nyc/protect/ReviewProtection'
 
 type CptOptWriteDraft = {
   postTitle: string
@@ -543,6 +544,7 @@ export function CptOptWriteScreen({
           ) : null}
         </WritePageHeader>
         <form onSubmit={(e) => void handleSubmit(e)}>
+          <PostingGuidelines className='mb-5' />
           <WriteColumns
             main={isEdit ? <div className='flex flex-col gap-4'>{editSections}</div> : <>{createSections}</>}
             aside={
@@ -626,6 +628,7 @@ export function CptOptWriteScreen({
         <WriteGuideButton onClick={orientation.show} />
 
         <form onSubmit={(e) => void handleSubmit(e)} className='mt-6 space-y-8'>
+          <PostingGuidelines className='mb-5' />
           {isEdit ? (
             <>
               {editSections}

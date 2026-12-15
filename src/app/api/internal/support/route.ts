@@ -3,6 +3,7 @@ import { NextResponse } from 'next/server'
 import { isInternalAuthorized, UNAUTHORIZED_INTERNAL } from '@lib/points/http.server'
 import { getConversation, handleAssigned, handleStaffMessage, signalConversation } from '@lib/support/service.server'
 import { notifyFeedbackShipped, notifyReporterOfOutcome } from '@lib/support/reports.server'
+import { notifyAuthorOfEditRequest } from '@lib/protect/editRequest.server'
 
 export const runtime = 'nodejs'
 export const dynamic = 'force-dynamic'
@@ -13,6 +14,8 @@ type Body =
   | { event: 'status'; conversationId: string }
   | { event: 'report_outcome'; reporterUids: string[]; outcome: 'resolved' | 'dismissed' }
   | { event: 'dev_note_done'; noteId: string }
+  /** ERP moderation queue "edit request" (12-15): tell the author (inbox + push in their app language) */
+  | { event: 'edit_request'; postId: string; authorUid?: string | null; reason?: string | null; note?: string | null }
 
 /**
  * ellieo-erp → misaeng-web (x-internal-secret = INTERNAL_PUSH_SECRET). The ERP stores staff actions itself; this sends
@@ -30,7 +33,10 @@ export async function POST(request: Request) {
     } else if (body?.event === 'report_outcome' && Array.isArray(body.reporterUids))
       notifyReporterOfOutcome(body.reporterUids, body.outcome === 'dismissed' ? 'dismissed' : 'resolved')
     else if (body?.event === 'dev_note_done' && body.noteId) await notifyFeedbackShipped(body.noteId).catch((error) => console.error('Feedback shipped notify failed:', error?.message || error))
-    else return NextResponse.json({ error: 'Unknown event' }, { status: 400 })
+    else if (body?.event === 'edit_request' && body.postId) {
+      if (!(await notifyAuthorOfEditRequest({ postId: body.postId, authorUid: body.authorUid, reason: body.reason })))
+        return NextResponse.json({ error: 'Post or author not found' }, { status: 404 })
+    } else return NextResponse.json({ error: 'Unknown event' }, { status: 400 })
     return NextResponse.json({ ok: true })
   } catch (error) {
     console.error('Internal support error:', error)

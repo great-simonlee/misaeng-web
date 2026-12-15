@@ -65,6 +65,10 @@ import { sanitizeAnonymousCommunityPost, withFeedAuthor } from '@lib/community/a
 import { isPostInViewerSpace } from '@lib/community/space.server'
 import { BLOCKED_USER_CODE, getViewerBlockedUids } from '@lib/community/blocks.server'
 import { CONTENT_BLOCKED_CODE, findBlockedContent } from '@lib/community/contentFilter'
+import { guardContentRead, noteMissingContent } from '@lib/protect/readGuard.server'
+import { withReviewFreshness } from '@lib/protect/reviewList'
+import { personalInfoResponse, personalInfoScopeForBoard } from '@lib/protect/personalInfoGuard.server'
+import { markEditedAfterRequest } from '@lib/protect/editRequest.server'
 import { CONTENT_HIDDEN_CODE, isModerationHidden, reportKey } from '@lib/community/moderation'
 import { isHeldPost } from '@lib/community/heldPosts'
 import { pollViewsFor, withPollView } from '@lib/supabase/pollVotes.server'
@@ -166,7 +170,8 @@ export async function GET(request: Request, context: RouteContext) {
     const { id } = await context.params
     const stored = await getStoredCommunityPost(id)
     if (!stored) {
-      return NextResponse.json({ error: 'Not found' }, { status: 404 })
+      // 없는 id 를 계속 찔러 보는 요청 (owner 12-15, src/lib/protect/readGuard.ts: id_enumeration)
+      return noteMissingContent(request) ?? NextResponse.json({ error: 'Not found' }, { status: 404 })
     }
     // 피드 글: 댓글·추천 수는 글 JSON 이 아니라 따로 저장된 댓글·추천에서 센다 (other boards as before)
     const post = isFeedBoard(stored.categoryId)
@@ -179,6 +184,9 @@ export async function GET(request: Request, context: RouteContext) {
       }
     }
     const user = await resolveAuthenticatedUser()
+    // 후기 데이터 보호 (owner 12-15, src/lib/protect/readGuard.ts): 회원·IP별 상세 열람 횟수 제한 + 수집 패턴 감지 → 429
+    const readLimited = guardContentRead(request, { kind: 'detail', user, postId: post.id })
+    if (readLimited) return readLimited
     // 질문·자유 feed (12-10): posts of another community space → not found (the author always sees their own)
     if (!(await isPostInViewerSpace(post, user?.uid))) {
       return NextResponse.json({ error: 'Not found' }, { status: 404 })
@@ -220,10 +228,11 @@ export async function GET(request: Request, context: RouteContext) {
       // 다른 커뮤니티 후기 (owner 12-15): Premium 전용 (src/lib/community/reviewSpaceLock.ts)
       reviewOfOther ? getReviewSpaceViewer(user) : Promise.resolve(null),
     ])
+    // 오래된 후기 (owner 12-15): freshness { year, stale } on interview / visa reviews
     const visible = withAttachmentView(
       withPollView(
         withFeedAuthor(
-          finalizePost(
+          withReviewFreshness(finalizePost(
             applyReviewBodyAccess(
               sanitizeAnonymousCommunityPost(
                 localizePost(post, await getRequestContentLocale(request), { viewerUid: user?.uid }),
@@ -232,7 +241,7 @@ export async function GET(request: Request, context: RouteContext) {
               user,
               { verificationLocked, spaceViewer },
             ),
-          ),
+          )),
         ),
         detailPolls,
       ),
@@ -335,6 +344,22 @@ export async function PATCH(request: Request, context: RouteContext) {
       { status: 400 },
     )
   }
+
+  // 개인정보 (owner 12-15, src/lib/protect/personalInfo.ts): 보낸 칸만 (중고거래 상태만 바꾸는 PATCH 는 검사할 글이 없다)
+  const personalInfo = personalInfoResponse(
+    t,
+    personalInfoScopeForBoard(existing.categoryId),
+    body.title,
+    body.contentHtml,
+    body.detail,
+    body.menuItems,
+    body.galleryPhotos,
+    body.cptOptTimeline,
+    body.cptOptTips,
+    body.jobReviewTimeline,
+    body.jobReviewTips,
+  )
+  if (personalInfo) return personalInfo
 
   const isFood = existing.categoryId === 'food'
   const isCptOpt =
@@ -783,6 +808,10 @@ export async function PATCH(request: Request, context: RouteContext) {
       if (!isHeldPost(saved)) await onPostUpdated({ uid: user.uid, post: saved })
     } catch (creditError) {
       console.error('Community credit award (post update) error:', creditError)
+    }
+    // 운영팀 수정 요청 뒤 작성자가 고쳤으면 ERP 대기열에 "수정됨 — 다시 검토" (owner 12-15, src/lib/protect/editRequest.server.ts)
+    if (body.title !== undefined || body.contentHtml !== undefined) {
+      after(() => markEditedAfterRequest(saved.id, existing.moderation, user.email || user.uid))
     }
     // 맛집 · 중고거래: re-translate only the text that changed (owner 12-15)
     after(() => autoTranslateAfterSave(saved, existing))

@@ -6,7 +6,7 @@ import { recordTurnstileFailure, type TurnstilePage } from '@lib/turnstile/failu
 export const runtime = 'nodejs'
 export const dynamic = 'force-dynamic'
 
-const PAGES: TurnstilePage[] = ['applicants', 'contact']
+const PAGES: TurnstilePage[] = ['applicants', 'contact', 'takedown']
 const EVENTS = ['error', 'timeout', 'unsupported']
 /** Per-IP: a broken browser can retry many times; keep the table readable (in memory: one pm2 process). */
 const WINDOW_MS = 10 * 60_000

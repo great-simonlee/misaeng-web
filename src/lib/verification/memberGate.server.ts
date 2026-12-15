@@ -173,16 +173,21 @@ export function isAppRequest(request: Request): boolean {
 }
 
 /**
- * Review read gate (면접·취업 후기 + CPT/OPT/visa status boards): true when this app request must get locked bodies.
- * Web requests and the gate being off → false (unchanged). The author always reads their own posts (reviewAccess.ts).
+ * Review read gate (면접·취업 후기 + CPT/OPT/visa status boards): true when this request must get locked bodies.
+ * The author always reads their own posts (reviewAccess.ts).
+ *
+ * Owner 2026-12-15 (review data protection): signed out → always locked, app or web, gate on or off (review bodies
+ * were readable by anyone calling the API without a session — the web page's MemberGate only hid them in the browser).
+ * Signed in: locked only while the verification gate is on and the member is not verified — now on the web too
+ * (before 12-15 web requests were never locked).
  */
 export async function reviewBodiesLockedFor(
   request: Request,
   user: { uid: string; email?: string | null } | null | undefined,
 ): Promise<boolean> {
-  if (!isAppRequest(request)) return false
-  if (!(await isVerificationGateOn())) return false
+  void request
   if (!user?.uid) return true
+  if (!(await isVerificationGateOn())) return false
   return !(await getMemberVerification(user.uid, { email: user.email })).verified
 }
 

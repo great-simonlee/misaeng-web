@@ -299,6 +299,16 @@
     "held": {
       "limit": "You can have up to {max} posts waiting for approval. They go public once your work verification is approved.",
       "commentBlocked": "You can comment once your work verification is approved."
+    },
+    "personalInfo": {
+      "blocked": "This includes personal information ({kinds}). Remove or mask it (e.g. 010-****-5678, \"the interviewer, Mr. K\") and post again.",
+      "kinds": {
+        "phone": "phone number",
+        "email": "email",
+        "ssn": "SSN or ID number",
+        "address": "home address",
+        "name": "a person's name (e.g. the interviewer)"
+      }
     }
   },
   "guest": {
@@ -691,7 +701,15 @@
       "reportResolvedBody": "We reviewed it and took action. Thanks for keeping Misaeng safe.",
       "reportDismissedBody": "We reviewed it, and it doesn’t break our rules. Thanks for letting us know.",
       "feedbackShippedTitle": "Your feedback made it into Misaeng 🎉",
-      "feedbackShippedBody": "“{title}” — see it in Talking with members."
+      "feedbackShippedBody": "“{title}” — see it in Talking with members.",
+      "editRequestTitle": "Please edit your post",
+      "editRequestBody": "Our team asked you to edit \"{title}\": {reason}. We will review it again after your edit.",
+      "editRequestReasons": {
+        "defamation": "content that may be untrue or defamatory",
+        "confidential": "content that looks like confidential company information",
+        "personal_info": "it includes personal information",
+        "other": "content that does not fit the community guidelines"
+      }
     },
     "email": {
       "housingSubject": "[Misaeng] New reply to your housing inquiry",

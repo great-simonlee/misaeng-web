@@ -47,6 +47,7 @@ import {
   GripIcon,
   ChevronIcon,
 } from './fields'
+import { PostingGuidelines } from '@widgets/nyc/protect/ReviewProtection'
 
 /** Food board write form, Misaeng design (moved out of CommunityNewScreen). */
 export function FoodWriteFormMisaeng({
@@ -182,6 +183,7 @@ export function FoodWriteFormMisaeng({
         intro={t(communityBoardKey(boardId, 'listIntro'), { city: getCity(city).name })}
       />
       <form onSubmit={handleSubmit}>
+        <PostingGuidelines className='mb-5' />
         <WriteColumns
           main={
             <div className={writeCardStackClass}>

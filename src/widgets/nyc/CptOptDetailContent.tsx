@@ -30,6 +30,7 @@ import { MISAENG_DESIGN } from '@lib/brand/design'
 import { formatReviewPeriod } from '@lib/community/reviewPeriod'
 import { TimelineFieldGrid } from '@widgets/nyc/TimelineFieldGrid'
 import type { NycCommunityBoardId } from '@lib/constants/nyc'
+import { ReviewFreshnessHint } from '@widgets/nyc/protect/ReviewProtection'
 
 /** Misaeng rail: each fact's colour; a short 결과 is the pill beside the step's name (same as the app) */
 const RAIL_FIELD: Record<string, Pick<TimelineStepField, 'color' | 'role'>> = {
@@ -189,6 +190,7 @@ export function CptOptDetailContent({
       </h1>
 
       {translationNotice ? <div className='mt-1.5 px-1 sm:px-0'>{translationNotice}</div> : null}
+      <ReviewFreshnessHint post={post} />
 
       {MISAENG_DESIGN ? (
         <ReviewAuthorRow

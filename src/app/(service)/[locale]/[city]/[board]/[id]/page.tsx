@@ -45,6 +45,8 @@ export async function generateMetadata({ params }: CommunityDetailPageProps): Pr
         memberOnly: true,
       })),
       title: await cityPageTitle(locale, city, boardName),
+      // 후기 데이터 보호 (owner 12-15): review / visa review pages are never indexed (no review text in meta either)
+      robots: { index: false, follow: false, nocache: true, googleBot: { index: false, follow: false } },
     }
   }
   // 피드: never the post text in the title (posts are per community space and the title is rendered for anyone); not

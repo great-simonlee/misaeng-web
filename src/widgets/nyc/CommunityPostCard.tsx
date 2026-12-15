@@ -54,6 +54,7 @@ import {
   getRoommateLookingForLabel,
   getRoommateLookingForStyle,
 } from '@lib/community/roommate'
+import { ReviewFreshnessBadge } from '@widgets/nyc/protect/ReviewProtection'
 
 interface CommunityPostCardProps {
   post: CommunityPost
@@ -382,6 +383,7 @@ function JobReviewListingCardMisaeng({
             <div className='mt-1 flex min-w-0 items-center gap-1.5 text-[12px] text-[var(--muted)]'>
               <JobReviewTypeBadge type={post.jobReviewType} />
               {period ? <span className='truncate tabular-nums'>{period}</span> : null}
+              <ReviewFreshnessBadge post={post} />
             </div>
           </div>
           <PostLikeButton kind='community' id={post.id} boardId={boardId} variant='icon' />
@@ -478,6 +480,7 @@ function CptOptListingCardMisaeng({ post }: { post: CommunityPost }) {
               {period}
             </span>
           ) : null}
+          <ReviewFreshnessBadge post={post} />
         </div>
 
         <h3 className='mt-3 text-[16px] font-bold leading-snug tracking-[-0.025em] text-[var(--foreground)] sm:text-[17px]'>

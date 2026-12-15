@@ -115,6 +115,11 @@ export const ANALYTICS_EVENTS = {
   "error_shown": {
     "screen": "string",
     "code": "string"
+  },
+  "screenshot_taken": {
+    "screen": "string",
+    "post_id": "string?",
+    "post_type": "string?"
   }
 } as const
 

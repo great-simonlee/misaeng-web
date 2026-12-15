@@ -227,6 +227,14 @@
         "label": "개인정보 노출",
         "description": "동의 없는 연락처 · 사진 · 신상 공개"
       },
+      "defamation": {
+        "label": "허위 사실 · 명예훼손",
+        "description": "사실이 아닌 내용으로 사람이나 회사의 평판을 해치는 글"
+      },
+      "confidential": {
+        "label": "회사 기밀 노출",
+        "description": "영업비밀, 내부 자료, 공개되지 않은 회사 정보"
+      },
       "other": {
         "label": "기타",
         "description": "위에 해당하지 않는 사유"

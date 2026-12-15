@@ -227,6 +227,14 @@
         "label": "Personal info exposed",
         "description": "Contact info, photos, or personal details shared without consent"
       },
+      "defamation": {
+        "label": "False statements or defamation",
+        "description": "Untrue claims that harm a person's or company's reputation"
+      },
+      "confidential": {
+        "label": "Company confidential info",
+        "description": "Trade secrets, internal documents, or non-public company information"
+      },
       "other": {
         "label": "Other",
         "description": "Something not listed above"

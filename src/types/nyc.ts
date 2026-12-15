@@ -14,11 +14,18 @@ export type PostStatus = 'open' | 'closed'
  */
 export type ContentModeration = {
   hidden: boolean
-  reason: 'reports' | 'admin'
+  /** reports = auto-hidden at AUTO_HIDE_REPORTERS, admin = the team (ERP), legal = a company takedown request (12-15) */
+  reason: 'reports' | 'admin' | 'legal'
   at: number
   reportCount?: number | null
   restoredAt?: number | null
   restoredBy?: string | null
+  /** ERP "remove" (12-15): hidden for good, never auto-restored */
+  removed?: boolean
+  /** legal: the takedown request that hid it */
+  takedownId?: string | null
+  /** ERP "edit request" (12-15): the author was asked to edit; editedAt = the author saved an edit afterwards */
+  editRequest?: { at: number; reason?: string | null; note?: string | null; by?: string | null; editedAt?: number | null } | null
 }
 
 /** 면접/취업 · 비자 글: 연락 경로. ERP에서 관리하는 옵션 id 또는 'student-org' (@lib/community/contactSources) */
@@ -768,6 +775,10 @@ export type CommunityBeenThereSummary = {
  */
 export type CommunityReportReason =
   | 'spam'
+  /** 허위 사실 · 명예훼손 (12-15) */
+  | 'defamation'
+  /** 회사 기밀 (12-15) */
+  | 'confidential'
   | 'abuse'
   | 'inappropriate'
   | 'misinformation'

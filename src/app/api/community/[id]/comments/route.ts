@@ -36,6 +36,7 @@ import type { CommunityComment } from '@/types/nyc'
 import { localizeComments } from '@lib/translations/localize.server'
 import { getViewerBlockedUids, withoutBlockedAuthors } from '@lib/community/blocks.server'
 import { CONTENT_BLOCKED_CODE, findBlockedContent } from '@lib/community/contentFilter'
+import { personalInfoResponse } from '@lib/protect/personalInfoGuard.server'
 import { moderateComments } from '@lib/community/moderation'
 import { getViewerReportedKeys } from '@lib/community/reports.server'
 import { isMisaengEmail } from '@lib/constants/nyc'
@@ -359,6 +360,9 @@ export async function POST(request: Request, context: RouteContext) {
       { status: 400 },
     )
   }
+  // 개인정보 (owner 12-15, src/lib/protect/personalInfo.ts): 전화번호 · 이메일 · 주민/SSN · 집 주소 · 면접관 실명
+  const personalInfo = personalInfoResponse(t, 'comment', body)
+  if (personalInfo) return personalInfo
 
   const resolvedPost = await resolvePost(postId)
   const categoryId = resolvedPost?.categoryId ?? null
@@ -544,6 +548,9 @@ export async function PATCH(request: Request, context: RouteContext) {
       { status: 400 },
     )
   }
+  // 개인정보 (owner 12-15, src/lib/protect/personalInfo.ts): 전화번호 · 이메일 · 주민/SSN · 집 주소 · 면접관 실명
+  const personalInfo = personalInfoResponse(t, 'comment', body)
+  if (personalInfo) return personalInfo
 
   const existing = await listStoredCommunityComments(postId)
   const target = existing.find((item) => item.id === commentId)

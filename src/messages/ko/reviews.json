@@ -738,5 +738,21 @@
       "question": "어느 학생회인가요?",
       "required": "어느 학생회인지 골라 주세요"
     }
+  },
+  "guidelines": {
+    "title": "후기 작성 가이드",
+    "ownExperience": "내가 직접 겪은 경험만 써 주세요",
+    "noConfidential": "회사 기밀 · 내부 자료는 쓰지 마세요",
+    "noPersonalInfo": "면접관 이름, 연락처 같은 개인정보는 빼 주세요",
+    "noDefamation": "사실이 아닌 내용 · 비방은 삭제될 수 있어요",
+    "terms": "이용약관"
+  },
+  "freshness": {
+    "stale": "오래된 후기 ({year})",
+    "staleHint": "2년도 더 지난 후기예요. 지금 과정과 다를 수 있어요.",
+    "period": "면접 · 지원 기간",
+    "lockTitle": "인증한 회원만 후기 본문을 볼 수 있어요",
+    "lockBody": "학교 이메일이나 재직 인증을 마치면 모든 후기를 볼 수 있어요.",
+    "lockCta": "인증하러 가기"
   }
 }

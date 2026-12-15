@@ -48,6 +48,7 @@ import {
 import { AccountSuspendedNotice } from '@widgets/nyc/AccountSuspendedNotice'
 import { SchoolVerificationRequired } from '@widgets/nyc/SchoolVerificationRequired'
 import { WriteDraftActions } from '@widgets/nyc/WriteDraftActions'
+import { PostingGuidelines } from '@widgets/nyc/protect/ReviewProtection'
 
 type AnonymousWriteDraft = {
   postTitle: string
@@ -278,6 +279,7 @@ export function AnonymousWriteScreen({
           intro={isEdit ? postTitle : t('anonymousWrite.createDescription')}
         />
         <form onSubmit={(e) => void handleSubmit(e)}>
+          <PostingGuidelines className='mb-5' />
           <WriteColumns
             main={
               <>
@@ -434,6 +436,7 @@ export function AnonymousWriteScreen({
         <WriteGuideButton onClick={orientation.show} />
 
         <form onSubmit={(e) => void handleSubmit(e)} className='mt-5 space-y-6'>
+          <PostingGuidelines className='mb-5' />
           <CreateSection
             step={1}
             title={t('anonymousWrite.topicTitle')}

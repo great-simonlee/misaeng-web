@@ -53,6 +53,7 @@ import { FeedPostDetail } from '@widgets/nyc/feed/FeedPostDetail'
 import { ReviewVerificationEntry } from '@widgets/nyc/reviewDocs/ReviewVerificationEntry'
 import { analyticsPostType } from '@lib/analytics/postType'
 import { useTrackView } from '@lib/analytics/useTrackView'
+import { ReviewLockNotice } from '@widgets/nyc/protect/ReviewProtection'
 
 interface CommunityDetailScreenProps {
   boardId: NycCommunityBoardId
@@ -315,6 +316,8 @@ export function CommunityDetailScreen({
             </div>
           ) : null}
 
+          {/* 인증 회원만 후기 본문 (owner 12-15, 후기 데이터 보호) */}
+          <ReviewLockNotice post={post} />
           {/* 다른 커뮤니티 후기 (owner 12-15): Premium 전용 — 서버가 본문·작성자를 비워 보낸다 */}
           {(post as { premiumLocked?: boolean }).premiumLocked ? (
             <div className='mb-4 rounded-2xl bg-[var(--surface)] px-4 py-4 text-center ring-1 ring-[var(--border)]'>

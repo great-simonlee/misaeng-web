@@ -3,6 +3,7 @@ import { getRequestT } from '@lib/i18n/server'
 import { pointsErrorResponse, pointsJson } from '@lib/points/http.server'
 import { answerQuestion, declineQuestion, reportQuestion } from '@lib/points/reviewQuestions.server'
 import { requireVerifiedMember } from '@lib/verification/memberGate.server'
+import { personalInfoResponse } from '@lib/protect/personalInfoGuard.server'
 
 export const runtime = 'nodejs'
 export const dynamic = 'force-dynamic'
@@ -26,6 +27,9 @@ export async function POST(request: Request, context: RouteContext) {
       // 인증 게이트 (owner 12-11): 답변은 인증 회원만 (신고·거절은 그대로)
       const gate = await requireVerifiedMember(user, t)
       if (gate) return gate
+      // 개인정보 (owner 12-15, src/lib/protect/personalInfo.ts)
+      const personalInfo = personalInfoResponse(t, 'qna', body.answer)
+      if (personalInfo) return personalInfo
     }
     const question =
       body.action === 'report'

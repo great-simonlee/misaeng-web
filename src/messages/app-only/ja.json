@@ -238,7 +238,15 @@
         "reportResolvedBody": "内容を確認し、対応しました。Misaengを安全に保つご協力、ありがとうございます。",
         "reportDismissedBody": "確認しましたが、ルール違反には当たりませんでした。お知らせいただきありがとうございます。",
         "feedbackShippedTitle": "いただいたご意見がMisaengに反映されました 🎉",
-        "feedbackShippedBody": "「{title}」— 「Misaengメンバーとの対話」で確認できます。"
+        "feedbackShippedBody": "「{title}」— 「Misaengメンバーとの対話」で確認できます。",
+        "editRequestTitle": "投稿の修正をお願いします",
+        "editRequestBody": "運営チームが「{title}」の修正をお願いしています：{reason}。修正後にもう一度確認します。",
+        "editRequestReasons": {
+          "defamation": "事実でない、または名誉を傷つけるおそれのある内容",
+          "confidential": "会社の機密情報と思われる内容",
+          "personal_info": "個人情報が含まれています",
+          "other": "コミュニティガイドラインに合わない内容"
+        }
       }
     },
     "points": {

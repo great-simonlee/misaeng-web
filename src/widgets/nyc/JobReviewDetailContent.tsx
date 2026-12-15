@@ -31,6 +31,7 @@ import { TimelineFieldGrid } from '@widgets/nyc/TimelineFieldGrid'
 import type { NycCommunityBoardId } from '@lib/constants/nyc'
 import { MISAENG_DESIGN } from '@lib/brand/design'
 import { ReviewVerificationEntry } from '@widgets/nyc/reviewDocs/ReviewVerificationEntry'
+import { ReviewFreshnessHint } from '@widgets/nyc/protect/ReviewProtection'
 
 /** Misaeng rail: each fact's colour, the round that goes in front of the step's name, the result pill */
 const RAIL_FIELD: Record<string, Pick<TimelineStepField, 'color' | 'role'>> = {
@@ -188,6 +189,7 @@ export function JobReviewDetailContent({
       </h1>
 
       {translationNotice ? <div className='mt-1.5 px-1 sm:px-0'>{translationNotice}</div> : null}
+      <ReviewFreshnessHint post={post} />
 
       <div className='mt-2.5 flex flex-wrap items-center gap-x-1.5 gap-y-1.5 px-1 text-[12px] text-[var(--muted)] sm:px-0'>
         <JobReviewTypeBadge type={post.jobReviewType} />

@@ -31,6 +31,7 @@ import { CommunityWritingGuidelines } from '@widgets/nyc/CommunityWritingGuideli
 import { MarketZipMap } from '@widgets/nyc/MarketZipMap'
 import { SchoolVerificationRequired } from '@widgets/nyc/SchoolVerificationRequired'
 import { ShareToFeedRow, useShareToFeed } from '@widgets/nyc/feed/ShareToFeedRow'
+import { PostingGuidelines } from '@widgets/nyc/protect/ReviewProtection'
 
 /**
  * 중고거래 물건 올리기 / 수정 on the web (owner 11-23) — the same fields and rules as the app's MarketWriteView:
@@ -347,6 +348,7 @@ export function MarketWriteScreen({ editPostId }: { editPostId?: string }) {
   return (
     <BoardPageShell width='wide'>
       <form onSubmit={handleSubmit} className='pb-28 pt-4 sm:pt-5 lg:pb-16 lg:pt-6'>
+        <PostingGuidelines className='mb-5' />
         <BoardBackLink
           href={isEdit && editPostId ? href(`/marketplace/${editPostId}`) : href('/marketplace')}
           label={isEdit ? t('write.backToPost') : t('detail.backToList', { board: t('categories.marketplace.title') })}
