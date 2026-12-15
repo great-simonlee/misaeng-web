@@ -23,15 +23,21 @@ export function isAutoLocale(value: unknown): value is AutoLocale {
   return typeof value === 'string' && (AUTO_LOCALES as readonly string[]).includes(value)
 }
 
-/** Only these boards are translated automatically (owner 12-15). */
-export const AUTO_TRANSLATE_BOARDS = ['food', 'marketplace'] as const
+/**
+ * Only these boards are translated automatically (owner 12-15): 맛집 · 중고거래, and (Premium value, owner 12-15)
+ * 면접·취업 후기 + 비자 후기 ('status' and its legacy ids cpt-opt / visa / green-card).
+ */
+export const AUTO_TRANSLATE_BOARDS = ['food', 'marketplace', 'job-review', 'status', 'cpt-opt', 'visa', 'green-card'] as const
 
 export function isAutoTranslateBoard(board: unknown): boolean {
   return typeof board === 'string' && (AUTO_TRANSLATE_BOARDS as readonly string[]).includes(board)
 }
 
-/** Copied, never translated: addresses / neighborhoods and the structured `detail` (cuisine label, price). */
-export const COPIED_SEGMENT_KEYS = ['location', 'detail']
+/**
+ * Copied, never translated: addresses / neighborhoods and the structured `detail` (cuisine label, price); on reviews
+ * `location` is the company, `detail` the role / visa type and `jobReviewIndustry` the industry category.
+ */
+export const COPIED_SEGMENT_KEYS = ['location', 'detail', 'jobReviewIndustry']
 
 /**
  * Abuse guard: characters sent per post. Bodies are capped at 2000 plain characters (COMMUNITY_BODY_MAX), plus
@@ -57,6 +63,12 @@ const LANGUAGES: Record<AutoLocale, { name: string; style: string }> = {
 const BOARD_CONTEXT: Record<string, string> = {
   food: 'a restaurant / cafe review (맛집 후기) with menu names and photo captions',
   marketplace: 'a second-hand marketplace listing (중고거래): an item someone is selling or giving away',
+  'job-review':
+    'an interview / job hunting review (면접·취업 후기): the hiring steps with dates (application, OA, phone screen, onsite …), the platform used, documents submitted, interview rounds, results and tips for the next applicant. Keep company names, job titles, platform names (LinkedIn, Handshake …) and technical terms (LeetCode, system design …) as written',
+  status: 'a visa / immigration status review (CPT, OPT, STEM OPT, H-1B, green card): the steps someone went through with dates, what they prepared and submitted, the results and tips. Keep form names, visa types and agency names (I-20, I-765, USCIS, DSO, RFE, EAD …) exactly as written',
+  'cpt-opt': 'a visa / immigration status review (CPT, OPT, STEM OPT, H-1B, green card): the steps someone went through with dates, what they prepared and submitted, the results and tips. Keep form names, visa types and agency names (I-20, I-765, USCIS, DSO, RFE, EAD …) exactly as written',
+  visa: 'a visa / immigration status review (CPT, OPT, STEM OPT, H-1B, green card): the steps someone went through with dates, what they prepared and submitted, the results and tips. Keep form names, visa types and agency names (I-20, I-765, USCIS, DSO, RFE, EAD …) exactly as written',
+  'green-card': 'a visa / immigration status review (CPT, OPT, STEM OPT, H-1B, green card): the steps someone went through with dates, what they prepared and submitted, the results and tips. Keep form names, visa types and agency names (I-20, I-765, USCIS, DSO, RFE, EAD …) exactly as written',
 }
 
 /* ───────────────────────────── plan ───────────────────────────── */

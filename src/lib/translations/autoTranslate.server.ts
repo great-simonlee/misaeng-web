@@ -119,7 +119,7 @@ async function alertPaused() {
   lastBreakerAlert = now
   await sendStaffPush([SUPER_ADMIN_EMAIL], {
     title: 'Post auto translation paused',
-    body: 'More than 200 food / market translations in the last hour. New ones are paused until the hour passes.',
+    body: 'More than 200 post translations (food / market / reviews) in the last hour. New ones are paused until the hour passes.',
   }).catch((error) => console.error('Auto translate: breaker alert failed', error))
 }
 

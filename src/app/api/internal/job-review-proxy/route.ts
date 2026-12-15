@@ -1,5 +1,6 @@
 import { timingSafeEqual } from 'node:crypto'
-import { NextResponse } from 'next/server'
+import { after, NextResponse } from 'next/server'
+import { autoTranslateAfterSave } from '@lib/translations/autoTranslate.server'
 
 import { BRAND_CONFIG } from '@lib/brand'
 import { parseContactSourceInput } from '@lib/community/contactSources'
@@ -160,5 +161,7 @@ export async function POST(request: Request) {
     jobReviewSource: jobReviewSource.source,
     jobReviewSourceOrgId: jobReviewSource.orgId,
   })
+  // auto translation into every app language (owner 12-15, src/lib/translations/autoTranslate.server.ts)
+  after(() => autoTranslateAfterSave(saved))
   return NextResponse.json({ post: saved }, { status: 201 })
 }

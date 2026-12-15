@@ -1,6 +1,7 @@
 import { isStatusEmployerCategoryLabel } from '@lib/constants/statusEmployer'
 import { after, NextResponse } from 'next/server'
 import { notifyJobReviewCreated } from '@lib/erp/notifyJobReview'
+import { autoTranslateAfterSave } from '@lib/translations/autoTranslate.server'
 import { BRAND_CONFIG } from '@lib/brand'
 import { parseContactSourceInput } from '@lib/community/contactSources'
 import { getContactSourceConfig } from '@lib/supabase/contactSources.server'
@@ -332,6 +333,8 @@ export async function POST(request: Request) {
       jobReviewSourceOrgId: jobReviewSource.orgId,
     })
     after(() => notifyJobReviewCreated(saved, jobReviewSource))
+    // 면접·취업 / 비자 후기 auto translation (owner 12-15, src/lib/translations/autoTranslate.server.ts)
+    after(() => autoTranslateAfterSave(saved))
 
     // 포인트 전환(cutover) 후에는 즉시 적립이 없고 운영팀 검수 뒤 지급된다 (src/lib/points/WIRING.md)
     const { isPointsLedgerActive, onPostCreated } = await import('@lib/points/facade.server')

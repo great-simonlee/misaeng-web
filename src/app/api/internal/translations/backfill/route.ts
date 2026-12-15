@@ -10,6 +10,7 @@ import {
   type AutoTranslateResult,
 } from '@lib/translations/autoTranslate.server'
 import { postSegments } from '@lib/translations/content'
+import { isStatusCommunityBoard } from '@lib/constants/nyc'
 
 export const runtime = 'nodejs'
 export const dynamic = 'force-dynamic'
@@ -25,7 +26,7 @@ function estimate(chars: number) {
 
 /**
  * POST /api/internal/translations/backfill (x-internal-secret; ERP or the server's cron) — translates the
- * 맛집 · 중고거래 posts that still miss a language, oldest first, one at a time (owner 12-15).
+ * 맛집 · 중고거래 posts and 면접·취업 / 비자 reviews (owner 12-15) that still miss a language, oldest first, one at a time (owner 12-15).
  * Body: { dryRun?: boolean, limit?: number (≤ 30, default 10), ids?: string[] }.
  * → { pending, estimatedCostUsd, results: [{ id, …AutoTranslateResult }], remaining }
  * Run again until `remaining` is 0; a post that failed stays pending and is tried again on the next run.
@@ -51,6 +52,8 @@ export async function POST(request: Request) {
     byBoard: {
       food: pending.filter((post) => post.categoryId === 'food').length,
       marketplace: pending.filter((post) => post.categoryId === 'marketplace').length,
+      'job-review': pending.filter((post) => post.categoryId === 'job-review').length,
+      status: pending.filter((post) => isStatusCommunityBoard(post.categoryId)).length,
     },
     tooLong: sizes.filter((chars) => chars > AUTO_TRANSLATE_MAX_CHARS).length,
     estimatedCostUsd,
