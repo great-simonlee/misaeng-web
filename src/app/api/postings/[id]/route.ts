@@ -1,7 +1,8 @@
 import { NextResponse } from 'next/server'
-import { getRequestLocale, getRequestT } from '@lib/i18n/server'
+import { getRequestContentLocale, getRequestLocale, getRequestT } from '@lib/i18n/server'
 import { localizePosting } from '@lib/translations/postings'
-import { getPublicPosting } from '@lib/supabase/jobPostings.server'
+import { getPublicPosting, listPublicPostingsForCompany } from '@lib/supabase/jobPostings.server'
+import { hasOrgIntro, orgIntroFor } from '@lib/company/orgIntros'
 
 export const runtime = 'nodejs'
 export const dynamic = 'force-dynamic'
@@ -17,7 +18,16 @@ export async function GET(request: Request, context: RouteContext) {
       const t = await getRequestT(request, 'api')
       return NextResponse.json({ error: t('postings.notFound') }, { status: 404 })
     }
-    return NextResponse.json({ posting: localizePosting(posting, locale) })
+    // Link-only postings (international organizations): our own short 기관 소개 + how many other postings it has (owner 12-15)
+    let orgIntro = null
+    if (posting.linkOnly && hasOrgIntro(posting.company.slug)) {
+      const [contentLocale, companyPostings] = await Promise.all([
+        getRequestContentLocale(request),
+        listPublicPostingsForCompany(posting.company.slug),
+      ])
+      orgIntro = orgIntroFor(posting.company.slug, contentLocale, companyPostings.filter((p) => p.id !== posting.id).length)
+    }
+    return NextResponse.json({ posting: { ...localizePosting(posting, locale), ...(orgIntro ? { orgIntro } : {}) } })
   } catch (error) {
     console.error('Posting detail error:', error)
     const t = await getRequestT(request, 'api')
