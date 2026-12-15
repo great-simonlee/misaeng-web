@@ -60,3 +60,11 @@ test('fields for the apps', () => {
   assert.equal(spaceChangeFields({ communitySpace: 'ko', createdAt: NOW - DAY }, NOW).communitySpaceFreeChange, true)
   assert.equal(spaceChangeFields(null, NOW).communitySpaceNextChangeAt, null)
 })
+
+test('Super Admin changes community any time (owner 12-15)', async () => {
+  const { planSpaceChange, isSpaceCooldownExempt } = await import('./spaceCooldown.ts')
+  const now = Date.now()
+  const current = { communitySpace: 'cn', communitySpaceChangedAt: now - 1000, communitySpaceFreeChangeAt: now - 1000, exempt: isSpaceCooldownExempt('Simon@Misaeng.com') }
+  assert.equal(planSpaceChange(current, 'ja', now).ok, true)
+  assert.equal(planSpaceChange({ ...current, exempt: isSpaceCooldownExempt('someone@misaeng.com') }, 'ja', now).ok, false)
+})

@@ -34,6 +34,7 @@ import {
   planSpaceChange,
   SPACE_CHANGE_COOLDOWN_DAYS,
   spaceChangeFields,
+  isSpaceCooldownExempt,
 } from '@lib/community/spaceCooldown'
 import { accountCreatedAt } from '@lib/auth/accountCreatedAt.server'
 import { forgetAuthorSpaces } from '@lib/community/reviewSpaceLock.server'
@@ -170,7 +171,11 @@ export async function PATCH(request: Request) {
       // Cooldown (owner 12-15): one change every 30 days, one free change in the first 7 days after signup
       // (src/lib/community/spaceCooldown.ts). A first pick and the same community again always pass.
       const plan = planSpaceChange(
-        { ...(current ?? {}), createdAt: current?.communitySpace ? await accountCreatedAt(user.uid) : null },
+        {
+          ...(current ?? {}),
+          createdAt: current?.communitySpace ? await accountCreatedAt(user.uid) : null,
+          exempt: isSpaceCooldownExempt(user.email),
+        },
         picked,
       )
       if (!plan.ok) {
@@ -281,6 +286,6 @@ async function withSpaceFields(profile: SupabaseProfileRecord) {
     ...profile,
     communitySpace: profileCommunitySpace(profile),
     preferredLocale: profile.preferredLocale ?? null,
-    ...spaceChangeFields({ ...profile, createdAt }),
+    ...spaceChangeFields({ ...profile, createdAt, exempt: isSpaceCooldownExempt(profile.email) }),
   }
 }

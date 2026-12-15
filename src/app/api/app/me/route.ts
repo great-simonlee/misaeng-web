@@ -22,7 +22,7 @@ import { getRequestT } from '@lib/i18n/server'
 import { getLatestSupabaseAvatarUrl, isSupabaseStorageConfigured } from '@lib/supabase/avatar.server'
 import { getSupabaseProfile } from '@lib/supabase/profile.server'
 import { profileCommunitySpace } from '@lib/community/space'
-import { spaceChangeFields } from '@lib/community/spaceCooldown'
+import { isSpaceCooldownExempt, spaceChangeFields } from '@lib/community/spaceCooldown'
 import { accountCreatedAt } from '@lib/auth/accountCreatedAt.server'
 import { getSupabaseAvatarBucket } from '@lib/supabase/server'
 import { instagramStateFromProfile } from '@lib/verification/instagram'
@@ -119,6 +119,7 @@ export async function GET(request: Request) {
       ...spaceChangeFields({
         ...(profile ?? {}),
         createdAt: profile?.communitySpace ? await accountCreatedAt(user.uid) : null,
+        exempt: isSpaceCooldownExempt(user.email),
       }),
       /** 'ko' | 'en' | 'vi' or null (brand default) */
       preferredLocale: profile?.preferredLocale ?? null,

@@ -18,11 +18,18 @@ const DAY = 86_400_000
 /** 409 code of PATCH /api/agent-auth/profile when the community was changed less than 30 days ago */
 export const COMMUNITY_SPACE_COOLDOWN_CODE = 'COMMUNITY_SPACE_COOLDOWN'
 
+/** The Super Admin (simon@misaeng.com) has no community change cooldown (owner 12-15). */
+export function isSpaceCooldownExempt(email: string | null | undefined): boolean {
+  return String(email ?? '').trim().toLowerCase() === 'simon@misaeng.com'
+}
+
 export type SpaceCooldownProfile = {
   communitySpace?: string | null
   communitySpaceChangedAt?: number | null
   communitySpaceFreeChangeAt?: number | null
   createdAt?: number | null
+  /** the Super Admin changes community freely (owner 12-15) */
+  exempt?: boolean
 }
 
 export type SpaceChangeState = {
@@ -39,6 +46,7 @@ const num = (value: unknown) => (typeof value === 'number' && Number.isFinite(va
 export function spaceChangeState(profile: SpaceCooldownProfile | null | undefined, now = Date.now()): SpaceChangeState {
   // No community yet: the first pick is not a change
   if (!profile?.communitySpace) return { canChange: true, freeChange: false, nextChangeAt: null }
+  if (profile.exempt) return { canChange: true, freeChange: false, nextChangeAt: null }
   const createdAt = num(profile.createdAt)
   const freeUsed = num(profile.communitySpaceFreeChangeAt) != null
   if (createdAt != null && !freeUsed && now < createdAt + SPACE_FREE_CHANGE_DAYS * DAY) {
