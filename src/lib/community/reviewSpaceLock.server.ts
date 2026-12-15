@@ -1,3 +1,5 @@
+import { headers } from 'next/headers'
+
 import { accountCreatedAt } from '@lib/auth/accountCreatedAt.server'
 import { hasPremiumAccess } from '@lib/premium/access.server'
 import { pointsRest, pointsRpc, PointsStoreError } from '@lib/points/rest.server'
@@ -108,6 +110,24 @@ export function recordAccountDevice(uid: string | null | undefined, deviceId: st
 // MARK: viewer
 
 /**
+ * Outside production only (local / staging tests, like `x-verification-gate`): `x-review-space: vi` acts as a viewer
+ * of that community and `x-review-premium: on | off` forces Premium. Never read in production.
+ */
+async function debugOverrides(): Promise<{ space: ReviewSpace | null; premium: boolean | null }> {
+  if (process.env.NODE_ENV === 'production') return { space: null, premium: null }
+  try {
+    const h = await headers()
+    const premium = (h.get('x-review-premium') || '').trim().toLowerCase()
+    return {
+      space: parseReviewSpace(h.get('x-review-space')),
+      premium: premium === 'on' ? true : premium === 'off' ? false : null,
+    }
+  } catch {
+    return { space: null, premium: null }
+  }
+}
+
+/**
  * Who is looking, for the review lock: their effective community (same-phone rule), Premium, and the author map.
  * Staff preview emails count as Premium (getPremiumState). Never throws: an unknown Premium state is "not Premium".
  */
@@ -121,6 +141,10 @@ export async function getReviewSpaceViewer(
     getAuthorSpaces(),
   ])
   const ownSpace: ReviewSpace = parseReviewSpace(own) ?? 'ko'
+  const debug = await debugOverrides()
+  if (debug.space || debug.premium != null) {
+    return { uid, space: debug.space ?? ownSpace, premium: debug.premium ?? premium, authorSpaces }
+  }
   if (premium || !uid) return { uid, space: ownSpace, premium, authorSpaces }
   const peers = await getDevicePeers(uid)
   return { uid, space: effectiveReviewSpace(ownSpace, uid, peers), premium, authorSpaces }
