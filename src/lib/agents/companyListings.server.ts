@@ -1,5 +1,5 @@
 import { getBrokerageSettings, agentPhotosForListings, withMisaengDisclosure } from '@lib/agents/brokerage.server'
-import { activeLicenseEmail, isInHouseAgent } from '@lib/agents/agentLicense.server'
+import { agentListingEmails, isInHouseAgent } from '@lib/agents/agentLicense.server'
 import { ListingError } from '@lib/agents/listings.server'
 import { normalizeHousingListing } from '@lib/housing/normalize'
 import { getSupabaseServiceClient } from '@lib/supabase/server'
@@ -19,13 +19,15 @@ export type CompanyListing = { status: 'open' | 'closed'; listing: HousingListin
 const MAX_PHOTOS = 30
 const MAX_DESCRIPTION = 5000
 
+/** The emails the ERP may name this in-house agent by (license business email + sign-in email), null for others. */
 async function ownerEmail(uid: string) {
   if (!(await isInHouseAgent(uid))) return null
-  return activeLicenseEmail(uid)
+  const emails = await agentListingEmails(uid)
+  return emails.length ? emails : null
 }
 
-const isCompanyListing = (l: { listedBy?: { source?: string | null; email?: string | null } | null }, email: string) =>
-  l.listedBy?.source !== 'agent' && String(l.listedBy?.email || '').trim().toLowerCase() === email
+const isCompanyListing = (l: { listedBy?: { source?: string | null; email?: string | null } | null }, emails: string[]) =>
+  l.listedBy?.source !== 'agent' && emails.includes(String(l.listedBy?.email || '').trim().toLowerCase())
 
 /** This agent's company listings, newest first ([] for anyone else — the hub then shows no section). */
 export async function listCompanyListings(uid: string): Promise<CompanyListing[]> {

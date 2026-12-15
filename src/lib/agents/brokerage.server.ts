@@ -96,7 +96,8 @@ export function misaengDisclosure(listing: HousingListing, brokerage: BrokerageS
     licenseType,
     licenseLabel: agentName ? erp?.licenseLabel || licenseTypeLabel(licenseType) : null,
     phone: profile?.phone || erp?.phone || brokerage.officePhone || null,
-    email: erp?.email || listing.contactEmail || brokerage.officeEmail || null,
+    // the license's business email (owner 12-15) over the ERP's staff email the listing names the agent by
+    email: profile?.email || erp?.email || listing.contactEmail || brokerage.officeEmail || null,
     photoUrl: profile?.photoUrl || null,
     responsibleBroker: brokerage.responsibleBroker || null,
     officeAddress: brokerage.officeAddress || null,

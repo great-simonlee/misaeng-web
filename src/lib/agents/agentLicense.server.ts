@@ -348,21 +348,27 @@ export async function agentProfilesByEmail(
     const [split, photo, preferred] = await Promise.all([hasSplitColumns(), hasProfilePhotoColumn(), hasPreferredNameColumn()])
     const { data, error } = await db()
       .from(TABLE)
-      .select(`holder_name, contact${photo ? ', profile_photo_path' : ''}${split ? `, ${SPLIT_COLUMNS}` : ''}${preferred ? ', preferred_name' : ''}`)
+      .select(`user_id, holder_name, contact${photo ? ', profile_photo_path' : ''}${split ? `, ${SPLIT_COLUMNS}` : ''}${preferred ? ', preferred_name' : ''}`)
       .eq('status', 'approved')
       .gte('expires_on', todayNY())
       .order('created_at', { ascending: false })
     if (error) return out
-    type ProfileRow = Pick<Row, 'holder_name' | 'contact' | 'contact_email' | 'contact_phone' | 'profile_photo_path' | 'preferred_name'>
-    for (const row of (data ?? []) as unknown as ProfileRow[]) {
+    type ProfileRow = Pick<Row, 'user_id' | 'holder_name' | 'contact' | 'contact_email' | 'contact_phone' | 'profile_photo_path' | 'preferred_name'>
+    const rows = (data ?? []) as unknown as ProfileRow[]
+    // The ERP names the agent by their staff email = their sign-in email, which may differ from the business email on
+    // the license (owner 12-15: simon@misaeng.com signs in, simon@factrealestate.com is shown): match either.
+    const logins = await accountEmails(rows.map((row) => row.user_id))
+    for (const row of rows) {
       const { email, phone } = contactOf(row)
-      const key = normalizeAgentEmail(email)
-      if (!key || !wanted.has(key) || out.has(key)) continue
-      out.set(key, {
+      const profile = {
         photoUrl: agentProfilePhotoUrl(row.profile_photo_path ?? null),
         phone,
+        email: normalizeAgentEmail(email),
         displayName: agentDisplayName(row.holder_name, row.preferred_name) || null,
-      })
+      }
+      for (const key of [normalizeAgentEmail(email), logins.get(row.user_id) ?? null]) {
+        if (key && wanted.has(key) && !out.has(key)) out.set(key, profile)
+      }
     }
   } catch {
     // The listing's own copy rather than no listing
@@ -370,7 +376,40 @@ export async function agentProfilesByEmail(
   return out
 }
 
-export type AgentProfileByEmail = { photoUrl: string | null; phone: string | null; displayName: string | null }
+export type AgentProfileByEmail = {
+  photoUrl: string | null
+  phone: string | null
+  /** The business email on the license (shown on listings) */
+  email: string | null
+  displayName: string | null
+}
+
+/** Sign-in emails (auth_accounts, lower case) of these members; empty when the table can't be read. */
+async function accountEmails(uids: string[]): Promise<Map<string, string>> {
+  const out = new Map<string, string>()
+  const ids = [...new Set(uids.filter(Boolean))].slice(0, 200)
+  if (!ids.length) return out
+  const { data, error } = await db()
+    .from('auth_accounts')
+    .select('uid, email')
+    .in('uid', ids)
+    .returns<{ uid: string; email: string | null }[]>()
+  if (error) return out
+  for (const row of data ?? []) {
+    const email = normalizeAgentEmail(row.email ?? '')
+    if (email) out.set(row.uid, email)
+  }
+  return out
+}
+
+/** Emails a Misaeng (ERP) listing may name this agent by: the license's business email and the sign-in email. */
+export async function agentListingEmails(uid: string): Promise<string[]> {
+  const row = await activeLicense(uid)
+  if (!row) return []
+  const business = normalizeAgentEmail(contactOf(row).email)
+  const login = (await accountEmails([uid])).get(uid) ?? null
+  return [...new Set([business, login].filter((e): e is string => Boolean(e)))]
+}
 
 /** Is this member in-house right now (adds a qualifying member, see inHouse.server.ts)? Never throws. */
 export async function isInHouseAgent(uid: string) {
