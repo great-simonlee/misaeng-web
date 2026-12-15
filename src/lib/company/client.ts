@@ -150,8 +150,10 @@ export type VisaSponsorRole = {
   p75: number
 }
 export type VisaSponsorData = {
-  summary: { h1b: boolean; greenCard: boolean }
+  /** Premium only (owner 12-15): null for free members — they don't learn whether the company has filed. */
+  summary: { h1b: boolean; greenCard: boolean } | null
   locked: boolean
+  visaLocked?: boolean
   years: VisaSponsorYear[] | null
   roles: VisaSponsorRole[] | null
   source: { name: string; url: string; coverage: string; dataThrough: string }

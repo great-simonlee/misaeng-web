@@ -238,6 +238,8 @@
     "empty": "See visa info",
     "hint": "Filings by year and base salary by role",
     "hintLocked": "Premium members see filings by year and base salary by role",
+    "lockedTitle": "Check H-1B · green card sponsor history",
+    "lockedHint": "Filings by year and base pay by role · Premium",
     "back": "Back to company",
     "filingsTitle": "Filings",
     "h1bTile": "H-1B filings",

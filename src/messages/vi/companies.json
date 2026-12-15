@@ -238,6 +238,8 @@
     "empty": "Xem thông tin visa",
     "hint": "Số hồ sơ theo năm và lương cơ bản theo vị trí",
     "hintLocked": "Thành viên Premium xem được số hồ sơ theo năm và lương cơ bản theo vị trí",
+    "lockedTitle": "Xem lịch sử bảo lãnh H-1B · thẻ xanh",
+    "lockedHint": "Số hồ sơ theo năm và lương cơ bản theo vị trí · Premium",
     "back": "Quay lại công ty",
     "filingsTitle": "Hồ sơ đã nộp",
     "h1bTile": "Hồ sơ H-1B",

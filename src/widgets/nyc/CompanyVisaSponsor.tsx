@@ -40,7 +40,11 @@ function historyKey(summary: VisaSponsorData['summary'] | undefined) {
   return null
 }
 
-/** Company page: titled section with one summary row. Locked → Premium sheet; unlocked → the visa page. */
+/**
+ * Company page: titled section with one summary row. Unlocked → the visa page.
+ * Locked (owner 12-15): a neutral "👑 H-1B · 그린카드 스폰서 이력 확인하기" row that never says whether the company
+ * has filed (the server doesn't send it to free members either) → Premium sheet.
+ */
 export function VisaSponsorEntry({
   slug,
   sponsor,
@@ -53,21 +57,24 @@ export function VisaSponsorEntry({
   const t = useT('companies')
   const href = useCityPath()
   const [sheet, setSheet] = useState(false)
-  const history = historyKey(sponsor?.summary)
+  const history = locked ? null : historyKey(sponsor?.summary)
   const row = (
     <div className={cn(CARD, 'flex items-center gap-3 px-4 py-3.5 text-left transition hover:bg-black/[0.015] sm:px-5')}>
       <span
         aria-hidden
-        className='inline-flex size-10 shrink-0 items-center justify-center rounded-xl bg-[#eefaf4] text-[#059669]'
+        className={cn(
+          'inline-flex size-10 shrink-0 items-center justify-center rounded-xl',
+          locked ? 'bg-[rgb(var(--brand-rgb)/0.1)] text-[var(--brand)]' : 'bg-[#eefaf4] text-[#059669]',
+        )}
       >
-        <ShieldIcon className='size-5' />
+        {locked ? <CrownIcon className='size-5' /> : <ShieldIcon className='size-5' />}
       </span>
       <span className='min-w-0 flex-1'>
         <span className='block text-[15px] font-semibold text-[var(--foreground)]'>
-          {history ? t(history) : t('sponsor.empty')}
+          {locked ? t('sponsor.lockedTitle') : history ? t(history) : t('sponsor.empty')}
         </span>
         <span className='mt-0.5 block text-[12px] text-[var(--muted)]'>
-          {t(locked ? 'sponsor.hintLocked' : 'sponsor.hint')}
+          {t(locked ? 'sponsor.lockedHint' : 'sponsor.hint')}
         </span>
       </span>
       {locked ? (
@@ -220,7 +227,7 @@ export function VisaSponsorView({ sponsor }: { sponsor: VisaSponsorData }) {
   const t = useT('companies')
   const years = sponsor.years ?? []
   const roles = sponsor.roles ?? []
-  const filed = sponsor.summary.h1b || sponsor.summary.greenCard
+  const filed = Boolean(sponsor.summary?.h1b || sponsor.summary?.greenCard)
   return (
     <div className='flex flex-col gap-3'>
       <SponsorSectionTitle title={t('sponsor.filingsTitle')} premium />
@@ -462,6 +469,14 @@ function ShieldIcon({ className }: { className?: string }) {
   return (
     <svg viewBox='0 0 24 24' fill='currentColor' className={className} aria-hidden>
       <path d='M12 2 4 5v6c0 5 3.4 9.7 8 11 4.6-1.3 8-6 8-11V5l-8-3Zm-1.2 13.6-3.4-3.4 1.4-1.4 2 2 4.6-4.6 1.4 1.4-6 6Z' />
+    </svg>
+  )
+}
+
+function CrownIcon({ className }: { className?: string }) {
+  return (
+    <svg viewBox='0 0 24 24' fill='currentColor' className={className} aria-hidden>
+      <path d='M3 7.5 7.5 11 12 4l4.5 7L21 7.5 19.2 18H4.8L3 7.5ZM5 19.5h14V21H5v-1.5Z' />
     </svg>
   )
 }

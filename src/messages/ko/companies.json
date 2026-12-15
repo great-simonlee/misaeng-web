@@ -231,6 +231,8 @@
     "empty": "비자 정보 보기",
     "hint": "연도별 신청 건수와 직무별 기본급 보기",
     "hintLocked": "Premium 회원은 연도별 신청 건수와 직무별 기본급을 볼 수 있어요",
+    "lockedTitle": "H-1B · 그린카드 스폰서 이력 확인하기",
+    "lockedHint": "연도별 신청 건수와 직무별 기본급 · Premium",
     "back": "회사로 돌아가기",
     "filingsTitle": "신청 현황",
     "h1bTile": "H-1B 신청",

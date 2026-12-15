@@ -12,8 +12,10 @@ type RouteContext = { params: Promise<{ slug: string }> }
 
 /**
  * GET /api/companies/{slug}/visa-sponsors — H-1B (LCA) / green card (PERM) filing history from U.S. Department of
- * Labor OFLC public data. Everyone gets `summary` (has the company filed in the loaded years) and `source`;
- * `years` / `roles` only for Premium (`locked: false`), otherwise null. 404 until the data is loaded.
+ * Labor OFLC public data. Premium only (owner 12-15): Premium gets `summary` (has the company filed in the loaded
+ * years), `years` and `roles`; everyone else gets `visaLocked: true` / `locked: true` with summary, years and roles
+ * null — not even whether the company has filed (the apps show a neutral "check sponsor history" row → paywall).
+ * `source` for everyone. 404 until the data is loaded (tables missing, never per company, so it reveals nothing).
  */
 export async function GET(_request: Request, context: RouteContext) {
   const { slug } = await context.params
@@ -24,14 +26,24 @@ export async function GET(_request: Request, context: RouteContext) {
 
   const user = await resolveAuthenticatedUser().catch(() => null)
   const unlocked = await hasPremiumAccess(user)
-  return NextResponse.json({
-    summary: {
-      h1b: data.years.some((y) => y.h1b > 0),
-      greenCard: data.years.some((y) => y.greenCard > 0),
+  if (!unlocked) {
+    return NextResponse.json(
+      { summary: null, locked: true, visaLocked: true, years: null, roles: null, source: data.source },
+      { headers: { 'Cache-Control': 'private, no-store' } },
+    )
+  }
+  return NextResponse.json(
+    {
+      summary: {
+        h1b: data.years.some((y) => y.h1b > 0),
+        greenCard: data.years.some((y) => y.greenCard > 0),
+      },
+      locked: false,
+      visaLocked: false,
+      years: data.years,
+      roles: data.roles,
+      source: data.source,
     },
-    locked: !unlocked,
-    years: unlocked ? data.years : null,
-    roles: unlocked ? data.roles : null,
-    source: data.source,
-  })
+    { headers: { 'Cache-Control': 'private, no-store' } },
+  )
 }
