@@ -179,8 +179,8 @@
     "notFound": "Không tìm thấy tin tuyển dụng. Có thể tin đã hết hạn hoặc bị gỡ."
   },
   "programs": {
-    "loadFailed": "Không tải được danh sách chương trình. Vui lòng thử lại sau.",
-    "notFound": "Chương trình này không còn nữa.",
+    "loadFailed": "Không tải được danh sách chương trình thực tập. Vui lòng thử lại sau.",
+    "notFound": "Chương trình thực tập này không còn nữa.",
     "reportUrlInvalid": "Hãy nhập đường link bắt đầu bằng https://.",
     "reportTooMany": "Hôm nay bạn đã gửi khá nhiều báo cáo. Vui lòng thử lại vào ngày mai."
   },

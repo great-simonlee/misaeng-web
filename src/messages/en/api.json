@@ -179,8 +179,8 @@
     "notFound": "This posting isn’t available. It may have closed or been taken down."
   },
   "programs": {
-    "loadFailed": "Couldn’t load programs. Please try again in a moment.",
-    "notFound": "This program isn’t available anymore.",
+    "loadFailed": "Couldn’t load internships. Please try again in a moment.",
+    "notFound": "This internship isn’t available anymore.",
     "reportUrlInvalid": "Enter a link that starts with https://.",
     "reportTooMany": "You’ve sent a lot of reports today. Please try again tomorrow."
   },
