@@ -93,6 +93,8 @@ const PERSONAL_PROFILE_FIELDS: Record<Exclude<keyof SupabaseProfileRecord, KeptP
   gender: true,
   occupationType: true,
   communitySpace: true,
+  communitySpaceChangedAt: true,
+  communitySpaceFreeChangeAt: true,
   schoolEmail: true,
   schoolEmailVerified: true,
   verifiedSchoolId: true,

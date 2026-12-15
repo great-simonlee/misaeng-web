@@ -99,6 +99,10 @@ export type SupabaseProfileRecord = {
   preferredLocale?: string | null
   /** Community space picked after signup: ko | vi | cn | tw | ja (src/lib/community/space.ts). null/missing = not picked yet */
   communitySpace?: 'ko' | 'vi' | 'cn' | 'tw' | 'ja' | 'th' | 'global' | null
+  /** First pick or last change of communitySpace (ms) — 30-day change cooldown (src/lib/community/spaceCooldown.ts) */
+  communitySpaceChangedAt?: number | null
+  /** When the one free change of the first 7 days after signup was used (ms) */
+  communitySpaceFreeChangeAt?: number | null
   /** 공개 추천 코드 (8자) */
   referralCode?: string | null
   /** 연결된 추천인 uid */

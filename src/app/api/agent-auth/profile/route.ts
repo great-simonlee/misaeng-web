@@ -29,6 +29,14 @@ import {
   profileCommunitySpace,
   SPACE_LOCALES,
 } from '@lib/community/space'
+import {
+  COMMUNITY_SPACE_COOLDOWN_CODE,
+  planSpaceChange,
+  SPACE_CHANGE_COOLDOWN_DAYS,
+  spaceChangeFields,
+} from '@lib/community/spaceCooldown'
+import { accountCreatedAt } from '@lib/auth/accountCreatedAt.server'
+import { forgetAuthorSpaces } from '@lib/community/reviewSpaceLock.server'
 
 type ProfilePatchBody = {
   nickname?: string
@@ -159,8 +167,27 @@ export async function PATCH(request: Request) {
           { status: 400 },
         )
       }
+      // Cooldown (owner 12-15): one change every 30 days, one free change in the first 7 days after signup
+      // (src/lib/community/spaceCooldown.ts). A first pick and the same community again always pass.
+      const plan = planSpaceChange(
+        { ...(current ?? {}), createdAt: current?.communitySpace ? await accountCreatedAt(user.uid) : null },
+        picked,
+      )
+      if (!plan.ok) {
+        const nextChangeAt = new Date(plan.nextChangeAt).toISOString()
+        return NextResponse.json(
+          {
+            error: `You can change your community once every ${SPACE_CHANGE_COOLDOWN_DAYS} days. Next change: ${nextChangeAt.slice(0, 10)}.`,
+            code: COMMUNITY_SPACE_COOLDOWN_CODE,
+            nextChangeAt,
+            cooldownDays: SPACE_CHANGE_COOLDOWN_DAYS,
+          },
+          { status: 409 },
+        )
+      }
       space = picked
-      patch.communitySpace = picked
+      Object.assign(patch, plan.patch)
+      if (current?.communitySpace !== picked) forgetAuthorSpaces()
     }
     if (space) {
       if (typeof patch.preferredLocale === 'string' && patch.preferredLocale) {
@@ -219,7 +246,7 @@ export async function PATCH(request: Request) {
         console.error('Nickname release error:', error)
       })
     }
-    return NextResponse.json({ ok: true, profile: withSpaceFields(profile) })
+    return NextResponse.json({ ok: true, profile: await withSpaceFields(profile) })
   } catch (error) {
     if (nicknameChanged && typeof patch.nickname === 'string') {
       await releaseNickname(user.uid, patch.nickname).catch(() => {})
@@ -241,14 +268,19 @@ export async function GET(request: Request) {
   }
 
   const profile = await getSupabaseProfile(user.uid)
-  return NextResponse.json({ ok: true, profile: profile ? withSpaceFields(profile) : null })
+  return NextResponse.json({ ok: true, profile: profile ? await withSpaceFields(profile) : null })
 }
 
-/** communitySpace / preferredLocale are always present (null when not set) so the app can tell "not picked yet" */
-function withSpaceFields(profile: SupabaseProfileRecord) {
+/**
+ * communitySpace / preferredLocale are always present (null when not set) so the app can tell "not picked yet";
+ * communitySpaceNextChangeAt (ISO, null = can change now) / communitySpaceFreeChange for the community picker.
+ */
+async function withSpaceFields(profile: SupabaseProfileRecord) {
+  const createdAt = profile.communitySpace ? await accountCreatedAt(profile.uid) : null
   return {
     ...profile,
     communitySpace: profileCommunitySpace(profile),
     preferredLocale: profile.preferredLocale ?? null,
+    ...spaceChangeFields({ ...profile, createdAt }),
   }
 }
