@@ -55,16 +55,19 @@ function memo<T>(key: string, fn: () => Promise<T>, ttlMs = 2 * 60_000): Promise
   return data
 }
 
-export function summary(days: number) {
-  return memo(`summary:${days}`, () => summaryUncached(days))
+/** space = a community space (ko, vi …): the same numbers from space_metrics_daily (supabase/analytics_communities.sql). */
+export function summary(days: number, space = 'all') {
+  return memo(`summary:${days}:${space}`, () => summaryUncached(days, space))
 }
 
-async function summaryUncached(days: number) {
+async function summaryUncached(days: number, space: string) {
   void refreshToday()
   const today = nyToday()
   const from = addDays(today, -(days + 7))
   const rows = await pointsRest<MetricRow[]>(
-    `metrics_daily?brand=eq.${BRAND}&day=gte.${from}&select=day,platform,metric,value&order=day.asc&limit=20000`,
+    space === 'all'
+      ? `metrics_daily?brand=eq.${BRAND}&day=gte.${from}&select=day,platform,metric,value&order=day.asc&limit=20000`
+      : `space_metrics_daily?brand=eq.${BRAND}&space=eq.${enc(space)}&day=gte.${from}&select=day,platform,metric,value&order=day.asc&limit=20000`,
   )
   const pick = (day: string, platform = 'all') => {
     const out: Record<string, number> = {}
@@ -92,6 +95,7 @@ async function summaryUncached(days: number) {
     yesterdayPrev: pick(addDays(yesterday, -7)),
     series,
     platforms,
+    space,
     hasData: rows.length > 0,
   }
 }

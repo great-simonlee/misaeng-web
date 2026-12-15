@@ -7,13 +7,22 @@
 -- signed-out visitors → sign-up, hour × weekday activity. Internal accounts (analytics_internal_uids) are left out,
 -- and so are signed-out events from a device that is linked to an internal account.
 --
--- Run once in the Supabase SQL Editor (staging, then prod) after analytics.sql. Safe to re-run.
+-- p_space (owner 12-15, community spaces): 'all' or ko | vi | cn | tw | ja | th | global — only events in that space
+-- (props.space stamped by /api/track, else the member's current space in analytics_user_space, else 'ko'; signed-out
+-- events through a device linked to a member). Needs supabase/analytics_communities.sql first (analytics_user_space).
+--
+-- Run once in the Supabase SQL Editor (staging, then prod) after analytics.sql (and analytics_communities.sql). Safe to
+-- re-run.
+
+-- The 4-argument version (before p_space): dropped so PostgREST never has two candidates.
+drop function if exists public.analytics_breakdown(date, date, text, text);
 
 create or replace function public.analytics_breakdown(
   p_from date,
   p_to date,
   p_brand text default 'misaeng',
-  p_platform text default 'all'
+  p_platform text default 'all',
+  p_space text default 'all'
 )
 returns jsonb
 language plpgsql
@@ -40,6 +49,15 @@ begin
   internal_devices as (
     select i.anonymous_id from public.analytics_identities i join internal x on x.uid = i.user_id
   ),
+  -- community space filter (empty unless p_space <> 'all')
+  member_spaces as materialized (
+    select uid, coalesce(space, 'ko') as space from public.analytics_user_space where p_space <> 'all'
+  ),
+  device_spaces as materialized (
+    select i.anonymous_id, coalesce(m.space, 'ko') as space
+    from public.analytics_identities i left join member_spaces m on m.uid = i.user_id
+    where p_space <> 'all'
+  ),
   ev as materialized (
     select e.ts, e.event, e.user_id, e.anonymous_id, e.session_id, e.platform, e.app_version, e.locale, e.screen, e.props,
       coalesce(e.user_id, 'anon:' || e.anonymous_id) as person,
@@ -51,6 +69,12 @@ begin
       and (p_platform = 'all' or e.platform = p_platform)
       and (e.user_id is null or not exists (select 1 from internal x where x.uid = e.user_id))
       and (e.user_id is not null or not exists (select 1 from internal_devices d where d.anonymous_id = e.anonymous_id))
+      and (p_space = 'all' or coalesce(
+        nullif(e.props->>'space', ''),
+        case when e.user_id is not null
+          then coalesce((select m.space from member_spaces m where m.uid = e.user_id), 'ko')
+          else (select d.space from device_spaces d where d.anonymous_id = e.anonymous_id)
+        end) = p_space)
   ),
   signed_up as (
     select distinct user_id from ev where event = 'signup_completed' and user_id is not null
@@ -88,6 +112,7 @@ begin
     'from', v_from,
     'to', p_to,
     'platform', p_platform,
+    'space', p_space,
 
     'totals', (
       select jsonb_build_object(
@@ -387,5 +412,8 @@ begin
 end;
 $$;
 
-revoke all on function public.analytics_breakdown(date, date, text, text) from public, anon, authenticated;
-grant execute on function public.analytics_breakdown(date, date, text, text) to service_role;
+revoke all on function public.analytics_breakdown(date, date, text, text, text) from public, anon, authenticated;
+grant execute on function public.analytics_breakdown(date, date, text, text, text) to service_role;
+
+-- PostgREST: pick up the new signature now.
+notify pgrst, 'reload schema';

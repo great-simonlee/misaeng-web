@@ -7,6 +7,7 @@ import {
 } from '@lib/supabase/avatar.server'
 import { getSupabaseAvatarBucket } from '@lib/supabase/server'
 import { invalidateListProfile } from '@lib/supabase/listCache.server'
+import { syncUserSpaceSoon } from '@lib/analytics/userSpace.server'
 import { NextResponse } from 'next/server'
 
 import { ApiMessageError } from '@lib/i18n/apiError'
@@ -223,6 +224,8 @@ export async function upsertSupabaseProfile(
   }
 
   invalidateListProfile(uid)
+  // analytics: community space / verified mirror (supabase/analytics_communities.sql), best effort
+  syncUserSpaceSoon(next)
   return next
 }
 

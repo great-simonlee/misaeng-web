@@ -78,8 +78,16 @@ function cleanTouch(raw: unknown): Touch | null {
   return Object.keys(touch).length ? touch : null
 }
 
-/** Validates one client event. Returns null when it must be dropped. */
-export function toRow(raw: unknown, userId: string | null, now = Date.now()): (TrackRow & { touch: Touch | null }) | null {
+/**
+ * Validates one client event. Returns null when it must be dropped. `space` = the signed-in member's picked community
+ * space (server-side, never from the client): stamped as props.space (supabase/analytics_communities.sql).
+ */
+export function toRow(
+  raw: unknown,
+  userId: string | null,
+  now = Date.now(),
+  space: string | null = null,
+): (TrackRow & { touch: Touch | null }) | null {
   if (!raw || typeof raw !== 'object') return null
   const e = raw as Record<string, unknown>
   if (!isAnalyticsEventName(e.event)) return null
@@ -96,6 +104,7 @@ export function toRow(raw: unknown, userId: string | null, now = Date.now()): (T
   const ref = str(e.ref, 100)
   const touch = utm || ref ? { ...(utm ?? {}), ...(ref ? { ref } : {}) } : null
   if (touch) props.touch = touch
+  if (userId && space) props.space = space
   return {
     event_id: e.event_id.toLowerCase(),
     ts: new Date(ts).toISOString(),

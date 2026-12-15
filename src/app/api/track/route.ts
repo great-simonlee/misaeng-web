@@ -2,6 +2,7 @@ import { NextResponse } from 'next/server'
 
 import { resolveAuthenticatedUser } from '../agent-auth/lib/authHelpers'
 import { allowEvents, storeEvents, toRow, TRACK_MAX_BYTES, TRACK_MAX_EVENTS } from '@lib/analytics/track.server'
+import { trackSpaceOf } from '@lib/analytics/userSpace.server'
 import { isPointsStoreConfigured, PointsStoreError } from '@lib/points/rest.server'
 
 export const runtime = 'nodejs'
@@ -27,8 +28,10 @@ export async function POST(request: Request) {
 
   const user = await resolveAuthenticatedUser().catch(() => null)
   const uid = user?.uid ?? null
+  // community space of the member (cached a minute; null until picked) → props.space on every event
+  const space = uid ? await trackSpaceOf(uid) : null
   const now = Date.now()
-  const rows = events.map((e) => toRow(e, uid, now)).filter((r): r is NonNullable<typeof r> => r !== null)
+  const rows = events.map((e) => toRow(e, uid, now, space)).filter((r): r is NonNullable<typeof r> => r !== null)
 
   const ip = request.headers.get('x-forwarded-for')?.split(',')[0]?.trim() || 'unknown'
   const key = uid ? `u:${uid}` : `a:${rows[0]?.anonymous_id ?? ip}`

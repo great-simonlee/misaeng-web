@@ -41,8 +41,13 @@ function kpis(rows: MetricRow[], from: string, to: string, platform: Platform) {
 
 const cache = new Map<string, { at: number; data: unknown }>()
 
-export async function breakdown(from: string, to: string, platform: Platform) {
-  const key = `${from}|${to}|${platform}`
+/**
+ * space = 'all' or a community space: the KPIs come from space_metrics_daily and the sections from
+ * analytics_breakdown(p_space) (supabase/analytics_communities.sql + analytics_more.sql re-run). 'all' calls the
+ * function without p_space, so it works before that SQL is run.
+ */
+export async function breakdown(from: string, to: string, platform: Platform, space = 'all') {
+  const key = `${from}|${to}|${platform}|${space}`
   const hit = cache.get(key)
   if (hit && Date.now() - hit.at < 5 * 60_000) return hit.data
   void refreshToday()
@@ -50,11 +55,18 @@ export async function breakdown(from: string, to: string, platform: Platform) {
   const prevTo = addDays(from, -1)
   const prevFrom = addDays(prevTo, -(days - 1))
   const platforms = platform === 'all' ? 'all' : `all,${platform}`
+  const table = space === 'all' ? `metrics_daily?brand=eq.${BRAND}` : `space_metrics_daily?brand=eq.${BRAND}&space=eq.${encodeURIComponent(space)}`
   const [rows, sections] = await Promise.all([
     pointsRest<MetricRow[]>(
-      `metrics_daily?brand=eq.${BRAND}&day=gte.${prevFrom}&day=lte.${to}&platform=in.(${platforms})&select=day,platform,metric,value&order=day.asc&limit=50000`,
+      `${table}&day=gte.${prevFrom}&day=lte.${to}&platform=in.(${platforms})&select=day,platform,metric,value&order=day.asc&limit=50000`,
     ),
-    pointsRpc<Record<string, unknown>>('analytics_breakdown', { p_from: from, p_to: to, p_brand: BRAND, p_platform: platform }),
+    pointsRpc<Record<string, unknown>>('analytics_breakdown', {
+      p_from: from,
+      p_to: to,
+      p_brand: BRAND,
+      p_platform: platform,
+      ...(space === 'all' ? {} : { p_space: space }),
+    }),
   ])
   // daily series for the charts (at least 14 points so a "Today" view still has a trend)
   const seriesFrom = days < 14 ? addDays(to, -13) : from
@@ -63,7 +75,7 @@ export async function breakdown(from: string, to: string, platform: Platform) {
     // older days are not in `rows`: fetch them separately (rare: only for ranges < 7 days)
     rows.push(
       ...(await pointsRest<MetricRow[]>(
-        `metrics_daily?brand=eq.${BRAND}&day=gte.${seriesFrom}&day=lt.${prevFrom}&platform=in.(${platforms})&select=day,platform,metric,value&limit=20000`,
+        `${table}&day=gte.${seriesFrom}&day=lt.${prevFrom}&platform=in.(${platforms})&select=day,platform,metric,value&limit=20000`,
       )),
     )
   }
@@ -81,6 +93,7 @@ export async function breakdown(from: string, to: string, platform: Platform) {
     to,
     days,
     platform,
+    space,
     asOf: nyToday(),
     prevFrom,
     prevTo,
