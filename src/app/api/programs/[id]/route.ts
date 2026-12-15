@@ -2,8 +2,9 @@ import { NextResponse } from 'next/server'
 
 import { getRequestT } from '@lib/i18n/server'
 import { resolveAuthenticatedUser } from '../../agent-auth/lib/authHelpers'
+import { hasPremiumAccess } from '@lib/premium/access.server'
 import { countReviewsByCompany } from '@lib/supabase/companies.server'
-import { getPublicProgram, listFollowedProgramIds, programSponsorFlags } from '@lib/supabase/programs.server'
+import { getPublicProgram, listFollowedProgramIds, programForViewer, programSponsorFlags } from '@lib/supabase/programs.server'
 
 export const runtime = 'nodejs'
 export const dynamic = 'force-dynamic'
@@ -25,12 +26,16 @@ export async function GET(request: Request, context: RouteContext) {
       programSponsorFlags(),
       resolveAuthenticatedUser().catch(() => null),
     ])
-    const following = user?.uid ? (await listFollowedProgramIds(user.uid)).has(program.id) : false
+    const [following, unlocked] = await Promise.all([
+      user?.uid ? listFollowedProgramIds(user.uid).then((ids) => ids.has(program.id)) : Promise.resolve(false),
+      hasPremiumAccess(user).catch(() => false),
+    ])
     const reviewCount = program.companyId ? reviewCounts[program.companyId] || 0 : 0
     return NextResponse.json(
       {
         program: {
-          ...program,
+          // Last year's opening / estimate / prep window: Premium only (owner 12-15)
+          ...programForViewer(program, unlocked),
           reviewCount,
           sponsor: program.companyId ? sponsors?.get(program.companyId) ?? null : null,
           following,

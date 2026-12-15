@@ -2,6 +2,7 @@ import { NextResponse } from 'next/server'
 
 import { getRequestT } from '@lib/i18n/server'
 import { resolveAuthenticatedUser } from '../agent-auth/lib/authHelpers'
+import { hasPremiumAccess } from '@lib/premium/access.server'
 import { countReviewsByCompany } from '@lib/supabase/companies.server'
 import {
   filterPrograms,
@@ -11,6 +12,7 @@ import {
   parseProgramCohort,
   parseProgramStatus,
   programSponsorFlags,
+  programsForViewer,
 } from '@lib/supabase/programs.server'
 
 export const runtime = 'nodejs'
@@ -22,6 +24,8 @@ export const dynamic = 'force-dynamic'
  * Each program carries the Misaeng edge for its row: reviewCount (company interview reviews) and sponsor
  * ({ h1b, greenCard } from DOL filings; free summary, details stay Premium) — and `following` when signed in.
  * `counts` = programs per status over the category / cohort filter (the app's status segment).
+ * Last year's opening (lastOpened*), estimatedOpen and inPrepWindow only for Premium; others get prepLocked + hasLastYear
+ * and a list sorted without the estimate (owner 12-15).
  */
 export async function GET(request: Request) {
   try {
@@ -35,11 +39,15 @@ export async function GET(request: Request) {
       programSponsorFlags(),
       resolveAuthenticatedUser().catch(() => null),
     ])
-    const following = user?.uid ? await listFollowedProgramIds(user.uid) : new Set<string>()
+    const [following, unlocked] = await Promise.all([
+      user?.uid ? listFollowedProgramIds(user.uid) : Promise.resolve(new Set<string>()),
+      hasPremiumAccess(user).catch(() => false),
+    ])
     const scoped = filterPrograms(all, { category, cohort })
     const counts = { open: 0, opening_soon: 0, closed: 0, unknown: 0 }
     for (const p of scoped) counts[p.status] += 1
-    const programs = filterPrograms(scoped, { status }).map((p) => ({
+    // Last year's opening / the estimate / the prep window: Premium only (owner 12-15)
+    const programs = programsForViewer(filterPrograms(scoped, { status }), unlocked).map((p) => ({
       ...p,
       reviewCount: p.companyId ? reviewCounts[p.companyId] || 0 : 0,
       sponsor: p.companyId ? sponsors?.get(p.companyId) ?? null : null,

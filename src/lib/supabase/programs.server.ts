@@ -194,11 +194,16 @@ const STATUS_ORDER: Record<ProgramStatus, number> = { open: 0, opening_soon: 1, 
  * Open first (soonest deadline first, no deadline after dated ones), then opening soon (soonest opening first), then
  * not known yet, then closed; ties by company then title.
  */
-export function compareProgramsForList(a: PublicProgram, b: PublicProgram) {
+export function compareProgramsForList(a: PublicProgram, b: PublicProgram, options: { useEstimate?: boolean } = {}) {
+  const useEstimate = options.useEstimate ?? true
   const s = STATUS_ORDER[a.status] - STATUS_ORDER[b.status]
   if (s) return s
   const key = (p: PublicProgram) =>
-    p.status === 'open' ? p.closesOn : p.status === 'opening_soon' || p.status === 'unknown' ? p.opensOn ?? p.estimatedOpen?.date ?? null : null
+    p.status === 'open'
+      ? p.closesOn
+      : p.status === 'opening_soon' || p.status === 'unknown'
+        ? p.opensOn ?? (useEstimate ? p.estimatedOpen?.date ?? null : null)
+        : null
   const ka = key(a)
   const kb = key(b)
   if (ka !== kb) {
@@ -227,7 +232,7 @@ async function loadPrograms(): Promise<PublicProgram[]> {
   }
   const companies = new Map((await listActiveCompanies().catch(() => [])).map((c) => [c.id, c]))
   const today = todayInNewYork()
-  return (rows ?? []).map((row) => toPublic(row, companies, today)).sort(compareProgramsForList)
+  return (rows ?? []).map((row) => toPublic(row, companies, today)).sort((a, b) => compareProgramsForList(a, b))
 }
 
 /** Every program members may see, sorted for the list. Cached a minute (ERP edits show up within a minute). */
@@ -364,4 +369,52 @@ export async function deleteProgramDataForUser(userId: string) {
       if (!(error instanceof ProgramStoreError && error.setupRequired)) throw error
     }
   }
+}
+
+// MARK: last year's opening = Premium (owner 12-15)
+
+/** Days before the estimated opening (last year + 1) that count as "time to get ready" */
+export const PROGRAM_PREP_WINDOW_DAYS = 30
+
+export type ProgramLastYearView = {
+  /** Last year's opening exists for this program (free viewers get only this, never the date) */
+  hasLastYear: boolean
+  /** true = the viewer isn't Premium: lastOpened* / estimatedOpen / inPrepWindow are withheld */
+  prepLocked: boolean
+  /** Premium only: not open yet and the estimate is 0–30 days away; null when locked */
+  inPrepWindow: boolean | null
+}
+
+/**
+ * Last year's opening date, its source / confidence, the estimate made from it and the prep-window flag are Premium
+ * (owner 12-15; same check as the visa sponsor details). Free viewers get `prepLocked: true` + `hasLastYear` only.
+ */
+export function programForViewer<T extends PublicProgram>(program: T, unlocked: boolean, today = todayInNewYork()): T & ProgramLastYearView {
+  const hasLastYear = Boolean(program.lastOpenedOn)
+  if (!unlocked) {
+    return {
+      ...program,
+      lastOpenedOn: null,
+      lastOpenedSource: null,
+      lastOpenedConfidence: null,
+      estimatedOpen: null,
+      hasLastYear,
+      prepLocked: true,
+      inPrepWindow: null,
+    }
+  }
+  const days = !program.opensOn && program.estimatedOpen ? daysUntil(program.estimatedOpen.date, today) : null
+  return {
+    ...program,
+    hasLastYear,
+    prepLocked: false,
+    inPrepWindow: days !== null && days >= 0 && days <= PROGRAM_PREP_WINDOW_DAYS,
+  }
+}
+
+/** The list for one viewer: locked fields stripped and, for free viewers, sorted without the estimate (no leak by order). */
+export function programsForViewer<T extends PublicProgram>(programs: T[], unlocked: boolean): Array<T & ProgramLastYearView> {
+  const today = todayInNewYork()
+  const ordered = unlocked ? programs : [...programs].sort((a, b) => compareProgramsForList(a, b, { useEstimate: false }))
+  return ordered.map((p) => programForViewer(p, unlocked, today))
 }
