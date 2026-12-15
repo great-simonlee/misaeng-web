@@ -82,9 +82,11 @@ export async function saveBrokerageSettings(input: Partial<BrokerageSettings>, b
  * phone / email, published with the listing) under the brokerage from settings. Without an ERP agent the responsible
  * broker is named. Agent listings (source 'agent') are returned as they are.
  */
-export function misaengDisclosure(listing: HousingListing, brokerage: BrokerageSettings, photos: Map<string, string> = new Map()): HousingListedBy {
+export function misaengDisclosure(listing: HousingListing, brokerage: BrokerageSettings, profiles: AgentProfiles = new Map()): HousingListedBy {
   const erp = listing.listedBy
   if (erp?.source === 'agent') return erp
+  // The agent's Misaeng profile (by their email): photo (owner 2026-12-09) and current business phone (owner 2026-12-15)
+  const profile = erp?.email ? profiles.get(String(erp.email).trim().toLowerCase()) : undefined
   const agentName = erp?.agentName || brokerage.responsibleBroker || null
   const licenseType = erp?.agentName ? erp.licenseType : erp?.licenseType || (brokerage.responsibleBroker ? 'broker' : null)
   return {
@@ -92,28 +94,29 @@ export function misaengDisclosure(listing: HousingListing, brokerage: BrokerageS
     agentName,
     licenseType,
     licenseLabel: agentName ? erp?.licenseLabel || licenseTypeLabel(licenseType) : null,
-    phone: erp?.phone || brokerage.officePhone || null,
+    phone: profile?.phone || erp?.phone || brokerage.officePhone || null,
     email: erp?.email || listing.contactEmail || brokerage.officeEmail || null,
-    // The agent's Misaeng profile photo, found by their email (owner 2026-12-09)
-    photoUrl: (erp?.email && photos.get(String(erp.email).trim().toLowerCase())) || null,
+    photoUrl: profile?.photoUrl || null,
     responsibleBroker: brokerage.responsibleBroker || null,
     officeAddress: brokerage.officeAddress || null,
     source: 'misaeng',
   }
 }
 
-export function withMisaengDisclosure<T extends HousingListing>(listings: T[], brokerage: BrokerageSettings, photos: Map<string, string> = new Map()): T[] {
+export function withMisaengDisclosure<T extends HousingListing>(listings: T[], brokerage: BrokerageSettings, profiles: AgentProfiles = new Map()): T[] {
   return listings.map((listing) =>
     listing.listedBy?.source === 'agent'
       ? listing
-      : { ...listing, listedBy: misaengDisclosure(listing, brokerage, photos), tenantFees: listing.tenantFees ?? { brokerFee: 0 } },
+      : { ...listing, listedBy: misaengDisclosure(listing, brokerage, profiles), tenantFees: listing.tenantFees ?? { brokerFee: 0 } },
   )
 }
 
-const photoCache = new TtlCache<Map<string, string>>(60_000, 50)
+type AgentProfiles = Map<string, { photoUrl: string | null; phone: string | null }>
 
-/** Profile photos of the agents named on these Misaeng listings (email → URL), cached a minute. Never throws. */
-export async function agentPhotosForListings(listings: HousingListing[]): Promise<Map<string, string>> {
+const photoCache = new TtlCache<AgentProfiles>(60_000, 50)
+
+/** Profile photo + business phone of the agents named on these Misaeng listings (by email), cached a minute. Never throws. */
+export async function agentPhotosForListings(listings: HousingListing[]): Promise<AgentProfiles> {
   const emails = [
     ...new Set(
       listings
@@ -122,6 +125,6 @@ export async function agentPhotosForListings(listings: HousingListing[]): Promis
     ),
   ].sort()
   if (!emails.length) return new Map()
-  const { agentPhotosByEmail } = await import('./agentLicense.server')
-  return photoCache.get(emails.join(','), () => agentPhotosByEmail(emails)).catch(() => new Map())
+  const { agentProfilesByEmail } = await import('./agentLicense.server')
+  return photoCache.get(emails.join(','), () => agentProfilesByEmail(emails)).catch(() => new Map())
 }

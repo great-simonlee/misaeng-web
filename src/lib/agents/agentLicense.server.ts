@@ -243,6 +243,9 @@ export async function licensedOwners(uids: string[]) {
     .in('user_id', [...new Set(uids)].slice(0, 200))
     .eq('status', 'approved')
     .gte('expires_on', todayNY())
+    // A member with several approved rows (re-applied / renewed): the newest is set last and wins, the same row the
+    // agent's own profile shows and edits (latestRow). Unordered, an older row's phone showed on listings (12-15).
+    .order('created_at', { ascending: true })
     .returns<
       (Pick<
         Row,
@@ -293,30 +296,34 @@ export async function activeLicenseEmail(uid: string) {
 }
 
 /**
- * Profile photos of approved, unexpired agents by their business email (lower case → URL). The ERP's listings name
- * their agent by email only, so this is how a Misaeng listing gets its agent's photo (owner 2026-12-09). Never throws.
+ * Profile photo and business phone of approved agents by business email (the ERP names a Misaeng listing's agent by
+ * email only): a Misaeng listing shows its agent's photo (owner 2026-12-09) and the phone the agent keeps on their
+ * Misaeng profile, not the copy saved when the listing was published (owner 2026-12-15). Newest row per email wins.
+ * Never throws.
  */
-export async function agentPhotosByEmail(emails: string[]): Promise<Map<string, string>> {
-  const out = new Map<string, string>()
+export async function agentProfilesByEmail(
+  emails: string[],
+): Promise<Map<string, { photoUrl: string | null; phone: string | null }>> {
+  const out = new Map<string, { photoUrl: string | null; phone: string | null }>()
   const wanted = new Set(emails.map(normalizeAgentEmail).filter((e): e is string => Boolean(e)))
   if (!wanted.size) return out
   try {
-    if (!(await hasProfilePhotoColumn())) return out
-    const split = await hasSplitColumns()
+    const [split, photo] = await Promise.all([hasSplitColumns(), hasProfilePhotoColumn()])
     const { data, error } = await db()
       .from(TABLE)
-      .select(`contact, profile_photo_path${split ? `, ${SPLIT_COLUMNS}` : ''}`)
+      .select(`contact${photo ? ', profile_photo_path' : ''}${split ? `, ${SPLIT_COLUMNS}` : ''}`)
       .eq('status', 'approved')
       .gte('expires_on', todayNY())
-      .not('profile_photo_path', 'is', null)
+      .order('created_at', { ascending: false })
     if (error) return out
     for (const row of (data ?? []) as unknown as Pick<Row, 'contact' | 'contact_email' | 'contact_phone' | 'profile_photo_path'>[]) {
-      const email = normalizeAgentEmail(contactOf(row).email)
-      const url = agentProfilePhotoUrl(row.profile_photo_path)
-      if (email && url && wanted.has(email) && !out.has(email)) out.set(email, url)
+      const { email, phone } = contactOf(row)
+      const key = normalizeAgentEmail(email)
+      if (!key || !wanted.has(key) || out.has(key)) continue
+      out.set(key, { photoUrl: agentProfilePhotoUrl(row.profile_photo_path ?? null), phone })
     }
   } catch {
-    // No photo rather than no listing
+    // The listing's own copy rather than no listing
   }
   return out
 }
