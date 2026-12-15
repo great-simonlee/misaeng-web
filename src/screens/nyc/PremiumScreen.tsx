@@ -2,7 +2,7 @@
 
 import Link from 'next/link'
 import { usePathname, useRouter } from 'next/navigation'
-import { useCallback, useEffect, useState, type ReactNode } from 'react'
+import { useCallback, useEffect, useState, useSyncExternalStore, type ReactNode } from 'react'
 
 import { LoadingState } from '@components'
 import { useCity, useCityPath } from '@hooks/useCity'
@@ -143,10 +143,8 @@ export function PremiumScreen() {
           </div>
         </section>
 
-        <div className={byBrand('grid gap-10 lg:grid-cols-2 lg:gap-8', 'flex flex-col gap-10')}>
-          <Compare />
-          <Preview />
-        </div>
+        <Compare />
+        <Preview />
 
         {loading ? (
           <div className='py-10'>
@@ -314,19 +312,30 @@ function Benefit({
   )
 }
 
-/** Free vs Premium (owner 11-23, same rows as the app). Alert rows follow lib/push/alertTiers.server.ts. */
-const COMPARE_ROWS = [
-  ['community', 'yes', 'yes'],
-  ['jobAlerts', 'weekly', 'daily'],
-  ['visaNews', 'monFri', 'monFri'],
-  ['visa', 'no', 'yes'],
-  ['salary', 'no', 'yes'],
-  ['policy', 'no', 'yes'],
-] as const
+/**
+ * Free vs Premium (owner 12-15, same groups and rows as the app paywall): everything that is Premium now, grouped
+ * 비자·스폰서 / 인턴십 / 후기 / 알림, then 무료로 계속 and 무료로 받는 방법. Alert rows follow lib/push/alertTiers.server.ts.
+ */
+type CompareCell = 'yes' | 'no' | 'weekly' | 'weekdays' | 'listOnly' | 'fullTranslated' | 'verifiedOnly' | 'noVerification'
+const COMPARE_GROUPS: { id: string; tint: string; items: [id: string, free: CompareCell, premium: CompareCell][] }[] = [
+  { id: 'visa', tint: '#059669', items: [['sponsor', 'no', 'yes'], ['salary', 'no', 'yes']] },
+  {
+    id: 'internships',
+    tint: '#4078F2',
+    items: [['openDate', 'no', 'yes'], ['prep', 'no', 'yes'], ['prepPush', 'no', 'yes'], ['h1b', 'no', 'yes']],
+  },
+  { id: 'reviews', tint: '#F59E12', items: [['otherReviews', 'listOnly', 'fullTranslated']] },
+  { id: 'alerts', tint: '#7D3AED', items: [['jobAlerts', 'weekly', 'weekdays'], ['visaNews', 'verifiedOnly', 'noVerification']] },
+]
+/** The school / workplace verification gift (free until 3-31-2027) runs until Dec 31, 2026 in New York. */
+const VERIFY_GIFT_ENDS = Date.parse('2027-01-01T05:00:00Z')
+const noSubscribe = () => () => {}
 
 function Compare() {
   const t = useT('premium')
-  const cell = (value: (typeof COMPARE_ROWS)[number][1 | 2], premium: boolean) => {
+  // Client clock only (server snapshot false, no hydration mismatch): the verification gift row shows while it runs
+  const verifyGift = useSyncExternalStore(noSubscribe, () => Date.now() < VERIFY_GIFT_ENDS, () => false)
+  const cell = (value: CompareCell, premium: boolean) => {
     if (value === 'yes')
       return (
         <span
@@ -346,34 +355,70 @@ function Compare() {
         </svg>
       )
     return (
-      <span className={`text-[13.5px] leading-snug ${premium ? 'font-extrabold text-[var(--brand)]' : 'font-semibold text-[var(--muted-foreground)]'}`}>
+      <span className={`text-[12.5px] leading-snug ${premium ? 'font-extrabold text-[var(--brand)]' : 'font-semibold text-[var(--muted-foreground)]'}`}>
         {t(`compare.values.${value}`)}
       </span>
     )
   }
-  const grid = 'grid grid-cols-[minmax(0,1fr)_88px_88px] items-center gap-2 sm:grid-cols-[minmax(0,1fr)_140px_140px]'
+  const grid = 'grid grid-cols-[minmax(0,1fr)_76px_76px] items-center gap-2 sm:grid-cols-[minmax(0,1fr)_140px_140px]'
+  const ways = ['review', 'offer', ...(verifyGift ? ['verify'] : [])]
   return (
     <section className='flex flex-col gap-4'>
       <h2 className='px-1 text-[22px] font-extrabold tracking-tight text-[var(--foreground)]'>{t('compare.title')}</h2>
-      <div className='relative overflow-hidden rounded-[26px] bg-white px-5 shadow-[0_12px_32px_-20px_rgba(246,67,16,0.35)] ring-1 ring-[#F1E7E1] sm:px-7'>
+      <div className='relative overflow-hidden rounded-[26px] bg-white px-4 pb-2 shadow-[0_12px_32px_-20px_rgba(246,67,16,0.35)] ring-1 ring-[#F1E7E1] sm:px-7'>
         {/* Premium column band, top to bottom */}
-        <div aria-hidden className='absolute inset-y-2 right-3 w-[96px] rounded-[18px] bg-[#FFF4EE] sm:right-5 sm:w-[150px]' />
+        <div aria-hidden className='absolute inset-y-2 right-3 w-[84px] rounded-[18px] bg-[#FFF4EE] ring-1 ring-[#FFD9C8] sm:right-5 sm:w-[150px]' />
         <div role='table' aria-label={t('compare.title')} className='relative'>
           <div role='row' className={`${grid} py-4 text-center`}>
             <span role='columnheader' />
             <span role='columnheader' className='text-[13px] font-bold text-[var(--muted-foreground)]'>{t('compare.free')}</span>
             <span role='columnheader' className='text-[13px] font-extrabold text-[var(--brand)]'>{t('compare.premium')}</span>
           </div>
-          {COMPARE_ROWS.map(([id, free, premium]) => (
-            <div key={id} role='row' className={`${grid} border-t border-[#F0F1F3] py-3.5 text-center`}>
-              <span role='rowheader' className='text-left text-[14.5px] font-semibold text-[var(--foreground)]'>{t(`compare.rows.${id}`)}</span>
-              <span role='cell' className='flex justify-center'>{cell(free, false)}</span>
-              <span role='cell' className='flex justify-center'>{cell(premium, true)}</span>
+          {COMPARE_GROUPS.map((group) => (
+            <div key={group.id} role='rowgroup' className='pb-1'>
+              <div role='row' className='flex items-center gap-2 pb-1 pt-3'>
+                <span aria-hidden className='h-2 w-2 rounded-full' style={{ background: group.tint }} />
+                <span role='rowheader' className='text-[12.5px] font-bold tracking-wide text-[var(--muted)]'>{t(`compare.groups.${group.id}`)}</span>
+              </div>
+              {group.items.map(([id, free, premium], index) => (
+                <div key={id} role='row' className={`${grid} py-3 text-center ${index > 0 ? 'border-t border-[#F0F1F3]' : ''}`}>
+                  <span role='rowheader' className='text-left'>
+                    <span className='block text-[14.5px] font-semibold leading-snug text-[var(--foreground)]'>{t(`compare.items.${id}.title`)}</span>
+                    {id !== 'visaNews' ? (
+                      <span className='mt-0.5 block text-[12.5px] leading-snug text-[var(--muted)]'>{t(`compare.items.${id}.sub`)}</span>
+                    ) : null}
+                  </span>
+                  <span role='cell' className='flex justify-center'>{cell(free, false)}</span>
+                  <span role='cell' className='flex justify-center'>{cell(premium, true)}</span>
+                </div>
+              ))}
             </div>
           ))}
         </div>
       </div>
-      <p className='px-1 text-[12.5px] text-[var(--muted-foreground)]'>{t('compare.note')}</p>
+      <div className='flex items-start gap-2.5 rounded-[20px] bg-white/70 px-4 py-3.5 ring-1 ring-[#F1E7E1]'>
+        <span aria-hidden className='mt-0.5 inline-flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-[#059669] text-white'>
+          <svg viewBox='0 0 24 24' className='h-2.5 w-2.5' fill='none' stroke='currentColor' strokeWidth='3.6' strokeLinecap='round' strokeLinejoin='round'>
+            <path d='M5 12.5l4.5 4.5L19 7.5' />
+          </svg>
+        </span>
+        <p className='text-[13.5px] leading-relaxed text-[var(--muted-foreground)]'>
+          <span className='font-bold text-[var(--foreground)]'>{t('compare.alwaysFree.title')}</span>
+          <span className='mx-1.5 text-[#C5C8CE]'>·</span>
+          {t('compare.alwaysFree.body')}
+        </p>
+      </div>
+      <div className='flex flex-col gap-2.5 rounded-[20px] bg-white/70 px-4 py-3.5 ring-1 ring-[#FFD9C8]'>
+        <p className='text-[13.5px] font-bold text-[var(--foreground)]'>🎁 {t('freeWays.title')}</p>
+        <ul className='flex flex-col gap-2'>
+          {ways.map((key) => (
+            <li key={key} className='flex flex-wrap items-baseline gap-x-2 text-[13.5px] leading-snug'>
+              <span className='text-[var(--foreground)]'>{t(`freeWays.${key}`)}</span>
+              <span className='font-extrabold text-[var(--brand)]'>{t(`freeWays.${key}Reward`)}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
     </section>
   )
 }

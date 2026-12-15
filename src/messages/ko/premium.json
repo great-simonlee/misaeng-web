@@ -28,7 +28,7 @@
     },
     "alerts": {
       "title": "새 채용 공고 알림, 매일",
-      "body": "오후 1시쯤 새로 올라온 공고를 매일 알려드려요. 무료 회원은 매주 월요일에 모아서 받아요.",
+      "body": "평일 오후 1시쯤 새로 올라온 공고를 알려드려요. 무료는 매주 월요일에 모아서 받아요.",
       "chip": "앱 알림"
     },
     "more": {
@@ -52,11 +52,63 @@
     "values": {
       "weekly": "매주 월요일",
       "daily": "매일",
-      "monFri": "월 · 금"
+      "monFri": "월 · 금",
+      "weekdays": "평일 오후 1시",
+      "listOnly": "목록만",
+      "fullTranslated": "전체 + 번역",
+      "verifiedOnly": "인증 회원",
+      "noVerification": "인증 없이"
     },
     "note": "무료 공고 알림은 학교 · 직장 인증 회원에게 보내요",
     "locked": "잠김",
-    "included": "포함"
+    "included": "포함",
+    "groups": {
+      "visa": "비자 · 스폰서",
+      "internships": "인턴십",
+      "reviews": "후기",
+      "alerts": "알림"
+    },
+    "items": {
+      "sponsor": {
+        "title": "회사별 H-1B · 영주권 신청 이력",
+        "sub": "연도별 신청 건수 · 미국 노동부 자료"
+      },
+      "salary": {
+        "title": "직무별 기본급",
+        "sub": "미국 노동부 신고 자료 기준"
+      },
+      "openDate": {
+        "title": "작년 오픈일 · 올해 예상 시기",
+        "sub": "예: 작년엔 1월 15일에 열렸어요 · 1월 중순 예상"
+      },
+      "prep": {
+        "title": "곧 열릴 인턴십 · 준비 체크리스트",
+        "sub": "열리기 전에 ‘지원 준비할 때예요’ 배지로 알려드려요"
+      },
+      "prepPush": {
+        "title": "오픈 30일 전 준비 알림",
+        "sub": "팔로우한 인턴십 · Premium 구독자만"
+      },
+      "h1b": {
+        "title": "H-1B 스폰서 표시 · 필터",
+        "sub": "비자 · 영주권 이력도 바로 보기"
+      },
+      "otherReviews": {
+        "title": "다른 커뮤니티의 면접 · 직장 · 비자 후기",
+        "sub": "무료는 회사 · 직무 · 결과 목록만 보여요"
+      },
+      "jobAlerts": {
+        "title": "새 채용 공고 알림",
+        "sub": "무료 알림은 학교 · 직장 인증 회원에게 보내요"
+      },
+      "visaNews": {
+        "title": "비자 뉴스 · Visa Bulletin 알림"
+      }
+    },
+    "alwaysFree": {
+      "title": "무료로 계속",
+      "body": "내 커뮤니티 후기 · 채용 공고 · 하우징 · 맛집 · 중고거래 · 피드"
+    }
   },
   "preview": {
     "title": "이렇게 보여요",
@@ -290,5 +342,14 @@
       "OTHER_PARENT": "다른 부모님이 결제 중이에요",
       "ALREADY_PAID_BY_YOU": "이미 결제 중이에요"
     }
+  },
+  "freeWays": {
+    "title": "Premium 무료로 받는 방법",
+    "review": "좋은 후기 쓰기 (AI 점수 4점 이상)",
+    "reviewReward": "3개월 무료",
+    "offer": "오퍼까지 인증하면",
+    "offerReward": "3개월 더 무료",
+    "verify": "12월 31일까지 학교 · 직장 인증",
+    "verifyReward": "2027년 3월 31일까지 무료"
   }
 }

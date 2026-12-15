@@ -28,7 +28,7 @@
     },
     "alerts": {
       "title": "New job alerts every day",
-      "body": "New postings around 1 PM every day, weekends included. Free members get one weekly digest on Mondays.",
+      "body": "Get new job postings around 1 PM every weekday. Free members get a weekly roundup on Mondays.",
       "chip": "App push"
     },
     "more": {
@@ -52,11 +52,63 @@
     "values": {
       "weekly": "Mondays",
       "daily": "Every day",
-      "monFri": "Mon & Fri"
+      "monFri": "Mon & Fri",
+      "weekdays": "Weekdays 1 PM",
+      "listOnly": "List only",
+      "fullTranslated": "Full + translated",
+      "verifiedOnly": "Verified members",
+      "noVerification": "No verification"
     },
     "note": "Free job alerts go to school or workplace verified members",
     "locked": "Locked",
-    "included": "Included"
+    "included": "Included",
+    "groups": {
+      "visa": "Visa & sponsors",
+      "internships": "Internships",
+      "reviews": "Reviews",
+      "alerts": "Alerts"
+    },
+    "items": {
+      "sponsor": {
+        "title": "H-1B & green card filings by company",
+        "sub": "Yearly filing counts · U.S. Dept. of Labor data"
+      },
+      "salary": {
+        "title": "Base pay by role",
+        "sub": "From U.S. Dept. of Labor filings"
+      },
+      "openDate": {
+        "title": "Last year’s opening date & this year’s estimate",
+        "sub": "e.g. Opened Jan 15 last year · Expected mid-January"
+      },
+      "prep": {
+        "title": "Opening-soon internships & prep checklist",
+        "sub": "A “Time to get ready” badge before applications open"
+      },
+      "prepPush": {
+        "title": "Prep reminder 30 days before opening",
+        "sub": "For internships you follow · Premium subscribers only"
+      },
+      "h1b": {
+        "title": "H-1B sponsor tags & filter",
+        "sub": "Visa & green card history one tap away"
+      },
+      "otherReviews": {
+        "title": "Interview, job & visa reviews from other communities",
+        "sub": "Free shows the list only: company · role · result"
+      },
+      "jobAlerts": {
+        "title": "New job posting alerts",
+        "sub": "Free alerts go to members with a verified school or workplace"
+      },
+      "visaNews": {
+        "title": "Visa news & Visa Bulletin alerts"
+      }
+    },
+    "alwaysFree": {
+      "title": "Always free",
+      "body": "Your community’s reviews · Job postings · Housing · Food · Market · Feed"
+    }
   },
   "preview": {
     "title": "Here's how it looks",
@@ -290,5 +342,14 @@
       "OTHER_PARENT": "Another parent pays",
       "ALREADY_PAID_BY_YOU": "You already pay"
     }
+  },
+  "freeWays": {
+    "title": "Ways to get Premium free",
+    "review": "Write a great review (AI score 4+)",
+    "reviewReward": "3 months free",
+    "offer": "Verify your offer too",
+    "offerReward": "3 more months free",
+    "verify": "Verify your school or workplace by Dec 31",
+    "verifyReward": "Free until Mar 31, 2027"
   }
 }

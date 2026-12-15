@@ -28,7 +28,7 @@
     },
     "alerts": {
       "title": "Thông báo việc làm mới mỗi ngày",
-      "body": "Tin tuyển dụng mới vào khoảng 1 giờ chiều mỗi ngày, kể cả cuối tuần. Thành viên miễn phí nhận một bản tổng hợp vào thứ Hai hằng tuần.",
+      "body": "Nhận tin tuyển dụng mới vào khoảng 1 giờ chiều các ngày trong tuần. Thành viên miễn phí nhận bản tổng hợp vào thứ Hai hằng tuần.",
       "chip": "Thông báo app"
     },
     "more": {
@@ -52,11 +52,63 @@
     "values": {
       "weekly": "Thứ Hai",
       "daily": "Mỗi ngày",
-      "monFri": "Thứ Hai & thứ Sáu"
+      "monFri": "Thứ Hai & thứ Sáu",
+      "weekdays": "1 giờ chiều T2–T6",
+      "listOnly": "Chỉ danh sách",
+      "fullTranslated": "Đầy đủ + bản dịch",
+      "verifiedOnly": "Đã xác minh",
+      "noVerification": "Không cần xác minh"
     },
     "note": "Thông báo việc làm miễn phí chỉ gửi cho thành viên đã xác minh trường hoặc nơi làm việc",
     "locked": "Đã khóa",
-    "included": "Có"
+    "included": "Có",
+    "groups": {
+      "visa": "Visa & bảo lãnh",
+      "internships": "Thực tập",
+      "reviews": "Review",
+      "alerts": "Thông báo"
+    },
+    "items": {
+      "sponsor": {
+        "title": "Hồ sơ H-1B & thẻ xanh của từng công ty",
+        "sub": "Số hồ sơ theo năm · dữ liệu Bộ Lao động Mỹ"
+      },
+      "salary": {
+        "title": "Lương cơ bản theo vị trí",
+        "sub": "Theo hồ sơ nộp cho Bộ Lao động Mỹ"
+      },
+      "openDate": {
+        "title": "Ngày mở năm ngoái & dự kiến năm nay",
+        "sub": "VD: Năm ngoái mở ngày 15/1 · Dự kiến giữa tháng 1"
+      },
+      "prep": {
+        "title": "Thực tập sắp mở & danh sách chuẩn bị",
+        "sub": "Huy hiệu “Đến lúc chuẩn bị rồi” trước khi mở đơn"
+      },
+      "prepPush": {
+        "title": "Nhắc chuẩn bị trước 30 ngày",
+        "sub": "Cho chương trình bạn theo dõi · chỉ người đăng ký Premium"
+      },
+      "h1b": {
+        "title": "Nhãn & bộ lọc bảo lãnh H-1B",
+        "sub": "Xem ngay lịch sử visa & thẻ xanh"
+      },
+      "otherReviews": {
+        "title": "Review phỏng vấn, công việc & visa từ cộng đồng khác",
+        "sub": "Miễn phí chỉ xem danh sách: công ty · vị trí · kết quả"
+      },
+      "jobAlerts": {
+        "title": "Thông báo việc làm mới",
+        "sub": "Thông báo miễn phí chỉ gửi cho thành viên đã xác minh trường hoặc nơi làm việc"
+      },
+      "visaNews": {
+        "title": "Thông báo tin visa & Visa Bulletin"
+      }
+    },
+    "alwaysFree": {
+      "title": "Luôn miễn phí",
+      "body": "Review trong cộng đồng của bạn · Tin tuyển dụng · Nhà ở · Ăn uống · Chợ đồ cũ · Bảng tin"
+    }
   },
   "preview": {
     "title": "Trông sẽ như thế này",
@@ -290,5 +342,14 @@
       "OTHER_PARENT": "Phụ huynh khác đang trả",
       "ALREADY_PAID_BY_YOU": "Bạn đang trả cho con rồi"
     }
+  },
+  "freeWays": {
+    "title": "Cách nhận Premium miễn phí",
+    "review": "Viết review chất lượng (điểm AI từ 4)",
+    "reviewReward": "Miễn phí 3 tháng",
+    "offer": "Xác minh thêm offer",
+    "offerReward": "Thêm 3 tháng miễn phí",
+    "verify": "Xác minh trường hoặc nơi làm việc trước 31/12",
+    "verifyReward": "Miễn phí đến 31/3/2027"
   }
 }
