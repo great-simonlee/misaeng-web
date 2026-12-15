@@ -37,7 +37,9 @@ export async function GET(request: Request, context: RouteContext) {
           // Last year's opening / estimate / prep window: Premium only (owner 12-15)
           ...programForViewer(program, unlocked),
           reviewCount,
-          sponsor: program.companyId ? sponsors?.get(program.companyId) ?? null : null,
+          // H-1B / green card flags: Premium only too (owner 12-15); others get visaLocked
+          sponsor: unlocked && program.companyId ? sponsors?.get(program.companyId) ?? null : null,
+          visaLocked: !unlocked,
           following,
         },
         company: program.companySlug

@@ -22,7 +22,7 @@ export const dynamic = 'force-dynamic'
  * GET /api/programs?category=ib&cohort=junior_summer&status=open — program tracker list (owner 12-14).
  * Open to everyone, like postings. Sorted: open (nearest deadline first), opening soon, not known, closed.
  * Each program carries the Misaeng edge for its row: reviewCount (company interview reviews) and sponsor
- * ({ h1b, greenCard } from DOL filings; free summary, details stay Premium) — and `following` when signed in.
+ * ({ h1b, greenCard } from DOL filings; Premium only since 12-15, others get `visaLocked: true`) — and `following` when signed in.
  * `counts` = programs per status over the category / cohort filter (the app's status segment).
  * Last year's opening (lastOpened*), estimatedOpen and inPrepWindow only for Premium; others get prepLocked + hasLastYear
  * and a list sorted without the estimate (owner 12-15).
@@ -50,7 +50,9 @@ export async function GET(request: Request) {
     const programs = programsForViewer(filterPrograms(scoped, { status }), unlocked).map((p) => ({
       ...p,
       reviewCount: p.companyId ? reviewCounts[p.companyId] || 0 : 0,
-      sponsor: p.companyId ? sponsors?.get(p.companyId) ?? null : null,
+      // H-1B / green card flags: Premium only too (owner 12-15); others get visaLocked
+      sponsor: unlocked && p.companyId ? sponsors?.get(p.companyId) ?? null : null,
+      visaLocked: !unlocked,
       following: following.has(p.id),
     }))
     return NextResponse.json({ programs, counts }, { headers: { 'Cache-Control': 'no-store' } })
