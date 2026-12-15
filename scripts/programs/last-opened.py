@@ -37,6 +37,10 @@ How to use (next year: season 2027, window 2025-09-01 … 2027-05-31 by default)
     #          --log FILE.jsonl                 every classified snapshot with the text snippet that decided it
     CSV columns: company,title,url[,apply_url][,season]   (header row required; season = cycle year to look for,
     default = the year in the title minus one, e.g. "2027 Summer Analyst" → look for the 2026 cycle).
+    Same-year openings (supabase/programs_last_opened_2026b.sql, 12-15): a CSV of the programs to fill with season=2027
+    and --from 20250901 --to <today> finds the opening that happened this calendar year for next year's season.
+    "Open" evidence also lists posting dates the page carries ("Date posted: …", "Posted 20-Jul-2026", JSON-LD
+    datePosted) — check them by hand: Five Rings re-dates postings, D. E. Shaw's datePosted is the render time.
     Seed SQL: the values(...) rows of supabase/programs_seed_YYYY.sql (company_name, title, program_url, apply_url).
     URLs that name the title year (job postings like …-summer-2027-5890) are looked up by PREFIX with the previous
     year (…-summer-2026*), because last year's posting had a different URL.
@@ -50,7 +54,9 @@ Rules (read before you copy anything into SQL)
   * The classifier is a few regexes — open each source_url (and the snapshot before it) in a browser and confirm the
     page really shows the cycle opening before you write an UPDATE. Then write idempotent UPDATEs guarded by
     "last_opened_on is null" so staff edits survive (see supabase/programs_last_opened_2026.sql).
-  * Be polite to archive.org: one request at a time, ≥1.5 s apart, back off on 429/503 (30 s, max 3 tries).
+  * Be polite to archive.org: one request at a time, ≥5 s apart (--delay, minimum 5), back off on 502/503/504 (30 s,
+    max 3 tries). A 429 (or 3 requests in a row refused (403) or given up) STOPS the run (exit 3) — never
+    work around a block; rerun later with the same --cache and nothing already fetched is requested again.
     stdlib only, no third-party packages.
 """
 
@@ -70,7 +76,7 @@ import urllib.parse
 import urllib.request
 
 UA = "MisaengJobsBot/1.0 (+https://misaeng.com; talent@misaeng.com)"
-DELAY = 1.5
+DELAY = 5.0
 _last_request = 0.0
 
 
@@ -85,9 +91,17 @@ def _gunzip(data):
     return data
 
 
+class Blocked(Exception):
+    """archive.org said 429 (or kept refusing) — stop the whole run, never work around it."""
+
+
+_fails_in_a_row = 0
+
+
 def fetch(url, cache_dir=None, max_bytes=4_000_000, tries=3):
-    """GET url politely. Returns (status, bytes) or (None, b'') after giving up."""
-    global _last_request
+    """GET url politely. Returns (status, bytes) or (None, b'') after giving up.
+    Raises Blocked on 429, or after 3 requests in a row that were refused (403) or gave up (likely blocked)."""
+    global _last_request, _fails_in_a_row
     key = None
     if cache_dir:
         key = os.path.join(cache_dir, hashlib.sha1(url.encode()).hexdigest() + ".gz")
@@ -106,20 +120,35 @@ def fetch(url, cache_dir=None, max_bytes=4_000_000, tries=3):
                 data = _gunzip(r.read(max_bytes))
                 status = r.status
         except urllib.error.HTTPError as e:
-            if e.code in (429, 503, 504, 502):
+            if e.code == 429:
+                raise Blocked(f"HTTP {e.code} from {url[:90]}")
+            if e.code == 403 and "archive.org" in url:
+                # the Wayback excludes some sites (e.g. *.myworkdayjobs.com → 403 for that URL only); a real block
+                # refuses everything, so stop after 3 refusals in a row
+                _fails_in_a_row += 1
+                if _fails_in_a_row >= 3:
+                    raise Blocked(f"3 refusals in a row (last HTTP 403 from {url[:90]})")
+                print(f"  ! 403 — archive.org excludes this URL ({url[:90]})", file=sys.stderr)
+                return 403, b""
+            if e.code in (503, 504, 502):
                 print(f"  ! {e.code} — backing off 30 s ({url[:90]})", file=sys.stderr)
                 time.sleep(30)
                 continue
+            _fails_in_a_row = 0
             return e.code, b""
         except Exception as e:  # timeouts, resets
             print(f"  ! {type(e).__name__} — retry in 30 s ({url[:90]})", file=sys.stderr)
             time.sleep(30)
             continue
+        _fails_in_a_row = 0
         if cache_dir and status == 200:
             os.makedirs(cache_dir, exist_ok=True)
             with gzip.open(key, "wb") as f:
                 f.write(data)
         return status, data
+    _fails_in_a_row += 1
+    if _fails_in_a_row >= 3:
+        raise Blocked(f"3 requests in a row failed (last {url[:90]})")
     return None, b""
 
 
@@ -253,6 +282,16 @@ def apply_links(raw, season):
     return hits
 
 
+def posted_dates(raw):
+    """Posting dates the page itself carries: JSON-LD "datePosted", <time datetime>, "Date posted: Jan. 15, 2026",
+    "Posted 20-Jul-2026". Review hint only — some firms re-date postings, and some datePosted values are render times."""
+    s = raw.decode("utf-8", "replace")
+    out = re.findall(r'"datePosted"\s*:\s*"(20\d\d-\d\d?-\d\d?)', s)
+    out += re.findall(r"(?i)date\s*posted:?\s*(?:<[^>]+>\s*)*([A-Z][a-z]{2,8}\.*\s+\d{1,2},\s+20\d\d)", s)
+    out += re.findall(r"\bPosted\s+(\d{1,2}-[A-Z][a-z]{2}-20\d\d)", s)
+    return list(dict.fromkeys(out))[:3]
+
+
 def classify(raw, season, url_names_season=False, snap_year=None):
     """→ (state, evidence, printed_open_date|None).  state ∈ before/open/after/unknown.
     printed_open_date = a date printed next to "will open" (year-less dates take the snapshot's year)."""
@@ -367,6 +406,8 @@ def search(url, title_year, season, frm, to, cache, max_fetch, log):
         ts, orig = daily[i]
         status, raw = fetch(f"http://web.archive.org/web/{ts}id_/{orig}", cache)
         st = classify(raw, season, names_season, int(ts[:4])) if status == 200 else ("unknown", f"HTTP {status}", None)
+        if st[0] == "open" and (pd := posted_dates(raw)):
+            st = (st[0], st[1] + f"  [page posted date(s): {', '.join(pd)}]", st[2])
         states[i] = st
         if log:
             log.write(json.dumps({"url": url, "ts": ts, "orig": orig, "state": st[0], "evidence": st[1],
@@ -444,10 +485,10 @@ def main():
     ap.add_argument("--season", type=int, help="cycle year to look for (default: title year − 1)")
     ap.add_argument("--from", dest="frm"); ap.add_argument("--to")
     ap.add_argument("--only"); ap.add_argument("--max-fetch", type=int, default=7)
-    ap.add_argument("--cache"); ap.add_argument("--log"); ap.add_argument("--delay", type=float, default=1.5)
+    ap.add_argument("--cache"); ap.add_argument("--log"); ap.add_argument("--delay", type=float, default=5.0)
     ap.add_argument("--no-apply-url", action="store_true", help="skip apply_url lookups")
     a = ap.parse_args()
-    DELAY = max(1.5, a.delay)
+    DELAY = max(5.0, a.delay)
     rows = read_seed(a.seed) if a.seed else read_csv(a.csv)
     if a.season:
         for r in rows:
@@ -459,6 +500,14 @@ def main():
             "suggested_date", "confidence", "source_url", "evidence"]
     print("\t".join(cols)); sys.stdout.flush()
     done = {}
+    try:
+        run(rows, a, log, done)
+    except Blocked as e:
+        print(f"STOPPED — archive.org block: {e}. Rerun later with the same --cache.", file=sys.stderr)
+        sys.exit(3)
+
+
+def run(rows, a, log, done):
     for r in rows:
         season = season_of(r)
         m = re.search(r"(20\d\d)", r["title"]); title_year = int(m.group(1)) if m else None
