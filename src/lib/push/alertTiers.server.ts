@@ -1,6 +1,8 @@
 import { rest as premiumRest } from '@lib/premium/entitlements.server'
 import { listPublicPostings } from '@lib/supabase/jobPostings.server'
 
+import { SWITCH_NOTICE_TEXT, weeklyPostingsTexts, type LocalizedText } from './pushTexts'
+
 /*
  * New job posting alerts by plan (owner 11-22, live from the day Premium payments open):
  *   Premium members  → every postings push (Mon–Fri 13:00), verified or not (they paid for it)
@@ -48,8 +50,9 @@ export async function listPremiumUids({ paidOnly = false }: { paidOnly?: boolean
 }
 
 export type WeeklyText = {
-  title: { ko: string; en: string }
-  body: { ko: string; en: string }
+  /** Every app language (pushTexts.ts) */
+  title: LocalizedText
+  body: LocalizedText
   postingCount: number
 }
 
@@ -65,37 +68,10 @@ export async function weeklyPostingsText(now = Date.now()): Promise<WeeklyText |
     byCompany.set(p.company.id, entry)
   }
   const companies = [...byCompany.values()].sort((a, b) => b.count - a.count).map((c) => c.name)
-  const n = fresh.length
-  const c = companies.length
-  const top = companies.slice(0, 3).join(', ')
-  const more = c > 3
-  return {
-    title: { ko: '미생 · 이번 주 채용 공고', en: 'Misaeng · This week’s job postings' },
-    body:
-      n === 1
-        ? {
-            ko: `지난 한 주 ${companies[0]} · ${fresh[0].title} 공고가 올라왔어요`,
-            en: `New posting this past week: ${companies[0]} · ${fresh[0].title}`,
-          }
-        : c === 1
-          ? {
-              ko: `지난 한 주 ${companies[0]}에서 새 채용 공고 ${n}개가 올라왔어요`,
-              en: `${n} new job postings from ${companies[0]} this past week`,
-            }
-          : {
-              ko: `지난 한 주 ${c}개 회사에서 새 채용 공고 ${n}개가 올라왔어요 · ${top}${more ? ' 외' : ''}`,
-              en: `${n} new job postings from ${c} companies this past week · ${top}${more ? ' and more' : ''}`,
-            },
-    postingCount: n,
-  }
+  return { ...weeklyPostingsTexts({ count: fresh.length, companies, firstTitle: fresh[0].title }), postingCount: fresh.length }
 }
 
 /** One-time notice to free members when the tiers switch on. */
 export const SWITCH_NOTICE_KEY = 'alert-tiers:switch-notice:v1'
-export const SWITCH_NOTICE = {
-  title: { ko: '새 채용 공고 알림이 바뀌었어요', en: 'Job posting alerts have changed' },
-  body: {
-    ko: '이제 무료 회원은 매주 월요일에 한 주 공고를 모아서 받아요. 매일 받으려면 미생 Premium을 시작해 보세요.',
-    en: 'Free members now get one weekly digest on Mondays. Start Misaeng Premium to get new postings every weekday.',
-  },
-}
+/** Texts in every app language: pushTexts.ts */
+export const SWITCH_NOTICE = SWITCH_NOTICE_TEXT

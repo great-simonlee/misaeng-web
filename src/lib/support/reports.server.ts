@@ -65,7 +65,7 @@ export async function notifyFeedbackShipped(noteId: string) {
     userIds,
     build: (t, locale) => ({
       title: t('api.support.push.feedbackShippedTitle'),
-      body: t('api.support.push.feedbackShippedBody', { title: locale === 'en' && note.title_en ? note.title_en : note.title }),
+      body: t('api.support.push.feedbackShippedBody', { title: locale !== 'ko' && note.title_en ? note.title_en : note.title }),
       data: { type: 'dev_note', noteId: note.id },
     }),
   })

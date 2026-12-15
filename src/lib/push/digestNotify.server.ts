@@ -1,6 +1,6 @@
 import { BRAND_CONFIG } from '@lib/brand'
-import type { Locale } from '@lib/i18n/locales'
 import { notifyUsersInChunks } from './notify.server'
+import { parseLocalizedText, pickText, type LocalizedText } from './pushTexts'
 import { isVerificationGateOn } from '@lib/verification/memberGate.server'
 
 import { verifiedAlertAudience } from './postingAlerts.server'
@@ -25,7 +25,9 @@ import {
  *   postings_digest  "12개 회사에서 새 채용 공고 18개가 올라왔어요 · …"  (switch `posting`, Mon–Fri 13:00)
  *   visa_news_digest "H-1B 추첨 등록 기간 발표 … 외 새 소식 2건"        (switch `visa_news`, Mon / Fri 17:00)
  *   visa_bulletin    "3월 Visa Bulletin이 나왔어요 · EB-2 한국 2주 …"    (switch `visa_news`)
- * The ERP sends the text in ko + en (vi devices get en). Once per dedupeKey (notification_dedupe), so a retried ERP
+ * Language (owner 2026-12-15: every notification in the member's app language, not their community's): since 12-15 the
+ * ERP sends every text as { ko, en, vi, 'zh-Hans', 'zh-Hant', ja, th } and each member gets their app language
+ * (notify.server.ts → push_devices.locale); a language the ERP left out (an older ERP sends only ko + en) reads en. Once per dedupeKey (notification_dedupe), so a retried ERP
  * step never sends it twice.
  * postings_digest per community (owner 2026-12-14): the ERP also sends `spaces: { ko: { title, body, postingId? }, … }`
  * counting only the postings that space sees (misaeng-web lib/jobs/postingSpace.ts, ellieo-erp postingSpaceRules); each
@@ -41,7 +43,7 @@ const SWITCH: Record<DigestKind, PushType> = {
   visa_bulletin: 'visa_news',
 }
 
-type Text = { ko: string; en: string }
+type Text = LocalizedText
 
 type SpaceDigest = { title: Text; body: Text; postingId: string }
 
@@ -72,13 +74,7 @@ async function usersBySpace(userIds: string[]): Promise<Map<CommunitySpace, stri
   return out
 }
 
-function text(value: unknown, max: number): Text | null {
-  const v = (value || {}) as Record<string, unknown>
-  const clean = (s: unknown) => String(s ?? '').replace(/\s+/g, ' ').trim().slice(0, max)
-  const ko = clean(v.ko)
-  const en = clean(v.en) || ko
-  return ko ? { ko, en } : null
-}
+const text = parseLocalizedText
 
 /** → { sent, users } | { error } */
 export async function broadcastDigest(kind: DigestKind, body: Record<string, unknown>) {
@@ -112,7 +108,7 @@ export async function broadcastDigest(kind: DigestKind, body: Record<string, unk
   if (kind === 'postings_digest' && id('postingId')) data.postingId = id('postingId')
   if (kind === 'visa_news_digest' && id('newsId')) data.newsId = id('newsId')
 
-  const pick = (t: Text, locale: Locale) => (locale === 'ko' ? t.ko : t.en)
+  const pick = pickText
   const userIds = await listPushUserIds()
   const perSpace = kind === 'postings_digest' ? spaceDigests(body.spaces) : null
   if (perSpace) {
@@ -165,7 +161,7 @@ async function sendTieredPostings(
   weekly: Awaited<ReturnType<typeof weeklyPostingsText>>,
   audience: (userIds: string[]) => Promise<string[]>,
 ) {
-  const pick = (t: Text, locale: Locale) => (locale === 'ko' ? t.ko : t.en)
+  const pick = pickText
   const postingId = typeof body.postingId === 'string' ? body.postingId.trim().slice(0, 120) : ''
   const userIds = await listPushUserIds()
   const paid = userIds.filter((uid) => premium.has(uid))

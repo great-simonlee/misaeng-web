@@ -23,7 +23,8 @@ export const dynamic = 'force-dynamic'
  * { type: 'verification', uid, kind: 'instagram', result: 'approved' | 'rejected' } — a verification was reviewed
  * { type: 'job_review_test', email, source, orgId, target, post: { id, title, createdAt } } — admin test of the
  *   new-job-review push in the Misaeng ERP app, to that admin's own devices only (answers { devices, sent })
- * { type: 'postings_digest' | 'visa_news_digest' | 'visa_bulletin', title: {ko,en}, body: {ko,en}, dedupeKey,
+ * { type: 'postings_digest' | 'visa_news_digest' | 'visa_bulletin', title: {ko,en,vi,zh-Hans,zh-Hant,ja,th}, body: {…same},
+ *   dedupeKey, (older ERP: ko + en only — the rest read en; each member gets their app language, owner 12-15)
  *   postingId? / newsId? } — the ERP's scheduled runs (Mon / Wed / Fri) and a Visa Bulletin publish → verified app
  *   users (school / approved workplace) + paid Premium members (lib/push/digestNotify.server.ts, verifiedAlertAudience)
  * { type: 'staff_email', to, subject, text, html } — a report mail from the ERP (scheduled runs) to a @misaeng.com

@@ -1,5 +1,5 @@
 import { getT } from '@lib/i18n/server'
-import { LOCALES, type Locale } from '@lib/i18n/locales'
+import { APP_LOCALES, type AppLocale } from '@lib/i18n/locales'
 import type { Translate } from '@lib/i18n/translate'
 import type { ApnsMessage } from './apns.server'
 
@@ -17,7 +17,7 @@ type Row = {
   id: string
   user_id: string
   type: string
-  content: Partial<Record<Locale, { title: string; body: string }>>
+  content: Partial<Record<AppLocale, { title: string; body: string }>>
   data: Record<string, string> | null
   thread_id: string | null
   created_at: string
@@ -82,7 +82,7 @@ async function rest<T>(path: string, init: RequestInit & { prefer?: string } = {
 export async function recordNotifications(input: {
   type: string
   userIds: string[]
-  build: (t: Translate, locale: Locale) => ApnsMessage
+  build: (t: Translate, locale: AppLocale) => ApnsMessage
   replaceThread?: boolean
 }): Promise<void> {
   if (!config() || input.userIds.length === 0) return
@@ -90,7 +90,8 @@ export async function recordNotifications(input: {
     const content: Row['content'] = {}
     let data: Record<string, string> = {}
     let threadId: string | null = null
-    for (const locale of LOCALES) {
+    // Every app language (owner 12-15): the list shows the one the app asks in (x-locale)
+    for (const locale of APP_LOCALES) {
       const message = input.build(await getT(locale), locale)
       content[locale] = { title: message.title, body: message.body }
       data = message.data ?? data
@@ -115,8 +116,11 @@ export async function recordNotifications(input: {
   }
 }
 
-function toItem(row: Row, locale: Locale): InboxItem {
-  const text = row.content[locale] ?? row.content.ko ?? row.content.en ?? Object.values(row.content)[0] ?? { title: '', body: '' }
+function toItem(row: Row, locale: AppLocale): InboxItem {
+  // Rows from before 12-15 have ko / en / vi only: other languages read English
+  const text =
+    row.content[locale] ?? (locale === 'ko' ? row.content.ko : row.content.en) ?? row.content.en ?? row.content.ko ??
+    Object.values(row.content)[0] ?? { title: '', body: '' }
   return {
     id: row.id,
     type: row.type,
@@ -133,7 +137,7 @@ function toItem(row: Row, locale: Locale): InboxItem {
 const NOT_SUPPORT = `&or=${encodeURIComponent('(thread_id.is.null,thread_id.not.like.support-*)')}`
 
 /** Newest first, `limit` per page; `cursor` = createdAt of the last item of the previous page. */
-export async function listNotifications(uid: string, locale: Locale, cursor: string | null, limit = 30) {
+export async function listNotifications(uid: string, locale: AppLocale, cursor: string | null, limit = 30) {
   const since = new Date(Date.now() - KEEP_DAYS * 86_400_000).toISOString()
   let query = `${TABLE}?user_id=eq.${encodeURIComponent(uid)}&created_at=gte.${encodeURIComponent(since)}` +
     `${NOT_SUPPORT}&select=id,user_id,type,content,data,thread_id,created_at,read_at&order=created_at.desc&limit=${limit + 1}`

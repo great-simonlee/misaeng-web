@@ -1,5 +1,4 @@
 import { todayInNewYork } from '@lib/company/postings'
-import type { Locale } from '@lib/i18n/locales'
 import { listPremiumUids } from '@lib/push/alertTiers.server'
 import { notifyUsersInChunks } from '@lib/push/notify.server'
 import { claimFirstTime } from '@lib/push/postEngagementNotify.server'
@@ -134,7 +133,7 @@ export async function runPrepReminders(options: { today?: string; dryRun?: boole
       notifyUsersInChunks({
         type: 'posting',
         userIds: recipients,
-        build: (_t, locale: Locale) => ({
+        build: (_t, locale) => ({
           ...prepReminderText(locale, {
             companyName: program.companyName,
             title: program.title,

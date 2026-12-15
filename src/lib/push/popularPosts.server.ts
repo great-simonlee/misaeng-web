@@ -14,6 +14,7 @@ import { isHeldPost } from '@lib/community/heldPosts'
 import { SUPER_ADMIN_EMAIL } from '@lib/support/staffPush.server'
 import type { CommunityPost } from '@/types/nyc'
 import { notifyUsersInChunks, previewText } from './notify.server'
+import { feedTitle, localizeFeedTitle } from './pushTexts'
 import { listPushUserIds, usersWithTypeOff } from './store.server'
 
 /*
@@ -192,20 +193,11 @@ function suggestText(
   c: { preview: string; hasPoll: boolean; pollVoters: number; resolved: boolean; isQuestion: boolean; comments: number },
 ): { title: string; body: string } {
   const body = previewText(c.preview, 80)
-  if (c.hasPoll && c.pollVoters > 0) {
-    const t = { ko: `📊 ${c.pollVoters}명이 투표했어요`, vi: `📊 ${c.pollVoters} người đã bình chọn`, en: `📊 ${c.pollVoters} people voted` }
-    return { title: t[locale], body }
-  }
-  if (c.isQuestion && c.resolved) {
-    const t = { ko: '✅ 답이 채택된 질문이에요', vi: '✅ Câu hỏi đã có câu trả lời', en: '✅ This question got its answer' }
-    return { title: t[locale], body }
-  }
-  if (c.comments >= 3) {
-    const t = { ko: `💬 댓글 ${c.comments}개가 달린 글`, vi: `💬 ${c.comments} bình luận đang bàn tán`, en: `💬 ${c.comments} people are talking about this` }
-    return { title: t[locale], body }
-  }
-  const t = { ko: '🔥 오늘의 인기 글', vi: '🔥 Bài viết nổi bật hôm nay', en: "🔥 Today's popular post" }
-  return { title: t[locale], body }
+  // Headlines in every app language: pushTexts.ts (sent in each member's language when left unchanged)
+  if (c.hasPoll && c.pollVoters > 0) return { title: feedTitle('poll', locale, c.pollVoters), body }
+  if (c.isQuestion && c.resolved) return { title: feedTitle('resolved', locale), body }
+  if (c.comments >= 3) return { title: feedTitle('comments', locale, c.comments), body }
+  return { title: feedTitle('popular', locale), body }
 }
 
 async function sentPostIds(): Promise<Set<string>> {
@@ -582,11 +574,13 @@ export async function sendPopularPost(input: { postId: string; title: string; bo
     }).catch((error) => console.error('Popular push recipients insert error:', error))
   }
 
+  // A suggested headline left as is goes out in each member's app language (owner 12-15); the operator's own text as written
+  const localized = localizeFeedTitle(title)
   notifyUsersInChunks({
     type: 'popular_post',
     userIds: recipients,
-    build: () => ({
-      title,
+    build: (_t, locale) => ({
+      title: localized ? localized(locale) : title,
       body,
       data: { type: POPULAR_PUSH_KIND, postId: post.id, boardId: 'feed', board: 'feed', space: audience.space, sendId },
       threadId: 'popular-post',

@@ -1,4 +1,4 @@
-import type { Locale } from './locales'
+import type { AppLocale } from './locales'
 
 /**
  * 화면 문구 번역기. 서버·클라이언트 공용 (I/O 없음).
@@ -81,7 +81,7 @@ function reviewMarker(key: string): string {
   return out
 }
 
-export function createTranslator(messages: MessageTree, locale: Locale): Translate {
+export function createTranslator(messages: MessageTree, locale: AppLocale): Translate {
   let plural: Intl.PluralRules | null = null
   return (key, params) => {
     let template: string | undefined

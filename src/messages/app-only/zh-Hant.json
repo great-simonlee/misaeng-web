@@ -1,0 +1,338 @@
+{
+  "api": {
+    "push": {
+      "comment": {
+        "title": "新留言",
+        "body": "{name}：{preview}",
+        "onPost": "你的貼文「{title}」有新留言"
+      },
+      "reply": {
+        "title": "新回覆",
+        "body": "{name} 回覆了你的留言：{preview}"
+      },
+      "posting": {
+        "title": "{company} 有新職缺",
+        "body": "{title}"
+      },
+      "credit": {
+        "title": "+{amount} Misaeng 點數",
+        "body": "{label} · 餘額{balance}"
+      },
+      "anonymous": "匿名",
+      "someone": "有人",
+      "verification": {
+        "instagram": {
+          "approved": {
+            "title": "Instagram 認證成功",
+            "body": "你的貼文現在會顯示「Instagram 已認證」徽章。"
+          },
+          "rejected": {
+            "title": "Instagram 認證未通過",
+            "body": "請到「我的」查看原因後再次申請。"
+          }
+        }
+      },
+      "reviewDocs": {
+        "deleted": {
+          "title": "認證文件已刪除",
+          "body": "你的認證文件已於 {date} 永久刪除，僅保留認證結果。"
+        },
+        "expired": {
+          "title": "請重新提交文件",
+          "body": "我們未能在7天內審核你的文件，文件已於 {date} 永久刪除。你可以到心得頁面重新認證。"
+        },
+        "approved": {
+          "title": "心得認證成功",
+          "body": "你的心得已通過認證，提交的文件將在72小時內永久刪除。"
+        },
+        "rejected": {
+          "title": "心得認證未通過",
+          "body": "請到「我的」>「認證紀錄」查看原因。你提交的文件將在72小時內永久刪除。"
+        }
+      },
+      "postRecommend": {
+        "title": "有人對你的貼文按讚",
+        "body": "{title}",
+        "bodyNoTitle": "點一下查看你的貼文。"
+      },
+      "postSave": {
+        "title": "有人收藏了你的貼文",
+        "body": "{title}",
+        "bodyNoTitle": "點一下查看你的貼文。"
+      },
+      "coffeeChat": {
+        "request": {
+          "title": "新的 Coffee Chat 邀請",
+          "body": "{name} 向你發出 Coffee Chat 邀請：{topic}"
+        },
+        "accepted": {
+          "title": "Coffee Chat 已確認",
+          "body": "{name} 接受了你的 Coffee Chat 邀請，請在 App 中查看時間和 Zoom 連結。"
+        },
+        "declined": {
+          "title": "Coffee Chat 邀請未被接受",
+          "body": "{name} 這次沒辦法接受你的 Coffee Chat 邀請。"
+        },
+        "cancelled": {
+          "title": "Coffee Chat 已取消",
+          "body": "{name} 取消了 Coffee Chat。"
+        },
+        "refunded": "暫扣的點數（{amount}）已退還。",
+        "times": {
+          "title": "對方回覆了 Coffee Chat 時間",
+          "body": "{name} 傳來方便的時間，選好時間並附上會議連結即可確認。"
+        },
+        "confirmed": {
+          "title": "Coffee Chat 已確認",
+          "body": "{name} 已確認時間，請在 App 中查看時間和連結。"
+        },
+        "retime": {
+          "title": "對方希望改時間",
+          "body": "{name} 希望改其他時間，請重新傳送你方便的時間。"
+        },
+        "expired": {
+          "title": "Coffee Chat 邀請已逾期",
+          "body": "截止前未確定時間，邀請已自動取消。"
+        }
+      },
+      "reviewQna": {
+        "asked": {
+          "title": "你收到新的職涯提問",
+          "body": "「{preview}」7天內回答即可獲得點數。"
+        },
+        "answered": {
+          "title": "你的提問收到回答了",
+          "body": "心得作者回答了你的提問。"
+        },
+        "declined": {
+          "title": "你的提問被婉拒了",
+          "body": "心得作者選擇不回答這個問題。"
+        },
+        "expired": {
+          "title": "你的提問已過期",
+          "body": "7天內沒有收到回答。"
+        },
+        "refunded": "已退還 {amount}P。"
+      },
+      "marketplace": {
+        "newInquiry": {
+          "title": "新詢問 · {listing}"
+        },
+        "message": {
+          "title": "新訊息 · {listing}"
+        }
+      },
+      "workplace": {
+        "approved": {
+          "title": "在職認證通過",
+          "body": "你的在職認證已通過，之後的貼文和留言都會立即公開。",
+          "bodyWithPosts": "你的在職認證已通過，{count}篇待審核的貼文已公開。"
+        },
+        "rejected": {
+          "title": "在職認證未通過",
+          "body": "請重新提交，或改用學校認證。待審核的貼文將在30天後刪除。",
+          "bodyWithReason": "原因：{reason} · 請重新提交，或改用學校認證。"
+        }
+      },
+      "parents": {
+        "joined": {
+          "title": "你的家長加入了 Misaeng",
+          "body": "{amount}P 邀請獎勵將在{days}天後入帳。",
+          "bodyNoReward": "你們的帳號已連結。"
+        }
+      },
+      "newJobReview": {
+        "title": "Misaeng · 面試求職心得",
+        "body": "有新的面試／求職心得！\n有問題就直接問學長姐吧。"
+      },
+      "newBoardPost": {
+        "food": {
+          "title": "Misaeng · 美食",
+          "body": "有新的美食貼文囉。"
+        },
+        "roommate": {
+          "title": "Misaeng · 室友與轉租",
+          "body": "有新的室友 / 轉租貼文囉。"
+        },
+        "status": {
+          "title": "Misaeng · CPT · OPT · 簽證 · 綠卡",
+          "body": "有新的簽證 / 綠卡心得囉。"
+        },
+        "jobReview": {
+          "title": "Misaeng · 面試求職心得",
+          "body": "有新的面試／求職心得！有問題就直接問學長姐吧。"
+        },
+        "anonymous": {
+          "title": "Misaeng · 動態",
+          "body": "動態有新貼文了。"
+        },
+        "feed": {
+          "title": "Misaeng · 動態",
+          "body": "動態有新貼文了。"
+        }
+      },
+      "family": {
+        "request": {
+          "title": "家長想連結帳號",
+          "body": "{name} 申請以家長身分與你連結，你可以接受或拒絕。"
+        },
+        "linked": {
+          "title": "已與孩子連結",
+          "body": "{name} 接受了你的連結申請。"
+        },
+        "unlinked": {
+          "title": "帳號已解除連結",
+          "parentBody": "你已不再與 {name} 連結。",
+          "childBody": "你已不再與 {name} 連結。"
+        },
+        "appleCancel": {
+          "title": "請自行取消 App Store 訂閱",
+          "body": "你已不再與 {name} 連結。若要停止下次扣款，請在 iPhone 設定中取消訂閱。"
+        },
+        "renewal": {
+          "title": "孩子的 Premium 即將續訂",
+          "body": "{name} 的 Premium 將於 {date} 以{price}續訂。"
+        },
+        "trial": {
+          "title": "孩子的免費試用即將結束",
+          "body": "{name} 的 Premium 首次扣款（{price}）將於 {date} 進行。"
+        },
+        "digest": {
+          "title": "今天的 Misaeng",
+          "body": "今天有{postings}個新職缺和{visaNews}則新簽證消息。",
+          "lastTitle": "Misaeng 最後一次更新通知",
+          "lastBody": "今天有{postings}個新職缺和{visaNews}則簽證消息。你的孩子會繼續收到通知。"
+        }
+      },
+      "agentLicense": {
+        "approved": {
+          "title": "房地產經紀人認證已完成",
+          "body": "你的美國房地產執照已通過認證（有效至 {until}），現在可以刊登物件了。"
+        },
+        "rejected": {
+          "title": "經紀人認證未通過",
+          "body": "有疑問請寄信至 info@misaeng.com，也可以隨時重新申請。"
+        }
+      },
+      "answerAdopted": {
+        "title": "你的回答被採納了",
+        "body": "提問者採納了你的回答：{preview}",
+        "bodyShort": "提問者採納了你的回答。"
+      },
+      "verificationGate": {
+        "alertNotice": {
+          "title": "新職缺通知",
+          "body": "完成學校或在職認證，就能繼續收到新職缺通知。"
+        }
+      },
+      "programOpen": {
+        "title": "{company} 開放申請了",
+        "body": "{title} 現已開放申請。"
+      }
+    },
+    "support": {
+      "push": {
+        "housingTitle": "{name} 回覆了你",
+        "inquiryTitle": "你的詢問有回覆了",
+        "reportResolvedTitle": "你的檢舉已處理",
+        "reportResolvedBody": "我們已確認並處理，謝謝你一起守護 Misaeng。",
+        "reportDismissedBody": "我們確認過了，該內容沒有違反社群規範。謝謝你告訴我們。",
+        "feedbackShippedTitle": "你的建議已經在 Misaeng 實現了 🎉",
+        "feedbackShippedBody": "「{title}」——到「與 Misaeng 會員的對話」看看吧。"
+      }
+    },
+    "points": {
+      "push": {
+        "earned": {
+          "title": "+{amount} {name}",
+          "body": "{reason} · 餘額{balance}"
+        },
+        "clawback": {
+          "title": "{name} -{amount} 已收回",
+          "body": "已依規範收回點數 · 餘額{balance}"
+        },
+        "coffeeChat": {
+          "scheduled": {
+            "title": "Coffee Chat 已排定",
+            "body": "請到「我的」查看時間安排。"
+          },
+          "completed": {
+            "title": "Coffee Chat 已完成",
+            "body": "暫扣的 {name} 已扣除。"
+          },
+          "cancelled": {
+            "title": "Coffee Chat 已取消",
+            "body": "暫扣的 {name} 未被扣除。"
+          },
+          "no_show": {
+            "title": "Coffee Chat 被記為未出席",
+            "body": "你被記為未出席，暫扣的 {name} 已扣除。"
+          }
+        }
+      }
+    },
+    "familyMail": {
+      "child": "您的孩子",
+      "parent": "你的家長",
+      "someone": "有人"
+    },
+    "account": {
+      "deletedUser": "已刪除的使用者"
+    }
+  },
+  "credit": {
+    "ledger": {
+      "reasons": {
+        "food": "食記",
+        "status": "OPT、簽證與綠卡心得",
+        "job-review": "面試與求職",
+        "comment": "留言和回覆",
+        "school-verify": "學校 Email 認證",
+        "first-post": "首次發文",
+        "review-bonus": "最終結果審核獎勵",
+        "referral": "邀請碼被使用"
+      }
+    }
+  },
+  "points": {
+    "name": "Misaeng 點數",
+    "reasons": {
+      "welcome": "歡迎獎勵（首次學校或在職認證）",
+      "verify_instagram": "Instagram 認證",
+      "profile_complete": "完成個人檔案",
+      "checkin": "每日簽到",
+      "checkin_streak7": "連續簽到7天",
+      "referral": "邀請好友",
+      "comment": "留言",
+      "review": {
+        "base": "心得分享",
+        "detail": "分階段詳細心得",
+        "verified": "已附證明文件",
+        "pick": "獲選 Misaeng 精選",
+        "first_company": "該公司的第一篇心得",
+        "total": "心得點數"
+      },
+      "review_unlock": "解鎖心得",
+      "coffee_chat": "1:1 Coffee Chat",
+      "coffee_chat_no_show": "Coffee Chat 未出席",
+      "housing_post_boost": "室友/轉租貼文置頂",
+      "clawback": {
+        "post": "心得點數已收回",
+        "comment": "留言點數已收回",
+        "admin": "點數已收回"
+      },
+      "legacy_opening": "點數轉移",
+      "adjust": "點數調整",
+      "review_question": "向心得作者提出職涯問題",
+      "feed_question": "動態提問",
+      "review_answer": "回答了問題",
+      "coffee_chat_refund": "Coffee Chat 退款",
+      "verify_school": "學校認證",
+      "verify_workplace": "在職認證",
+      "verify_former_workplace": "前公司認證",
+      "parent_invite": "邀請爸媽",
+      "onboarding_quiz": "Misaeng 小測驗",
+      "accepted_answer": "回答被採納"
+    }
+  }
+}

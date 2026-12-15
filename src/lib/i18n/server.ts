@@ -25,7 +25,8 @@ import { createTranslator, type Translate } from './translate'
  * 4. 언어 쿠키
  */
 
-export async function getT(locale: Locale, namespace?: string): Promise<Translate> {
+/** `locale`: a web language, or an app-only one (zh-Hans · zh-Hant · ja · th) for push / inbox texts. */
+export async function getT(locale: AppLocale, namespace?: string): Promise<Translate> {
   const t = createTranslator(await getMessages(locale), locale)
   return namespace ? (key, params) => t(`${namespace}.${key}`, params) : t
 }

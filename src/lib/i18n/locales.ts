@@ -26,7 +26,9 @@ export function isLocale(value: unknown): value is Locale {
 /**
  * 앱에서만 쓰는 언어 (owner 2026-12-11): 중국어 커뮤니티(zh)의 简体中文·繁體中文, 일본 커뮤니티(ja)의 日本語,
  * 태국 커뮤니티(th)의 ไทย (owner 2026-12-14).
- * 웹 UI·서버 문구는 en/ko/vi만 있어서 이 언어로 온 요청·푸시·메일은 영어로 보낸다 (`textLocale`).
+ * 웹 UI·API 오류·메일은 en/ko/vi만 있어서 이 언어로 온 요청은 영어로 보낸다 (`textLocale`).
+ * 푸시·알림함(owner 2026-12-15: 모든 알림은 회원의 앱 언어로)은 7개 언어 모두 — `pushLocale`, 문구는
+ * src/messages/app-only/{locale}.json (messages.server.ts).
  * 프로필 preferredLocale과 푸시 기기 locale에는 그대로 저장한다 (앱이 언어를 되살릴 때 쓴다).
  */
 export const APP_ONLY_LOCALES = ['zh-Hans', 'zh-Hant', 'ja', 'th'] as const
@@ -58,7 +60,20 @@ export function parseAppLocale(value: string | null | undefined): AppLocale | nu
   return parseLocale(raw)
 }
 
-/** 서버 문구(API 오류·푸시·메일)를 쓸 언어: 웹 언어는 그대로, 앱 전용·삭제한 언어(zh·ja·th·id)는 영어 */
+/**
+ * 푸시·알림함 문구의 언어 (owner 2026-12-15: 커뮤니티와 상관없이 회원의 앱 언어로). push_devices.locale = 앱이
+ * 토큰 등록·언어 변경 때 보낸 앱 언어(Localizer)다. 7개 언어 그대로, 모르는 값·빈 값은 영어.
+ */
+export function pushLocale(value: string | null | undefined): AppLocale {
+  return parseAppLocale(value) ?? 'en'
+}
+
+/** Intl 날짜·숫자 형식용 태그. th는 앱처럼 서기(그레고리력) — 기본값인 불기 2569년이 아니다 */
+export function intlLocaleTag(locale: AppLocale): string {
+  return locale === 'th' ? 'th-TH-u-ca-gregory' : locale
+}
+
+/** 서버 문구(API 오류·메일)를 쓸 언어: 웹 언어는 그대로, 앱 전용·삭제한 언어(zh·ja·th·id)는 영어 */
 export function textLocale(value: string | null | undefined): Locale | null {
   return parseLocale(value) ?? (isRemovedLocale(value) || parseAppLocale(value) ? 'en' : null)
 }

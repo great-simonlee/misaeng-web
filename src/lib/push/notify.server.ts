@@ -1,6 +1,6 @@
 import { after } from 'next/server'
 
-import { textLocale, type Locale } from '@lib/i18n/locales'
+import { pushLocale, type AppLocale } from '@lib/i18n/locales'
 import type { Translate } from '@lib/i18n/translate'
 import { getT } from '@lib/i18n/server'
 import { isApnsConfigured, sendApns, type ApnsMessage } from './apns.server'
@@ -14,12 +14,15 @@ import { deletePushDevices, listPushDevices, usersWithTypeOff, type PushType } f
  * the same notification in the in-app inbox (bell on Home) for every user — even without a device or with that push off.
  * Runs after the response (`after()`), never throws, and never blocks the action that caused it.
  * `build` gets the translator for the device language (all namespaces; push texts are `api.push.*`).
+ * Language (owner 2026-12-15: every notification in the member's app language, whatever their community): the app
+ * language each phone reported (push_devices.locale — sent on token registration and on every language change), all 7
+ * app languages (ko · en · vi · zh-Hans · zh-Hant · ja · th; texts for the last four in src/messages/app-only), else en.
  */
 type NotifyInput = {
   /** 'account' = notices about the user's own account (verification results): sent regardless of the type switches */
   type: PushType | 'account'
   userIds: string[]
-  build: (t: Translate, locale: Locale) => ApnsMessage
+  build: (t: Translate, locale: AppLocale) => ApnsMessage
   /** false = inbox only, no push (throttled notifications). Default true. */
   push?: boolean
   /** false = push only, no in-app inbox entry (support chat messages have their own unread badge). Default true. */
@@ -88,10 +91,9 @@ async function deliver(input: NotifyInput, userIds: string[]) {
     )
     if (targets.length === 0) return
 
-    const byLocale = new Map<Locale, typeof targets>()
+    const byLocale = new Map<AppLocale, typeof targets>()
     for (const device of targets) {
-      // zh-Hans / zh-Hant / ja phones (no push text in those yet) get English
-      const locale = textLocale(device.locale) ?? 'ko'
+      const locale = pushLocale(device.locale)
       byLocale.set(locale, [...(byLocale.get(locale) ?? []), device])
     }
 

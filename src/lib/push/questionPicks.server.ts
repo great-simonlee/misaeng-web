@@ -5,6 +5,7 @@ import { tallyPolls } from '@lib/supabase/pollVotes.server'
 import { SUPER_ADMIN_EMAIL } from '@lib/support/staffPush.server'
 import type { CommunityPost } from '@/types/nyc'
 import { notifyUsersInChunks, previewText } from './notify.server'
+import { feedTitle, localizeFeedTitle } from './pushTexts'
 import {
   computeAudience,
   ineligibleReason,
@@ -85,12 +86,7 @@ export function sendDateFor(now = new Date()) {
 
 function suggestText(locale: 'ko' | 'vi' | 'en', post: CommunityPost, isPoll: boolean) {
   const body = previewText(post.title ? `${post.title} ${plain(post.contentHtml)}` : post.description || plain(post.contentHtml), 80)
-  if (isPoll) {
-    const title = { ko: '📊 오늘의 투표에 참여해 주세요', vi: '📊 Bình chọn hôm nay', en: "📊 Today's poll" }
-    return { title: title[locale], body }
-  }
-  const title = { ko: '🙋 이 질문에 답해 줄 수 있나요?', vi: '🙋 Bạn có thể trả lời câu hỏi này không?', en: '🙋 Can you answer this question?' }
-  return { title: title[locale], body }
+  return { title: feedTitle(isPoll ? 'questionPoll' : 'question', locale), body }
 }
 
 async function picksFrom(dateFrom: string): Promise<PickRow[] | null> {
@@ -317,11 +313,13 @@ async function sendPick(pick: PickRow) {
       body: JSON.stringify(recipients.slice(i, i + 500).map((user_id) => ({ send_id: sendId, user_id, kind: QUESTION_PUSH_KIND }))),
     }).catch((error) => console.error('Question push recipients insert error:', error))
   }
+  const localized = localizeFeedTitle(pick.title)
   notifyUsersInChunks({
     type: 'feed_question',
     userIds: recipients,
-    build: () => ({
-      title: pick.title,
+    // A suggested headline left as is goes out in each member's app language (owner 12-15)
+    build: (_t, locale) => ({
+      title: localized ? localized(locale) : pick.title,
       body: pick.body,
       data: { type: QUESTION_PUSH_KIND, postId: post.id, boardId: 'feed', board: 'feed', space: audience.space, sendId },
       threadId: 'feed-question',

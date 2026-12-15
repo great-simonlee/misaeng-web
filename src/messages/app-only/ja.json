@@ -1,0 +1,338 @@
+{
+  "api": {
+    "push": {
+      "comment": {
+        "title": "新しいコメント",
+        "body": "{name}：{preview}",
+        "onPost": "あなたの投稿「{title}」にコメントがつきました"
+      },
+      "reply": {
+        "title": "新しい返信",
+        "body": "{name}さんがあなたのコメントに返信しました：{preview}"
+      },
+      "posting": {
+        "title": "{company}の新しい求人",
+        "body": "{title}"
+      },
+      "credit": {
+        "title": "+{amount} Misaengポイント",
+        "body": "{label} · 残高 {balance}"
+      },
+      "anonymous": "匿名",
+      "someone": "誰か",
+      "verification": {
+        "instagram": {
+          "approved": {
+            "title": "Instagram認証が完了しました",
+            "body": "あなたの投稿にInstagram認証バッジが表示されるようになりました。"
+          },
+          "rejected": {
+            "title": "Instagram認証が承認されませんでした",
+            "body": "マイページで理由を確認して、もう一度申請してください。"
+          }
+        }
+      },
+      "reviewDocs": {
+        "deleted": {
+          "title": "認証書類を削除しました",
+          "body": "認証書類は{date}に完全に削除されました。認証結果のみ保持されます。"
+        },
+        "expired": {
+          "title": "認証書類を再提出してください",
+          "body": "7日以内に審査できなかったため、提出された書類は{date}に完全に削除されました。体験談から再度認証できます。"
+        },
+        "approved": {
+          "title": "体験談の認証が完了しました",
+          "body": "体験談が認証されました。提出された書類は72時間以内に完全に削除されます。"
+        },
+        "rejected": {
+          "title": "体験談を認証できませんでした",
+          "body": "理由は「マイページ > 認証履歴」で確認できます。提出された書類は72時間以内に完全に削除されます。"
+        }
+      },
+      "postRecommend": {
+        "title": "あなたの投稿にいいねがつきました",
+        "body": "{title}",
+        "bodyNoTitle": "タップして投稿を確認しましょう。"
+      },
+      "postSave": {
+        "title": "あなたの投稿が保存されました",
+        "body": "{title}",
+        "bodyNoTitle": "タップして投稿を確認しましょう。"
+      },
+      "coffeeChat": {
+        "request": {
+          "title": "新しいコーヒーチャットのリクエスト",
+          "body": "{name}さんからコーヒーチャットのリクエスト：{topic}"
+        },
+        "accepted": {
+          "title": "コーヒーチャットが確定しました",
+          "body": "{name}さんがコーヒーチャットを承諾しました。アプリで日時とZoomリンクを確認してください。"
+        },
+        "declined": {
+          "title": "コーヒーチャットのリクエストは承諾されませんでした",
+          "body": "{name}さんは今回のコーヒーチャットのリクエストを承諾できませんでした。"
+        },
+        "cancelled": {
+          "title": "コーヒーチャットがキャンセルされました",
+          "body": "{name}さんがコーヒーチャットをキャンセルしました。"
+        },
+        "refunded": "保留していたポイント（{amount}）を返却しました。",
+        "times": {
+          "title": "コーヒーチャットの候補日時が届きました",
+          "body": "{name}さんから都合のよい日時が届きました。1つ選んでリンクを追加すると確定します。"
+        },
+        "confirmed": {
+          "title": "コーヒーチャットが確定しました",
+          "body": "{name}さんが日時を確定しました。アプリで日時とリンクを確認してください。"
+        },
+        "retime": {
+          "title": "別の日時のリクエストが届きました",
+          "body": "{name}さんが別の日時を希望しています。都合のよい日時を改めて送ってください。"
+        },
+        "expired": {
+          "title": "コーヒーチャットのリクエストの期限が切れました",
+          "body": "期限までに日時が決まらなかったため、リクエストはキャンセルされました。"
+        }
+      },
+      "reviewQna": {
+        "asked": {
+          "title": "キャリア相談が届きました",
+          "body": "「{preview}」7日以内に回答するとMisaengポイントがもらえます。"
+        },
+        "answered": {
+          "title": "質問に回答がありました",
+          "body": "体験談の投稿者があなたの質問に回答しました。"
+        },
+        "declined": {
+          "title": "質問への回答が見送られました",
+          "body": "体験談の投稿者は、この質問への回答を見送りました。"
+        },
+        "expired": {
+          "title": "質問の回答期限が切れました",
+          "body": "7日以内に回答がありませんでした。"
+        },
+        "refunded": "{amount}Pを返却しました。"
+      },
+      "marketplace": {
+        "newInquiry": {
+          "title": "フリマに新しい問い合わせ · {listing}"
+        },
+        "message": {
+          "title": "フリマ · {listing}"
+        }
+      },
+      "workplace": {
+        "approved": {
+          "title": "勤務先の認証が完了しました",
+          "body": "勤務先の認証が承認されました。これからは投稿とコメントがすぐに公開されます。",
+          "bodyWithPosts": "勤務先の認証が承認され、公開待ちの投稿{count}件が公開されました。"
+        },
+        "rejected": {
+          "title": "勤務先の認証が承認されませんでした",
+          "body": "再提出するか、代わりに学校を認証してください。公開待ちの投稿は30日後に削除されます。",
+          "bodyWithReason": "理由：{reason} · 再提出するか、代わりに学校を認証してください。"
+        }
+      },
+      "parents": {
+        "joined": {
+          "title": "保護者がMisaengに参加しました",
+          "body": "招待特典の{amount}Pは{days}日後に付与されます。",
+          "bodyNoReward": "アカウントが連携されました。"
+        }
+      },
+      "newJobReview": {
+        "title": "Misaeng · 面接・就職体験談",
+        "body": "新しい面接・就職体験談が投稿されました！\n気になることを先輩に聞いてみましょう。"
+      },
+      "newBoardPost": {
+        "food": {
+          "title": "Misaeng · グルメ",
+          "body": "グルメの新着投稿があります。"
+        },
+        "roommate": {
+          "title": "Misaeng · ルームメイト・サブレット",
+          "body": "新しいルームメイト・サブレットの投稿があります。"
+        },
+        "status": {
+          "title": "Misaeng · CPT · OPT · ビザ · グリーンカード",
+          "body": "新しいビザ・グリーンカードの体験談があります。"
+        },
+        "jobReview": {
+          "title": "Misaeng · 面接・就職体験談",
+          "body": "新しい面接・就職体験談が届きました。気になることを先輩に聞いてみましょう！"
+        },
+        "anonymous": {
+          "title": "Misaeng · フィード",
+          "body": "新しい投稿があります。"
+        },
+        "feed": {
+          "title": "Misaeng · フィード",
+          "body": "フィードに新しい投稿があります。"
+        }
+      },
+      "family": {
+        "request": {
+          "title": "保護者からアカウント連携のリクエスト",
+          "body": "{name}さんが保護者としての連携をリクエストしました。承諾または拒否できます。"
+        },
+        "linked": {
+          "title": "お子さまと連携しました",
+          "body": "{name}さんが連携リクエストを承諾しました。"
+        },
+        "unlinked": {
+          "title": "アカウントの連携が解除されました",
+          "parentBody": "{name}さんとの連携が解除されました。",
+          "childBody": "{name}さんとの連携が解除されました。"
+        },
+        "appleCancel": {
+          "title": "App Storeのサブスクリプションはご自身で解約してください",
+          "body": "{name}さんとの連携が解除されました。次回の請求を止めるには、iPhoneの設定でサブスクリプションを解約してください。"
+        },
+        "renewal": {
+          "title": "お子さまのPremiumがまもなく更新されます",
+          "body": "{name}さんのPremiumは{date}に{price}で更新されます。"
+        },
+        "trial": {
+          "title": "お子さまの無料トライアルがまもなく終了します",
+          "body": "{name}さんのPremiumの初回請求（{price}）は{date}です。"
+        },
+        "digest": {
+          "title": "今日のMisaeng",
+          "body": "今日は新しい求人{postings}件、ビザの新着情報{visaNews}件があります。",
+          "lastTitle": "Misaengからの最後のお知らせ",
+          "lastBody": "今日は新しい求人{postings}件、ビザ情報{visaNews}件があります。お子さまには引き続き通知が届きます。"
+        }
+      },
+      "agentLicense": {
+        "approved": {
+          "title": "不動産エージェント認証が完了しました",
+          "body": "米国の不動産ライセンスを確認しました（{until}まで有効）。物件を掲載できるようになりました。"
+        },
+        "rejected": {
+          "title": "不動産エージェント認証が承認されませんでした",
+          "body": "詳しくは info@misaeng.com までお問い合わせください。いつでも再申請できます。"
+        }
+      },
+      "answerAdopted": {
+        "title": "あなたの回答がベストアンサーに選ばれました",
+        "body": "質問者があなたの回答をベストアンサーに選びました：{preview}",
+        "bodyShort": "質問者があなたの回答をベストアンサーに選びました。"
+      },
+      "verificationGate": {
+        "alertNotice": {
+          "title": "新着求人のお知らせ",
+          "body": "学校または勤務先を認証すると、新着求人のお知らせを引き続き受け取れます。"
+        }
+      },
+      "programOpen": {
+        "title": "{company}の応募受付が始まりました",
+        "body": "{title}の応募を受け付けています。"
+      }
+    },
+    "support": {
+      "push": {
+        "housingTitle": "{name}さんから返信",
+        "inquiryTitle": "お問い合わせに返信がありました",
+        "reportResolvedTitle": "通報に対応しました",
+        "reportResolvedBody": "内容を確認し、対応しました。Misaengを安全に保つご協力、ありがとうございます。",
+        "reportDismissedBody": "確認しましたが、ルール違反には当たりませんでした。お知らせいただきありがとうございます。",
+        "feedbackShippedTitle": "いただいたご意見がMisaengに反映されました 🎉",
+        "feedbackShippedBody": "「{title}」— 「Misaengメンバーとの対話」で確認できます。"
+      }
+    },
+    "points": {
+      "push": {
+        "earned": {
+          "title": "+{amount} {name}",
+          "body": "{reason} · 残高 {balance}"
+        },
+        "clawback": {
+          "title": "{name} -{amount}（取り消し）",
+          "body": "ガイドラインに基づきポイントが取り消されました · 残高 {balance}"
+        },
+        "coffeeChat": {
+          "scheduled": {
+            "title": "コーヒーチャットの日程が決まりました",
+            "body": "詳細はマイページで確認してください。"
+          },
+          "completed": {
+            "title": "コーヒーチャットが完了しました",
+            "body": "保留していた{name}が使用されました。"
+          },
+          "cancelled": {
+            "title": "コーヒーチャットがキャンセルされました",
+            "body": "保留していた{name}は使用されませんでした。"
+          },
+          "no_show": {
+            "title": "コーヒーチャットが不参加として記録されました",
+            "body": "不参加と記録されたため、保留していた{name}が使用されました。"
+          }
+        }
+      }
+    },
+    "familyMail": {
+      "child": "お子さま",
+      "parent": "保護者の方",
+      "someone": "どなたか"
+    },
+    "account": {
+      "deletedUser": "退会したユーザー"
+    }
+  },
+  "credit": {
+    "ledger": {
+      "reasons": {
+        "food": "グルメレビュー",
+        "status": "OPT・ビザ・グリーンカードのレビュー",
+        "job-review": "面接・求人",
+        "comment": "コメント・返信",
+        "school-verify": "学校メール認証",
+        "first-post": "コミュニティ初投稿",
+        "review-bonus": "最終結果の審査ボーナス",
+        "referral": "紹介コードの利用"
+      }
+    }
+  },
+  "points": {
+    "name": "Misaengポイント",
+    "reasons": {
+      "welcome": "ウェルカムボーナス（初回の学校・勤務先認証）",
+      "verify_instagram": "Instagram認証",
+      "profile_complete": "プロフィール完成",
+      "checkin": "デイリーチェックイン",
+      "checkin_streak7": "7日連続チェックイン",
+      "referral": "友だち紹介",
+      "comment": "コメント",
+      "review": {
+        "base": "体験談",
+        "detail": "ステップごとの詳しい体験談",
+        "verified": "書類で認証済み",
+        "pick": "Misaeng Pickに選出",
+        "first_company": "企業の最初の体験談",
+        "total": "体験談ポイント"
+      },
+      "review_unlock": "体験談の閲覧解除",
+      "coffee_chat": "1:1コーヒーチャット",
+      "coffee_chat_no_show": "コーヒーチャットの無断欠席",
+      "housing_post_boost": "ルームメイト/サブレット投稿を上位に固定",
+      "clawback": {
+        "post": "体験談ポイントの取り消し",
+        "comment": "コメントポイントの取り消し",
+        "admin": "ポイントの取り消し"
+      },
+      "legacy_opening": "ポイントの引き継ぎ",
+      "adjust": "ポイント調整",
+      "review_question": "体験談の投稿者へのキャリア質問",
+      "feed_question": "フィードの質問",
+      "review_answer": "質問に回答",
+      "coffee_chat_refund": "コーヒーチャットの返金",
+      "verify_school": "学校認証",
+      "verify_workplace": "勤務先認証",
+      "verify_former_workplace": "前職の認証",
+      "parent_invite": "保護者の招待",
+      "onboarding_quiz": "Misaengクイズ",
+      "accepted_answer": "ベストアンサーに選ばれた回答"
+    }
+  }
+}

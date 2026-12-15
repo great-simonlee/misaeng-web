@@ -2,6 +2,7 @@ import { after } from 'next/server'
 
 import { notifyErpVerificationDocuments } from '@lib/erp/notifyVerificationDocuments'
 import { onReviewDocumentVerified } from '@lib/points/facade.server'
+import { intlLocaleTag, type AppLocale } from '@lib/i18n/locales'
 import { notifyUsers } from '@lib/push/notify.server'
 import {
   confirmVerificationObjectGone,
@@ -92,9 +93,9 @@ async function finalizeSubmission(submission: Pick<SubmissionRow, 'id' | 'user_i
   return row
 }
 
-function formatDeletedAt(iso: string, locale: string) {
+function formatDeletedAt(iso: string, locale: AppLocale) {
   try {
-    return new Intl.DateTimeFormat(locale, {
+    return new Intl.DateTimeFormat(intlLocaleTag(locale), {
       dateStyle: 'medium',
       timeStyle: 'short',
       timeZone: 'America/New_York',
