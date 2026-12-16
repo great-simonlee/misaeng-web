@@ -2,6 +2,8 @@ import type { CommunityPost } from '@/types/nyc'
 import { COMPANY_REVIEW_BOARD } from '@lib/constants/company'
 import { isStatusCommunityBoard } from '@lib/constants/nyc'
 import {
+  hiddenAuthorPatch,
+  isOtherCommunityReview,
   isReviewSpaceLocked,
   lockedReviewPatch,
   PREMIUM_LOCK_REASON,
@@ -20,6 +22,8 @@ import {
  * 다른 커뮤니티 후기 (owner 2026-12-15, src/lib/community/reviewSpaceLock.ts): 다른 커뮤니티 회원이 쓴 면접·취업 /
  * 비자 후기는 Premium 전용 — `spaceViewer`(getReviewSpaceViewer)를 넘기면 잠근다 (웹·앱 요청 모두). 잠긴 후기는
  * 회사·직무·결과·날짜만 남고 본문·단계 내용·팁·작성자(닉네임·id·학교)가 빠진다 (lockReason 'premium').
+ * Premium 이 읽을 때도 다른 커뮤니티 후기의 작성자(닉네임·사진·학교·배지)와 커피챗은 숨긴다 (owner 12-15,
+ * hiddenAuthorPatch) — 닉네임·커피챗은 같은 커뮤니티끼리만. 비동기 커리어 질문(선배에게 묻기)은 그대로 열린다.
  */
 export type ReviewViewer = { uid: string; email?: string | null } | null
 
@@ -61,7 +65,9 @@ export function applyReviewBodyAccess(
   viewer: ReviewViewer,
   options: ReviewAccessOptions = {},
 ): CommunityPost & { bodyLocked?: boolean; lockReason?: 'verification' | 'premium'; premiumLocked?: boolean } {
-  if (canViewReviewBody(viewer, post, options)) return post
+  // 다른 커뮤니티 후기를 Premium 이 읽을 때 (본문이 보이든 인증 게이트로 잠기든): 작성자·커피챗만 숨긴다
+  const authorPatch = isOtherCommunityReview(post, options.spaceViewer) ? hiddenAuthorPatch() : null
+  if (canViewReviewBody(viewer, post, options)) return authorPatch ? { ...post, ...authorPatch } : post
   if (isPremiumLockedReview(post, options)) {
     // 다른 커뮤니티 후기: 본문·단계 내용·팁·작성자까지 비운다 (번역·원문 segments 포함)
     const { translations: _translations, ...rest } = post
@@ -86,6 +92,7 @@ export function applyReviewBodyAccess(
     jobReviewTips: null,
     cptOptTimeline: [],
     cptOptTips: null,
+    ...authorPatch,
     bodyLocked: true,
     lockReason: 'verification',
   }
@@ -127,6 +134,7 @@ export function splitReviewForViewer(post: CommunityPost, viewer: ReviewViewer, 
       premiumLocked: true,
     }
   }
+  const otherCommunity = isOtherCommunityReview(post, options.spaceViewer)
   const meta = {
     id: post.id,
     title: post.title,
@@ -141,9 +149,14 @@ export function splitReviewForViewer(post: CommunityPost, viewer: ReviewViewer, 
     viewCount: post.viewCount,
     commentCount: post.commentCount,
     recommendCount: post.recommendCount,
-    authorNickname: post.authorNickname,
-    authorSchoolId: post.authorSchoolId ?? null,
-    authorSchoolName: post.authorSchoolName,
+    // 다른 커뮤니티 후기: Premium 에게도 작성자 없음 (owner 12-15)
+    ...(otherCommunity
+      ? { authorNickname: null, authorSchoolId: null, authorSchoolName: null, authorHidden: true }
+      : {
+          authorNickname: post.authorNickname,
+          authorSchoolId: post.authorSchoolId ?? null,
+          authorSchoolName: post.authorSchoolName,
+        }),
     // 번역 상태만 (원문 segments는 본문 열람 권한이 있을 때 body에)
     i18n: post.i18n ? { ...post.i18n, original: undefined } : undefined,
   }

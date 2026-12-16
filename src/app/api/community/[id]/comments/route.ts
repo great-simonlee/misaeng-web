@@ -41,18 +41,34 @@ import { moderateComments } from '@lib/community/moderation'
 import { getViewerReportedKeys } from '@lib/community/reports.server'
 import { isMisaengEmail } from '@lib/constants/nyc'
 import { isPostInViewerSpace } from '@lib/community/space.server'
-import { isReviewSpaceLocked, isSpaceLockedReviewBoard, REVIEW_PREMIUM_REQUIRED_CODE } from '@lib/community/reviewSpaceLock'
+import {
+  isOtherCommunityReview,
+  isReviewSpaceLocked,
+  isSpaceLockedReviewBoard,
+  REVIEW_PREMIUM_REQUIRED_CODE,
+} from '@lib/community/reviewSpaceLock'
 import { getReviewSpaceViewer } from '@lib/community/reviewSpaceLock.server'
 import { isVerificationGateOn, requireVerifiedMember } from '@lib/verification/memberGate.server'
 
-/** Another community's interview / visa review and the viewer is not Premium (src/lib/community/reviewSpaceLock.ts) */
+/**
+ * Another community's interview / visa review (src/lib/community/reviewSpaceLock.ts): `locked` = the viewer is not
+ * Premium; `other` = another community's review at all — its author's comments then hide who wrote them, Premium too.
+ */
+async function reviewSpaceForViewer(
+  post: { categoryId: string; authorUid?: string | null; authorSpace?: unknown },
+  user: { uid?: string | null; email?: string | null } | null | undefined,
+): Promise<{ locked: boolean; other: boolean }> {
+  if (!isSpaceLockedReviewBoard(post.categoryId)) return { locked: false, other: false }
+  if (user?.uid && post.authorUid === user.uid) return { locked: false, other: false }
+  const viewer = await getReviewSpaceViewer(user)
+  return { locked: isReviewSpaceLocked(post, viewer), other: isOtherCommunityReview(post, viewer) }
+}
+
 async function isReviewLockedForViewer(
   post: { categoryId: string; authorUid?: string | null; authorSpace?: unknown },
   user: { uid?: string | null; email?: string | null } | null | undefined,
 ): Promise<boolean> {
-  if (!isSpaceLockedReviewBoard(post.categoryId)) return false
-  if (user?.uid && post.authorUid === user.uid) return false
-  return isReviewSpaceLocked(post, await getReviewSpaceViewer(user))
+  return (await reviewSpaceForViewer(post, user)).locked
 }
 
 export const runtime = 'nodejs'
@@ -82,7 +98,8 @@ export async function GET(request: Request, context: RouteContext) {
       return NextResponse.json({ comments: [], error: 'Not found' }, { status: 404 })
     }
     // 다른 커뮤니티 후기 (owner 12-15): Premium 이 아니면 댓글도 없다 (본문처럼 잠긴다)
-    if (post && (await isReviewLockedForViewer(post, user))) {
+    const reviewSpace = post ? await reviewSpaceForViewer(post, user) : { locked: false, other: false }
+    if (reviewSpace.locked) {
       return NextResponse.json({ comments: [], locked: true, code: REVIEW_PREMIUM_REQUIRED_CODE })
     }
     const stored = isCommunityCommentStorageConfigured()
@@ -126,6 +143,13 @@ export async function GET(request: Request, context: RouteContext) {
     if (isAnonymous) {
       comments = comments.map((item) =>
         shows(item) ? item : sanitizeAnonymousCommunityComment(item, user?.uid),
+      )
+    }
+    // 다른 커뮤니티 후기: 후기 작성자의 댓글도 닉네임·프로필 없이 (Premium 포함, owner 12-15)
+    if (reviewSpace.other && post?.authorUid) {
+      const reviewAuthor = post.authorUid
+      comments = comments.map((item) =>
+        item.authorUid === reviewAuthor ? sanitizeAnonymousCommunityComment(item, user?.uid) : item,
       )
     }
 

@@ -3,6 +3,8 @@ import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import {
   effectiveReviewSpace,
+  hiddenAuthorPatch,
+  isOtherCommunityReview,
   isReviewSpaceLocked,
   isSpaceLockedReviewBoard,
   lockedReviewPatch,
@@ -88,4 +90,20 @@ test('locked patch: no body, notes, tips or author; dates and a short result sta
     id: 'c1', date: '2026-01-02', stageLabel: '', prepared: '', submitted: '', resultReceived: '', nextStep: '', stageReviewHtml: '',
   })
   assert.ok(!JSON.stringify(patch).includes('secret'))
+})
+
+test('other community: author + coffee chat hidden for Premium too, questions stay (owner 12-15)', () => {
+  assert.equal(isOtherCommunityReview(review(), viewer({ premium: true })), true)
+  assert.equal(isOtherCommunityReview(review(), viewer()), true)
+  assert.equal(isOtherCommunityReview(review({ authorUid: 'ko-author' }), viewer({ premium: true })), false)
+  assert.equal(isOtherCommunityReview(review({ authorUid: 'me' }), viewer({ space: 'vi' })), false)
+  assert.equal(isOtherCommunityReview(review(), null), false)
+  assert.equal(isOtherCommunityReview({ categoryId: 'food', authorUid: 'vi-author' }, viewer()), false)
+  const patch = hiddenAuthorPatch()
+  assert.equal(patch.authorNickname, null)
+  assert.equal(patch.authorUid, '')
+  assert.equal(patch.authorSchoolId, null)
+  assert.equal(patch.authorWorkplaceVerified, false)
+  assert.equal(patch.jobReviewCoffeeChatOpen, false)
+  assert.equal('jobReviewQuestionsOpen' in patch, false)
 })

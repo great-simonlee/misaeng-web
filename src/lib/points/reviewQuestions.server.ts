@@ -62,7 +62,7 @@ export type ReviewQuestionView = {
   postId: string
   postTitle: string | null
   role: 'asker' | 'author'
-  /** The other side's nickname (asker as seen by the author; the author as seen by the asker). */
+  /** The other side's nickname (asker as seen by the author; the author as seen by the asker); null across communities. */
   counterpartName: string | null
   question: string
   /** One of QUESTION_TOPICS (null on questions sent before topics existed). */
@@ -141,8 +141,13 @@ async function view(rows: Row[], viewer: string): Promise<ReviewQuestionView[]> 
       posts.set(id, post?.title ?? null)
     }),
   )
+  const counterparts = [...new Set(rows.map((r) => (r.asker_id === viewer ? r.author_id : r.asker_id)))]
+  // 닉네임은 같은 커뮤니티끼리만 (owner 12-15): 다른 커뮤니티 상대의 이름은 null
+  const { inViewerCommunity } = await import('@lib/community/reviewSpaceLock.server')
+  const sameCommunity = await inViewerCommunity(viewer, counterparts).catch(() => new Set<string>())
   await Promise.all(
-    [...new Set(rows.map((r) => (r.asker_id === viewer ? r.author_id : r.asker_id)))].map(async (uid) => {
+    counterparts.map(async (uid) => {
+      if (!sameCommunity.has(uid)) return names.set(uid, null)
       const profile = await profileOf(uid)
       names.set(uid, isGone(profile) ? null : profile?.nickname?.trim() || null)
     }),

@@ -429,7 +429,10 @@ export async function listApprovedOffers(uid: string): Promise<OfferOption[]> {
 
 // MARK: mentors
 
-/** Active mentors, newest first, without me and anyone I blocked / who blocked me. `company` matches loosely. */
+/**
+ * Active mentors of my community, newest first, without me and anyone I blocked / who blocked me. `company` matches
+ * loosely. Coffee chat stays inside one community (owner 2026-12-15).
+ */
 export async function listMentors(viewerUid: string, company?: string | null): Promise<MentorView[]> {
   const rows = await pointsRest<MentorRow[]>(
     `coffee_chat_mentors?active=eq.true&select=${MENTOR_SELECT}&order=created_at.desc&limit=500`,
@@ -438,14 +441,23 @@ export async function listMentors(viewerUid: string, company?: string | null): P
   const candidates = (rows ?? []).filter(
     (row) => row.user_id !== viewerUid && (!wanted || normalizeCompany(row.company) === wanted),
   )
-  const [myBlocked, profiles] = await Promise.all([
+  const { inViewerCommunity } = await import('@lib/community/reviewSpaceLock.server')
+  const [myBlocked, profiles, sameCommunity] = await Promise.all([
     getViewerBlockedUids(viewerUid),
     profilesOf(candidates.map((row) => row.user_id)),
+    // 커피챗은 같은 커뮤니티끼리만 (owner 12-15)
+    inViewerCommunity(viewerUid, candidates.map((row) => row.user_id)),
   ])
   return candidates
     .filter((row) => {
       const profile = profiles.get(row.user_id)
-      return profile && !isGone(profile) && !myBlocked.has(row.user_id) && !blocks(profile, viewerUid)
+      return (
+        profile &&
+        !isGone(profile) &&
+        sameCommunity.has(row.user_id) &&
+        !myBlocked.has(row.user_id) &&
+        !blocks(profile, viewerUid)
+      )
     })
     .map((row) => toMentor(row, profiles.get(row.user_id)))
 }
@@ -487,13 +499,17 @@ export async function mentorForPost(viewerUid: string, postId: string): Promise<
   }
   const row = await getMentorRow(authorUid).catch(() => null)
   if (!row?.active || row.takes_coffee === false || row.consent_version !== COFFEE_CHAT_MENTOR_CONSENT_VERSION) return null
-  const [offers, authorProfile, viewerProfile, myBlocked] = await Promise.all([
+  const { inViewerCommunity } = await import('@lib/community/reviewSpaceLock.server')
+  const [offers, authorProfile, viewerProfile, myBlocked, sameCommunity] = await Promise.all([
     listMentorEligibility(authorUid),
     profileOf(authorUid),
     profileOf(viewerUid),
     getViewerBlockedUids(viewerUid),
+    inViewerCommunity(viewerUid, [authorUid]),
   ])
   if (!stillEligible(row, offers)) return null
+  // 다른 커뮤니티 후기 작성자와는 커피챗 없음 (owner 12-15)
+  if (!sameCommunity.has(authorUid)) return null
   if (
     !authorProfile ||
     isGone(authorProfile) ||
@@ -922,10 +938,12 @@ export async function requestMentorChat(input: {
   if (!mentorId) throw new PointsError('Mentor required', 'points.coffeeChat.mentorRequired', 400, undefined, 'MENTOR_REQUIRED')
   if (mentorId === uid) throw new PointsError('Own mentor card', 'points.coffeeChat.selfRequest', 400, undefined, 'SELF_REQUEST')
 
-  const [myProfile, mentorProfile, mentorRow] = await Promise.all([
+  const { inViewerCommunity } = await import('@lib/community/reviewSpaceLock.server')
+  const [myProfile, mentorProfile, mentorRow, sameCommunity] = await Promise.all([
     getSupabaseProfile(uid),
     profileOf(mentorId),
     getMentorRow(mentorId).catch(storeError),
+    inViewerCommunity(uid, [mentorId]),
   ])
   if (myProfile?.accountType === 'parent') throw pointsErrors.parentNotAllowed()
   if (pointsTierOf(myProfile) !== 'identity') throw pointsErrors.identityRequired()
@@ -934,6 +952,8 @@ export async function requestMentorChat(input: {
     mentorRow.takes_coffee === false ||
     !mentorProfile ||
     isGone(mentorProfile) ||
+    // 커피챗은 같은 커뮤니티끼리만 (owner 12-15)
+    !sameCommunity.has(mentorId) ||
     blocks(mentorProfile, uid) ||
     blocks(myProfile, mentorId)
   ) {

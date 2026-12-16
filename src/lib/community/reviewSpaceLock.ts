@@ -10,6 +10,8 @@
  *     guests → 'ko';
  *   - Global follows the same rule (Global members read Global reviews free);
  *   - the author always reads their own review; Premium members read everything.
+ *   - the author's identity (nickname, photo, school, badges) and coffee chat stay inside their own community, for
+ *     Premium members too (hiddenAuthorPatch); the async career question works across communities.
  * A locked review keeps only non-identifying facts (company, role, type, result, dates, counts) — no body, stage
  * notes, tips, nickname, photo, school or author id (lockedReviewPatch).
  *
@@ -81,15 +83,51 @@ export type ReviewSpaceViewer = {
   authorSpaces: ReadonlyMap<string, string | null>
 }
 
+/** Another community's review for this viewer (Premium or not), and the viewer is not its author */
+export function isOtherCommunityReview(
+  post: { categoryId: string; authorUid?: string | null; authorSpace?: unknown },
+  viewer: ReviewSpaceViewer | null | undefined,
+): boolean {
+  if (!viewer) return false
+  if (!isSpaceLockedReviewBoard(post.categoryId)) return false
+  if (viewer.uid && post.authorUid && viewer.uid === post.authorUid) return false
+  return reviewAuthorSpace(post, viewer.authorSpaces) !== viewer.space
+}
+
 /** Is this review locked for this viewer (other community, not Premium, not the author) */
 export function isReviewSpaceLocked(
   post: { categoryId: string; authorUid?: string | null; authorSpace?: unknown },
   viewer: ReviewSpaceViewer | null | undefined,
 ): boolean {
   if (!viewer || viewer.premium) return false
-  if (!isSpaceLockedReviewBoard(post.categoryId)) return false
-  if (viewer.uid && post.authorUid && viewer.uid === post.authorUid) return false
-  return reviewAuthorSpace(post, viewer.authorSpaces) !== viewer.space
+  return isOtherCommunityReview(post, viewer)
+}
+
+/**
+ * The author of another community's review, for everyone incl. Premium (owner 2026-12-15): no nickname, photo,
+ * school, badges or author id, and no coffee chat — those stay inside the author's own community. The async career
+ * question (선배에게 묻기, jobReviewQuestionsOpen) stays: it goes by post id, so the author is never revealed.
+ */
+export function hiddenAuthorPatch() {
+  return {
+    authorUid: '',
+    authorEmail: '',
+    authorNickname: null,
+    authorNicknameTemporary: undefined,
+    authorPhotoURL: null,
+    authorSchoolId: null,
+    authorSchoolName: null,
+    authorWorkplaceVerified: false,
+    authorInstagramVerified: false,
+    authorParent: false,
+    authorDeleted: undefined,
+    anonBadgeKind: null,
+    guestAuthor: null,
+    proxyAuthor: null,
+    authorSpace: undefined,
+    jobReviewCoffeeChatOpen: false,
+    authorHidden: true,
+  }
 }
 
 /** A short result word ("Offer", "Reject", "합격") is a fact; longer outcome text is review content. */
@@ -135,21 +173,7 @@ export function lockedReviewPatch(post: {
       stageReviewHtml: '',
     })),
     // the author: nothing that points at them
-    authorUid: '',
-    authorEmail: '',
-    authorNickname: null,
-    authorNicknameTemporary: undefined,
-    authorPhotoURL: null,
-    authorSchoolId: null,
-    authorSchoolName: null,
-    authorWorkplaceVerified: false,
-    authorInstagramVerified: false,
-    authorParent: false,
-    authorDeleted: undefined,
-    anonBadgeKind: null,
-    guestAuthor: null,
-    proxyAuthor: null,
-    authorSpace: undefined,
+    ...hiddenAuthorPatch(),
     thumbnailUrl: null,
     // no way to reach the author (선배에게 묻기 / 커피챗) from a locked review
     jobReviewQuestionsOpen: false,

@@ -6,6 +6,7 @@ import { pointsRest, pointsRpc, PointsStoreError } from '@lib/points/rest.server
 import { TtlCache } from '@lib/supabase/listCache.server'
 import { getViewerCommunitySpace } from '@lib/community/space.server'
 import {
+  DEFAULT_REVIEW_SPACE,
   effectiveReviewSpace,
   parseReviewSpace,
   type DevicePeer,
@@ -148,4 +149,24 @@ export async function getReviewSpaceViewer(
   if (premium || !uid) return { uid, space: ownSpace, premium, authorSpaces }
   const peers = await getDevicePeers(uid)
   return { uid, space: effectiveReviewSpace(ownSpace, uid, peers), premium, authorSpaces }
+}
+
+/**
+ * Same community for coffee chat (owner 2026-12-15): a mentor only shows to, and takes requests from, members of
+ * their own community. `others` → the uids among them in the viewer's community (unknown / not picked → ko, like
+ * reviewAuthorSpace).
+ */
+export async function inViewerCommunity(viewerUid: string, others: string[]): Promise<Set<string>> {
+  const spaceOf = (value: unknown): ReviewSpace => parseReviewSpace(value) ?? DEFAULT_REVIEW_SPACE
+  // a few uids (one mentor): their profile, exact; a whole list: the uid → space mirror (one read, 5-minute cache)
+  const few = others.length <= 3
+  const [own, spaces, exact] = await Promise.all([
+    getViewerCommunitySpace(viewerUid),
+    few ? Promise.resolve(null) : getAuthorSpaces(),
+    few ? Promise.all(others.map((uid) => getViewerCommunitySpace(uid))) : Promise.resolve(null),
+  ])
+  const viewerSpace = spaceOf(own)
+  return new Set(
+    others.filter((uid, index) => spaceOf(exact ? exact[index] : spaces?.get(uid)) === viewerSpace),
+  )
 }

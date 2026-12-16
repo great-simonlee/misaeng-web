@@ -13,9 +13,9 @@ import { resolveAuthenticatedUser } from '../agent-auth/lib/authHelpers'
 import {
   applyReviewBodyAccess,
   isGatedReviewBoard,
-  isPremiumLockedReview,
   type ReviewAccessOptions,
 } from '@lib/community/reviewAccess'
+import { isOtherCommunityReview } from '@lib/community/reviewSpaceLock'
 import { getReviewSpaceViewer } from '@lib/community/reviewSpaceLock.server'
 import { isVerificationGateOn, requireVerifiedMember, reviewBodiesLockedFor } from '@lib/verification/memberGate.server'
 import { resolveReviewCompanyId, withCompanyLogos } from '@lib/supabase/companies.server'
@@ -1201,7 +1201,7 @@ async function communityListPage(input: {
     )
   } else {
     filtered = sortForList(
-      ordered.filter((post) => matchesListFilters(post, board, filters, isPremiumLockedReview(post, reviewAccess ?? {}))),
+      ordered.filter((post) => matchesListFilters(post, board, filters, isOtherCommunityReview(post, reviewAccess?.spaceViewer))),
       board,
       filters.sort,
     )
@@ -1249,9 +1249,9 @@ async function communityListPage(input: {
   })
   const facets = status
     ? {
-        // 잠긴 다른 커뮤니티 후기는 학교별 개수에서 뺀다 (작성자 학교를 숨긴다)
+        // 다른 커뮤니티 후기는 학교별 개수·학교 필터에서 뺀다 (Premium 에게도 작성자 학교를 숨긴다, owner 12-15)
         schools: ordered.reduce<Record<string, number>>((counts, post) => {
-          if (post.authorSchoolId && !isPremiumLockedReview(post, reviewAccess ?? {}))
+          if (post.authorSchoolId && !isOtherCommunityReview(post, reviewAccess?.spaceViewer))
             counts[post.authorSchoolId] = (counts[post.authorSchoolId] || 0) + 1
           return counts
         }, {}),
