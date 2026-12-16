@@ -122,13 +122,14 @@ function priceParam(value: string | null) {
 }
 
 /** 검색어가 찾는 칸: 웹 목록이 클라이언트에서 찾던 것과 같다 (CommunityListScreen 예전 필터) */
-function keywordHaystack(post: CommunityPost, board: string | undefined, locked = false) {
+function keywordHaystack(post: CommunityPost, board: string | undefined, locked = false, authorHidden = locked) {
   // 잠긴 다른 커뮤니티 후기 (owner 12-15): 보이는 칸(제목·회사·직무)만 — 본문·단계·팁·학교로는 찾지 않는다
   if (locked) return [post.title, post.location, post.detail].filter(Boolean).join(' ').toLowerCase()
   const parts: (string | null | undefined)[] = [post.title, post.description, post.location, post.detail]
   if (board === 'food') parts.push(...cuisineSearchLabels(post))
   if (board === 'status') {
-    parts.push(post.authorSchoolName, post.cptOptTips)
+    // 다른 커뮤니티 후기는 Premium 이 읽어도 작성자 학교가 숨는다 → 학교 이름으로도 찾지 않는다
+    parts.push(authorHidden ? null : post.authorSchoolName, post.cptOptTips)
     for (const entry of post.cptOptTimeline ?? []) {
       parts.push(entry.stageLabel ?? '', entry.prepared, entry.submitted, entry.resultReceived, entry.nextStep)
     }
@@ -165,7 +166,10 @@ export function matchesListFilters(
   post: CommunityPost,
   board: string | undefined,
   filters: ListFilters,
+  /** body locked for this viewer (another community's review, not Premium): search only the visible fields */
   locked = false,
+  /** the author is hidden for this viewer (another community's review, Premium too): no school filter / school search */
+  authorHidden = locked,
 ): boolean {
   if (filters.topic && post.location !== filters.topic) return false
   if (board === 'marketplace') {
@@ -189,7 +193,7 @@ export function matchesListFilters(
           : statusTypeOf(post) === filters.type || normalizeCptOptType(post.cptOptType, post.detail) === filters.type
     if (!matches) return false
   }
-  if (filters.school && (locked || post.authorSchoolId !== filters.school)) return false
+  if (filters.school && (authorHidden || post.authorSchoolId !== filters.school)) return false
   if (board === 'marketplace') {
     const price = typeof post.price === 'number' ? post.price : null
     if (filters.free && price !== 0) return false
@@ -205,7 +209,7 @@ export function matchesListFilters(
   }
   if (filters.q) {
     const q = filters.q.toLowerCase()
-    if (!keywordHaystack(post, board, locked).includes(q)) return false
+    if (!keywordHaystack(post, board, locked, authorHidden).includes(q)) return false
   }
   return true
 }

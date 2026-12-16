@@ -6,7 +6,7 @@
  *
  *  - Order: chronological — year, then spring < summer < fall < winter (winter 2027 starts Dec 2027 / Jan 2028).
  *  - A term is "over" the day after its season ends: spring after May 31, summer after Aug 31, fall after Dec 31,
- *    winter after Feb 28 of the next year (dates in New York, YYYY-MM-DD).
+ *    winter after the last day of February of the next year (dates in New York, YYYY-MM-DD).
  *  - Default term (the tab the apps open on): the earliest term with programs that isn't over yet; when every term is
  *    over, the last one; null without programs.
  */
@@ -40,7 +40,9 @@ export function compareTerms(a: { year: number; season: ProgramSeason }, b: { ye
   return a.year - b.year || PROGRAM_SEASONS.indexOf(a.season) - PROGRAM_SEASONS.indexOf(b.season)
 }
 
-/** Last day of the season (YYYY-MM-DD): spring May 31, summer Aug 31, fall Dec 31, winter Feb 28 of the next year */
+const isLeapYear = (year: number) => (year % 4 === 0 && year % 100 !== 0) || year % 400 === 0
+
+/** Last day of the season (YYYY-MM-DD): spring May 31, summer Aug 31, fall Dec 31, winter end of Feb of the next year */
 export function termLastDay(year: number, season: ProgramSeason): string {
   switch (season) {
     case 'spring':
@@ -50,7 +52,7 @@ export function termLastDay(year: number, season: ProgramSeason): string {
     case 'fall':
       return `${year}-12-31`
     case 'winter':
-      return `${year + 1}-02-28`
+      return `${year + 1}-02-${isLeapYear(year + 1) ? 29 : 28}`
   }
 }
 

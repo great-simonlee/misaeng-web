@@ -105,5 +105,11 @@ test('other community: author + coffee chat hidden for Premium too, questions st
   assert.equal(patch.authorSchoolId, null)
   assert.equal(patch.authorWorkplaceVerified, false)
   assert.equal(patch.jobReviewCoffeeChatOpen, false)
+  assert.equal(patch.sharedFeedPostId, null)
   assert.equal('jobReviewQuestionsOpen' in patch, false)
+  // stamped authorSpace wins over the author's current community (the author switched to ko after writing in vi)
+  assert.equal(
+    isOtherCommunityReview(review({ authorUid: 'ko-author', authorSpace: 'vi' }), viewer({ premium: true })),
+    true,
+  )
 })

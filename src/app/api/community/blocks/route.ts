@@ -17,7 +17,9 @@ import {
 } from '@lib/supabase/community.server'
 import { listStoredCommunityComments } from '@lib/supabase/communityComments.server'
 import { chatCounterpartUid } from '@lib/points/coffeeChatMentors.server'
-import { questionCounterpartUid } from '@lib/points/reviewQuestions.server'
+import { questionCounterpart } from '@lib/points/reviewQuestions.server'
+import { isOtherCommunityReview, isSpaceLockedReviewBoard } from '@lib/community/reviewSpaceLock'
+import { getReviewSpaceViewer } from '@lib/community/reviewSpaceLock.server'
 import { inquiryCounterpart } from '@lib/marketplace/inquiries.server'
 import {
   getSupabaseProfile,
@@ -104,12 +106,15 @@ export async function POST(request: Request) {
       const other = await inquiryCounterpart(user.uid, inquiryId).catch(() => null)
       targetUid = other?.uid || ''
       label = other?.nickname || null
-    } else if (questionId || chatId) {
-      // 후기 질문·커피챗: 참여자만, 상대방 uid는 서버에서만 찾는다
-      targetUid =
-        (questionId
-          ? await questionCounterpartUid(user.uid, questionId)
-          : await chatCounterpartUid(user.uid, chatId)) || ''
+    } else if (questionId) {
+      // 후기 질문: 참여자만, 상대방 uid는 서버에서만 찾는다. 이름은 질문 화면과 같은 규칙 (다른 커뮤니티면 없음, owner 12-15)
+      const counterpart = await questionCounterpart(user.uid, questionId)
+      targetUid = counterpart?.uid || ''
+      label = counterpart?.name ?? null
+      anonymous = Boolean(targetUid && !label)
+    } else if (chatId) {
+      // 커피챗: 참여자만, 상대방 uid는 서버에서만 찾는다
+      targetUid = (await chatCounterpartUid(user.uid, chatId)) || ''
       if (targetUid) {
         const target = await getSupabaseProfile(targetUid).catch(() => null)
         label = target?.nickname?.trim() || null
@@ -133,6 +138,15 @@ export async function POST(request: Request) {
       } else {
         targetUid = post.authorUid
         label = post.authorNickname?.trim() || null
+      }
+      // 다른 커뮤니티 후기의 작성자 (글 또는 그 작성자의 댓글): 차단 목록에도 이름 없이 (owner 12-15, Premium 포함)
+      if (
+        targetUid &&
+        targetUid === post.authorUid &&
+        isSpaceLockedReviewBoard(post.categoryId) &&
+        isOtherCommunityReview(post, await getReviewSpaceViewer(user))
+      ) {
+        anonymous = true
       }
     }
 

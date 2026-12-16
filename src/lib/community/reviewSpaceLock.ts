@@ -125,6 +125,8 @@ export function hiddenAuthorPatch() {
     guestAuthor: null,
     proxyAuthor: null,
     authorSpace: undefined,
+    // the author's own feed post of this review ("피드에도 공유") shows their nickname
+    sharedFeedPostId: null,
     jobReviewCoffeeChatOpen: false,
     authorHidden: true,
   }

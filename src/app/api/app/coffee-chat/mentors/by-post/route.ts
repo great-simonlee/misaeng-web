@@ -18,7 +18,7 @@ export async function GET(request: Request) {
     const user = await resolveAuthenticatedUser()
     if (!user?.uid) return pointsJson({ error: t('common.loginRequired') }, 401)
     const postId = new URL(request.url).searchParams.get('postId') ?? ''
-    return pointsJson({ coffeeChat: await mentorForPost(user.uid, postId) })
+    return pointsJson({ coffeeChat: await mentorForPost(user.uid, postId, user) })
   } catch (error) {
     return pointsErrorResponse(t, error, 'points.loadFailed')
   }

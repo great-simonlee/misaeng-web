@@ -722,7 +722,7 @@ export async function DELETE(request: Request, context: RouteContext) {
 /** App push: reply → the parent comment's author, comment → the post's author. Never to yourself, never to someone who blocked the commenter. */
 async function notifyCommentPush(input: {
   comment: CommunityComment
-  post: { authorUid?: string | null; title?: string | null; categoryId?: string | null } | null
+  post: { authorUid?: string | null; title?: string | null; categoryId?: string | null; authorSpace?: unknown } | null
   parent: CommunityComment | null | undefined
   isAnonymous: boolean
 }) {
@@ -737,12 +737,22 @@ async function notifyCommentPush(input: {
 
   const parentAuthor = parent?.authorUid && parent.authorUid !== me ? parent.authorUid : null
   if (parentAuthor && !(await blockedMe(parentAuthor))) {
+    // 다른 커뮤니티 후기 (owner 12-15): 후기 작성자의 답글 알림에도 닉네임 없이 — 받는 사람이 다른 커뮤니티면 (Premium 포함)
+    const hideReviewAuthor = Boolean(
+      post?.categoryId &&
+        isSpaceLockedReviewBoard(post.categoryId) &&
+        post.authorUid === me &&
+        isOtherCommunityReview(
+          { categoryId: post.categoryId, authorUid: post.authorUid, authorSpace: post.authorSpace },
+          await getReviewSpaceViewer({ uid: parentAuthor }),
+        ),
+    )
     notifyUsers({
       type: 'reply',
       userIds: [parentAuthor],
       build: (t) => ({
         title: t('api.push.reply.title'),
-        body: t('api.push.reply.body', { name: name(t), preview }),
+        body: t('api.push.reply.body', { name: hideReviewAuthor ? t('api.push.someone') : name(t), preview }),
         data,
         threadId: `post-${comment.postId}`,
       }),

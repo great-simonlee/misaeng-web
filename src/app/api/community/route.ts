@@ -13,6 +13,7 @@ import { resolveAuthenticatedUser } from '../agent-auth/lib/authHelpers'
 import {
   applyReviewBodyAccess,
   isGatedReviewBoard,
+  isPremiumLockedReview,
   type ReviewAccessOptions,
 } from '@lib/community/reviewAccess'
 import { isOtherCommunityReview } from '@lib/community/reviewSpaceLock'
@@ -1201,7 +1202,16 @@ async function communityListPage(input: {
     )
   } else {
     filtered = sortForList(
-      ordered.filter((post) => matchesListFilters(post, board, filters, isOtherCommunityReview(post, reviewAccess?.spaceViewer))),
+      ordered.filter((post) =>
+        matchesListFilters(
+          post,
+          board,
+          filters,
+          // body search only where the body shows (Premium reads other communities' reviews); school never across
+          isPremiumLockedReview(post, reviewAccess ?? {}),
+          isOtherCommunityReview(post, reviewAccess?.spaceViewer),
+        ),
+      ),
       board,
       filters.sort,
     )

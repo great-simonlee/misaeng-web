@@ -472,7 +472,12 @@ export type PostMentorView = { mentorId: string; company: string; role: string }
  * mentor row's offer verification is still approved, and neither side blocked the other. The author uid is only
  * returned when all of that holds.
  */
-export async function mentorForPost(viewerUid: string, postId: string): Promise<PostMentorView | null> {
+export async function mentorForPost(
+  viewerUid: string,
+  postId: string,
+  /** The signed-in viewer (email too: staff preview Premium), for the review's community rule */
+  viewer?: { uid: string; email?: string | null } | null,
+): Promise<PostMentorView | null> {
   const config = await getPointsConfig()
   if (!config.settings['coffee_chat.enabled'] || !config.tablesReady) return null
   const id = postId.trim()
@@ -499,17 +504,22 @@ export async function mentorForPost(viewerUid: string, postId: string): Promise<
   }
   const row = await getMentorRow(authorUid).catch(() => null)
   if (!row?.active || row.takes_coffee === false || row.consent_version !== COFFEE_CHAT_MENTOR_CONSENT_VERSION) return null
-  const { inViewerCommunity } = await import('@lib/community/reviewSpaceLock.server')
-  const [offers, authorProfile, viewerProfile, myBlocked, sameCommunity] = await Promise.all([
+  const [{ inViewerCommunity, getReviewSpaceViewer }, { isOtherCommunityReview }] = await Promise.all([
+    import('@lib/community/reviewSpaceLock.server'),
+    import('@lib/community/reviewSpaceLock'),
+  ])
+  const [offers, authorProfile, viewerProfile, myBlocked, sameCommunity, spaceViewer] = await Promise.all([
     listMentorEligibility(authorUid),
     profileOf(authorUid),
     profileOf(viewerUid),
     getViewerBlockedUids(viewerUid),
     inViewerCommunity(viewerUid, [authorUid]),
+    getReviewSpaceViewer(viewer ?? { uid: viewerUid }),
   ])
   if (!stillEligible(row, offers)) return null
-  // 다른 커뮤니티 후기 작성자와는 커피챗 없음 (owner 12-15)
-  if (!sameCommunity.has(authorUid)) return null
+  // 다른 커뮤니티 후기 작성자와는 커피챗 없음 (owner 12-15): the mentor's community now AND the review's own community
+  // (stamped authorSpace — the review screen hides its author by that, so mentorId must not reveal them either)
+  if (!sameCommunity.has(authorUid) || isOtherCommunityReview(post, spaceViewer)) return null
   if (
     !authorProfile ||
     isGone(authorProfile) ||

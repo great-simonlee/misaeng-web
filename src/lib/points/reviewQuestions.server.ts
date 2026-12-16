@@ -135,16 +135,28 @@ async function expireDue(filter: string) {
 async function view(rows: Row[], viewer: string): Promise<ReviewQuestionView[]> {
   const posts = new Map<string, string | null>()
   const names = new Map<string, string | null>()
+  const stored = new Map<string, Awaited<ReturnType<typeof getStoredCommunityPost>>>()
   await Promise.all(
     [...new Set(rows.map((r) => r.post_id))].map(async (id) => {
       const post = await getStoredCommunityPost(id).catch(() => null)
+      stored.set(id, post)
       posts.set(id, post?.title ?? null)
     }),
   )
   const counterparts = [...new Set(rows.map((r) => (r.asker_id === viewer ? r.author_id : r.asker_id)))]
   // 닉네임은 같은 커뮤니티끼리만 (owner 12-15): 다른 커뮤니티 상대의 이름은 null
-  const { inViewerCommunity } = await import('@lib/community/reviewSpaceLock.server')
+  const [{ inViewerCommunity, getReviewSpaceViewer }, { isOtherCommunityReview }] = await Promise.all([
+    import('@lib/community/reviewSpaceLock.server'),
+    import('@lib/community/reviewSpaceLock'),
+  ])
   const sameCommunity = await inViewerCommunity(viewer, counterparts).catch(() => new Set<string>())
+  // The asker of another community's review never learns its author's name — the review's community is its stamped
+  // authorSpace (the author may have switched since), the same rule as the review screens (isOtherCommunityReview)
+  const hiddenAuthorPosts = new Set<string>()
+  if (rows.some((r) => r.asker_id === viewer)) {
+    const spaceViewer = await getReviewSpaceViewer({ uid: viewer })
+    for (const [id, post] of stored) if (post && isOtherCommunityReview(post, spaceViewer)) hiddenAuthorPosts.add(id)
+  }
   await Promise.all(
     counterparts.map(async (uid) => {
       if (!sameCommunity.has(uid)) return names.set(uid, null)
@@ -159,7 +171,8 @@ async function view(rows: Row[], viewer: string): Promise<ReviewQuestionView[]> 
       postId: r.post_id,
       postTitle: posts.get(r.post_id) ?? null,
       role,
-      counterpartName: names.get(role === 'asker' ? r.author_id : r.asker_id) ?? null,
+      counterpartName:
+        role === 'asker' && hiddenAuthorPosts.has(r.post_id) ? null : (names.get(role === 'asker' ? r.author_id : r.asker_id) ?? null),
       question: r.question,
       topic: isTopic(r.topic) ? r.topic : null,
       context: r.context,
@@ -463,6 +476,17 @@ export async function reportQuestion(input: { uid: string; id: string; reason: s
     reason: text,
   })
   return (await view(updated.length ? updated : [row], input.uid))[0]
+}
+
+/**
+ * Blocking from a question: the other side's uid (server only) + the name the Q&A screen shows for them (null across
+ * communities / for another community's review author — the block list must not reveal more than that screen).
+ */
+export async function questionCounterpart(uid: string, id: string): Promise<{ uid: string; name: string | null } | null> {
+  const row = await getRow(id).catch(() => null)
+  if (!row || (row.asker_id !== uid && row.author_id !== uid)) return null
+  const [shown] = await view([row], uid).catch(() => [] as ReviewQuestionView[])
+  return { uid: row.asker_id === uid ? row.author_id : row.asker_id, name: shown?.counterpartName ?? null }
 }
 
 /** Blocking from a question: the other side's uid (server only; never sent to the client), or null. */
