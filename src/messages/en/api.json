@@ -182,7 +182,8 @@
     "loadFailed": "Couldn’t load internships. Please try again in a moment.",
     "notFound": "This internship isn’t available anymore.",
     "reportUrlInvalid": "Enter a link that starts with https://.",
-    "reportTooMany": "You’ve sent a lot of reports today. Please try again tomorrow."
+    "reportTooMany": "You’ve sent a lot of reports today. Please try again tomorrow.",
+    "termInvalid": "Choose a valid internship season."
   },
   "comments": {
     "bodyRequired": "Write a comment.",

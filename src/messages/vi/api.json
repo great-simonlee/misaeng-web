@@ -182,7 +182,8 @@
     "loadFailed": "Không tải được danh sách chương trình thực tập. Vui lòng thử lại sau.",
     "notFound": "Chương trình thực tập này không còn nữa.",
     "reportUrlInvalid": "Hãy nhập đường link bắt đầu bằng https://.",
-    "reportTooMany": "Hôm nay bạn đã gửi khá nhiều báo cáo. Vui lòng thử lại vào ngày mai."
+    "reportTooMany": "Hôm nay bạn đã gửi khá nhiều báo cáo. Vui lòng thử lại vào ngày mai.",
+    "termInvalid": "Vui lòng chọn lại mùa thực tập."
   },
   "comments": {
     "bodyRequired": "Nhập nội dung bình luận.",

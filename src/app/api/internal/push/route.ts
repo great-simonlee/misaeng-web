@@ -149,7 +149,13 @@ export async function POST(request: Request) {
     if (!programId || !openKey) return NextResponse.json({ error: 'programId and openKey are required.' }, { status: 400 })
     // The ERP changed it just now: read past the one-minute cache
     invalidateProgramsCache()
-    const program = await getPublicProgram(programId)
+    let program = await getPublicProgram(programId)
+    // Not open yet: maybe opened by a posting staff just linked / approved (owner 12-15: a linked, visible posting =
+    // open) that the postings' one-minute cache doesn't have yet → read the postings again before giving up
+    if (program && program.status !== 'open') {
+      invalidatePublicPostingsCache()
+      program = await getPublicProgram(programId)
+    }
     if (!program) return NextResponse.json({ sent: false, reason: 'not public' })
     if (program.status !== 'open') return NextResponse.json({ sent: false, reason: 'not open' })
     if (!(await claimFirstTime(`program-open:${program.id}:${openKey}`))) {

@@ -1,7 +1,9 @@
 import { daysUntil, todayInNewYork } from '@lib/company/postings'
 import { listActiveCompanies, type PublicCompany } from '@lib/supabase/companies.server'
+import { listPublicPostings } from '@lib/supabase/jobPostings.server'
 import { TtlCache } from '@lib/supabase/listCache.server'
 import { getVisaSponsorCompanyIds } from '@lib/supabase/visaSponsors.server'
+import { normalizeProgramSeason, programTerm, type ProgramSeason } from '@lib/programs/terms'
 
 /*
  * Program tracker (owner 12-14): yearly student programs (Summer Analyst, sophomore programs, insight weeks …) kept by
@@ -37,6 +39,15 @@ export type PublicProgram = {
   /** Days until closesOn in New York (0 = today, negative = past); null without a date */
   daysLeft: number | null
   seasonYear: number
+  /** Season the internship starts (supabase/programs_season_links.sql; 'summer' before it runs) */
+  season: ProgramSeason
+  /** "2027-summer": season_year + season, the same words as job_postings.intern_term (the apps' term tabs) */
+  term: string
+  /**
+   * The collected intern posting that IS this program's opening (owner 12-15: program = parent, posting = child) —
+   * only while that posting is publicly visible (listPublicPostings). Then the program reads open and applies there.
+   */
+  linkedPosting: ProgramLinkedPosting | null
   lastCheckedAt: string | null
   visaNote: string | null
   /** Last cycle's opening date (supabase/programs_last_opened.sql) with its source and confidence */
@@ -46,6 +57,15 @@ export type PublicProgram = {
   /** Not open yet (opening soon / not announced) + a last-year date → that date one year on, as month + part */
   estimatedOpen: EstimatedOpen | null
   updatedAt: string
+}
+
+export type ProgramLinkedPosting = {
+  id: string
+  title: string
+  /** The posting's official link (job_postings.source_url) */
+  applyUrl: string
+  /** ms since epoch, like PublicPosting.postedAt */
+  postedAt: number
 }
 
 export type EstimatedOpen = {
@@ -79,6 +99,8 @@ type ProgramRow = {
   last_opened_on?: string | null
   last_opened_source?: string | null
   last_opened_confidence?: string | null
+  season?: string | null
+  linked_posting_id?: string | null
 }
 
 const PUBLIC_COLUMNS = [
@@ -87,6 +109,7 @@ const PUBLIC_COLUMNS = [
   'updated_at',
 ].join(',')
 const LAST_OPENED_COLUMNS = 'last_opened_on,last_opened_source,last_opened_confidence'
+const SEASON_LINK_COLUMNS = 'season,linked_posting_id'
 
 /** "2025-01-14" → { date: "2026-01-14", year: 2026, month: 1, part: "mid" } (Feb 29 → Feb 28) */
 export function estimateFromLastOpened(lastOpenedOn: string | null | undefined): EstimatedOpen | null {
@@ -102,7 +125,9 @@ export function estimateFromLastOpened(lastOpenedOn: string | null | undefined):
 }
 
 const CACHE_TTL_MS = 60_000
-const listCache = new TtlCache<PublicProgram[]>(CACHE_TTL_MS, 4)
+/** Programs as stored (no posting overlay) + program id → linked posting id */
+type LoadedPrograms = { programs: PublicProgram[]; links: Map<string, string> }
+const listCache = new TtlCache<LoadedPrograms>(CACHE_TTL_MS, 4)
 
 function config() {
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL?.trim()
@@ -155,6 +180,7 @@ function toPublic(row: ProgramRow, companies: Map<string, PublicCompany>, today:
   // A hidden (not active) company keeps the program but not the link / logo
   const company = row.company_id ? companies.get(row.company_id) : undefined
   const closesOn = row.closes_on || null
+  const season = normalizeProgramSeason(row.season)
   return {
     id: row.id,
     companyId: company?.id ?? null,
@@ -174,6 +200,10 @@ function toPublic(row: ProgramRow, companies: Map<string, PublicCompany>, today:
     closesOnEstimated: Boolean(row.closes_on_estimated),
     daysLeft: closesOn ? daysUntil(closesOn, today) : null,
     seasonYear: row.season_year,
+    season,
+    term: programTerm(row.season_year, season),
+    // Filled per request from the posting cache (withLinkedPostings), so an approval / close shows within its minute
+    linkedPosting: null,
     lastCheckedAt: row.last_checked_at,
     visaNote: row.visa_note || null,
     lastOpenedOn: row.last_opened_on || null,
@@ -214,30 +244,89 @@ export function compareProgramsForList(a: PublicProgram, b: PublicProgram, optio
   return a.companyName.localeCompare(b.companyName) || a.title.localeCompare(b.title)
 }
 
-async function loadPrograms(): Promise<PublicProgram[]> {
-  let rows: ProgramRow[] | null
+const isMissingColumn = (error: unknown) =>
+  error instanceof ProgramStoreError && (error.code === '42703' || error.code === 'PGRST204')
+
+async function loadPrograms(): Promise<LoadedPrograms> {
+  let rows: ProgramRow[] | null = null
   try {
     const read = (columns: string) =>
       rest<ProgramRow[]>(`programs?select=${columns}&deleted_at=is.null&is_active=eq.true&order=company_name.asc&limit=2000`)
-    try {
-      rows = await read(`${PUBLIC_COLUMNS},${LAST_OPENED_COLUMNS}`)
-    } catch (error) {
-      // programs_last_opened.sql not run yet: the list without last year's dates
-      if (!(error instanceof ProgramStoreError && (error.code === '42703' || error.code === 'PGRST204'))) throw error
-      rows = await read(PUBLIC_COLUMNS)
+    // Newest SQL first; a missing column drops that step and reads again (programs_season_links.sql, then
+    // programs_last_opened.sql not run yet → season 'summer', no links / no last year's dates)
+    const attempts = [
+      `${PUBLIC_COLUMNS},${LAST_OPENED_COLUMNS},${SEASON_LINK_COLUMNS}`,
+      `${PUBLIC_COLUMNS},${LAST_OPENED_COLUMNS}`,
+      PUBLIC_COLUMNS,
+    ]
+    for (let i = 0; i < attempts.length; i += 1) {
+      try {
+        rows = await read(attempts[i])
+        break
+      } catch (error) {
+        if (!isMissingColumn(error) || i === attempts.length - 1) throw error
+      }
     }
   } catch (error) {
-    if (error instanceof ProgramStoreError && error.setupRequired) return []
+    if (error instanceof ProgramStoreError && error.setupRequired) return { programs: [], links: new Map() }
     throw error
   }
   const companies = new Map((await listActiveCompanies().catch(() => [])).map((c) => [c.id, c]))
   const today = todayInNewYork()
-  return (rows ?? []).map((row) => toPublic(row, companies, today)).sort((a, b) => compareProgramsForList(a, b))
+  const links = new Map<string, string>()
+  for (const row of rows ?? []) if (row.linked_posting_id) links.set(row.id, row.linked_posting_id)
+  return {
+    programs: (rows ?? []).map((row) => toPublic(row, companies, today)).sort((a, b) => compareProgramsForList(a, b)),
+    links,
+  }
 }
 
-/** Every program members may see, sorted for the list. Cached a minute (ERP edits show up within a minute). */
-export function listPublicPrograms(): Promise<PublicProgram[]> {
-  return listCache.get('all', loadPrograms)
+// Last overlay, reused while neither the programs nor the postings cache has reloaded (same array identities)
+let overlayMemo: { base: LoadedPrograms; postings: unknown; value: PublicProgram[] } | null = null
+
+/**
+ * Program = parent, intern posting = child (owner 12-15). A program whose linked posting is publicly visible (approved,
+ * not closed, deadline not past, company shown — listPublicPostings' rules) gets `linkedPosting`, reads `open` unless
+ * staff already set open / closed, and applies on the posting's link when it has no apply link of its own. A posting
+ * that is hidden / closed / gone leaves the program as stored. No links (or the SQL not run) → no postings read.
+ */
+async function withLinkedPostings(base: LoadedPrograms): Promise<PublicProgram[]> {
+  if (!base.links.size) return base.programs
+  const postings = await listPublicPostings().catch(() => [])
+  if (overlayMemo && overlayMemo.base === base && overlayMemo.postings === postings) return overlayMemo.value
+  const byId = new Map(postings.map((p) => [p.id, p]))
+  let changed = false
+  const programs = base.programs.map((program) => {
+    const postingId = base.links.get(program.id)
+    const posting = postingId ? byId.get(postingId) : undefined
+    if (!posting) return program
+    changed = true
+    const opens = program.status !== 'open' && program.status !== 'closed'
+    return {
+      ...program,
+      linkedPosting: { id: posting.id, title: posting.title, applyUrl: posting.applyUrl, postedAt: posting.postedAt },
+      status: opens ? ('open' as const) : program.status,
+      applyUrl: program.applyUrl || posting.applyUrl,
+      // The estimate is only for programs not open yet (toPublic)
+      estimatedOpen: opens ? null : program.estimatedOpen,
+    }
+  })
+  const value = changed ? programs.sort((a, b) => compareProgramsForList(a, b)) : base.programs
+  overlayMemo = { base, postings, value }
+  return value
+}
+
+/**
+ * Every program members may see, sorted for the list, with linked postings applied. The programs are cached a minute
+ * (ERP edits show up within a minute); the posting overlay follows the postings' own one-minute cache.
+ */
+export async function listPublicPrograms(): Promise<PublicProgram[]> {
+  return withLinkedPostings(await listCache.get('all', loadPrograms))
+}
+
+/** Posting ids linked to any listed program (the "other intern postings" section leaves these out) */
+export async function listLinkedPostingIds(): Promise<Set<string>> {
+  return new Set((await listCache.get('all', loadPrograms)).links.values())
 }
 
 export function invalidateProgramsCache() {
