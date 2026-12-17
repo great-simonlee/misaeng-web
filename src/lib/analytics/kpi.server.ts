@@ -200,16 +200,37 @@ async function kpiInputs(): Promise<{ today: string; rows: MetricRow[]; cohorts:
   return { today, rows, cohorts, screens }
 }
 
+/** MAU (owner 12-17) straight from metrics_daily: analytics_kpi_page doesn't count it live (30-day scan). */
+async function mauInputs(): Promise<MetricRow[]> {
+  void refreshToday()
+  const today = nyToday()
+  try {
+    return await pointsRest<MetricRow[]>(
+      `metrics_daily?brand=eq.${BRAND}&platform=eq.all&metric=eq.mau&day=gte.${addDays(today, -40)}&select=day,metric,value&order=day.asc&limit=100`,
+    )
+  } catch {
+    return []
+  }
+}
+
 export async function kpiSummary() {
   return cached('kpi', 3 * 60_000, async () => {
-    const { today, rows, cohorts, screens } = await kpiInputs()
-    const byKey = new Map(rows.map((r) => [`${r.metric}|${String(r.day).slice(0, 10)}`, Number(r.value)]))
+    const [{ today, rows, cohorts, screens }, mauRows] = await Promise.all([kpiInputs(), mauInputs()])
+    const byKey = new Map([...rows, ...mauRows].map((r) => [`${r.metric}|${String(r.day).slice(0, 10)}`, Number(r.value)]))
     const value = (metric: string, day: string) => byKey.get(`${metric}|${day}`) ?? 0
     const daily = (metric: string, n = 30) => Array.from({ length: n }, (_, i) => value(metric, addDays(today, -(n - 1) + i)))
     const sum = (metric: string, endOffset: number) =>
       Array.from({ length: 7 }, (_, i) => value(metric, addDays(today, -endOffset - i))).reduce((a, b) => a + b, 0)
     const rolling7 = (metric: string, n = 30) =>
       Array.from({ length: n }, (_, i) => sum(metric, n - 1 - i))
+    // MAU: today's row is the on-demand rollup (≤10 min old); before its first run, the latest earlier day.
+    const mauValue = (day: string) => {
+      for (let i = 0; i < 3; i++) {
+        const v = byKey.get(`mau|${addDays(day, -i)}`)
+        if (v !== undefined) return v
+      }
+      return 0
+    }
 
     // Week-1 retention: of a signup week, the share active in the following week (latest complete cohort first).
     const byWeek = new Map<string, { users: number; retained: number | null }>()
@@ -226,6 +247,7 @@ export async function kpiSummary() {
     const cards: KpiCard[] = [
       { key: 'dau', value: value('dau', today), prev: value('dau', addDays(today, -7)), series: daily('dau'), step: 'day' },
       { key: 'wau', value: value('wau', today), prev: value('wau', addDays(today, -7)), series: daily('wau'), step: 'day' },
+      { key: 'mau', value: mauValue(today), prev: mauValue(addDays(today, -7)), series: daily('mau').map((v, i, a) => v || a[i - 1] || 0), step: 'day' },
       { key: 'signups_7d', value: sum('signups', 0), prev: sum('signups', 7), series: rolling7('signups'), step: 'day' },
       {
         key: 'week1_retention',
@@ -236,7 +258,6 @@ export async function kpiSummary() {
         unit: 'percent',
       },
       { key: 'push_opens_7d', value: sum('push_opens', 0), prev: sum('push_opens', 7), series: rolling7('push_opens'), step: 'day' },
-      { key: 'purchases_7d', value: sum('purchases', 0), prev: sum('purchases', 7), series: rolling7('purchases'), step: 'day' },
     ]
     return {
       asOf: today,
