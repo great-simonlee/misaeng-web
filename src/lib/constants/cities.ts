@@ -31,7 +31,7 @@ export const CITIES: Record<
     name: 'Boston',
     shortLabel: 'Boston',
     brand: 'MISAENG BOSTON',
-    regions: 'MA · RI',
+    regions: 'MA · RI · NH · ME',
   },
   dc: {
     id: 'dc',

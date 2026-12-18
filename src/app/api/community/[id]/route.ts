@@ -237,7 +237,11 @@ export async function GET(request: Request, context: RouteContext) {
           withReviewFreshness(finalizePost(
             applyReviewBodyAccess(
               sanitizeAnonymousCommunityPost(
-                localizePost(post, await getRequestContentLocale(request), { viewerUid: user?.uid }),
+                // 내 글은 수정용으로 원문을 준다. 앱 상세 화면은 translateMine=1 로 내 글도 앱 언어로 받는다
+                // (owner 12-18: 내 중고 글이 열고 몇 초 뒤 한국어 원문으로 바뀌었다; 수정 화면은 계속 원문)
+                localizePost(post, await getRequestContentLocale(request), {
+                  viewerUid: new URL(request.url).searchParams.get('translateMine') === '1' ? null : user?.uid,
+                }),
                 user?.uid,
               ),
               user,
