@@ -3,6 +3,7 @@ import { NextResponse } from 'next/server'
 import type { Translate } from '@lib/i18n/translate'
 
 import { SupportStoreError } from './rest.server'
+import type { StaffCard } from './routing'
 import { SupportError } from './service.server'
 import {
   APPROVAL_OPTIONS,
@@ -32,8 +33,12 @@ export function supportErrorResponse(t: Translate, error: unknown) {
   return supportJson({ error: t('support.failed'), code: 'SUPPORT_ERROR' }, 500)
 }
 
-/** What a user sees of a conversation (no staff emails). */
-export function toUserConversation(row: ConversationRow) {
+/**
+ * What a user sees of a conversation (no staff emails). `staffCards` (staffCardsFor) adds `staff`: the current
+ * assignee's name, title, photo and supervising licensed agent (owner 2026-12-17); null without an assignee.
+ */
+export function toUserConversation(row: ConversationRow, staffCards?: Map<string, StaffCard>) {
+  const assignee = String(row.assignee_email || '').trim().toLowerCase()
   return {
     id: row.id,
     kind: row.kind,
@@ -50,6 +55,7 @@ export function toUserConversation(row: ConversationRow) {
     staffLastReadAt: row.staff_last_read_at,
     createdAt: row.created_at,
     closedAt: row.closed_at,
+    staff: assignee ? (staffCards?.get(assignee) ?? null) : null,
   }
 }
 

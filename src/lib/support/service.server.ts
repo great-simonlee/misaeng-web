@@ -2,11 +2,13 @@ import { after } from 'next/server'
 
 import { markThreadRead } from '@lib/push/inbox.server'
 import { getStoredHousingListing } from '@lib/supabase/housing.server'
+import { profileCommunitySpace } from '@lib/community/space'
 import { getSupabaseProfile } from '@lib/supabase/profile.server'
 
 import { supportBrand } from './brand'
 import { broadcastSignals, staffTopic, userTopic, type SupportSignal } from './realtime.server'
 import { redactSensitive } from './redact'
+import { spaceAssigneeFor } from './routing'
 import { eq, inList, supportRest, SupportStoreError } from './rest.server'
 import { getSupportSettings, normalizeEmail, supportFeatureOn } from './settings.server'
 import { housingLeadPush, pushPreview, sendStaffPush, SUPER_ADMIN_EMAIL } from './staffPush.server'
@@ -234,12 +236,36 @@ async function takeNextAssignee(brand: SupportBrand): Promise<string | null> {
 }
 
 /**
- * Assignee for a new housing lead: a returning user goes back to their last housing assignee of the same brand (if still
- * active, accepting and in that brand's rotation); otherwise that brand's rotation; nobody available → the final
- * escalation contact.
+ * The community owner for this member (Misaeng, owner 2026-12-17): housing.space_assignees[their space] when that
+ * staff row is active (accepting / rotation don't matter: she owns her community's leads). Null when nobody is set,
+ * she is inactive or the profile can't be read (never blocks an inquiry).
+ */
+async function spaceAssigneeOf(uid: string, settings: Awaited<ReturnType<typeof getSupportSettings>>): Promise<string | null> {
+  if (Object.keys(settings['housing.space_assignees']).length === 0) return null
+  try {
+    const space = profileCommunitySpace(await getSupabaseProfile(uid))
+    const email = spaceAssigneeFor(settings, space)
+    if (!email) return null
+    const [row] = await staffRows([email])
+    return row?.active ? row.email : null
+  } catch (error) {
+    console.error('Support community assignee lookup failed:', error)
+    return null
+  }
+}
+
+/**
+ * Assignee for a new housing lead (listing chats and 전문가 상담 alike): on Misaeng, the member's community owner
+ * first (housing.space_assignees); then a returning user goes back to their last housing assignee of the same brand
+ * (if still active, accepting and in that brand's rotation); otherwise that brand's rotation; nobody available → the
+ * final escalation contact.
  */
 async function pickHousingAssignee(uid: string, brand: SupportBrand = 'misaeng'): Promise<{ email: string; reason: string }> {
   const settings = await getSupportSettings(brand)
+  if (brand === 'misaeng') {
+    const owner = await spaceAssigneeOf(uid, settings)
+    if (owner) return { email: normalizeEmail(owner), reason: 'space' }
+  }
   const previous = await supportRest<{ assignee_email: string | null }[]>(
     `support_conversations?user_uid=${eq(uid)}&kind=eq.housing&brand=${eq(brand)}&assignee_email=not.is.null&select=assignee_email&order=created_at.desc&limit=1`,
   )

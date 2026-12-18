@@ -2,6 +2,7 @@ import { isIdentityVerified, isParentAccount } from '@lib/community/schoolGate'
 import { accountSuspendedResponse, getSupabaseProfile } from '@lib/supabase/profile.server'
 import { SERVER_SUPPORT_BRAND } from '@lib/support/brand'
 import { parseHousingProfile, supportErrorResponse, supportJson, toUserConversation } from '@lib/support/http.server'
+import { staffCardsFor } from '@lib/support/staffCard.server'
 import {
   listUserConversations,
   saveHousingProfile,
@@ -26,7 +27,8 @@ export async function GET(request: Request) {
     const kind = new URL(request.url).searchParams.get('kind')
     const kinds = kind === 'housing' ? (['housing'] as const) : kind === 'inquiry' ? (['question', 'suggestion'] as const) : (['housing', 'question', 'suggestion'] as const)
     const rows = await listUserConversations(user.uid, [...kinds], SERVER_SUPPORT_BRAND)
-    return supportJson({ items: rows.map(toUserConversation) })
+    const cards = await staffCardsFor(rows)
+    return supportJson({ items: rows.map((row) => toUserConversation(row, cards)) })
   } catch (error) {
     return supportErrorResponse(t, error)
   }
@@ -104,7 +106,10 @@ export async function POST(request: Request) {
       })
       // Ellieo's optional board details (and a consult's partial basics) never overwrite the full Misaeng app housing profile
       if (!ellieo && !consult) await saveHousingProfile(user.uid, profile, body.skipConfirm ? 7 : 0)
-      return supportJson({ conversation: toUserConversation(result.conversation) }, result.created ? 201 : 200)
+      return supportJson(
+        { conversation: toUserConversation(result.conversation, await staffCardsFor([result.conversation])) },
+        result.created ? 201 : 200,
+      )
     }
 
     if (body.kind === 'question' || body.kind === 'suggestion') {
@@ -115,7 +120,7 @@ export async function POST(request: Request) {
         message: String(body.message ?? ''),
         brand,
       })
-      return supportJson({ conversation: toUserConversation(conversation) }, 201)
+      return supportJson({ conversation: toUserConversation(conversation, await staffCardsFor([conversation])) }, 201)
     }
     return supportJson({ error: t('common.badRequest') }, 400)
   } catch (error) {

@@ -1,5 +1,6 @@
 import { addBusinessMinutes } from './hours'
 import { eq, supportRest } from './rest.server'
+import { escalationStep, isSpaceAssignee } from './routing'
 import { getConversation, inBrandRotation, logEvent, signalConversation, staffRows, supportBrand } from './service.server'
 import { getSupportSettings, normalizeEmail } from './settings.server'
 import { sendStaffPush } from './staffPush.server'
@@ -24,6 +25,12 @@ export async function nextInRotationAfter(current: string | null, brand: Support
 }
 
 async function reassign(row: ConversationRow, to: string, level: number, reason: string) {
+  const title =
+    reason === 'escalation_space_1h'
+      ? 'Unanswered housing lead (1h, community)'
+      : level >= 2
+        ? 'Unanswered housing lead (2h)'
+        : 'Housing lead passed to you (1h no reply)'
   await supportRest(`support_conversations?id=${eq(row.id)}&escalation_level=eq.${row.escalation_level}`, {
     method: 'PATCH',
     prefer: 'return=minimal',
@@ -40,7 +47,7 @@ async function reassign(row: ConversationRow, to: string, level: number, reason:
   await Promise.all([
     signalConversation(updated, 'assign'),
     sendStaffPush([to], {
-      title: level >= 2 ? 'Unanswered housing lead (2h)' : 'Housing lead passed to you (1h no reply)',
+      title,
       body: `${row.user_name || 'A user'}${row.listing_snapshot?.title ? ` · ${row.listing_snapshot.title}` : ''}`,
       data: { type: 'support', conversationId: row.id },
       sound: 'lead',
@@ -52,7 +59,8 @@ async function reassign(row: ConversationRow, to: string, level: number, reason:
 
 /**
  * 1h without a staff reply (housing hours only) → next staff in the conversation brand's rotation; 2h → the final
- * contact. Hours, minutes and the final contact come from the conversation brand's settings.
+ * contact. A community owner's lead (housing.space_assignees) goes to the final contact at 1h (level 2). Hours,
+ * minutes and the final contact come from the conversation brand's settings.
  */
 async function runEscalations(now: Date) {
   const settingsByBrand = new Map<SupportBrand, Awaited<ReturnType<typeof getSupportSettings>>>()
@@ -70,9 +78,16 @@ async function runEscalations(now: Date) {
     const [first, second] = settings['housing.escalate_minutes']
     const started = new Date(row.sla_started_at!)
     const final = normalizeEmail(settings['escalation.final'])
-    if (second && now >= addBusinessMinutes(started, second, settings['housing.hours'])) {
+    const step = escalationStep({
+      level: row.escalation_level,
+      firstDue: Boolean(first) && now >= addBusinessMinutes(started, first, settings['housing.hours']),
+      secondDue: Boolean(second) && now >= addBusinessMinutes(started, second, settings['housing.hours']),
+      // A community owner's lead (owner 2026-12-17) skips the rotation: 1h → the final contact, no further step
+      communityAssignee: isSpaceAssignee(settings, row.assignee_email),
+    })
+    if (step === 'final_2h' || step === 'space_1h') {
       if (normalizeEmail(row.assignee_email) !== final) {
-        await reassign(row, final, 2, 'escalation_2h')
+        await reassign(row, final, 2, step === 'space_1h' ? 'escalation_space_1h' : 'escalation_2h')
       } else {
         await supportRest(`support_conversations?id=${eq(row.id)}`, {
           method: 'PATCH',
@@ -80,7 +95,7 @@ async function runEscalations(now: Date) {
           body: JSON.stringify({ escalation_level: 2 }),
         })
         await sendStaffPush([final], {
-          title: 'Unanswered housing lead (2h)',
+          title: step === 'space_1h' ? 'Unanswered housing lead (1h)' : 'Unanswered housing lead (2h)',
           body: `${row.user_name || 'A user'} is still waiting for a reply.`,
           data: { type: 'support', conversationId: row.id },
           sound: 'lead',
@@ -89,7 +104,7 @@ async function runEscalations(now: Date) {
         })
       }
       moved += 1
-    } else if (row.escalation_level === 0 && first && now >= addBusinessMinutes(started, first, settings['housing.hours'])) {
+    } else if (step === 'next_1h') {
       const next = (await nextInRotationAfter(row.assignee_email, brand)) || final
       if (normalizeEmail(next) !== normalizeEmail(row.assignee_email)) await reassign(row, next, 1, 'escalation_1h')
       else

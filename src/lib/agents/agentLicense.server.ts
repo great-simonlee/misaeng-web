@@ -50,12 +50,8 @@ export const PHOTO_KEEP_DAYS = 30
 export const PHOTO_CONSENT_VERSION = '2026-11-26'
 export const LICENSE_TYPES = ['salesperson', 'associate_broker', 'broker'] as const
 export type LicenseType = (typeof LICENSE_TYPES)[number]
-/** "Licensed Real Estate Salesperson" etc. — the words NY advertising rules expect next to the agent's name. */
-export function licenseTypeLabel(type: string | null | undefined) {
-  if (type === 'broker') return 'Licensed Real Estate Broker'
-  if (type === 'associate_broker') return 'Licensed Associate Real Estate Broker'
-  return 'Licensed Real Estate Salesperson'
-}
+import { licenseTypeLabel } from './licenseLabel'
+export { licenseTypeLabel }
 export type AgentPhotoKind = 'license' | 'id' | 'selfie'
 const PHOTO_COLUMN: Record<AgentPhotoKind, 'photo_path' | 'id_photo_path' | 'selfie_path'> = {
   license: 'photo_path',
@@ -348,12 +344,15 @@ export async function agentProfilesByEmail(
     const [split, photo, preferred] = await Promise.all([hasSplitColumns(), hasProfilePhotoColumn(), hasPreferredNameColumn()])
     const { data, error } = await db()
       .from(TABLE)
-      .select(`user_id, holder_name, contact${photo ? ', profile_photo_path' : ''}${split ? `, ${SPLIT_COLUMNS}` : ''}${preferred ? ', preferred_name' : ''}`)
+      .select(`user_id, holder_name, license_type, brokerage, contact${photo ? ', profile_photo_path' : ''}${split ? `, ${SPLIT_COLUMNS}` : ''}${preferred ? ', preferred_name' : ''}`)
       .eq('status', 'approved')
       .gte('expires_on', todayNY())
       .order('created_at', { ascending: false })
     if (error) return out
-    type ProfileRow = Pick<Row, 'user_id' | 'holder_name' | 'contact' | 'contact_email' | 'contact_phone' | 'profile_photo_path' | 'preferred_name'>
+    type ProfileRow = Pick<
+      Row,
+      'user_id' | 'holder_name' | 'license_type' | 'brokerage' | 'contact' | 'contact_email' | 'contact_phone' | 'profile_photo_path' | 'preferred_name'
+    >
     const rows = (data ?? []) as unknown as ProfileRow[]
     // The ERP names the agent by their staff email = their sign-in email, which may differ from the business email on
     // the license (owner 12-15: simon@misaeng.com signs in, simon@factrealestate.com is shown): match either.
@@ -365,6 +364,8 @@ export async function agentProfilesByEmail(
         phone,
         email: normalizeAgentEmail(email),
         displayName: agentDisplayName(row.holder_name, row.preferred_name) || null,
+        licenseType: row.license_type ?? null,
+        brokerage: row.brokerage || null,
       }
       for (const key of [normalizeAgentEmail(email), logins.get(row.user_id) ?? null]) {
         if (key && wanted.has(key) && !out.has(key)) out.set(key, profile)
@@ -382,6 +383,9 @@ export type AgentProfileByEmail = {
   /** The business email on the license (shown on listings) */
   email: string | null
   displayName: string | null
+  /** salesperson | associate_broker | broker (null on older rows) */
+  licenseType: string | null
+  brokerage: string | null
 }
 
 /** Sign-in emails (auth_accounts, lower case) of these members; empty when the table can't be read. */

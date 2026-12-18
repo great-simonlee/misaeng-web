@@ -1,4 +1,5 @@
 import { supportRest } from './rest.server'
+import { parseSpaceAssignees, parseStaffRoles, type SpaceAssignees, type StaffRoles } from './routing'
 import type { SupportBrand } from './types'
 
 export type SupportSettings = {
@@ -13,6 +14,10 @@ export type SupportSettings = {
   'email.delay_minutes': number
   /** Beta testers (account emails): they get both features while the switches are still off (TestFlight checks on prod). */
   testers: string[]
+  /** Community housing assignee per space (Misaeng only, owner 2026-12-17): { vi: 'mimi@misaeng.com' }. See routing.ts. */
+  'housing.space_assignees': SpaceAssignees
+  /** Title + supervising licensed agent per staff email, shown to members in the chat (owner 2026-12-17). See routing.ts. */
+  'staff.roles': StaffRoles
 }
 
 export const SUPPORT_DEFAULTS: SupportSettings = {
@@ -26,6 +31,8 @@ export const SUPPORT_DEFAULTS: SupportSettings = {
   'housing.escalate_minutes': [60, 120],
   'email.delay_minutes': 5,
   testers: [],
+  'housing.space_assignees': {},
+  'staff.roles': {},
 }
 
 /**
@@ -76,6 +83,9 @@ export function resolveSupportSettings(raw: RawSettings, brand: SupportBrand = '
       if (raw.has(brandKey)) (value as Record<string, unknown>)[key] = raw.get(brandKey)
     }
   }
+  // Misaeng only: Ellieo has no communities, and its leads never use Misaeng's community owners
+  value['housing.space_assignees'] = brand === 'misaeng' ? parseSpaceAssignees(value['housing.space_assignees']) : {}
+  value['staff.roles'] = parseStaffRoles(value['staff.roles'])
   return value
 }
 
