@@ -85,11 +85,16 @@ export async function saveBrokerageSettings(input: Partial<BrokerageSettings>, b
 export function misaengDisclosure(listing: HousingListing, brokerage: BrokerageSettings, profiles: AgentProfiles = new Map()): HousingListedBy {
   const erp = listing.listedBy
   if (erp?.source === 'agent') return erp
-  // The agent's Misaeng profile (by their email): photo (owner 2026-12-09) and current business phone (owner 2026-12-15)
-  const profile = erp?.email ? profiles.get(String(erp.email).trim().toLowerCase()) : undefined
+  // The agent's Misaeng profile (by their email): photo (owner 2026-12-09) and current business phone (owner 2026-12-15).
+  // A listing posted without an ERP agent is looked up by its contact email (owner 2026-12-17: showed "Fact Real Estate")
+  const lookupEmail = listingAgentEmail(listing)
+  const profile = lookupEmail ? profiles.get(lookupEmail) : undefined
   // The license's display name ("Seunghoon (Simon) Lee", owner 2026-12-15) over the name copied when it was published
   const agentName = profile?.displayName || erp?.agentName || brokerage.responsibleBroker || null
-  const licenseType = erp?.agentName || profile?.displayName ? erp?.licenseType ?? null : erp?.licenseType || (brokerage.responsibleBroker ? 'broker' : null)
+  const licenseType =
+    erp?.agentName || profile?.displayName
+      ? erp?.licenseType ?? profile?.licenseType ?? null
+      : erp?.licenseType || (brokerage.responsibleBroker ? 'broker' : null)
   return {
     brokerage: brokerage.name,
     agentName,
@@ -117,13 +122,20 @@ type AgentProfiles = Map<string, AgentProfileByEmail>
 
 const photoCache = new TtlCache<AgentProfiles>(60_000, 50)
 
+/** The email a Misaeng listing's agent is looked up by: the ERP agent's, else the listing's contact email. */
+function listingAgentEmail(listing: HousingListing): string | null {
+  const email = String(listing.listedBy?.email || listing.contactEmail || '').trim().toLowerCase()
+  return email || null
+}
+
 /** Display name, profile photo + business phone of the agents named on these Misaeng listings (by email), cached a minute. Never throws. */
 export async function agentPhotosForListings(listings: HousingListing[]): Promise<AgentProfiles> {
   const emails = [
     ...new Set(
       listings
-        .filter((l) => l.listedBy?.source !== 'agent' && l.listedBy?.email)
-        .map((l) => String(l.listedBy?.email).trim().toLowerCase()),
+        .filter((l) => l.listedBy?.source !== 'agent')
+        .map(listingAgentEmail)
+        .filter((email): email is string => Boolean(email)),
     ),
   ].sort()
   if (!emails.length) return new Map()
