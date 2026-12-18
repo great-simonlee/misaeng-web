@@ -1,6 +1,6 @@
 import { NextResponse } from 'next/server'
 import { localizeListings } from '@lib/translations/localize.server'
-import { getRequestLocale } from '@lib/i18n/server'
+import { getRequestContentLocale } from '@lib/i18n/server'
 
 import { parseCityId } from '@lib/constants/cities'
 import { toPublicHousingListing } from '@lib/housing/publicListing'
@@ -21,7 +21,8 @@ export async function GET(request: Request) {
   try {
     const params = new URL(request.url).searchParams
     const city = parseCityId(params.get('city'))
-    const locale = await getRequestLocale(request)
+    // The app's own language (vi, ja, zh, th) picks that translation, then English (owner 2026-12-17)
+    const locale = await getRequestContentLocale(request)
     const [stored, agents, brokerage] = await Promise.all([
       listStoredHousingListings(city ?? undefined),
       agentHousingListings(city),

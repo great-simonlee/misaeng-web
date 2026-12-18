@@ -1,6 +1,6 @@
 import { NextResponse } from 'next/server'
 import { localizeListing } from '@lib/translations/localize.server'
-import { getRequestLocale } from '@lib/i18n/server'
+import { getRequestContentLocale } from '@lib/i18n/server'
 
 import { toPublicHousingListing } from '@lib/housing/publicListing'
 import { getStoredHousingListing } from '@lib/supabase/housing.server'
@@ -33,7 +33,8 @@ export async function GET(request: Request, { params }: HousingDetailRouteProps)
     if (!listing || listing.status === 'closed') {
       return NextResponse.json({ listing: null }, { status: 404 })
     }
-    const locale = await getRequestLocale(request)
+    // The app's own language (vi, ja, zh, th) picks that translation, then English (owner 2026-12-17)
+    const locale = await getRequestContentLocale(request)
     const [disclosed] = withMisaengDisclosure([listing], await getBrokerageSettings(), await agentPhotosForListings([listing]))
     return NextResponse.json({
       listing: toPublicHousingListing(localizeListing(disclosed, locale)),
