@@ -2,7 +2,7 @@ import { TtlCache } from '@lib/supabase/listCache.server'
 import type { AgentProfileByEmail } from '@lib/agents/agentLicense.server'
 import { licenseTypeLabel } from '@lib/agents/licenseLabel'
 
-import { buildStaffCard, staffSenderName, type StaffCard } from './routing'
+import { buildSpaceContact, buildStaffCard, spaceAssigneeFor, staffSenderName, type SpaceContact, type StaffCard } from './routing'
 import { staffRows } from './service.server'
 import { getSupportSettings, normalizeEmail } from './settings.server'
 import { staffAvatars } from './staffAvatars.server'
@@ -54,4 +54,34 @@ export async function staffCardsFor(rows: Pick<ConversationRow, 'assignee_email'
     console.error('Support staff cards failed:', error)
   }
   return out
+}
+
+const contactCache = new TtlCache<SpaceContact | null>(60_000, 20)
+
+/**
+ * The community assignee a member of this space sees under the licensed agent on a listing (owner 2026-12-17),
+ * cached a minute per space. Misaeng only (Ellieo's settings have no space assignees). Never throws: null.
+ */
+export async function spaceContactFor(space: string | null): Promise<SpaceContact | null> {
+  if (!space) return null
+  return contactCache
+    .get(space, async () => {
+      const settings = await getSupportSettings()
+      const assignee = spaceAssigneeFor(settings, space)
+      if (!assignee) return null
+      const role = settings['staff.roles'][assignee] ?? null
+      if (!role?.title || !role.licensedAgent) return null
+      const [[staff], avatars, agents] = await Promise.all([staffRows([assignee]), staffAvatars(), agentProfiles([role.licensedAgent])])
+      return buildSpaceContact({
+        assignee,
+        staff: staff ?? null,
+        role,
+        avatar: avatars.get(assignee) ?? null,
+        agentBusinessEmail: agents.get(role.licensedAgent)?.email ?? null,
+      })
+    })
+    .catch((error) => {
+      console.error('Support space contact failed:', error)
+      return null
+    })
 }

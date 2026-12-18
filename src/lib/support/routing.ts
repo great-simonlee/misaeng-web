@@ -88,12 +88,49 @@ export type StaffCard = {
   } | null
 }
 
+/** "Mimi": a staff member's capitalized first name (display name, else the email's local part); '' when neither. */
+export function staffFirstName(displayName: string | null | undefined, email: string) {
+  const base = String(displayName || '').trim() || email.split('@')[0] || ''
+  const first = base.split(/\s+/)[0] || ''
+  return first ? `${first.charAt(0).toUpperCase()}${first.slice(1)}` : ''
+}
+
 /** "Mimi · Misaeng": the name staff messages carry (ERP staffDisplayName: first name · brand). */
 export function staffSenderName(displayName: string | null | undefined, email: string, brand: string | null | undefined) {
   const label = brand === 'ellieo' ? 'Ellieo' : 'Misaeng'
-  const base = String(displayName || '').trim() || email.split('@')[0] || ''
-  const first = base.split(/\s+/)[0] || label
-  return `${first.charAt(0).toUpperCase()}${first.slice(1)} · ${label}`
+  return `${staffFirstName(displayName, email) || label} · ${label}`
+}
+
+// MARK: - Community contact (listing detail, owner 2026-12-17)
+
+/**
+ * The member's community assignee as the app shows her under the licensed agent on a listing: first name (no brand
+ * suffix), title, photo, and every email that names her supervising agent (staff.roles sign-in email + the business
+ * email on the license) so the app shows her only on that agent's listings. Null unless the assignee's staff row is
+ * active and staff.roles gives her a title and a licensed agent.
+ */
+export type SpaceContact = {
+  name: string
+  title: string
+  avatar: string | null
+  licensedAgentEmail: string
+  licensedAgentEmails: string[]
+}
+
+export function buildSpaceContact(input: {
+  assignee: string | null
+  staff: { display_name?: string | null; active?: boolean } | null
+  role: StaffRole | null
+  avatar: string | null
+  agentBusinessEmail: string | null
+}): SpaceContact | null {
+  const assignee = normalize(input.assignee)
+  const role = input.role
+  if (!assignee || !input.staff?.active || !role?.title || !role.licensedAgent) return null
+  const name = staffFirstName(input.staff.display_name, assignee)
+  if (!name) return null
+  const emails = [...new Set([role.licensedAgent, normalize(input.agentBusinessEmail)].filter((e) => e.includes('@')))]
+  return { name, title: role.title, avatar: input.avatar || null, licensedAgentEmail: role.licensedAgent, licensedAgentEmails: emails }
 }
 
 /**

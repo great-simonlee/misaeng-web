@@ -2,12 +2,14 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import {
+  buildSpaceContact,
   buildStaffCard,
   escalationStep,
   isSpaceAssignee,
   parseSpaceAssignees,
   parseStaffRoles,
   spaceAssigneeFor,
+  staffFirstName,
   staffSenderName,
 } from './routing.ts'
 import { licenseTypeLabel } from '../agents/licenseLabel.ts'
@@ -87,4 +89,31 @@ test('staff card', () => {
   })
   // agent without an approved license → title only
   assert.equal(buildStaffCard({ name: 'Mimi', avatar: null, role, agent: null, licenseLabel: licenseTypeLabel }).licensedAgent, null)
+})
+
+test('staff first name', () => {
+  assert.equal(staffFirstName('mimi Nguyen', 'mimi@misaeng.com'), 'Mimi')
+  assert.equal(staffFirstName('', 'simon@misaeng.com'), 'Simon')
+})
+
+test('space contact', () => {
+  const role = { title: 'Sales Assistant', licensedAgent: 'simon@misaeng.com' }
+  const staff = { display_name: 'Mimi Nguyen', active: true }
+  const base = { assignee: 'Mimi@misaeng.com', staff, role, avatar: null, agentBusinessEmail: 'Simon@FactRealEstate.com' }
+  assert.deepEqual(buildSpaceContact(base), {
+    name: 'Mimi',
+    title: 'Sales Assistant',
+    avatar: null,
+    licensedAgentEmail: 'simon@misaeng.com',
+    licensedAgentEmails: ['simon@misaeng.com', 'simon@factrealestate.com'],
+  })
+  // no approved license found → the sign-in email alone
+  assert.deepEqual(buildSpaceContact({ ...base, agentBusinessEmail: null })?.licensedAgentEmails, ['simon@misaeng.com'])
+  // inactive, no role, no title, no agent, nobody → null
+  assert.equal(buildSpaceContact({ ...base, staff: { ...staff, active: false } }), null)
+  assert.equal(buildSpaceContact({ ...base, staff: null }), null)
+  assert.equal(buildSpaceContact({ ...base, role: null }), null)
+  assert.equal(buildSpaceContact({ ...base, role: { title: '', licensedAgent: 'simon@misaeng.com' } }), null)
+  assert.equal(buildSpaceContact({ ...base, role: { title: 'Sales Assistant', licensedAgent: '' } }), null)
+  assert.equal(buildSpaceContact({ ...base, assignee: null }), null)
 })
