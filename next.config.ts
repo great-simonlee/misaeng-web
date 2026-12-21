@@ -18,7 +18,7 @@ function supabaseImagePattern() {
 }
 
 const nextConfig: NextConfig = {
-  // 두 브랜드 개발 서버를 동시에 띄울 때 빌드 폴더가 겹치지 않게 (npm run dev:ellieo)
+  // 다른 빌드 폴더 (검증 빌드가 실행 중인 개발 서버의 .next를 건드리지 않게)
   distDir: process.env.NEXT_DIST_DIR || '.next',
   images: {
     remotePatterns: [

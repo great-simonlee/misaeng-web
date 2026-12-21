@@ -16,27 +16,21 @@ env:
 
 jobs:
   lint-and-preview:
-    # 한 코드베이스를 두 Vercel 프로젝트로 배포한다 (src/lib/brand).
-    # ellieo는 VERCEL_PROJECT_ID_ELLIEO secret이 있을 때만 배포한다.
-    name: Lint and Preview Deploy (${{ matrix.brand }})
+    name: Lint and Preview Deploy
     runs-on: ubuntu-latest
     timeout-minutes: 15
     permissions:
       contents: read
-    strategy:
-      fail-fast: false
-      matrix:
-        brand: [misaeng, ellieo]
     env:
-      VERCEL_PROJECT_ID: ${{ matrix.brand == 'ellieo' && secrets.VERCEL_PROJECT_ID_ELLIEO || secrets.VERCEL_PROJECT_ID }}
-      APP_ENV_JSON: ${{ matrix.brand == 'ellieo' && vars.APP_ENV_JSON_ELLIEO || vars.APP_ENV_JSON }}
+      VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
+      APP_ENV_JSON: ${{ vars.APP_ENV_JSON }}
 
     steps:
-      - name: Skip when this brand has no Vercel project
+      - name: Skip when there is no Vercel project
         id: gate
         run: |
           if [ -z "$VERCEL_PROJECT_ID" ]; then
-            echo "No Vercel project for ${{ matrix.brand }} — skipping."
+            echo "No Vercel project — skipping."
             echo "skip=true" >> "$GITHUB_OUTPUT"
           fi
 
@@ -56,7 +50,7 @@ jobs:
         run: npm ci
 
       - name: Lint
-        if: steps.gate.outputs.skip != 'true' && matrix.brand == 'misaeng'
+        if: steps.gate.outputs.skip != 'true'
         run: npm run lint
 
       - name: Install Vercel CLI
@@ -69,7 +63,7 @@ jobs:
 
       - name: Load app env from APP_ENV_JSON
         if: steps.gate.outputs.skip != 'true'
-        run: node scripts/export-app-env.mjs preview ${{ matrix.brand }}
+        run: node scripts/export-app-env.mjs preview
 
       - name: Build Project Artifacts
         if: steps.gate.outputs.skip != 'true'
