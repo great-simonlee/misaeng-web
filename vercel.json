@@ -1,5 +1,11 @@
 {
   "git": {
     "deploymentEnabled": false
-  }
+  },
+  "regions": ["pdx1"],
+  "crons": [
+    { "path": "/api/cron/family-daily", "schedule": "7 * * * *" },
+    { "path": "/api/cron/prep-reminders", "schedule": "*/15 14-21 * * *" },
+    { "path": "/api/cron/review-rewards", "schedule": "*/15 14-21 * * *" }
+  ]
 }

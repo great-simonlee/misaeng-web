@@ -8,8 +8,8 @@ export const dynamic = 'force-dynamic'
 export const maxDuration = 300
 
 /**
- * Internship prep reminders (owner 2026-12-15, Premium): the daily run, ~10:00 New York, from
- * scripts/scheduled-runs.mjs (postings job). Header `x-internal-secret: $INTERNAL_POINTS_SECRET` (or
+ * Internship prep reminders (owner 2026-12-15, Premium): the daily run, ~10:00 New York, from Vercel Cron
+ * (/api/cron/prep-reminders) or by hand. Header `x-internal-secret: $INTERNAL_POINTS_SECRET` (or
  * INTERNAL_PUSH_SECRET, same as the other internal routes). Rules: src/lib/programs/prepReminders.ts.
  * Body (all optional): { dryRun: true } — who would get what today, nothing claimed or sent;
  * { today: 'YYYY-MM-DD' } — another New York day (with dryRun, for checks); { force: true } — run again today

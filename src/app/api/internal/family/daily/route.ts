@@ -9,7 +9,7 @@ export const dynamic = 'force-dynamic'
 export const maxDuration = 120
 
 /**
- * POST /api/internal/family/daily (server crontab, hourly; x-internal-secret) — expires email requests, re-stops
+ * POST /api/internal/family/daily (hourly Vercel Cron via /api/cron/family-daily, or by hand with x-internal-secret) — expires email requests, re-stops
  * renewals of ended links, parent renewal / trial reminders and the parent digests (~09:00 KST). Idempotent per day.
  * → { expiredRequests, endedLinks: { stopped, appleNotices }, reminders, digests: { sent, postings?, visaNews? }, at }
  */

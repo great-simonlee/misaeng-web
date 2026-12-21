@@ -1,6 +1,8 @@
 #!/usr/bin/env node
 /**
- * Scheduled ERP runs (owner, 2026-11-17), driven from the misaeng.com server's crontab:
+ * Scheduled ERP runs (owner, 2026-11-17). Since 2026-12-21 the schedule runs on Vercel Cron (Misaeng ERP Web
+ * /api/crawl/cron?job=postings|visa-news; this site's /api/cron/prep-reminders|review-rewards): the misaeng.com server
+ * crontab is retired and this script is for manual runs (--now / --any-day) only. What each job does:
  *   postings   every day incl. weekends (owner, 2026-11-25) — starts 10:00 New York time, app push at 13:00 (or when
  *              the run gets there, if later)
  *   visa-news  Mon–Fri — starts 16:30 New York time; app push at 17:00 on Mon / Fri only (other days publish without a

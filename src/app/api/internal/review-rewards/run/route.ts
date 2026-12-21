@@ -8,7 +8,7 @@ export const dynamic = 'force-dynamic'
 export const maxDuration = 300
 
 /**
- * Review rewards run (owner 2026-12-15): scripts/scheduled-runs.mjs calls it with each postings call (every 15 minutes,
+ * Review rewards run (owner 2026-12-15): Vercel Cron (/api/cron/review-rewards) runs it every 15 minutes,
  * 10:00–16:00 New York), and the ERP's "Run now". Header `x-internal-secret: $INTERNAL_POINTS_SECRET`.
  * Retries missing AI scores, adds offer bonuses (합격 인증 approved), pays rewards whose 72-hour hold ended and claws
  * back rewards whose review was removed for policy reasons. Idempotent. Body { dryRun: true } changes nothing.

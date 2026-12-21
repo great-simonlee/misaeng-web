@@ -11,7 +11,7 @@ import { formatDate, recipientOf, sendDigestMail, sendRenewalMail } from './mail
 import { activeLink, claimNotice, DAY_MS, enc, familyRest, nicknameOf, REQUEST_TTL_DAYS } from './store.server'
 
 /**
- * POST /api/internal/family/daily — the server crontab calls it every hour; it decides what is due. Idempotent per day
+ * POST /api/internal/family/daily — Vercel Cron (/api/cron/family-daily) runs it every hour; it decides what is due. Idempotent per day
  * (family_notices markers), so a retry or a second call sends nothing twice.
  *   1. expire email requests older than 14 days (and clear the stored email);
  *   2. parent-paid subscriptions whose link has ended: stop auto-renew again (Stripe / Google) or tell the parent once
