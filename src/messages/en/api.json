@@ -56,6 +56,7 @@
     "consentRequired": "Agree to the Terms of Use and Privacy Policy to sign up.",
     "refreshTokenRequired": "Refresh token is missing.",
     "invalidCredentials": "Incorrect email or password.",
+    "legacyPasswordReset": "Misaeng's sign-in has changed. Please set a new password with “Forgot password?” — your account and posts stay as they are.",
     "useSocialLogin": "This email is registered with {provider}. Log in with “Continue with {provider}.”",
     "accountNotFound": "No account found for this email. Check the address or sign up.",
     "emailInUse": "This email is already registered. Log in the way you signed up (Google, Apple or email), or reset your password.",

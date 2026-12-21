@@ -145,6 +145,11 @@ export async function emailLogin(t: Translate, rawEmail: string, password: strin
       const provider = social.map((id) => (id === 'google' ? 'Google' : 'Apple')).join(' · ')
       return fail(401, t('auth.useSocialLogin', { provider }), 'auth.useSocialLogin', { providers: social })
     }
+    // An existing member who never signed in since the switch: the old password can't be checked any more
+    // (ELLIEO_LEGACY_LOGIN=off), so point to the password reset, which keeps their account (switch-over B).
+    if (!isEllieoLegacyLoginOn() && (await isUnclaimedLegacyEmail(email).catch(() => false))) {
+      return fail(401, t('auth.legacyPasswordReset'), 'auth.legacyPasswordReset')
+    }
     return fail(401, t('auth.invalidCredentials'), 'auth.invalidCredentials')
   }
   try {

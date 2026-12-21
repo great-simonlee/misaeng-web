@@ -51,6 +51,7 @@
     "sessionExpired": "Phiên đăng nhập đã hết hạn. Bạn đăng nhập lại nhé.",
     "userInfoUnavailable": "Đã đăng nhập nhưng chưa tải được thông tin tài khoản.",
     "invalidCredentials": "Email hoặc mật khẩu không đúng.",
+    "legacyPasswordReset": "Cách đăng nhập Misaeng đã thay đổi. Bạn hãy tạo mật khẩu mới ở “Quên mật khẩu?” nhé — tài khoản và bài viết của bạn vẫn được giữ nguyên.",
     "useSocialLogin": "Email này đã đăng ký bằng {provider}. Bạn đăng nhập bằng “Tiếp tục với {provider}” nhé.",
     "accountNotFound": "Chưa có tài khoản nào dùng email này. Bạn kiểm tra lại email hoặc đăng ký mới nhé.",
     "emailInUse": "Email này đã được đăng ký. Bạn đăng nhập bằng cách đã dùng lúc đăng ký (Google, Apple hoặc email), hoặc đặt lại mật khẩu nhé.",
