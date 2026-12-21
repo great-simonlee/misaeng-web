@@ -34,7 +34,6 @@ export async function GET(request: Request) {
       cutoverAt: config.settings['points.cutover_at'],
       displayNameKey: POINTS_NAME_KEY,
       displayName: t(POINTS_NAME_KEY),
-      sharedNotice: t('points.sharedNotice'),
       rules,
       values: Object.fromEntries(rules.map((rule) => [rule.key, rule.value])),
       paywall: {
