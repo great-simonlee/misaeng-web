@@ -12,7 +12,12 @@ export const ELLIEO_DEVICE_COOKIE = 'ellieo_app_device'
 const ACCESS_MAX_AGE = 60 * 25
 const REFRESH_MAX_AGE = 60 * 60 * 24 * 30
 
+/**
+ * The legacy login server, or '' once `ELLIEO_LEGACY_LOGIN=off` (owner 2026-12-21: the server is deleted). Every caller
+ * then skips it: old passwords → password reset, old refresh tokens → sign in again, account deletion → Misaeng only.
+ */
 export function getEllieoBaseUrl() {
+  if ((process.env.ELLIEO_LEGACY_LOGIN || 'on').trim().toLowerCase() === 'off') return ''
   return resolveAppConnectBaseUrl()
 }
 
@@ -217,6 +222,7 @@ export async function ellieoUpstreamFetch(
 }
 
 export async function refreshEllieoAccessToken() {
+  if (!getEllieoBaseUrl()) return null
   const refreshToken = await getEllieoRefreshToken()
   if (!refreshToken) return null
 
