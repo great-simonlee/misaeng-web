@@ -1,8 +1,9 @@
 import { erpReportsUrl } from './notifyCommunityReport'
+import { erpBaseUrl } from '@lib/erp/baseUrl'
 
 /**
  * Tells the Misaeng team about a coffee chat or review Q&A report (a participant reported the other side), same path as
- * notifyCommunityReport.ts: ellieo-erp in-app notification + team web push (type community_report — the ERP only
+ * notifyCommunityReport.ts: Misaeng ERP Web in-app notification + team web push (type community_report — the ERP only
  * knows that report type) and an EmailJS mail to the team when configured. No personal data beyond the chat id and
  * the user ids the team needs to look the chat up. Never throws. The mail goes to the team, so it stays Korean + English.
  */
@@ -19,10 +20,6 @@ export type CoffeeChatReportAlert = {
   reportedUid: string | null
   status: string
   reason: string
-}
-
-function erpBaseUrl() {
-  return (process.env.ELLIEO_ERP_BASE_URL || 'https://ellieo.io').replace(/\/+$/, '')
 }
 
 function summary(alert: CoffeeChatReportAlert) {

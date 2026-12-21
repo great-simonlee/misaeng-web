@@ -1,4 +1,5 @@
 import { randomUUID } from 'node:crypto'
+import { erpBaseUrl } from '@lib/erp/baseUrl'
 
 import { isCommunityBoardId } from '@lib/constants/nyc'
 import { isModerationHidden } from '@lib/community/moderation'
@@ -32,7 +33,7 @@ const FREE_MAIL = new Set([
   'qq.com', '163.com', '126.com', 'sina.com', 'tutanota.com', 'fastmail.com', 'hey.com', 'duck.com',
 ])
 
-const SITE_HOSTS = /(^|\.)(misaeng\.com|ellieo\.com|localhost)$/i
+const SITE_HOSTS = /(^|\.)(misaeng\.com|localhost)$/i
 
 export function isCompanyEmail(email: string): boolean {
   const domain = email.split('@')[1]?.toLowerCase().trim() ?? ''
@@ -104,10 +105,6 @@ async function hidePost(postId: string, takedownId: string, reason: string): Pro
     })
   }
   return ok
-}
-
-function erpBaseUrl() {
-  return (process.env.ELLIEO_ERP_BASE_URL || 'https://ellieo.io').replace(/\/+$/, '')
 }
 
 async function alertOwner(input: TakedownInput, row: { id: string; postIds: string[]; hidden: string[]; companyDomain: boolean }) {

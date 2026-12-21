@@ -1,5 +1,5 @@
 /*
- * Interview slots for misaeng.com/applicants (pure, safe on client and server). ellieo-erp keeps a copy in
+ * Interview slots for misaeng.com/applicants (pure, safe on client and server). Misaeng ERP Web keeps a copy in
  * src/app/util/interviewSlots.mjs — change both together.
  * Monday–Friday, 1-hour slots starting 11:00–16:00 America/New_York (last one ends 17:00), the next 3 weeks,
  * DST-correct. Slots starting within the next 12 hours are not offered.

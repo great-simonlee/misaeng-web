@@ -10,6 +10,7 @@ import {
   applicantRescheduledEmail,
   teamNoticeEmail,
 } from '@lib/applicants/mail.server'
+import { erpBaseUrl } from '@lib/erp/baseUrl'
 
 import { positionTitleForApplicant } from '@lib/careers/careers.server'
 
@@ -17,21 +18,21 @@ import { formatSlotEt } from './slots'
 import { bookingById, bookingHistory, cancelBookingRow, isActiveStatus, manageTokenFor, updateBookingCalendar, type BookingRow } from './store.server'
 
 /*
- * Applicant interview mails (Resend, English) and the Google Calendar sync through ellieo-erp.
- * Env (web): ELLIEO_ERP_BASE_URL (default https://www.ellieo.io) + MISAENG_ERP_NOTIFY_SECRET (same secret as the other
+ * Applicant interview mails (Resend, English) and the Google Calendar sync through Misaeng ERP Web.
+ * Env (web): ERP_BASE_URL (or the old ELLIEO_ERP_BASE_URL; default https://www.ellieo.io) + MISAENG_ERP_NOTIFY_SECRET (same secret as the other
  * web → ERP notifications), MISAENG_INTERVIEW_MEET_URL (fallback Meet link when the calendar event could not be
  * made), MISAENG_APPLICANTS_NOTIFY_EMAIL (default simon@misaeng.com).
  */
 
 const NOTIFY_EMAIL = () => process.env.MISAENG_APPLICANTS_NOTIFY_EMAIL?.trim() || 'simon@misaeng.com'
-function erpBaseUrl() {
+function erpWwwBaseUrl() {
   // ellieo.io 307-redirects to www.ellieo.io, and fetch drops the Authorization header on a cross-origin
   // redirect — call www directly so the ERP sees the secret
-  return (process.env.ELLIEO_ERP_BASE_URL || 'https://www.ellieo.io').replace(/\/+$/, '').replace('://ellieo.io', '://www.ellieo.io')
+  return erpBaseUrl().replace('://ellieo.io', '://www.ellieo.io')
 }
 
 export function erpApplicantsUrl() {
-  return `${erpBaseUrl()}/admin/hiring/applicants`
+  return `${erpWwwBaseUrl()}/admin/hiring/applicants`
 }
 
 /** English sender: the address of EMAIL_FROM with the name "Misaeng" (EMAIL_FROM itself is Korean) */
@@ -230,7 +231,7 @@ export async function sendCancellationMails(input: {
 }
 
 /**
- * Asks ellieo-erp to bring the Google Calendar event in line with the booking (create with a Meet link, move, or
+ * Asks Misaeng ERP Web to bring the Google Calendar event in line with the booking (create with a Meet link, move, or
  * delete when cancelled). Never throws; returns the Meet link when the event exists. On failure the booking is
  * marked calendar_status = 'failed' so the ERP shows "Calendar not created — Retry".
  */
@@ -245,7 +246,7 @@ export async function syncInterviewCalendar(booking: Pick<BookingRow, 'id' | 'st
   }
   if (!secret) return fail('MISAENG_ERP_NOTIFY_SECRET is not set')
   try {
-    const res = await fetch(`${erpBaseUrl()}/api/misaeng-admin/applicants/calendar`, {
+    const res = await fetch(`${erpWwwBaseUrl()}/api/misaeng-admin/applicants/calendar`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${secret}` },
       body: JSON.stringify({ bookingId: booking.id }),

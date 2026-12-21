@@ -2,11 +2,12 @@ import { sendStaffPush, SUPER_ADMIN_EMAIL, type StaffPush } from '@lib/support/s
 import type { CommunityPost } from '@/types/nyc'
 import { contactSourceShortName } from '@lib/community/contactSources'
 import { getContactSourceConfig } from '@lib/supabase/contactSources.server'
+import { erpBaseUrl } from '@lib/erp/baseUrl'
 
 /**
  * A new job review (면접 · 취업 후기) → a push in the Misaeng ERP app to the External Partners it came through
  * (their organization's dashboard lists it) and to the super admin (every review). The ERP picks the recipients
- * (POST {ELLIEO_ERP_BASE_URL}/api/external-partner/review-recipients); misaeng-web sends through APNs.
+ * (POST {ERP_BASE_URL}/api/external-partner/review-recipients); misaeng-web sends through APNs.
  * Texts are English (the ERP is English only); the post title stays in the language it was written in.
  * Never throws: a failed alert must never fail the post.
  */
@@ -40,7 +41,7 @@ async function fetchRecipients(source: string, orgId: string | null): Promise<Re
     console.error('[job review push] MISAENG_ERP_NOTIFY_SECRET not set — skipped')
     return null
   }
-  const base = (process.env.ELLIEO_ERP_BASE_URL || 'https://ellieo.io').replace(/\/+$/, '')
+  const base = erpBaseUrl()
   const res = await fetch(`${base}/api/external-partner/review-recipients`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${secret}` },

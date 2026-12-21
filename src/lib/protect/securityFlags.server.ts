@@ -1,5 +1,6 @@
 import { enc, protectRest, ProtectTableMissing } from './supabaseRest.server'
 import type { ScrapeSignal } from './readGuard'
+import { erpBaseUrl } from '@lib/erp/baseUrl'
 
 /**
  * Suspicious-account flags for the Super Admin (owner 2026-12-15): table security_flags (supabase/review_protection.sql),
@@ -28,10 +29,6 @@ export type ScrapeFlagInput = {
 
 const ALERT_EVERY_MS = 24 * 60 * 60 * 1000
 const lastAlertAt = new Map<string, number>()
-
-function erpBaseUrl() {
-  return (process.env.ELLIEO_ERP_BASE_URL || 'https://ellieo.io').replace(/\/+$/, '')
-}
 
 async function alertSuperAdmin(input: ScrapeFlagInput, hitCount: number) {
   const now = Date.now()

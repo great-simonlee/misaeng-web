@@ -1,3 +1,5 @@
+import { erpBaseUrl } from '@lib/erp/baseUrl'
+
 export async function notifyErpWorkplaceVerification(args: {
   requestId: string
   companyName: string
@@ -9,9 +11,7 @@ export async function notifyErpWorkplaceVerification(args: {
   workplaceKind?: 'current' | 'former'
 }) {
   const secret = process.env.MISAENG_ERP_NOTIFY_SECRET?.trim()
-  const baseUrl = (
-    process.env.ELLIEO_ERP_BASE_URL || 'https://ellieo.io'
-  ).replace(/\/+$/, '')
+  const baseUrl = erpBaseUrl()
   if (!secret) return
 
   try {

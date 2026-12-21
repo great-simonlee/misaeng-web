@@ -31,7 +31,7 @@ export type PersonalInfoHit = {
   sample: string
 }
 
-const ALLOWED_EMAIL_DOMAINS = ['misaeng.com', 'ellieo.com', 'ellieo.io', 'example.com']
+const ALLOWED_EMAIL_DOMAINS = ['misaeng.com', 'example.com']
 
 const PHONE_PATTERNS: RegExp[] = [
   // +1 / +82 / +84 … international with separators

@@ -11,9 +11,9 @@
  *              (src/lib/programs/prepReminders*.ts). A failure is logged and never stops the postings run.
  *   + review rewards (owner 2026-12-15): each postings call also asks POST /api/internal/review-rewards/run (pays
  *              Premium rewards whose 72-hour hold ended, offer bonuses, clawbacks; idempotent, every 15 minutes).
- * (The ERP Crawl URL runs, crawl-tfc / crawl-rockrose, moved to Vercel Cron in ellieo-erp on 2026-12-07: not run from
+ * (The ERP Crawl URL runs, crawl-tfc / crawl-rockrose, moved to Vercel Cron in Misaeng ERP Web on 2026-12-07: not run from
  * here any more.)
- * The work itself is in ellieo-erp (lib/scheduledRuns.js): this script starts today's run and calls its next step
+ * The work itself is in Misaeng ERP Web (lib/scheduledRuns.js): this script starts today's run and calls its next step
  * until it is done, waiting what the ERP asks between steps (5 s between careers-site / Google requests, 30 s while a
  * Claude batch is running). Nothing new → the ERP sends no push.
  *
@@ -25,7 +25,7 @@
  * reboot); a call after today's run ended does nothing.
  *
  * Env (read from the environment, else .env.local / .env.production / .env in this folder):
- *   ELLIEO_ERP_BASE_URL (e.g. https://erp.ellieo.com), INTERNAL_POINTS_SECRET (or INTERNAL_PUSH_SECRET) — the same
+ *   ERP_BASE_URL (or the old ELLIEO_ERP_BASE_URL; e.g. https://erp.ellieo.com), INTERNAL_POINTS_SECRET (or INTERNAL_PUSH_SECRET) — the same
  *   secret the ERP uses for misaeng-web's internal routes.
  *   MISAENG_WEB_BASE_URL (optional, prep reminders; else NEXT_PUBLIC_SITE_URL, else https://misaeng.com).
  * Options:
@@ -161,9 +161,9 @@ async function reviewRewards(secret) {
 
 async function main() {
   loadEnv()
-  const base = process.env.ELLIEO_ERP_BASE_URL?.trim().replace(/\/+$/, '')
+  const base = (process.env.ERP_BASE_URL || process.env.ELLIEO_ERP_BASE_URL)?.trim().replace(/\/+$/, '')
   const secret = (process.env.INTERNAL_POINTS_SECRET || process.env.INTERNAL_PUSH_SECRET || '').trim()
-  if (!base || !secret) throw new Error('ELLIEO_ERP_BASE_URL and INTERNAL_POINTS_SECRET are required.')
+  if (!base || !secret) throw new Error('ERP_BASE_URL and INTERNAL_POINTS_SECRET are required.')
 
   const plan = JOBS[job]
   const ny = newYork()

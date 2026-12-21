@@ -1,7 +1,7 @@
 /**
  * Tells the Misaeng team about every community report right away (App Store guideline 1.2: act within 24 hours).
- * 1. ellieo-erp in-app notification + team web push (same path as the workplace/Instagram alerts:
- *    POST {ELLIEO_ERP_BASE_URL}/api/misaeng-admin/notify, type community_report → opens Misaeng → Reports).
+ * 1. Misaeng ERP Web in-app notification + team web push (same path as the workplace/Instagram alerts:
+ *    POST {ERP_BASE_URL}/api/misaeng-admin/notify, type community_report → opens Misaeng → Reports).
  * 2. An email to the team through EmailJS (same template as the school registration request) when configured —
  *    at most one per post/comment per hour (in-memory, per server instance); the ERP bell/push still fire per report.
  *    The reporter's email is never put in the mail (the template's email / reply-to param is the team address).
@@ -9,6 +9,7 @@
  */
 
 import { pushReportToHandler } from '@lib/support/reports.server'
+import { erpBaseUrl } from '@lib/erp/baseUrl'
 
 const EMAILJS_SEND_URL = 'https://api.emailjs.com/api/v1.0/email/send'
 
@@ -45,11 +46,7 @@ export type CommunityReportAlert = {
   autoHidden: boolean
 }
 
-function erpBaseUrl() {
-  return (process.env.ELLIEO_ERP_BASE_URL || 'https://ellieo.io').replace(/\/+$/, '')
-}
-
-/** ERP deep link: opens Misaeng → Reports (ellieo-erp src/app/util/pushDeepLinks.js `misaengReports`). */
+/** ERP deep link: opens Misaeng → Reports (Misaeng ERP Web src/app/util/pushDeepLinks.js `misaengReports`). */
 export function erpReportsUrl() {
   return `${erpBaseUrl()}/?push=misaengReports`
 }

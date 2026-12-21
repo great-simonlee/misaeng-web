@@ -1,3 +1,5 @@
+import { erpBaseUrl } from '@lib/erp/baseUrl'
+
 /** 새 인스타그램 인증 요청을 ERP 알림으로 보낸다 (직장인 인증 알림과 같은 경로). 실패해도 요청은 그대로 진행. */
 export async function notifyErpInstagramVerification(args: {
   requestId: string
@@ -7,7 +9,7 @@ export async function notifyErpInstagramVerification(args: {
   userNickname: string | null
 }) {
   const secret = process.env.MISAENG_ERP_NOTIFY_SECRET?.trim()
-  const baseUrl = (process.env.ELLIEO_ERP_BASE_URL || 'https://ellieo.io').replace(/\/+$/, '')
+  const baseUrl = erpBaseUrl()
   if (!secret) return
 
   try {
