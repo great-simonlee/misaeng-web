@@ -201,7 +201,7 @@
       "loginPage": "Trang đăng nhập"
     },
     "authConfigBanner": {
-      "body": "AppConnect API chưa được thiết lập. Giống như ellieo-erp AppConnect, hãy thêm {baseUrl} và {clientId} (cho Google Identity Services) vào biến môi trường. Google idToken sẽ được gửi tới Ellieo {endpoint} (xem {envExample})."
+      "body": "AppConnect API chưa được thiết lập. Giống như Misaeng ERP Web AppConnect, hãy thêm {baseUrl} và {clientId} (cho Google Identity Services) vào biến môi trường. Google idToken sẽ được gửi tới {endpoint} (xem {envExample})."
     },
     "supabaseConfigBanner": {
       "body": "Biến môi trường Supabase chưa được thiết lập. Hãy thêm các giá trị Supabase vào {envLocal} (xem {envExample}). Trong lúc đó bạn vẫn xem được các màn hình, nhưng không thể lưu dữ liệu hay tải ảnh đại diện lên."

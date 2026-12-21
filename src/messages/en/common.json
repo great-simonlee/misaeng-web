@@ -201,7 +201,7 @@
       "loginPage": "Login page"
     },
     "authConfigBanner": {
-      "body": "The AppConnect API isn't set up yet. Like ellieo-erp AppConnect, add {baseUrl} and {clientId} (for Google Identity Services) to your environment variables. The Google idToken is sent to Ellieo {endpoint} (see {envExample})."
+      "body": "The AppConnect API isn't set up yet. Like Misaeng ERP Web AppConnect, add {baseUrl} and {clientId} (for Google Identity Services) to your environment variables. The Google idToken is sent to {endpoint} (see {envExample})."
     },
     "supabaseConfigBanner": {
       "body": "Supabase environment variables aren't set up yet. Add your Supabase values to {envLocal} (see {envExample}). Until then you can browse the screens, but saving data and uploading profile photos won't work."

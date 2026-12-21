@@ -722,16 +722,6 @@
       "openApp": "Open in the Misaeng app",
       "openWeb": "View reply",
       "footer": "This is a no-reply address. To respond, use the Misaeng app or website."
-    },
-    "ellieoEmail": {
-      "housingSubject": "[Ellieo] New reply to your housing inquiry",
-      "housingTitle": "New reply to your housing inquiry",
-      "housingLine": "The Ellieo team replied about “{title}.”",
-      "inquirySubject": "[Ellieo] We replied to your inquiry",
-      "inquiryTitle": "We replied to your inquiry",
-      "inquiryLine": "The Ellieo team replied to “{title}.”",
-      "openWeb": "View reply",
-      "footer": "This is a no-reply address. To respond, go to ellieo.com."
     }
   },
   "companies": {

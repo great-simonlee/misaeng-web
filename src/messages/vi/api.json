@@ -702,16 +702,6 @@
         "other": "nội dung chưa phù hợp với nguyên tắc cộng đồng"
       }
     },
-    "ellieoEmail": {
-      "housingSubject": "[Ellieo] Có phản hồi mới cho câu hỏi về nhà ở",
-      "housingTitle": "Có phản hồi mới cho câu hỏi về nhà ở",
-      "housingLine": "Đội ngũ Ellieo đã trả lời về “{title}”.",
-      "inquirySubject": "[Ellieo] Câu hỏi của bạn đã có phản hồi",
-      "inquiryTitle": "Câu hỏi của bạn đã có phản hồi",
-      "inquiryLine": "Đội ngũ Ellieo đã trả lời “{title}”.",
-      "openWeb": "Xem phản hồi",
-      "footer": "Email này chỉ dùng để gửi. Muốn trả lời, bạn vào ellieo.com nhé."
-    },
     "disabled": "Hiện chưa thể nhận câu hỏi. Vui lòng thử lại sau.",
     "emptyMessage": "Vui lòng nhập nội dung.",
     "tooLong": "Tin nhắn tối đa 2.000 ký tự.",

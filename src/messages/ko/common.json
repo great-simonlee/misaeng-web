@@ -201,7 +201,7 @@
       "loginPage": "로그인 페이지"
     },
     "authConfigBanner": {
-      "body": "AppConnect API가 아직 설정되지 않았습니다. ellieo-erp AppConnect와 동일하게 {baseUrl}과 Google Identity Services용 {clientId}를 환경 변수에 넣어 주세요. Google idToken은 Ellieo {endpoint}로 전달됩니다 ({envExample} 참고)."
+      "body": "AppConnect API가 아직 설정되지 않았습니다. Misaeng ERP Web AppConnect와 동일하게 {baseUrl}과 Google Identity Services용 {clientId}를 환경 변수에 넣어 주세요. Google idToken은 {endpoint}로 전달됩니다 ({envExample} 참고)."
     },
     "supabaseConfigBanner": {
       "body": "Supabase 연동 환경 변수가 아직 설정되지 않았습니다. {envLocal}에 Supabase 값을 넣어 주세요 ({envExample} 참고). 설정 전에는 화면은 볼 수 있지만 데이터 저장 · 프로필 사진 업로드는 동작하지 않습니다."
