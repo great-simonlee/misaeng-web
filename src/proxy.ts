@@ -1,18 +1,10 @@
 import { NextResponse, type NextRequest } from 'next/server'
 
-import {
-  BRAND_CONFIG,
-  brandConfig,
-  brandLocalePath,
-  indexedBrandFor,
-  isServiceLocale,
-  resolveServiceLocale,
-} from '@lib/brand'
+import { BRAND_CONFIG, isServiceLocale, resolveServiceLocale, serviceLocalePath } from '@lib/brand'
 import { isCityId } from '@lib/constants/cities'
 import {
   isLocale,
   LOCALE_COOKIE,
-  LOCALES,
   parseLocale,
   REMOVED_LOCALE_PREFIXES,
   type Locale,
@@ -22,9 +14,9 @@ import {
  * 서비스 언어 라우팅 + 검색 신호.
  *
  * URL
- * - `/nyc/...`      → 브랜드 기본 언어. 내부적으로 `/{기본언어}/nyc/...`로 rewrite
- * - `/vi/nyc/...`   → 그 언어. 기본 언어 접두사(`/ko/nyc` on misaeng)는 접두사 없는 주소로 308
- * - 브랜드가 지원하지 않는 언어(`/vi/nyc` on misaeng)는 대체 언어로 308
+ * - `/nyc/...`      → 기본 언어(ko). 내부적으로 `/ko/nyc/...`로 rewrite
+ * - `/en/nyc/...`   → 그 언어. 기본 언어 접두사(`/ko/nyc`)는 접두사 없는 주소로 308
+ * - 지원하지 않는 언어(`/vi/nyc`)는 대체 언어로 308
  * - 삭제한 언어(`/ja`, `/zh-CN`, `/zh-TW`, `/id`)는 같은 경로의 대체 언어 주소로 301
  *
  * 언어 선택 (접두사 없는 주소로 들어왔을 때만)
@@ -33,37 +25,13 @@ import {
  * 브라우저 언어로 자동 이동하지 않는다 (기본 언어 고정 + 검색 로봇은 쿠키 없이 기본 언어를 본다).
  *
  * 검색 (HTTP Link 헤더)
- * - 한 언어는 한 도메인에서만 검색된다: ko → misaeng, 나머지 → ellieo
- * - canonical은 그 언어가 검색되는 도메인을 가리킨다 (misaeng `/en/...` → ellieo, ellieo `/ko/...` → misaeng)
- * - hreflang으로 두 도메인의 언어 버전을 하나로 묶는다
+ * - 검색에 노출하는 언어(`indexedLocales`)만 canonical·hreflang을 단다
  */
 
-/** 회사 사이트 경로. ellieo에는 없으므로 misaeng.com으로 보낸다. */
-const CORPORATE_PATHS = new Set([
-  'about',
-  'applicants',
-  'careers',
-  'contact',
-  'credit',
-  'legal',
-  'our-service',
-  'privacy',
-  'roadmap',
-  'terms',
-])
-
 export function proxy(request: NextRequest) {
-  const { pathname, search } = request.nextUrl
+  const { pathname } = request.nextUrl
   const segments = pathname.split('/').filter(Boolean)
   const first = segments[0]
-
-  if (!BRAND_CONFIG.hasCorporateSite) {
-    if (!first) return redirectTo(request, servicePathFor(request, '/nyc'), 307)
-    if (CORPORATE_PATHS.has(first)) {
-      const misaeng = brandConfig('misaeng')
-      return NextResponse.redirect(`${misaeng.siteUrl}${pathname}${search}`, 308)
-    }
-  }
 
   const removed = removedLocalePrefix(first)
   if (removed) {
@@ -71,7 +39,7 @@ export function proxy(request: NextRequest) {
     // 도시 서비스 경로는 대체 언어로, 그 밖의 경로는 접두사만 뗀다
     const target =
       rest === '/' || isCityId(segments[1])
-        ? brandLocalePath(BRAND_CONFIG, BRAND_CONFIG.fallbackLocale, rest === '/' ? '/nyc' : rest)
+        ? serviceLocalePath(BRAND_CONFIG.fallbackLocale, rest === '/' ? '/nyc' : rest)
         : rest
     return redirectTo(request, target, 301)
   }
@@ -84,12 +52,7 @@ export function proxy(request: NextRequest) {
       return NextResponse.next()
     }
     if (!isServiceLocale(first)) {
-      // Korean lives on misaeng.com (Ellieo = English + Vietnamese): the same page there, in Korean (no prefix)
-      if (first === 'ko' && BRAND_CONFIG.id === 'ellieo') {
-        const misaeng = brandConfig('misaeng')
-        return NextResponse.redirect(`${misaeng.siteUrl}${rest}${search}`, 308)
-      }
-      return redirectTo(request, brandLocalePath(BRAND_CONFIG, resolveServiceLocale(first), rest), 308)
+      return redirectTo(request, serviceLocalePath(resolveServiceLocale(first), rest), 308)
     }
     if (first === BRAND_CONFIG.serviceDefaultLocale) {
       return redirectTo(request, rest, 308)
@@ -126,12 +89,6 @@ function redirectTo(request: NextRequest, pathname: string, status: 301 | 307 | 
   return NextResponse.redirect(url, status)
 }
 
-/** ellieo `/` → 고른 언어의 `/nyc` */
-function servicePathFor(request: NextRequest, path: string) {
-  const chosen = preferredLocale(request)
-  return brandLocalePath(BRAND_CONFIG, chosen ?? BRAND_CONFIG.serviceDefaultLocale, path)
-}
-
 function preferredLocale(request: NextRequest): Locale | null {
   const fromCookie = parseLocale(request.cookies.get(LOCALE_COOKIE)?.value)
   if (fromCookie) return resolveServiceLocale(fromCookie)
@@ -152,21 +109,16 @@ function preferredLocale(request: NextRequest): Locale | null {
 function withSearchHeaders(response: NextResponse, locale: Locale, path: string) {
   const links: string[] = []
 
-  const canonicalBrand = indexedBrandFor(locale)
-  if (canonicalBrand) {
-    links.push(`<${canonicalBrand.siteUrl}${brandLocalePath(canonicalBrand, locale, path)}>; rel="canonical"`)
+  const site = BRAND_CONFIG.siteUrl
+  if (BRAND_CONFIG.indexedLocales.includes(locale)) {
+    links.push(`<${site}${serviceLocalePath(locale, path)}>; rel="canonical"`)
   }
 
-  for (const alt of LOCALES) {
-    const brand = indexedBrandFor(alt)
-    if (!brand) continue
-    links.push(
-      `<${brand.siteUrl}${brandLocalePath(brand, alt, path)}>; rel="alternate"; hreflang="${alt}"`,
-    )
+  for (const alt of BRAND_CONFIG.indexedLocales) {
+    links.push(`<${site}${serviceLocalePath(alt, path)}>; rel="alternate"; hreflang="${alt}"`)
   }
-  const ellieo = brandConfig('ellieo')
   links.push(
-    `<${ellieo.siteUrl}${brandLocalePath(ellieo, ellieo.serviceDefaultLocale, path)}>; rel="alternate"; hreflang="x-default"`,
+    `<${site}${serviceLocalePath(BRAND_CONFIG.serviceDefaultLocale, path)}>; rel="alternate"; hreflang="x-default"`,
   )
 
   response.headers.set('Link', links.join(', '))

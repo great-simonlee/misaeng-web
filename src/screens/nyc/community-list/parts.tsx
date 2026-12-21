@@ -27,7 +27,6 @@ import type { FoodCategoryId } from '@/types/nyc'
 import { BoardQuickChip } from '@widgets/nyc/BoardListToolbar'
 import { ChipScrollRow } from '@widgets/nyc/ChipScrollRow'
 import { FoodCategoryIcon } from '@widgets/nyc/FoodCategoryBadge'
-import { byBrand } from '@lib/brand/design'
 
 /** body overflow-x / PullToRefresh transform 때문에 sticky가 깨져 fixed로 고정 */
 export function FoodCategoryStickyBar({
@@ -149,11 +148,10 @@ export function FoodCategoryStickyBar({
         ref={barRef}
         className={cn(
           'z-[90]',
-          byBrand('', 'border-b border-black/[0.04] bg-white/95 backdrop-blur-md supports-[backdrop-filter]:bg-white/85'),
           // In place it sits on the page canvas; once pinned under the header it turns to frosted canvas
           stuck
-            ? byBrand('fixed inset-x-0 top-14 border-b border-black/[0.05] bg-[var(--canvas)]/90 py-2.5 backdrop-blur-md sm:top-16', 'fixed inset-x-0 top-14 py-2.5 sm:top-16')
-            : byBrand('relative -mx-4 mt-2 bg-transparent px-4 py-2 sm:-mx-6 sm:px-6 lg:-mx-8 lg:px-8', 'relative -mx-4 mt-2 px-4 py-2 sm:-mx-6 sm:px-6 lg:-mx-8 lg:px-8')
+            ? 'fixed inset-x-0 top-14 border-b border-black/[0.05] bg-[var(--canvas)]/90 py-2.5 backdrop-blur-md sm:top-16'
+            : 'relative -mx-4 mt-2 bg-transparent px-4 py-2 sm:-mx-6 sm:px-6 lg:-mx-8 lg:px-8'
         )}
       >
         {stuck ? <div className='mx-auto max-w-7xl px-4 sm:px-6 lg:px-8'>{chips}</div> : chips}

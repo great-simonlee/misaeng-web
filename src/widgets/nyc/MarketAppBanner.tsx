@@ -1,7 +1,6 @@
 'use client'
 
 import { AppHandoffButton, useIsPhone } from '@components/AppHandoff'
-import { BRAND_CONFIG } from '@lib/brand'
 import { useT } from '@lib/i18n/client'
 import { MisaengStoreButtons } from '@widgets/nyc/MisaengStoreButtons'
 
@@ -13,7 +12,6 @@ export function MarketAppBanner() {
   const t = useT('community')
   const tCommon = useT('common')
   const phone = useIsPhone()
-  if (BRAND_CONFIG.id !== 'misaeng') return null
   return (
     <div
       className={`mt-4 overflow-hidden rounded-[1.5rem] bg-[linear-gradient(140deg,#FFE3D3_0%,#FFF1E6_55%,#FFF9F2_100%)] p-5 ring-1 ring-[#F6E4DA] ${phone ? '' : 'lg:hidden'}`}

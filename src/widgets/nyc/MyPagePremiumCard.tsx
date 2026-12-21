@@ -5,7 +5,6 @@ import { useEffect, useState } from 'react'
 
 import { useCityPath } from '@hooks/useCity'
 import { cn } from '@lib'
-import { BRAND_CONFIG } from '@lib/brand'
 import { useFormat, useT } from '@lib/i18n/client'
 import { fetchPremiumMe, type PremiumMe } from '@lib/premium/client'
 
@@ -23,8 +22,6 @@ export function MyPagePremiumCard({ className }: { className?: string }) {
   useEffect(() => {
     void fetchPremiumMe().then(setMe)
   }, [])
-
-  if (BRAND_CONFIG.id !== 'misaeng') return null
 
   const date = me?.until ? fmt.date(me.until, { year: 'numeric', month: 'long', day: 'numeric' }) : null
   const granted = me?.source === 'code' || me?.source === 'gift'

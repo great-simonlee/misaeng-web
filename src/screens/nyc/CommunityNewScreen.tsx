@@ -10,12 +10,10 @@ import { JobReviewWriteScreen } from '@screens/nyc/JobReviewWriteScreen'
 import { AnonymousWriteScreen } from '@screens/nyc/AnonymousWriteScreen'
 import { FeedComposerScreen } from '@screens/nyc/FeedComposerScreen'
 import { RoommateWriteScreen } from '@screens/nyc/RoommateWriteScreen'
-import { MISAENG_DESIGN } from '@lib/brand/design'
 import { useCommunityBoardWriteForm } from './community-new/useCommunityBoardWriteForm'
 import type { CommunityNewScreenProps } from './community-new/types'
 import { FoodWriteFormMisaeng } from './community-new/FoodWriteFormMisaeng'
-import { FoodWriteFormClassic } from './community-new/FoodWriteFormClassic'
-import { BoardWriteFormMisaeng, BoardWriteFormClassic } from './community-new/BoardWriteForm'
+import { BoardWriteFormMisaeng } from './community-new/BoardWriteForm'
 
 export function CommunityNewScreen({
   boardId,
@@ -88,8 +86,6 @@ function CommunityBoardNewScreen({
   }
 
   const props = { boardId, title, editPostId, form }
-  if (isFood && MISAENG_DESIGN) return <FoodWriteFormMisaeng {...props} />
-  if (isFood) return <FoodWriteFormClassic {...props} />
-  if (MISAENG_DESIGN) return <BoardWriteFormMisaeng {...props} />
-  return <BoardWriteFormClassic {...props} />
+  if (isFood) return <FoodWriteFormMisaeng {...props} />
+  return <BoardWriteFormMisaeng {...props} />
 }

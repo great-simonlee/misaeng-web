@@ -84,7 +84,7 @@ async function loadSiteStats(): Promise<SiteStats> {
 /**
  * 가입 회원 수 (탈퇴 제외). 회원은 세 곳에 흩어져 있어 uid 기준으로 합친다:
  *  - auth_accounts: Misaeng 자체 로그인(Supabase Auth)에 연결된 계정. 탈퇴하면 행이 지워진다(cascade).
- *  - legacy_users: Ellieo 시절 회원 (아직 새 로그인으로 옮기지 않았을 수 있다)
+ *  - legacy_users: 레거시 서버 시절 회원 (아직 새 로그인으로 옮기지 않았을 수 있다)
  *  - avatars/<uid>/profile.json 폴더: 프로필을 저장한 회원. 탈퇴해도 tombstone(status 'deleted')이 남는다.
  * auth_accounts에 있는 uid는 살아 있는 계정이라 프로필을 읽지 않는다. 나머지만 프로필로 탈퇴 여부를 확인한다
  * (프로필 5분 캐시 공유, 읽기 실패는 탈퇴 아님으로 본다 — isAccountDeleted와 같은 기준).

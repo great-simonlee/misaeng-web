@@ -19,7 +19,7 @@ interface RouteContext {
 }
 
 /**
- * POST /api/internal/verifications/{id}/decision  (ellieo-erp, header x-internal-secret)
+ * POST /api/internal/verifications/{id}/decision  (Misaeng ERP Web, header x-internal-secret)
  *   { action: 'approve', reviewerEmail, resultLabel }          resultLabel = company name or visa type (≤ 80 chars)
  *   { action: 'reject',  reviewerEmail, rejectReason: code }   unreadable | mismatch | not_masked | wrong_document | other
  * → { submission }  with delete_due_at = min(decided_at + 72h, uploaded_at + 7d)

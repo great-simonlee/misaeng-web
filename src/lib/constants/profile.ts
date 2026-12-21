@@ -2,7 +2,7 @@ export const MIN_NICKNAME_LEN = 3
 export const MAX_NICKNAME_LEN = 20
 
 /**
- * Misaeng and Ellieo share member profiles, so one rule for both (owner 2026-11-25; digits allowed since 2026-12-11):
+ * One rule for every member (owner 2026-11-25; digits allowed since 2026-12-11):
  * English letters, digits and "." only, 3–20, no "." at the start or end, no "..".
  * Older nicknames (e.g. Hangul) stay until the member picks a new one in the reset modal.
  */

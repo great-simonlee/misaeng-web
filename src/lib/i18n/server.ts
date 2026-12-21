@@ -1,6 +1,6 @@
 import { cookies, headers } from 'next/headers'
 
-import { BRAND, BRAND_CONFIG, resolveServiceLocale } from '@lib/brand'
+import { BRAND_CONFIG, resolveServiceLocale } from '@lib/brand'
 
 import {
   isAppOnlyLocale,
@@ -72,11 +72,9 @@ export async function getRequestLocale(request?: Request): Promise<Locale> {
  * UI 문구·API 오류는 계속 getRequestLocale (앱 전용 언어·misaeng vi → 영어).
  */
 export async function getRequestContentLocale(request?: Request): Promise<AppLocale> {
-  if (BRAND === 'misaeng') {
-    const list = request ? request.headers : await headers()
-    const explicit = parseAppLocale(list.get('x-locale'))
-    if (explicit && (isAppOnlyLocale(explicit) || explicit === 'vi')) return explicit
-  }
+  const list = request ? request.headers : await headers()
+  const explicit = parseAppLocale(list.get('x-locale'))
+  if (explicit && (isAppOnlyLocale(explicit) || explicit === 'vi')) return explicit
   return getRequestLocale(request)
 }
 

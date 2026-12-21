@@ -27,7 +27,6 @@ export function HeroAppCard() {
     }
   }, [])
 
-  if (BRAND_CONFIG.id !== 'misaeng') return null
   return (
     <div className='relative w-full max-w-[25rem] rounded-[1.5rem] bg-white/90 p-5 shadow-[0_20px_50px_rgba(15,23,42,0.10)] ring-1 ring-[var(--card-ring)] backdrop-blur'>
       <div className='flex items-center gap-3'>

@@ -27,7 +27,7 @@ function isPassthroughPath(pathname: string) {
 }
 
 /**
- * Nicknames are English letters and "." only since 2026-11-25 (shared by Misaeng and Ellieo). A signed-in member
+ * Nicknames are English letters and "." only since 2026-11-25. A signed-in member
  * whose saved nickname breaks the rule (e.g. Hangul) must pick a new one before going on — no close button.
  * Logging out is the only other way out; the modal comes back on the next sign-in.
  */

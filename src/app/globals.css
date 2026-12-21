@@ -7,7 +7,7 @@
   --background: #ffffff;
   --foreground: #0f172a;
   --surface: #f8fafc;
-  /* City pages: white background (owner 11-23: no gray canvas on Misaeng); Ellieo keeps its gray below */
+  /* City pages: white background (owner 11-23: no gray canvas on Misaeng) */
   --canvas: #ffffff;
   --card-ring: rgb(15 23 42 / 0.07);
   --surface-elevated: #ffffff;
@@ -21,7 +21,7 @@
   --slate: #475569;
   --slate-light: #64748b;
   --slate-muted: #94a3b8;
-  /* 브랜드 색 — misaeng 기본. ellieo는 아래 [data-brand='ellieo']에서 덮는다 (src/lib/brand와 같게) */
+  /* 브랜드 색 (src/lib/brand와 같게) */
   --brand-rgb: 246 67 16;
   --brand: #F64310;
   --brand-hover: #d93a0e;
@@ -38,17 +38,6 @@
   --btn-secondary-border: #e2e8f0;
   --btn-secondary-bg: #ffffff;
   --btn-secondary-hover: #f1f5f9;
-}
-
-[data-brand='ellieo'] {
-  --canvas: #f5f6f8;
-  --brand-rgb: 47 109 246;
-  --brand: #2f6df6;
-  --brand-hover: #2455c4;
-  --brand-deep: #1f4fc0;
-  --brand-bright: #4a82ff;
-  --brand-soft: #f5f8ff;
-  --brand-subtle: #ebf1ff;
 }
 
 @theme inline {

@@ -16,7 +16,7 @@ export const dynamic = 'force-dynamic'
  * invoice.payment_failed; charge.refunded (a full refund ends Premium now); charge.dispute.created (a chargeback ends
  * it too); reminders: customer.subscription.trial_will_end (3 days before the trial ends) and invoice.upcoming (annual
  * renewal, 7 days before — set in Stripe Dashboard → Billing → Subscriptions).
- * Only Misaeng Premium prices are acted on (the account also carries legacy Ellieo payments).
+ * Only Misaeng Premium prices are acted on (the account also carries the legacy backend's payments).
  */
 
 // Reminder events already handled (one server process): a redelivered event never sends the email twice.

@@ -32,7 +32,7 @@ import { revokeAppleTokens, type AppleRevokeOutcome } from './appleRevoke.server
  * Account deletion (App Store guideline 5.1.1(v)) — DELETE /api/app/me (app Bearer token or web cookie session).
  *
  * Misaeng accounts are Ellieo backend accounts. Ellieo lists `POST user/deletion` ("회원 탈퇴") in its API catalog
- * (ellieo-erp src/app/util/ellieoApiCatalog.js); its request body is not documented, so it is called with the user's
+ * (Misaeng ERP Web src/app/util/ellieoApiCatalog.js); its request body is not documented, so it is called with the user's
  * token and `{ reason }` and the result is logged. Whatever Ellieo answers, the Misaeng side is deleted here:
  *
  *  1. profile.json → tombstone { status: 'deleted', deletedAt } with every personal field cleared (first, so sign-in

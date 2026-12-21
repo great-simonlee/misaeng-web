@@ -18,7 +18,7 @@ interface RouteContext {
 }
 
 /**
- * POST /api/internal/verifications/{id}/file  { fileId, reviewerEmail }  (ellieo-erp, header x-internal-secret)
+ * POST /api/internal/verifications/{id}/file  { fileId, reviewerEmail }  (Misaeng ERP Web, header x-internal-secret)
  * → { url, expiresIn: 60, mimeType }
  * Every call is written to verification_access_log first; no log, no URL. Deleted files (incl. "delete now") and
  * withdrawn submissions never get a URL.

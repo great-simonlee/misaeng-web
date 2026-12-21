@@ -4,7 +4,7 @@ import Image from 'next/image'
 import Link from 'next/link'
 
 import { useCityInfo, useCityPath } from '@hooks/useCity'
-import { BRAND_CONFIG, brandConfig } from '@lib/brand'
+import { BRAND_CONFIG } from '@lib/brand'
 import { useT } from '@lib/i18n/client'
 import { FAIR_HOUSING_NOTICE_URL } from '@widgets/nyc/HousingListedBy'
 
@@ -15,7 +15,7 @@ const COMMUNITY_LINK_PATHS = [
   { path: '/partners', key: 'partners' },
 ] as const
 
-/** 회사 페이지. 회사 사이트가 없는 브랜드(ellieo)는 misaeng.com으로 보낸다. */
+/** 회사 페이지 */
 const COMPANY_LINKS = [
   { corporatePath: '/', key: 'companySite' },
   { corporatePath: '/about', key: 'about' },
@@ -34,11 +34,6 @@ const SUPPORT_LINK_PATHS = [
     external: true,
   },
 ] as const
-
-function corporateHref(path: string): string {
-  if (BRAND_CONFIG.hasCorporateSite) return path
-  return `${brandConfig('misaeng').siteUrl}${path === '/' ? '' : path}`
-}
 
 export const SOCIAL_LINKS = [
   { href: 'https://www.instagram.com/', label: 'Instagram', icon: InstagramIcon },
@@ -59,7 +54,7 @@ export function NycFooter() {
     label: t(`footer.links.${item.key}`),
   }))
   const companyLinks = COMPANY_LINKS.map((item) => ({
-    href: corporateHref(item.corporatePath),
+    href: item.corporatePath,
     label: t(`footer.links.${item.key}`),
   }))
   const supportLinks = SUPPORT_LINK_PATHS.map((item) => ({
@@ -67,7 +62,7 @@ export function NycFooter() {
       'href' in item
         ? item.href
         : 'corporatePath' in item
-          ? corporateHref(item.corporatePath)
+          ? item.corporatePath
           : href(item.path),
     label: t(`footer.links.${item.key}`),
     external: 'external' in item ? item.external : undefined,
@@ -114,7 +109,7 @@ export function NycFooter() {
               info@misaeng.com
             </a>
             <Link
-              href={corporateHref('/contact')}
+              href='/contact'
               className='inline-flex h-9 items-center justify-center rounded-xl border border-white/15 bg-white/[0.04] px-3.5 text-[13px] font-semibold text-white/85 touch-manipulation transition hover:border-white/30 hover:bg-white/[0.08]'
             >
               {t('footer.links.contact')}

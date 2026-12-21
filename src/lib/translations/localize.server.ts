@@ -1,4 +1,3 @@
-import { BRAND } from '@lib/brand'
 import { tempNicknameFor } from '@lib/community/author'
 import { isAnonymousBoard } from '@lib/constants/nyc'
 import type { Locale } from '@lib/i18n/locales'
@@ -45,12 +44,12 @@ export function deletedUserLabel(locale: ContentLocale) {
 }
 
 /**
- * 그 언어 번역이 없을 때 대신 보여 줄 언어: 앱 전용 언어(zh-Hans·zh-Hant·ja·th)는 영어. misaeng의 vi는 서비스 언어가
+ * 그 언어 번역이 없을 때 대신 보여 줄 언어: 앱 전용 언어(zh-Hans·zh-Hant·ja·th)는 영어. vi는 서비스 언어가
  * 아니라서 (웹 화면은 en/ko) 앱의 베트남 커뮤니티 요청만 vi로 온다 — 예전처럼 영어를 대신 보여 준다.
  */
 function fallbackLocaleFor(locale: ContentLocale): ContentLocale | null {
   if (locale === 'zh-Hans' || locale === 'zh-Hant' || locale === 'ja' || locale === 'th') return 'en'
-  if (locale === 'vi' && BRAND === 'misaeng') return 'en'
+  if (locale === 'vi') return 'en'
   return null
 }
 
@@ -81,9 +80,9 @@ function isAnonymousPost(post: CommunityPost) {
   return isAnonymousBoard(post.categoryId) && post.showNickname !== true
 }
 
-/** misaeng 한국어 목록에서 숨길 글인가 */
+/** 한국어 목록에서 숨길 글인가 */
 export function hiddenUntilTranslated(item: { i18n: ContentI18n }): boolean {
-  return BRAND === 'misaeng' && item.i18n.displayLocale === 'ko' && item.i18n.state === 'pending'
+  return item.i18n.displayLocale === 'ko' && item.i18n.state === 'pending'
 }
 
 export function localizePosts<T extends CommunityPost>(

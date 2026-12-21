@@ -1,7 +1,7 @@
 import { createHmac, timingSafeEqual } from 'node:crypto'
 
 /**
- * Stripe webhook pieces with no other imports (so they can be tested on their own: (port of Ellieo's)).
+ * Stripe webhook pieces with no other imports (so they can be tested on their own).
  * Misaeng talks to Stripe over its REST API (no SDK dependency); this checks the `Stripe-Signature` header the way the
  * SDK does (HMAC-SHA256 of "<t>.<raw body>" with the endpoint secret, 5-minute tolerance) and reads the events we use.
  */

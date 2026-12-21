@@ -3,7 +3,6 @@
 import { useEffect, useState } from 'react'
 
 import { AppHandoffButton } from '@components/AppHandoff'
-import { BRAND_CONFIG } from '@lib/brand'
 import { useT } from '@lib/i18n/client'
 
 /**
@@ -17,7 +16,6 @@ export function ReviewAppActions({ postId, company }: { postId: string; company?
   const [mentor, setMentor] = useState(false)
 
   useEffect(() => {
-    if (BRAND_CONFIG.id !== 'misaeng') return
     let alive = true
     void (async () => {
       const config = await fetch('/api/points/config', { cache: 'no-store' })

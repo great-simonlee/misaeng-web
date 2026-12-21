@@ -1,7 +1,5 @@
 'use client'
 
-import { BRAND } from '@lib/brand'
-
 import type { AnalyticsEventName } from './events.generated'
 
 /*
@@ -38,7 +36,6 @@ const MAX_QUEUE = 200
 const SESSION_IDLE_MS = 30 * 60_000
 const MAX_AGE_MS = 7 * 24 * 3600_000
 
-const enabled = BRAND === 'misaeng'
 let consent: 'unknown' | 'on' | 'off' = 'unknown'
 let queue: QueuedEvent[] = []
 let timer: ReturnType<typeof setTimeout> | null = null
@@ -164,7 +161,7 @@ function start() {
 
 /** Records one event (dictionary names only — shared/tracking/events.json). */
 export function track(event: AnalyticsEventName, props: Props = {}, screen?: string | null) {
-  if (!enabled || typeof window === 'undefined' || consent === 'off') return
+  if (typeof window === 'undefined' || consent === 'off') return
   start()
   const clean: Props = {}
   for (const [k, v] of Object.entries(props)) if (v !== undefined && v !== null && v !== '') clean[k] = v
@@ -189,7 +186,6 @@ export function track(event: AnalyticsEventName, props: Props = {}, screen?: str
 
 /** Called by ReconsentGate: true = signed out, or signed in with the current Privacy Policy accepted. */
 export function setAnalyticsConsent(on: boolean) {
-  if (!enabled) return
   const next = on ? 'on' : 'off'
   if (consent === next) return
   consent = next

@@ -1,7 +1,7 @@
 import { timingSafeEqual } from 'node:crypto'
 
 /**
- * Server-to-server calls for verification documents (ellieo-erp review screens, the pg_cron cleanup job).
+ * Server-to-server calls for verification documents (Misaeng ERP Web review screens, the pg_cron cleanup job).
  * Header `x-internal-secret: $INTERNAL_VERIFICATION_SECRET` — a separate secret from the push one, because these
  * routes hand out signed URLs to private documents.
  */

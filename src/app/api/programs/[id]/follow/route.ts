@@ -12,7 +12,7 @@ type Context = { params: Promise<{ id: string }> }
 
 /**
  * POST follow / DELETE unfollow → { following }. "Notify me when it opens": followers get one push when the program
- * opens (ellieo-erp → /api/internal/push type program_open). Same rules as company follows: login, and following needs
+ * opens (Misaeng ERP Web → /api/internal/push type program_open). Same rules as company follows: login, and following needs
  * a verified member when the verification gate is on (unfollowing never does).
  */
 async function set(request: Request, context: Context, follow: boolean) {

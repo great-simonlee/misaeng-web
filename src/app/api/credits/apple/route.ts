@@ -3,7 +3,7 @@ import { NextResponse } from 'next/server'
 import { claimAppleTransaction } from '@lib/agents/appleCredits.server'
 import { creditBalance } from '@lib/agents/listingPlans.server'
 
-import { errorResponse, jsonBody, loginRequired, creditsOff, notMisaeng, signedInUid } from '@lib/agents/http.server'
+import { errorResponse, jsonBody, loginRequired, creditsOff, signedInUid } from '@lib/agents/http.server'
 
 export const runtime = 'nodejs'
 export const dynamic = 'force-dynamic'
@@ -13,8 +13,6 @@ export const dynamic = 'force-dynamic'
  * The app finishes the transaction only after a 2xx (or a 409 that says it was another account's / refunded).
  */
 export async function POST(request: Request) {
-  const blocked = notMisaeng()
-  if (blocked) return blocked
   const off = await creditsOff()
   if (off) return off
   try {

@@ -14,8 +14,8 @@ import type { AppLocale } from '@lib/i18n/locales'
 import { companyKeys, normalizeCompanyKey } from '@lib/company/companyRules'
 
 /*
- * 회사 데이터는 ellieo-erp 관리자 화면이 관리하고 Supabase Postgres에 있다
- * (ellieo-erp/supabase/companies.sql).
+ * 회사 데이터는 Misaeng ERP Web 관리자 화면이 관리하고 Supabase Postgres에 있다
+ * (Misaeng ERP Web/supabase/companies.sql).
  *   public.companies        회사 (노출: is_active, 삭제: deleted_at)
  *   public.company_clicks   채용 링크 클릭 1건 = 1행
  *   public.company_industries  업계 목록 (관리자 화면에서 추가·수정·순서 변경)
@@ -42,7 +42,7 @@ const PUBLIC_COLUMNS = [
   'e_verify',
   'opt_cpt',
   'is_featured',
-  // 공개 비자 안내 (ellieo-erp/supabase/google_careers.sql 로 추가)
+  // 공개 비자 안내 (Misaeng ERP Web/supabase/google_careers.sql 로 추가)
   'visa_policy_summary',
   'visa_policy_notice',
   'visa_policy_source_url',

@@ -3,7 +3,7 @@ import { NextResponse } from 'next/server'
 import { getCreditsConfig, paymentsEnabled, topUpToken } from '@lib/agents/credits.server'
 import { isInHouse } from '@lib/agents/inHouse.server'
 
-import { errorResponse, loginRequired, creditsOff, notMisaeng, signedInUid } from '@lib/agents/http.server'
+import { errorResponse, loginRequired, creditsOff, signedInUid } from '@lib/agents/http.server'
 
 export const runtime = 'nodejs'
 export const dynamic = 'force-dynamic'
@@ -14,8 +14,6 @@ export const dynamic = 'force-dynamic'
  * rules require it.
  */
 export async function POST(request: Request) {
-  const blocked = notMisaeng()
-  if (blocked) return blocked
   const off = await creditsOff()
   if (off) return off
   try {

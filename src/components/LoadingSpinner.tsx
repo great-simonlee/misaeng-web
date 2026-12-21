@@ -77,11 +77,8 @@ export function LoadingSpinner({
             alt=''
             width={80}
             height={80}
-            className={cn(
-              'size-full object-contain',
-              // misaeng 아이콘은 검정 배경이라 lighten으로 지운다
-              BRAND_CONFIG.id === 'misaeng' && 'mix-blend-lighten',
-            )}
+            // 아이콘은 검정 배경이라 lighten으로 지운다
+            className='size-full object-contain mix-blend-lighten'
             priority
           />
         </span>

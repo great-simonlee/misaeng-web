@@ -1,5 +1,5 @@
 /**
- * 비용 추적용 사용량 지표 이름 (supabase/usage_daily.sql, ellieo-erp Costs 탭과 같은 이름).
+ * 비용 추적용 사용량 지표 이름 (supabase/usage_daily.sql, Misaeng ERP Web Costs 탭과 같은 이름).
  * 하루 단위로 usage_daily에 더해진다.
  */
 export const USAGE_METRICS = {

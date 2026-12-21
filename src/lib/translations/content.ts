@@ -1,7 +1,7 @@
 import { isAppLocale, isAppOnlyLocale, type AppLocale, type Locale } from '@lib/i18n/locales'
 
 /**
- * 사용자 콘텐츠(글·댓글·매물) 번역 규칙. ellieo-erp `src/app/util/contentTranslations.mjs`와 쌍둥이다 —
+ * 사용자 콘텐츠(글·댓글·매물) 번역 규칙. Misaeng ERP Web `src/app/util/contentTranslations.mjs`와 쌍둥이다 —
  * segment 키와 해시가 같아야 ERP가 저장한 번역을 웹이 "최신"으로 읽는다. 바꿀 때 두 곳을 같이 바꾼다.
  *
  * 저장 형태 (Storage JSON 객체에 같이 저장):

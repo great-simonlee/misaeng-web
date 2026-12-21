@@ -13,7 +13,7 @@ const ROADMAP = {
       label: 'Launch & Prove',
       title: 'New York City',
       description:
-        'Ellieo is live in New York City. We build density and trust first, then replicate our verified operations-first playbook in every new market.',
+        'Misaeng is live in New York City. We build density and trust first, then replicate our verified operations-first playbook in every new market.',
       microLine: 'Density before geography.',
     },
     {
@@ -35,7 +35,7 @@ const ROADMAP = {
       label: 'Nationwide',
       title: 'Nationwide',
       description:
-        'Additional cities and product expansion. Ellieo becomes the go-to platform for verified shared housing across the US.',
+        'Additional cities and product expansion. Misaeng becomes the go-to platform for verified shared housing across the US.',
     },
   ],
   cityTimeline: [
@@ -74,7 +74,7 @@ const ROADMAP = {
   kpis: [
     { label: 'Launch city', value: 'New York City', sub: 'Live now', targetLabel: 'Target' },
     { label: 'Target cities', value: 'Nationwide', sub: 'By 2029+', targetLabel: 'New York City → Boston → Chicago, LA → Nationwide' },
-    { label: 'Ellieo professional agents', value: '20+', sub: 'By 2026', targetLabel: 'Target' },
+    { label: 'Misaeng professional agents', value: '20+', sub: 'By 2026', targetLabel: 'Target' },
     { label: 'Gross Lease Value (GLV)', value: '$5M+', sub: 'Target', targetLabel: 'Target' },
     { label: 'Revenue', value: '$500K+', sub: 'By 2026', targetLabel: 'Target' },
     { label: 'Break-even', value: '2026 Q4', sub: 'Target', targetLabel: 'Target' },
@@ -249,7 +249,7 @@ export function RoadmapScreen() {
               href="/mobile-app"
               className="mt-6 inline-flex min-h-[44px] w-full items-center justify-center rounded-xl bg-brand px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-brand-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 sm:w-auto"
             >
-              Download Ellieo
+              Download Misaeng
             </Link>
           </div>
         </div>
@@ -604,10 +604,10 @@ export function RoadmapScreen() {
             id="roadmap-cta-heading"
             className="text-2xl font-bold tracking-tight text-[var(--foreground)] sm:text-3xl"
           >
-            Get Ellieo on your phone
+            Get Misaeng on your phone
           </h2>
           <p className="mt-3 text-sm leading-relaxed text-[var(--muted-foreground)] sm:text-base">
-            Download Ellieo on iOS and Android for verified listings and structured roommate
+            Download Misaeng on iOS and Android for verified listings and structured roommate
             matching.
           </p>
           <div className="mt-8 flex flex-col items-stretch gap-4 sm:flex-row sm:items-center sm:justify-center">
@@ -615,7 +615,7 @@ export function RoadmapScreen() {
               href="/mobile-app"
               className="inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-xl bg-brand px-8 py-3 text-sm font-semibold text-white shadow-lg shadow-brand/25 transition hover:bg-brand-hover hover:shadow-brand/35 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 sm:w-auto"
             >
-              Download Ellieo
+              Download Misaeng
               <span aria-hidden>→</span>
             </Link>
             <Link

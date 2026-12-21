@@ -18,7 +18,6 @@ import {
   type PremiumPlanId,
 } from '@lib/premium/client'
 import { BoardPageShell } from '@widgets/nyc/BoardPageShell'
-import { byBrand } from '@lib/brand/design'
 import { track } from '@lib/analytics/client'
 import { useAuth } from '@hooks/useAuth'
 import { fetchFamily, type FamilyChild, type FamilyOverview } from '@lib/family/client'
@@ -127,14 +126,14 @@ export function PremiumScreen() {
   return (
     <BoardPageShell width='wide'>
       <style>{KEYFRAMES}</style>
-      <div className={byBrand('flex w-full flex-col gap-10 pb-20 pt-4 sm:pt-5 lg:pt-6', 'mx-auto flex w-full max-w-[880px] flex-col gap-10 pb-20 pt-4')}>
+      <div className='flex w-full flex-col gap-10 pb-20 pt-4 sm:pt-5 lg:pt-6'>
         {status ? <StatusBanner status={status} premium={Boolean(me?.premium)} companiesHref={href('/companies')} /> : null}
 
         <Hero />
 
         <section className='flex flex-col gap-4'>
           <h2 className='px-1 text-[22px] font-extrabold tracking-tight text-[var(--foreground)]'>{t('benefits.title')}</h2>
-          <div className={byBrand('grid gap-4 sm:grid-cols-2 lg:grid-cols-3', 'grid gap-4 sm:grid-cols-2')}>
+          <div className='grid gap-4 sm:grid-cols-2 lg:grid-cols-3'>
             <Benefit tone='peach' icon={<ChartIcon />} k='visa' />
             <Benefit tone='mint' icon={<CoinIcon />} k='salary' />
             <Benefit tone='sky' icon={<ShieldIcon />} k='policy' />

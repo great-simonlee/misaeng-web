@@ -7,7 +7,7 @@ import { TtlCache } from '@lib/supabase/listCache.server'
 
 const DEFAULT_BUCKET = 'housing'
 const FALLBACK_BUCKET = 'avatars'
-/** ellieo-erp(Contact Sources)가 쓰는 파일 */
+/** Misaeng ERP Web(Contact Sources)가 쓰는 파일 */
 const CONFIG_PATH = 'config/contact-sources.json'
 const CONFIG_TTL_MS = 60_000
 

@@ -45,7 +45,6 @@ import { cn } from '@lib'
 import type { CommunityPost } from '@/types/nyc'
 import { BoardPageShell } from '@widgets/nyc/BoardPageShell'
 import { CommunityBoardRail, RailChip, RailChipGroup, RailFilterCard, SisterBoardChips } from '@widgets/nyc/CommunityBoardRail'
-import { MISAENG_DESIGN } from '@lib/brand/design'
 import { BoardListToolbar, BoardQuickChip } from '@widgets/nyc/BoardListToolbar'
 import { HousingSegmentTabs } from '@widgets/nyc/HousingSegmentTabs'
 import { ChipScrollRow } from '@widgets/nyc/ChipScrollRow'
@@ -304,8 +303,8 @@ export function RoommateListScreen() {
         }
       >
         <BoardListToolbar
-          breadcrumbLabel={MISAENG_DESIGN ? t('list.title') : t('roommate.list.breadcrumb')}
-          belowTitle={MISAENG_DESIGN ? <HousingSegmentTabs active='roommate' className='mt-4 lg:hidden' /> : undefined}
+          breadcrumbLabel={t('list.title')}
+          belowTitle={<HousingSegmentTabs active='roommate' className='mt-4 lg:hidden' />}
           intro={tCommunity(communityBoardKey(BOARD_ID, 'listIntro'), { city: getCity(city).name })}
           writeHref={postHref}
           writeLabel={authLoading ? tCommunity(communityBoardKey(BOARD_ID, 'writeLabel')) : writeCtaLabel}
@@ -315,7 +314,7 @@ export function RoommateListScreen() {
           showWrite={!authLoading && !suspended}
         >
           {/* Misaeng desktop: these chips live in the right rail */}
-          <div className={MISAENG_DESIGN ? 'lg:hidden' : undefined}>
+          <div className='lg:hidden'>
           <ChipScrollRow ariaLabel={t('list.quickFilters')}>
             <BoardQuickChip
               label={t('list.sheet.all')}
@@ -376,7 +375,7 @@ export function RoommateListScreen() {
               }
               onAction={boardEmpty ? undefined : clearAllFilters}
             />
-            {MISAENG_DESIGN && boardEmpty ? <SisterBoardChips boardId={BOARD_ID} className='lg:hidden' /> : null}
+            {boardEmpty ? <SisterBoardChips boardId={BOARD_ID} className='lg:hidden' /> : null}
             </>
           ) : (
             <>

@@ -511,7 +511,7 @@ export interface CommunityPost extends TranslationFields {
   companyId?: string | null
   /**
    * 면접/취업 · 비자 글: 어떻게 연락이 닿았는지 (비공개). 작성자 본인이 단건 조회할 때만 채워지고
-   * 목록·다른 사람 조회에는 없음. storage에는 항상 저장됨 (ellieo-erp에서 관리)
+   * 목록·다른 사람 조회에는 없음. storage에는 항상 저장됨 (Misaeng ERP Web에서 관리)
    */
   jobReviewSource?: JobReviewSourceId | null
   /** 연락 경로가 student-org일 때 학생회 옵션 id. jobReviewSource와 같은 규칙으로 비공개 */
@@ -736,7 +736,7 @@ export type CommunityPostInput = Omit<
   | 'beenThereCount'
 >
 
-/** 추천·신고 대상 (게시글 / 댓글) — ellieo-erp 모더레이션과 공유 */
+/** 추천·신고 대상 (게시글 / 댓글) — Misaeng ERP Web 모더레이션과 공유 */
 export type CommunityEngagementTargetType = 'post' | 'comment'
 
 /** 게시글·댓글 추천(업보트) */
@@ -875,7 +875,7 @@ export interface NycUserProfile {
   instagramHandle: string | null
   instagramVerified: boolean
   instagram: InstagramVerificationState
-  /** 선호 언어 (가입·마이페이지·언어 메뉴에서 고름). misaeng·ellieo가 같이 쓴다 */
+  /** 선호 언어 (가입·마이페이지·언어 메뉴에서 고름) */
   preferredLocale: Locale | null
   /** ERP 관리 상태 */
   status: 'active' | 'suspended' | null

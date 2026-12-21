@@ -26,7 +26,7 @@ import {
 } from './listingEdit'
 
 /**
- * Listings posted by Misaeng's verified Licensed Agents (owner 2026-11-26; ported from Ellieo's brokered listings).
+ * Listings posted by Misaeng's verified Licensed Agents (owner 2026-11-26).
  * Tables misaeng_listings / misaeng_files from supabase/agent_accounts.sql. Every row here is an agent listing: there
  * are no personal listings on Misaeng (Misaeng's own listings stay in the ERP → Storage flow,
  * src/lib/supabase/housing.server.ts), and the housing feed shows both (agentHousingListings below). The app shrinks

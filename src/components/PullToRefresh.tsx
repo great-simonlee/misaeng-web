@@ -305,10 +305,7 @@ export function PullToRefresh({
                 alt=''
                 width={48}
                 height={48}
-                className={cn(
-                  'size-full object-contain',
-                  BRAND_CONFIG.id === 'misaeng' && 'mix-blend-lighten',
-                )}
+                className='size-full object-contain mix-blend-lighten'
                 priority
               />
             </span>

@@ -1,5 +1,5 @@
 /**
- * ellieo-erp src/app/util/companyRules.mjs 의 normalizeCompanyKey 와 같은 규칙.
+ * Misaeng ERP Web src/app/util/companyRules.mjs 의 normalizeCompanyKey 와 같은 규칙.
  * 대소문자·공백·점은 무시하고, 둥근 따옴표는 일반 따옴표로 본다.
  */
 export function normalizeCompanyKey(value: unknown): string {

@@ -19,14 +19,13 @@ import { useFormat, useLocale, useT } from '@lib/i18n/client'
 import type { CommunityPost } from '@/types/nyc'
 import { BoardSurface } from '@widgets/nyc/BoardPageShell'
 import { CptOptActivityMeta } from '@widgets/nyc/CptOptActivityMeta'
-import { CptOptTypeBadge, CptOptTypeChip } from '@widgets/nyc/CptOptTypeBadge'
+import { CptOptTypeChip } from '@widgets/nyc/CptOptTypeBadge'
 import { CommunityRichBody } from '@widgets/nyc/CommunityRichBody'
 import { CommunityPostFooter } from '@widgets/nyc/CommunityPostFooter'
 import { CreditReviewRequestCard } from '@widgets/nyc/CreditReviewRequestCard'
 import { TIMELINE_FIELD_COLORS, TimelineAccordion, type TimelineStepField } from '@widgets/nyc/TimelineAccordion'
 import { ReviewAuthorRow } from '@widgets/nyc/ReviewAuthorRow'
 import { ReviewTipsNote } from '@widgets/nyc/ReviewTipsNote'
-import { MISAENG_DESIGN } from '@lib/brand/design'
 import { formatReviewPeriod } from '@lib/community/reviewPeriod'
 import { TimelineFieldGrid } from '@widgets/nyc/TimelineFieldGrid'
 import type { NycCommunityBoardId } from '@lib/constants/nyc'
@@ -171,19 +170,17 @@ export function CptOptDetailContent({
         </div>
       ) : null}
 
-      {MISAENG_DESIGN ? (
-        // Slim line: the type chip and the period on the right (the step count is the section title below)
-        <div className='mb-3 flex items-center gap-2 px-1 sm:px-0'>
-          <CptOptTypeChip type={post.cptOptType} size='md' />
-          <span className='flex-1' />
-          {period ? (
-            <span className='inline-flex min-w-0 items-center gap-1 text-[12px] tabular-nums text-[var(--muted)]'>
-              <CalendarIcon />
-              <span className='truncate'>{period}</span>
-            </span>
-          ) : null}
-        </div>
-      ) : null}
+      {/* Slim line: the type chip and the period on the right (the step count is the section title below) */}
+      <div className='mb-3 flex items-center gap-2 px-1 sm:px-0'>
+        <CptOptTypeChip type={post.cptOptType} size='md' />
+        <span className='flex-1' />
+        {period ? (
+          <span className='inline-flex min-w-0 items-center gap-1 text-[12px] tabular-nums text-[var(--muted)]'>
+            <CalendarIcon />
+            <span className='truncate'>{period}</span>
+          </span>
+        ) : null}
+      </div>
 
       <h1 lang={contentLang} className='px-1 text-[1.55rem] font-semibold leading-[1.25] tracking-[-0.035em] text-[var(--foreground)] sm:px-0 sm:text-[1.9rem]'>
         {post.title}
@@ -192,45 +189,23 @@ export function CptOptDetailContent({
       {translationNotice ? <div className='mt-1.5 px-1 sm:px-0'>{translationNotice}</div> : null}
       <ReviewFreshnessHint post={post} />
 
-      {MISAENG_DESIGN ? (
-        <ReviewAuthorRow
-          post={post}
-          boardId='status'
-          loginNext={hrefForCommunityPost(post, city)}
-          className='mx-1 sm:mx-0'
-          meta={
-            <>
-              <CptOptActivityMeta createdAt={post.createdAt} updatedAt={post.updatedAt} compact className='!text-[12px]' />
-              <span className='text-black/20' aria-hidden>
-                ·
-              </span>
-              <span>{t('detail.views', { views: formatViewCount(format.number, post.viewCount) })}</span>
-            </>
-          }
-        />
-      ) : (
-      <div className='mt-2.5 flex flex-wrap items-center gap-x-1.5 gap-y-1.5 px-1 text-[12px] text-[var(--muted)] sm:px-0'>
-        <CptOptTypeBadge type={post.cptOptType} />
-        <span className='text-black/20' aria-hidden>
-          ·
-        </span>
-        <CptOptActivityMeta
-          createdAt={post.createdAt}
-          updatedAt={post.updatedAt}
-          compact
-        />
-        <span className='text-black/20' aria-hidden>
-          ·
-        </span>
-        <span>
-          {t('detail.views', {
-            views: formatViewCount(format.number, post.viewCount),
-          })}
-        </span>
-      </div>
-      )}
+      <ReviewAuthorRow
+        post={post}
+        boardId='status'
+        loginNext={hrefForCommunityPost(post, city)}
+        className='mx-1 sm:mx-0'
+        meta={
+          <>
+            <CptOptActivityMeta createdAt={post.createdAt} updatedAt={post.updatedAt} compact className='!text-[12px]' />
+            <span className='text-black/20' aria-hidden>
+              ·
+            </span>
+            <span>{t('detail.views', { views: formatViewCount(format.number, post.viewCount) })}</span>
+          </>
+        }
+      />
 
-      {timeline.length > 0 && MISAENG_DESIGN ? (
+      {timeline.length > 0 ? (
         <section className='mt-8'>
           <TimelineAccordion
             title={t('cptOpt.detail.timelineTitle', { count: timeline.length })}
@@ -256,7 +231,7 @@ export function CptOptDetailContent({
         </section>
       ) : null}
 
-      {tipsHtml && MISAENG_DESIGN ? (
+      {tipsHtml ? (
         <div className='mt-6'>
           <ReviewTipsNote title={t('cptOpt.detail.tipsTitle')} html={tipsHtml} />
         </div>
@@ -291,7 +266,7 @@ export function CptOptDetailContent({
           loginNext={hrefForCommunityPost(post, city)}
           editLabel={t('detail.editLabel')}
           onDelete={onDelete}
-          showRecommend={!MISAENG_DESIGN}
+          showRecommend={false}
         />
       </div>
     </article>

@@ -9,7 +9,6 @@ import { useAuth } from '@hooks/useAuth'
 import { useCity, useCityPath } from '@hooks/useCity'
 import { getErrorMessage } from '@hooks/useToast'
 import { cn } from '@lib'
-import { byBrand } from '@lib/brand/design'
 import { cityLoginPath } from '@lib/constants/cities'
 import { NYC_PAGE_SHELL_CLASS } from '@lib/constants/nyc'
 import { acceptFamilyRequest, declineFamilyRequest, fetchRequestByToken } from '@lib/family/client'
@@ -73,7 +72,7 @@ export function FamilyAcceptScreen() {
   const loginHref = cityLoginPath(city, `${pathname}?token=${encodeURIComponent(token)}`)
 
   return (
-    <div className={byBrand('relative flex flex-1 flex-col bg-white', 'relative flex flex-1 flex-col bg-[linear-gradient(180deg,#f4f5f7_0%,#ffffff_55%,#ffffff_100%)]')}>
+    <div className='relative flex flex-1 flex-col bg-white'>
       <div className={cn('mx-auto flex w-full max-w-md flex-1 flex-col pb-14 pt-10', NYC_PAGE_SHELL_CLASS)}>
         <div className='rounded-[1.5rem] bg-white px-6 py-7 shadow-[0_1px_2px_rgba(15,23,42,0.04),0_8px_24px_rgba(15,23,42,0.06)] ring-1 ring-black/[0.04]'>
           {state === 'missing' ? (

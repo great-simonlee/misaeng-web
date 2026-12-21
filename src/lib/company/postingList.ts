@@ -12,7 +12,7 @@ const PHD = /ph\.?\s?d|doctora|박사/i
  * 없으면 석사·박사 순. 앱(iOS JobPosting.minDegree, Android JobPosting.minDegree)과 같은 규칙.
  */
 export function minDegreeOf(title: string, qualifications: string[], stored?: unknown): MinDegree {
-  // 요약할 때 Claude 가 정한 값 (ellieo-erp MIN_DEGREES). none(학력 무관)·unspecified 는 앱의 '무관'
+  // 요약할 때 Claude 가 정한 값 (Misaeng ERP Web MIN_DEGREES). none(학력 무관)·unspecified 는 앱의 '무관'
   if (stored === 'bachelor' || stored === 'master' || stored === 'master_phd' || stored === 'phd') return stored
   if (stored === 'none') return 'any'
   const text = [title, ...qualifications].join(' \n ')

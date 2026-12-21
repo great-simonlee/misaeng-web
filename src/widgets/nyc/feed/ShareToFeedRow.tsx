@@ -2,7 +2,6 @@
 
 import { useEffect, useRef, useState } from 'react'
 
-import { MISAENG_DESIGN } from '@lib/brand/design'
 import { FEED_WEB } from '@lib/community/feedWeb'
 import { useT } from '@lib/i18n/client'
 import { cn } from '@lib/utils'
@@ -16,11 +15,11 @@ const SHARE_TEXT_MAX = 200
 /**
  * State of the composer's "피드에도 공유" row: on by default unless the post is anonymous (then off, with a notice).
  * The text follows the title (default "맛집 후기 남겼어요 — {title}") until the writer edits it.
- * `payload` goes into POST /api/community as `shareToFeed` (undefined when off). Misaeng only (Ellieo has no feed) and
- * only with the website feed on (NEXT_PUBLIC_FEED_WEB=1): elsewhere the row renders nothing and the payload stays
+ * `payload` goes into POST /api/community as `shareToFeed` (undefined when off). Only
+ * with the website feed on (NEXT_PUBLIC_FEED_WEB=1): elsewhere the row renders nothing and the payload stays
  * undefined, so misaeng.com composers are unchanged until the feed launches on the web.
  */
-const SHARE_ROW_ON = MISAENG_DESIGN && FEED_WEB
+const SHARE_ROW_ON = FEED_WEB
 
 export function useShareToFeed(board: ShareToFeedComposerBoard, title: string, anonymous = false) {
   const t = useT('community')

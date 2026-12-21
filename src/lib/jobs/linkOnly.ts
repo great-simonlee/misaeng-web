@@ -3,7 +3,7 @@
  * GGGI, …) allow personal / non-commercial use only and no derivative works, so we keep no summary and no translation.
  * The ERP stores `summary = { "linkOnly": true }` and nothing else; the public posting shows only the organization's own
  * title, organization, places (regions), level, deadline (apply_by) and the official link (source_url).
- * Contract: ellieo-erp sync (job_postings rows with source un / oracle / greenhouse for these organizations).
+ * Contract: Misaeng ERP Web sync (job_postings rows with source un / oracle / greenhouse for these organizations).
  *
  * No runtime imports here, so `node --test` can load this file directly (linkOnly.test.mjs).
  */

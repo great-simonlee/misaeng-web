@@ -5,7 +5,7 @@ import type { AppLocale } from './locales'
  *
  * - 키는 `namespace.key.sub` 형태 (`t('community.comments.empty')`)
  * - `{name}` 자리에 params 값이 들어간다
- * - 한국어 조사: `{brand|을/를}`처럼 쓰면 값의 받침에 맞는 쪽을 붙인다 (Misaeng을 / Ellieo를)
+ * - 한국어 조사: `{brand|을/를}`처럼 쓰면 값의 받침에 맞는 쪽을 붙인다 (Misaeng을 / NYC를)
  * - params에 count가 있으면 `key_one` / `key_other`처럼 복수형 키를 먼저 찾는다 (Intl.PluralRules)
  * - 없는 키는 키 문자열을 그대로 보여 준다 (개발 중 빠진 번역을 바로 알 수 있게)
  */
@@ -28,7 +28,6 @@ function lookup(messages: MessageTree, key: string): string | undefined {
 /** 한글이 아닌 이름의 받침 여부 (읽는 소리 기준). 브랜드명처럼 자주 쓰는 값만 둔다. */
 const LATIN_HAS_FINAL_CONSONANT: Record<string, boolean> = {
   Misaeng: true, // 미생
-  Ellieo: false, // 엘리오
   NYC: false, // 엔와이씨
 }
 

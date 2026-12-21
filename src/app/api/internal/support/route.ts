@@ -18,7 +18,7 @@ type Body =
   | { event: 'edit_request'; postId: string; authorUid?: string | null; reason?: string | null; note?: string | null }
 
 /**
- * ellieo-erp → misaeng-web (x-internal-secret = INTERNAL_PUSH_SECRET). The ERP stores staff actions itself; this sends
+ * Misaeng ERP Web → misaeng-web (x-internal-secret = INTERNAL_PUSH_SECRET). The ERP stores staff actions itself; this sends
  * what only misaeng-web can: user app push / delayed email, staff app push, realtime signals.
  */
 export async function POST(request: Request) {

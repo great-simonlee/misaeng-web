@@ -1,5 +1,5 @@
 import { getConversation } from '@lib/support/service.server'
-import { supportBrand, SERVER_SUPPORT_BRAND } from '@lib/support/brand'
+import { isSupportBrandRow } from '@lib/support/brand'
 import { sendStaffPush, SUPER_ADMIN_EMAIL } from '@lib/support/staffPush.server'
 import { enc, pointsRest } from '@lib/points/rest.server'
 
@@ -21,7 +21,7 @@ export async function receivedMessageText(uid: string, kind: TranslateKind, id: 
     // The member's own lines are sender_type 'user'; staff / system lines are the ones they receive
     if (!message || message.sender_type === 'user') return null
     const conversation = await getConversation(message.conversation_id)
-    if (!conversation || conversation.user_uid !== uid || supportBrand(conversation.brand) !== SERVER_SUPPORT_BRAND) return null
+    if (!conversation || conversation.user_uid !== uid || !isSupportBrandRow(conversation.brand)) return null
     return message.body
   }
   const rows = await pointsRest<{ inquiry_id: string; sender_id: string; body: string }[]>(

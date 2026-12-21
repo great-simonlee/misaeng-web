@@ -97,7 +97,7 @@ export function getCityCategories(city: CityId) {
   }))
 }
 
-/** 목록·글쓰기 UI 대신 준비 중 안내를 보여줄 보드 (미생 중고거래는 웹에서도 열려 있다: owner 11-23, Ellieo만 준비 중) */
+/** 목록·글쓰기 UI 대신 준비 중 안내를 보여줄 보드 (미생 중고거래 목록·상세는 웹에서도 열려 있다: owner 11-23) */
 export const NYC_WIP_COMMUNITY_BOARD_IDS = ['marketplace'] as const
 
 export type NycWipCommunityBoardId =
@@ -269,88 +269,3 @@ export function isMisaengEmail(email: string | null | undefined): boolean {
   if (!email) return false
   return email.toLowerCase().endsWith(MISAENG_EMAIL_DOMAIN)
 }
-
-export {
-  INFLUENCER_PLATFORMS as NYC_INFLUENCER_PLATFORMS,
-  PARTNER_INFLUENCERS as NYC_PARTNER_INFLUENCERS,
-  PARTNER_ORGS as NYC_PARTNER_ORGS,
-  type InfluencerPlatformId as NycInfluencerPlatformId,
-} from '@lib/constants/partners'
-
-/** 화면 문구: hub.professionals.categories.<id>.title / description */
-export const NYC_PROFESSIONAL_CATEGORIES = [
-  { id: 'real-estate' },
-  { id: 'lawyer' },
-  { id: 'moving' },
-  { id: 'accountant' },
-] as const
-
-export type NycProfessionalCategoryId =
-  (typeof NYC_PROFESSIONAL_CATEGORIES)[number]['id']
-
-/** 실제 파트너 정보로 교체 예정인 플레이스홀더. 화면 문구: hub.professionals.items.<id>.name / specialty */
-export const NYC_PROFESSIONALS = [
-  {
-    id: 're-1',
-    categoryId: 'real-estate' as const,
-    contact: null,
-  },
-  {
-    id: 're-2',
-    categoryId: 'real-estate' as const,
-    contact: null,
-  },
-  {
-    id: 'law-1',
-    categoryId: 'lawyer' as const,
-    contact: null,
-  },
-  {
-    id: 'law-2',
-    categoryId: 'lawyer' as const,
-    contact: null,
-  },
-  {
-    id: 'mv-1',
-    categoryId: 'moving' as const,
-    contact: null,
-  },
-  {
-    id: 'mv-2',
-    categoryId: 'moving' as const,
-    contact: null,
-  },
-  {
-    id: 'acc-1',
-    categoryId: 'accountant' as const,
-    contact: null,
-  },
-  {
-    id: 'acc-2',
-    categoryId: 'accountant' as const,
-    contact: null,
-  },
-] as const
-
-/**
- * 매거진형 에디터 콘텐츠 프리뷰 (게시판과 별개).
- * 문구는 `t('hub.magazine.items.<id>.tag|title|excerpt')`.
- */
-export const NYC_MAGAZINE_PREVIEWS = [
-  {
-    id: 'mag-1',
-    image: '/img/banner_1.png',
-  },
-  {
-    id: 'mag-2',
-    image: '/img/ourservice_banner.png',
-  },
-  {
-    id: 'mag-3',
-    image: '/img/main_banner_1.png',
-  },
-  {
-    id: 'mag-4',
-    image: '/img/map_2.png',
-  },
-] as const

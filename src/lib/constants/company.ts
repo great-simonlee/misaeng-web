@@ -1,7 +1,7 @@
 /**
  * 회사 업계·채용 시스템 코드와 라벨.
- * ellieo-erp src/app/util/companyConstants.mjs 와 코드를 맞춰 둔다.
- * 라벨은 i18n 키로 찾으므로 ellieo.com 등 다른 언어는 COMPANY_MESSAGES 에 추가하면 된다.
+ * Misaeng ERP Web src/app/util/companyConstants.mjs 와 코드를 맞춰 둔다.
+ * 라벨은 i18n 키로 찾으므로 다른 언어는 COMPANY_MESSAGES 에 추가하면 된다.
  */
 
 /**

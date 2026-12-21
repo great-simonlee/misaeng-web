@@ -2,7 +2,7 @@ import { NextResponse } from 'next/server'
 
 import { deleteListing, editListing, getListing, listingEditFor, type ListingInput } from '@lib/agents/listings.server'
 
-import { errorResponse, jsonBody, loginRequired, notMisaeng, signedInUid } from '@lib/agents/http.server'
+import { errorResponse, jsonBody, loginRequired, signedInUid } from '@lib/agents/http.server'
 
 export const runtime = 'nodejs'
 export const dynamic = 'force-dynamic'
@@ -14,8 +14,6 @@ const UUID = /^[0-9a-f-]{36}$/i
 const PRIVATE = { headers: { 'Cache-Control': 'private, no-store' } }
 
 export async function GET(_request: Request, { params }: Props) {
-  const blocked = notMisaeng()
-  if (blocked) return blocked
   try {
     const { id } = await params
     const viewer = await signedInUid()
@@ -38,8 +36,6 @@ async function withEdit<T extends { mine?: boolean }>(listing: T, id: string, vi
  * neighborhood and city can't change (400 LOCATION_LOCKED when sent with another value). No credits. 200 = the GET.
  */
 export async function PATCH(request: Request, { params }: Props) {
-  const blocked = notMisaeng()
-  if (blocked) return blocked
   try {
     const uid = await signedInUid()
     if (!uid) return loginRequired()
@@ -57,8 +53,6 @@ export async function PATCH(request: Request, { params }: Props) {
 
 /** The owner deletes it: hidden now, gone for good after 7 days. */
 export async function DELETE(_request: Request, { params }: Props) {
-  const blocked = notMisaeng()
-  if (blocked) return blocked
   try {
     const uid = await signedInUid()
     if (!uid) return loginRequired()

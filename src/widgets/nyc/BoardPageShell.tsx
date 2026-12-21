@@ -2,7 +2,6 @@ import Link from 'next/link'
 import type { ReactNode } from 'react'
 
 import { cn } from '@lib'
-import { byBrand, MISAENG_DESIGN } from '@lib/brand/design'
 import { CommunityBoardRail } from '@widgets/nyc/CommunityBoardRail'
 
 type BoardPageShellProps = {
@@ -24,45 +23,31 @@ export function BoardPageShell({
   railBoardId,
   className,
 }: BoardPageShellProps) {
-  const canvas = byBrand('relative min-h-screen bg-[var(--canvas)]', 'relative min-h-screen bg-white')
+  const canvas = 'relative min-h-screen bg-[var(--canvas)]'
   // Misaeng: every page body has the navbar's width and edges (owner 11-23). Narrow/medium pages (post details, write
   // screens, notices) read best as a column, so the spare width goes to a right rail (other boards + app) instead of
   // stretching text; wide pages use the full width. `rail={null}` opts out (the column then spans the nav width).
-  if (MISAENG_DESIGN) {
-    const sideRail =
-      rail !== undefined
-        ? rail
-        : width === 'wide'
-          ? null
-          : <CommunityBoardRail boardId={railBoardId ?? ''} boardTitle='' writeHref='' writeLabel='' showWrite={false} />
-    if (sideRail) {
-      return (
-        <div className={cn(canvas, className)}>
-          <div className={cn(NAV_WIDTH, 'relative lg:grid lg:grid-cols-[minmax(0,1fr)_300px] lg:gap-10')}>
-            <div className='min-w-0'>{children}</div>
-            <aside className='hidden lg:block'>
-              <div className='sticky top-[5.5rem] flex flex-col gap-4 pb-10 pt-6'>{sideRail}</div>
-            </aside>
-          </div>
-        </div>
-      )
-    }
+  const sideRail =
+    rail !== undefined
+      ? rail
+      : width === 'wide'
+        ? null
+        : <CommunityBoardRail boardId={railBoardId ?? ''} boardTitle='' writeHref='' writeLabel='' showWrite={false} />
+  if (sideRail) {
     return (
       <div className={cn(canvas, className)}>
-        <div className={cn(NAV_WIDTH, 'relative')}>{children}</div>
+        <div className={cn(NAV_WIDTH, 'relative lg:grid lg:grid-cols-[minmax(0,1fr)_300px] lg:gap-10')}>
+          <div className='min-w-0'>{children}</div>
+          <aside className='hidden lg:block'>
+            <div className='sticky top-[5.5rem] flex flex-col gap-4 pb-10 pt-6'>{sideRail}</div>
+          </aside>
+        </div>
       </div>
     )
   }
   return (
     <div className={cn(canvas, className)}>
-      <div
-        className={cn(
-          'relative mx-auto w-full',
-          width === 'wide' ? 'max-w-7xl px-4 sm:px-6 lg:px-8' : 'max-w-2xl px-4 sm:px-5',
-        )}
-      >
-        {children}
-      </div>
+      <div className={cn(NAV_WIDTH, 'relative')}>{children}</div>
     </div>
   )
 }
@@ -86,7 +71,7 @@ export function BoardSurface({
     <Tag
       className={cn(
         // Flat white card on the gray canvas: hairline ring, barely-there shadow (the app's cards)
-        byBrand('rounded-[1.375rem] bg-white shadow-[0_1px_2px_rgba(15,23,42,0.04)] ring-1 ring-[var(--card-ring)]', 'rounded-[1.25rem] bg-white shadow-[0_1px_2px_rgba(15,23,42,0.05),0_12px_32px_rgba(15,23,42,0.07)] ring-1 ring-black/[0.05]'),
+        'rounded-[1.375rem] bg-white shadow-[0_1px_2px_rgba(15,23,42,0.04)] ring-1 ring-[var(--card-ring)]',
         className,
       )}
     >

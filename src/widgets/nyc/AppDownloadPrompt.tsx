@@ -2,7 +2,6 @@
 
 import { useEffect, useState } from 'react'
 
-import { BRAND_CONFIG } from '@lib/brand'
 import { useT } from '@lib/i18n/client'
 import { MISAENG_APP_STORE_URL, MISAENG_PLAY_STORE_URL } from '@widgets/nyc/MisaengStoreButtons'
 
@@ -49,7 +48,6 @@ export function AppDownloadPrompt() {
   const [platform, setPlatform] = useState<Platform | null>(null)
 
   useEffect(() => {
-    if (BRAND_CONFIG.id !== 'misaeng') return
     const phone = phonePlatform()
     if (!phone || recentlyDismissed()) return
     const id = window.setTimeout(() => setPlatform(phone), SHOW_DELAY_MS)

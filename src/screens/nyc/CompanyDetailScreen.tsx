@@ -6,7 +6,6 @@ import { useCallback, useEffect, useMemo, useState } from 'react'
 import { LoadingState, SchoolBadge } from '@components'
 import { useCity, useCityPath } from '@hooks/useCity'
 import { cn } from '@lib'
-import { byBrand, MISAENG_DESIGN } from '@lib/brand/design'
 import {
   fetchCompany,
   fetchCompanyReviews,
@@ -264,13 +263,10 @@ export function CompanyDetailScreen({ slug }: { slug: string }) {
       {/* 비자·스폰서 정보 (Premium, 한 줄 요약 → /visa) → 공고 → 후기 */}
       {/* Misaeng: the body spans the hero's width — main column + a sticky visa card on desktop (owner 11-23 review) */}
       <div
-        className={byBrand(
-          cn('mt-8 grid gap-8 pb-20', hasVisa && 'lg:grid-cols-[minmax(0,1fr)_340px] lg:items-start'),
-          'mx-auto mt-8 flex max-w-[860px] flex-col gap-8 pb-20',
-        )}
+        className={cn('mt-8 grid gap-8 pb-20', hasVisa && 'lg:grid-cols-[minmax(0,1fr)_340px] lg:items-start')}
       >
         {hasVisa ? (
-          <aside className={byBrand('min-w-0 lg:sticky lg:top-24 lg:order-2', 'contents')}>
+          <aside className='min-w-0 lg:sticky lg:top-24 lg:order-2'>
             <VisaSponsorEntry
               slug={company.slug}
               sponsor={sponsor}
@@ -279,7 +275,7 @@ export function CompanyDetailScreen({ slug }: { slug: string }) {
           </aside>
         ) : null}
 
-        <div className={byBrand('flex min-w-0 flex-col gap-8 lg:order-1', 'contents')}>
+        <div className='flex min-w-0 flex-col gap-8 lg:order-1'>
           <div className='min-w-0 empty:hidden'>
             <CompanyPostings companySlug={company.slug} companyName={company.name} />
           </div>
@@ -404,9 +400,7 @@ export function CompanyDetailScreen({ slug }: { slug: string }) {
                                 </span>
                               ) : null}
                               {/* Misaeng: the author's school, short (NYU) even when only the full name is stored */}
-                              {MISAENG_DESIGN ? (
-                                <SchoolBadge schoolId={meta.authorSchoolId} schoolName={meta.authorSchoolName} size='author' />
-                              ) : null}
+                              <SchoolBadge schoolId={meta.authorSchoolId} schoolName={meta.authorSchoolName} size='author' />
                               {formatDate(meta.createdAt) ? (
                                 <span>{formatDate(meta.createdAt)}</span>
                               ) : null}

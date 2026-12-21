@@ -12,7 +12,7 @@ import { normalizeSchoolDomain } from '@lib/utils/schoolDomain'
  * 인증 학교 목록 — ERP(Misaeng → Schools)가 Storage에 저장한다.
  * - school-registry/schools.json: [{ id, shortName, fullName, domains, enabled, createdAt, updatedAt }]
  * - school-registration-requests/<id>.json: "학교가 목록에 없어요" 요청 (ERP가 보여 준다)
- * 파일이 아직 없으면 기본 목록(BUILTIN_VERIFIED_SCHOOLS)을 쓴다. ERP twin: ellieo-erp
+ * 파일이 아직 없으면 기본 목록(BUILTIN_VERIFIED_SCHOOLS)을 쓴다. ERP twin: Misaeng ERP Web
  * src/app/api/misaeng-admin/lib/adminStorage.js (school registry section).
  */
 
@@ -208,7 +208,7 @@ export async function getManagedSchool(id: string | null | undefined): Promise<V
   return (await getSchoolRegistry()).find((school) => school.id === key) ?? null
 }
 
-/** Ellieo 백엔드의 학교 인증 엔드포인트가 아는 도메인인지 (= 기본 목록에 있는 도메인) */
+/** 레거시 백엔드의 학교 인증 엔드포인트가 아는 도메인인지 (= 기본 목록에 있는 도메인) */
 export function isBuiltinSchoolEmail(email: string): boolean {
   return Boolean(findSchoolByEmail(email, BUILTIN_VERIFIED_SCHOOLS))
 }

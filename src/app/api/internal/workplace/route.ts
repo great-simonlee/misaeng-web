@@ -8,7 +8,7 @@ export const runtime = 'nodejs'
 export const dynamic = 'force-dynamic'
 
 /**
- * GET /api/internal/workplace?view=pending|all  (ellieo-erp, header x-internal-secret = INTERNAL_POINTS_SECRET)
+ * GET /api/internal/workplace?view=pending|all  (Misaeng ERP Web, header x-internal-secret = INTERNAL_POINTS_SECRET)
  * → { pendingCount, requests: [{ ...request, method, workplaceKind, heldPosts, submission: { id, kind, status, files[] } | null }] }
  * Document files: GET /api/internal/verifications/{submission.id}/file?fileId= (INTERNAL_VERIFICATION_SECRET).
  */

@@ -2,7 +2,7 @@ import { NextResponse } from 'next/server'
 
 import { createListing, listListings, type ListingInput } from '@lib/agents/listings.server'
 
-import { errorResponse, loginRequired, notMisaeng, signedInUid } from '@lib/agents/http.server'
+import { errorResponse, loginRequired, signedInUid } from '@lib/agents/http.server'
 import { requireVerifiedMember } from '@lib/verification/memberGate.server'
 import { getRequestT } from '@lib/i18n/server'
 
@@ -11,8 +11,6 @@ export const dynamic = 'force-dynamic'
 
 /** The housing board: live listings, plus the viewer's own expired ones (`mineExpired`) for the repost bar. */
 export async function GET(request: Request) {
-  const blocked = notMisaeng()
-  if (blocked) return blocked
   try {
     const limit = Number(new URL(request.url).searchParams.get('limit') ?? 50) || 50
     return NextResponse.json(await listListings(await signedInUid(), limit))
@@ -23,8 +21,6 @@ export async function GET(request: Request) {
 
 /** Posts a listing from uploaded photos (see /api/agents/uploads). */
 export async function POST(request: Request) {
-  const blocked = notMisaeng()
-  if (blocked) return blocked
   try {
     const uid = await signedInUid()
     if (!uid) return loginRequired()

@@ -2,7 +2,7 @@ import { NextResponse } from 'next/server'
 
 import { clearAgentProfilePhoto, setAgentProfilePhoto } from '@lib/agents/agentLicense.server'
 
-import { errorResponse, loginRequired, notMisaeng, signedInUid } from '@lib/agents/http.server'
+import { errorResponse, loginRequired, signedInUid } from '@lib/agents/http.server'
 
 export const runtime = 'nodejs'
 export const dynamic = 'force-dynamic'
@@ -13,8 +13,6 @@ export const dynamic = 'force-dynamic'
  * 400 PHOTO_REQUIRED / FILE_TYPE, 413 FILE_TOO_LARGE, 503 SETUP_REQUIRED before supabase/agent_profile_photo.sql.
  */
 export async function POST(request: Request) {
-  const blocked = notMisaeng()
-  if (blocked) return blocked
   try {
     const uid = await signedInUid()
     if (!uid) return loginRequired()
@@ -28,8 +26,6 @@ export async function POST(request: Request) {
 
 /** Removes the profile photo → { profilePhotoUrl: null }. */
 export async function DELETE() {
-  const blocked = notMisaeng()
-  if (blocked) return blocked
   try {
     const uid = await signedInUid()
     if (!uid) return loginRequired()

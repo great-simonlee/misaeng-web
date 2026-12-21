@@ -4,16 +4,16 @@ import type { PublicPosting } from '@lib/company/postings'
 import type { ContentI18n } from './content'
 
 /**
- * 채용 공고 요약 번역. 한국어 summary가 원문이고, ellieo-erp(Jobs → Postings)가
+ * 채용 공고 요약 번역. 한국어 summary가 원문이고, Misaeng ERP Web(Jobs → Postings)가
  * job_postings.summary_translations 에 { en: { overview, qualifications, preferred, compensation, benefits, workType,
  * location, applyNotes, sourceHash } }
- * 형태로 저장한다. sourceHash 규칙은 ellieo-erp src/app/util/postingTranslations.mjs summarySourceHash 와 같다.
+ * 형태로 저장한다. sourceHash 규칙은 Misaeng ERP Web src/app/util/postingTranslations.mjs summarySourceHash 와 같다.
  */
 
 export const POSTING_SOURCE_LOCALE: Locale = 'ko'
 
 // 첫 (짧은) 요약 항목. 상세 항목(preferred·compensation·benefits)은 요약에 하나라도 있을 때만 해시에 들어간다
-// (예전 해시가 그대로 맞도록). ellieo-erp postingTranslations.mjs 와 같은 규칙.
+// (예전 해시가 그대로 맞도록). Misaeng ERP Web postingTranslations.mjs 와 같은 규칙.
 const CORE_FIELDS = ['overview', 'qualifications', 'workType', 'location', 'applyNotes'] as const
 const DETAIL_FIELDS = ['preferred', 'compensation', 'benefits'] as const
 const LIST_FIELDS: readonly string[] = ['overview', 'qualifications', 'preferred', 'benefits', 'applyNotes']
@@ -77,7 +77,7 @@ export function freshSummaryTranslations(
 }
 
 /**
- * 베트남어 공고 번역은 잠시 멈췄다 (owner, 2026-11-17): Ellieo(vi)는 사용자가 늘 때까지 영어 요약을 보여 준다.
+ * 베트남어 공고 번역은 잠시 멈췄다 (owner, 2026-11-17): vi는 사용자가 늘 때까지 영어 요약을 보여 준다.
  * 저장된 베트남어 번역은 지우지 않았다 — 다시 쓰려면 여기서 vi 를 빼고 ERP postingTranslations.mjs 의 vi 를 켠다.
  */
 const POSTING_LOCALE_FALLBACK: Partial<Record<Locale, Locale>> = { vi: 'en' }

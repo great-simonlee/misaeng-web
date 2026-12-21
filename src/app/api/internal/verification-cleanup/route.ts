@@ -12,7 +12,7 @@ export const maxDuration = 60
  * POST /api/internal/verification-cleanup  (header x-internal-secret: $INTERNAL_VERIFICATION_SECRET)
  * Called every hour by Supabase pg_cron + pg_net (supabase/verification.sql), also by the ERP "Run deletion now".
  * Spec 5.4: expire unreviewed (7 days) → delete due files → confirm 404 → mark deleted → log → push the user.
- * Failures (after 3 retries) and overdue files are reported to ellieo-erp.
+ * Failures (after 3 retries) and overdue files are reported to Misaeng ERP Web.
  * → { ranAt, expired, deleted, failed, overdue, submissionsCompleted }
  */
 export async function POST(request: Request) {

@@ -2,7 +2,6 @@
 
 import { useEffect, useState, useSyncExternalStore, type ReactNode } from 'react'
 
-import { BRAND_CONFIG } from '@lib/brand'
 import { cn } from '@lib'
 import { useT } from '@lib/i18n/client'
 import { MisaengStoreButtons } from '@widgets/nyc/MisaengStoreButtons'
@@ -67,7 +66,7 @@ export function AppHandoffSheet({
     }
   }, [open, phone])
 
-  if (!open || BRAND_CONFIG.id !== 'misaeng') return null
+  if (!open) return null
   return (
     <div
       className='fixed inset-0 z-[80] flex items-end justify-center bg-black/40 p-0 sm:items-center sm:p-6'
@@ -138,7 +137,6 @@ export function AppHandoffButton({
   className?: string
 }) {
   const [open, setOpen] = useState(false)
-  if (BRAND_CONFIG.id !== 'misaeng') return null
   return (
     <>
       <button

@@ -9,7 +9,6 @@ import { useAuth } from '@hooks/useAuth'
 import { useCity, useCityPath } from '@hooks/useCity'
 import { getErrorMessage, useToast } from '@hooks/useToast'
 import { cn } from '@lib'
-import { byBrand } from '@lib/brand/design'
 import { cityLoginPath } from '@lib/constants/cities'
 import { NYC_PAGE_SHELL_CLASS } from '@lib/constants/nyc'
 import {
@@ -110,8 +109,8 @@ export function FamilyScreen() {
   if (loading || !user || (!data && !failed)) return <LoadingState fullPage />
 
   return (
-    <div className={byBrand('relative flex flex-1 flex-col bg-white', 'relative flex flex-1 flex-col bg-[linear-gradient(180deg,#f4f5f7_0%,#ffffff_55%,#ffffff_100%)]')}>
-      <div className={cn('mx-auto flex w-full max-w-3xl flex-1 flex-col gap-7 pb-14 sm:pb-16', byBrand('pt-4 sm:pt-5 lg:pt-6', 'pt-8 sm:pt-10'), NYC_PAGE_SHELL_CLASS)}>
+    <div className='relative flex flex-1 flex-col bg-white'>
+      <div className={cn('mx-auto flex w-full max-w-3xl flex-1 flex-col gap-7 pb-14 sm:pb-16', 'pt-4 sm:pt-5 lg:pt-6', NYC_PAGE_SHELL_CLASS)}>
         <header>
           <Link href={href('/me')} className='text-[12px] font-medium text-[var(--muted)] hover:text-[var(--foreground)]'>
             ← {t('back')}

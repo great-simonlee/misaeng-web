@@ -2,7 +2,7 @@
  * 채용 공고 분류 코드. 화면 문구는 src/messages/<locale>/companies.json 의 postings.* 에 있다.
  */
 
-/** 직무 분류 (ellieo-erp src/app/util/jobPostingRules.mjs JOB_FUNCTIONS 와 같은 코드, 같은 순서) → 문구 키 */
+/** 직무 분류 (Misaeng ERP Web src/app/util/jobPostingRules.mjs JOB_FUNCTIONS 와 같은 코드, 같은 순서) → 문구 키 */
 export const JOB_FUNCTION_LABELS = {
   tech: 'postings.jobFunction.tech',
   data: 'postings.jobFunction.data',
@@ -20,7 +20,7 @@ export const JOB_FUNCTION_LABELS = {
 
 export type JobFunction = keyof typeof JOB_FUNCTION_LABELS
 
-/** 지원 대상 학위 (ellieo-erp DEGREE_LEVELS 와 같은 코드) → 문구 키 (`useT('companies')`로 번역) */
+/** 지원 대상 학위 (Misaeng ERP Web DEGREE_LEVELS 와 같은 코드) → 문구 키 (`useT('companies')`로 번역) */
 export const DEGREE_LABELS = {
   undergraduate: 'postings.degree.undergraduate',
   graduate: 'postings.degree.graduate',

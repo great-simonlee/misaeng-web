@@ -5,7 +5,6 @@ import Link from 'next/link'
 import { cn } from '@lib'
 import { useAuth } from '@hooks/useAuth'
 import { useCityPath } from '@hooks/useCity'
-import { byBrand } from '@lib/brand/design'
 import {
   getIdentityVerifyHref,
   isParentAccount,
@@ -81,10 +80,7 @@ export function SchoolVerificationRequired({
               className={cn(
                 'flex items-center gap-3 rounded-2xl px-4 py-3.5 touch-manipulation transition',
                 index === 0
-                  ? byBrand(
-                      'bg-[var(--brand)] text-white shadow-[0_4px_14px_rgb(var(--brand-rgb)/0.28)] hover:bg-[var(--brand-hover)]',
-                      'bg-[var(--brand)] text-white hover:bg-[var(--brand-hover)]',
-                    )
+                  ? 'bg-[var(--brand)] text-white shadow-[0_4px_14px_rgb(var(--brand-rgb)/0.28)] hover:bg-[var(--brand-hover)]'
                   : 'bg-white text-[var(--foreground)] ring-1 ring-black/[0.06] hover:bg-[#f8f9fb]',
               )}
             >

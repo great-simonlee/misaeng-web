@@ -7,7 +7,7 @@ import { normalizeProgramSeason, programTerm, type ProgramSeason } from '@lib/pr
 
 /*
  * Program tracker (owner 12-14): yearly student programs (Summer Analyst, sophomore programs, insight weeks …) kept by
- * staff in ellieo-erp (Misaeng → Jobs → Programs), supabase/programs.sql. Members see active programs only; follows
+ * staff in Misaeng ERP Web (Misaeng → Jobs → Programs), supabase/programs.sql. Members see active programs only; follows
  * ("notify me when it opens") and member reports ("it's open now") are written here with the service role key.
  * Missing tables (SQL not run yet) read as "no programs".
  */

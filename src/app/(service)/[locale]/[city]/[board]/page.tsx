@@ -2,7 +2,6 @@ import type { Metadata } from 'next'
 import { notFound, redirect } from 'next/navigation'
 
 import { MemberGate } from '@components/MemberGate'
-import { BRAND_CONFIG } from '@lib/brand'
 import { isCityId } from '@lib/constants/cities'
 import { isLocale } from '@lib/i18n/locales'
 import { cityName, cityPageMetadata, metadataLocale } from '@lib/i18n/cityMetadata.server'
@@ -44,7 +43,7 @@ export default async function CommunityBoardPage({
   const { locale, city, board } = await params
   if (!isLocale(locale) || !isCityId(city) || !isCommunityBoardId(board)) notFound()
   // 피드 board: website UI only with NEXT_PUBLIC_FEED_WEB=1 (misaeng.com keeps 질문·자유 until then)
-  if (board === 'feed' && (!FEED_WEB || BRAND_CONFIG.id !== 'misaeng')) notFound()
+  if (board === 'feed' && !FEED_WEB) notFound()
 
   const redirectTo = getCommunityBoardRedirect(board, city)
   if (redirectTo) redirect(localePath(locale, redirectTo))
@@ -55,8 +54,8 @@ export default async function CommunityBoardPage({
   const t = await getT(locale, 'community')
   const title = t(`categories.${category.id}.title`)
 
-  // 미생: 중고거래 목록·상세는 웹에서도 보여 준다 (쓰기·수정만 준비 중 화면). Ellieo는 그대로 준비 중
-  if (isCommunityBoardWip(board) && (board !== 'marketplace' || BRAND_CONFIG.id !== 'misaeng')) {
+  // 미생: 중고거래 목록·상세는 웹에서도 보여 준다 (쓰기·수정만 준비 중 화면).
+  if (isCommunityBoardWip(board) && board !== 'marketplace') {
     return <CommunityBoardWipScreen boardId={board} title={title} />
   }
 

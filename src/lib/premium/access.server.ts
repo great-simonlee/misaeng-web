@@ -1,4 +1,3 @@
-import { BRAND_CONFIG } from '@lib/brand'
 import { getSupabaseProfile } from '@lib/supabase/profile.server'
 import { listVerifiedSchools, type VerifiedSchoolEntry } from '@lib/verification/verifiedSchools'
 import {
@@ -97,7 +96,7 @@ async function launchGiftUntil(uid: string): Promise<string> {
 async function withLaunchGift(value: PremiumState, uid: string, email: string | undefined): Promise<PremiumState> {
   // A parent pass that ends before the launch gift: show the (longer) launch gift instead.
   const passOnly = Boolean(value.premium && value.parentPass && value.until === value.parentPass.until)
-  if ((value.premium && !passOnly) || !uid || BRAND_CONFIG.id !== 'misaeng' || launchExcluded(email)) return value
+  if ((value.premium && !passOnly) || !uid || launchExcluded(email)) return value
   if (Date.now() >= Date.parse(LAUNCH_VERIFIED_UNTIL)) return value
   const until = await launchGiftUntil(uid)
   if (Date.now() >= Date.parse(until)) return value

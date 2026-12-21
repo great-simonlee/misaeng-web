@@ -3,8 +3,6 @@
 import Image from 'next/image'
 import Link from 'next/link'
 
-const ELLIEO_BLUE = '#00A5FF'
-
 /* ─── Hero: Careers/다른 페이지와 동일한 타이틀 블록 ─── */
 function HeroSection() {
   return (
@@ -16,14 +14,14 @@ function HeroSection() {
         <h1 className='mt-3 text-2xl font-bold tracking-tight text-[var(--foreground)] sm:text-4xl lg:text-[2.75rem] lg:leading-[1.15]'>
           <span className='inline-flex items-baseline gap-2'>
             <Image
-              src='/img/ellieo_logo.png'
+              src='/img/app_icon.png'
               alt=''
               width={40}
               height={40}
-              className='h-8 w-8 shrink-0 self-center sm:h-9 sm:w-9 lg:h-10 lg:w-10'
+              className='h-8 w-8 shrink-0 rounded-lg self-center sm:h-9 sm:w-9 lg:h-10 lg:w-10'
               aria-hidden
             />
-            <span style={{ color: ELLIEO_BLUE }}>Ellieo:</span>
+            <span className='text-brand'>Misaeng:</span>
           </span>{' '}
           Next-Gen Housing for New York City
         </h1>
@@ -38,19 +36,19 @@ function HeroSection() {
   )
 }
 
-/* ─── How Ellieo Works: 사용자 유형별 플로우 + 공유 조정 레이어 ─── */
+/* ─── How Misaeng Works: 사용자 유형별 플로우 + 공유 조정 레이어 ─── */
 const AGENT_STEPS = [
   {
     num: 1,
     title: 'Property Intake & Structuring',
     description:
-      "Agents or verified users upload a unit or available room. Required details include lease structure, availability date, room configuration, and pricing. Listings are standardized through Ellieo's structured submission workflow.",
+      "Agents or verified users upload a unit or available room. Required details include lease structure, availability date, room configuration, and pricing. Listings are standardized through Misaeng's structured submission workflow.",
   },
   {
     num: 2,
     title: 'On-Site Media & Listing Verification',
     description:
-      "Agents and verified listers capture on-site photos and videos and submit them through Ellieo's structured workflow. Media must reflect actual unit conditions — no digitally altered or outdated imagery. Ellieo applies submission standards to improve listing consistency and transparency.",
+      "Agents and verified listers capture on-site photos and videos and submit them through Misaeng's structured workflow. Media must reflect actual unit conditions — no digitally altered or outdated imagery. Misaeng applies submission standards to improve listing consistency and transparency.",
   },
   {
     num: 3,
@@ -98,7 +96,7 @@ const ROOM_SEEKER_STEPS = [
     num: 4,
     title: 'Lease Guidance & Documentation',
     description:
-      'Once alignment is confirmed, Ellieo guides users through required documentation, application submission, lease structure explanation, and approval coordination.',
+      'Once alignment is confirmed, Misaeng guides users through required documentation, application submission, lease structure explanation, and approval coordination.',
   },
 ]
 
@@ -121,7 +119,7 @@ function WorkflowSection() {
             id='workflow-heading'
             className='text-2xl font-bold tracking-tight text-[var(--foreground)] sm:text-3xl'
           >
-            How Ellieo Works
+            How Misaeng Works
           </h2>
           <p className='mt-4 max-w-xl text-base leading-relaxed text-[var(--muted-foreground)]'>
             From listing to move-in <br className='sm:hidden' /> — structured, verified, and
@@ -135,7 +133,7 @@ function WorkflowSection() {
           <div className='relative'>
             <div className='mb-8 flex items-center gap-3'>
               <span
-                className='flex h-10 w-10 items-center justify-center rounded-xl bg-[#00A5FF]/10 text-[#00A5FF]'
+                className='flex h-10 w-10 items-center justify-center rounded-xl bg-brand/10 text-brand'
                 aria-hidden
               >
                 <svg
@@ -165,13 +163,13 @@ function WorkflowSection() {
               {AGENT_STEPS.map((step) => (
                 <div
                   key={step.num}
-                  className='group relative overflow-hidden rounded-2xl border border-[var(--border)]/80 bg-white p-6 shadow-[0_1px_2px_rgba(0,0,0,0.04)] transition-all duration-300 hover:-translate-y-0.5 hover:border-[#00A5FF]/25 hover:shadow-[0_24px_48px_-12px_rgba(0,165,255,0.15)] sm:p-7'
+                  className='group relative overflow-hidden rounded-2xl border border-[var(--border)]/80 bg-white p-6 shadow-[0_1px_2px_rgba(0,0,0,0.04)] transition-all duration-300 hover:-translate-y-0.5 hover:border-brand/25 hover:shadow-[0_24px_48px_-12px_rgb(var(--brand-rgb)/0.15)] sm:p-7'
                 >
                   <span
-                    className='absolute left-0 top-0 h-full w-1 bg-gradient-to-b from-[#00A5FF]/0 via-[#00A5FF]/40 to-[#00A5FF]/0 opacity-0 transition-opacity group-hover:opacity-100'
+                    className='absolute left-0 top-0 h-full w-1 bg-gradient-to-b from-brand/0 via-brand/40 to-brand/0 opacity-0 transition-opacity group-hover:opacity-100'
                     aria-hidden
                   />
-                  <span className='text-xs font-bold tracking-widest text-[#00A5FF]/80'>
+                  <span className='text-xs font-bold tracking-widest text-brand/80'>
                     Step {String(step.num).padStart(2, '0')}
                   </span>
                   <h4 className='mt-2 text-base font-bold tracking-tight text-[var(--foreground)] sm:text-lg'>
@@ -189,7 +187,7 @@ function WorkflowSection() {
           <div className='relative'>
             <div className='mb-8 flex items-center gap-3'>
               <span
-                className='flex h-10 w-10 items-center justify-center rounded-xl bg-[#00A5FF]/10 text-[#00A5FF]'
+                className='flex h-10 w-10 items-center justify-center rounded-xl bg-brand/10 text-brand'
                 aria-hidden
               >
                 <svg
@@ -219,13 +217,13 @@ function WorkflowSection() {
               {ROOM_SEEKER_STEPS.map((step) => (
                 <div
                   key={step.num}
-                  className='group relative overflow-hidden rounded-2xl border border-[var(--border)]/80 bg-white p-6 shadow-[0_1px_2px_rgba(0,0,0,0.04)] transition-all duration-300 hover:-translate-y-0.5 hover:border-[#00A5FF]/25 hover:shadow-[0_24px_48px_-12px_rgba(0,165,255,0.15)] sm:p-7'
+                  className='group relative overflow-hidden rounded-2xl border border-[var(--border)]/80 bg-white p-6 shadow-[0_1px_2px_rgba(0,0,0,0.04)] transition-all duration-300 hover:-translate-y-0.5 hover:border-brand/25 hover:shadow-[0_24px_48px_-12px_rgb(var(--brand-rgb)/0.15)] sm:p-7'
                 >
                   <span
-                    className='absolute left-0 top-0 h-full w-1 bg-gradient-to-b from-[#00A5FF]/0 via-[#00A5FF]/40 to-[#00A5FF]/0 opacity-0 transition-opacity group-hover:opacity-100'
+                    className='absolute left-0 top-0 h-full w-1 bg-gradient-to-b from-brand/0 via-brand/40 to-brand/0 opacity-0 transition-opacity group-hover:opacity-100'
                     aria-hidden
                   />
-                  <span className='text-xs font-bold tracking-widest text-[#00A5FF]/80'>
+                  <span className='text-xs font-bold tracking-widest text-brand/80'>
                     Step {String(step.num).padStart(2, '0')}
                   </span>
                   <h4 className='mt-2 text-base font-bold tracking-tight text-[var(--foreground)] sm:text-lg'>
@@ -243,8 +241,8 @@ function WorkflowSection() {
         {/* Convergence */}
         <div className='mt-14 flex flex-col items-center gap-4 lg:mt-16' aria-hidden>
           <div className='flex items-center gap-2'>
-            <span className='h-px w-16 bg-gradient-to-r from-transparent to-[#00A5FF]/40' />
-            <span className='flex h-10 w-10 items-center justify-center rounded-full border-2 border-[#00A5FF]/30 bg-white text-[#00A5FF] shadow-lg shadow-[#00A5FF]/10'>
+            <span className='h-px w-16 bg-gradient-to-r from-transparent to-brand/40' />
+            <span className='flex h-10 w-10 items-center justify-center rounded-full border-2 border-brand/30 bg-white text-brand shadow-lg shadow-brand/10'>
               <svg
                 className='h-5 w-5'
                 fill='none'
@@ -255,13 +253,13 @@ function WorkflowSection() {
                 <path strokeLinecap='round' strokeLinejoin='round' d='M13 10V3L4 14h7v7l9-11h-7z' />
               </svg>
             </span>
-            <span className='h-px w-16 bg-gradient-to-l from-transparent to-[#00A5FF]/40' />
+            <span className='h-px w-16 bg-gradient-to-l from-transparent to-brand/40' />
           </div>
           <span className='text-xs font-semibold uppercase tracking-widest text-[var(--muted)]'>
             Convergence
           </span>
           <svg
-            className='h-6 w-6 text-[#00A5FF]/50'
+            className='h-6 w-6 text-brand/50'
             fill='none'
             viewBox='0 0 24 24'
             stroke='currentColor'
@@ -272,10 +270,10 @@ function WorkflowSection() {
         </div>
 
         {/* PART 3 — Shared Coordination Layer */}
-        <div className='mt-10 rounded-3xl border border-[#00A5FF]/15 bg-gradient-to-br from-white via-white to-[#00A5FF]/[0.03] p-8 shadow-[0_8px_30px_rgba(0,165,255,0.08)] sm:mt-12 sm:p-10 lg:p-12'>
+        <div className='mt-10 rounded-3xl border border-brand/15 bg-gradient-to-br from-white via-white to-brand/[0.03] p-8 shadow-[0_8px_30px_rgb(var(--brand-rgb)/0.08)] sm:mt-12 sm:p-10 lg:p-12'>
           <div className='flex flex-col gap-6 sm:flex-row sm:items-start sm:gap-8'>
             <span
-              className='flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-[#00A5FF]/10 text-[#00A5FF]'
+              className='flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-brand/10 text-brand'
               aria-hidden
             >
               <svg
@@ -297,7 +295,7 @@ function WorkflowSection() {
                 Smart Match & Move-In Coordination
               </h3>
               <p className='mt-4 text-sm leading-[1.7] text-[var(--muted-foreground)] sm:text-base'>
-                Ellieo connects{' '}
+                Misaeng connects{' '}
                 <strong className='font-semibold text-[var(--foreground)]'>verified agents</strong>,{' '}
                 <strong className='font-semibold text-[var(--foreground)]'>room seekers</strong>,
                 and{' '}
@@ -306,7 +304,7 @@ function WorkflowSection() {
                 </strong>
                 . If a unit already has residents or users waiting for roommates, new applicants can
                 view profiles and compatibility indicators before making decisions. This reduces
-                failed matches and avoids last-minute roommate conflicts. Ellieo functions as a
+                failed matches and avoids last-minute roommate conflicts. Misaeng functions as a
                 structured coordination layer between supply and demand — increasing transparency
                 across every stage of shared housing.
               </p>
@@ -322,7 +320,7 @@ function WorkflowSection() {
   )
 }
 
-/* ─── Ellieo Verified Standard: 프레임워크 3개 카테고리 ─── */
+/* ─── Misaeng Verified Standard: 프레임워크 3개 카테고리 ─── */
 const VERIFIED_GROUPS = [
   {
     title: 'Listing Integrity',
@@ -343,7 +341,7 @@ const VERIFIED_GROUPS = [
           Instagram account verification during onboarding.
         </p>
         <p className='mt-3 text-sm leading-relaxed text-slate-400'>
-          Ellieo also provides built-in safety features, including user reporting tools and the
+          Misaeng also provides built-in safety features, including user reporting tools and the
           ability to block unwanted messages. These safeguards are designed to reduce fraud, prevent
           harassment, and promote respectful communication within shared housing interactions.
         </p>
@@ -364,10 +362,10 @@ function VerifiedStandardSection() {
             id='verified-heading'
             className='text-2xl font-bold tracking-tight text-[var(--foreground)] sm:text-3xl'
           >
-            Ellieo Verified Standard
+            Misaeng Verified Standard
           </h2>
           <p className='mt-4 text-[var(--muted-foreground)] leading-relaxed'>
-            Ellieo&apos;s Verified Standard establishes structured accountability across listings,
+            Misaeng&apos;s Verified Standard establishes structured accountability across listings,
             participants, and lease processes. Rather than relying solely on digital postings, our
             framework enforces documentation standards, participant transparency, and structured
             coordination to reduce uncertainty in shared housing.
@@ -378,14 +376,14 @@ function VerifiedStandardSection() {
           <div className='grid grid-cols-1 gap-10 sm:grid-cols-2'>
             {VERIFIED_GROUPS.filter((g) => g.title !== 'Participant Transparency').map((group) => (
               <div key={group.title} className='space-y-4'>
-                <h3 className='text-xs font-semibold uppercase tracking-widest text-[#00A5FF]'>
+                <h3 className='text-xs font-semibold uppercase tracking-widest text-brand'>
                   {group.title}
                 </h3>
                 <ul className='space-y-3'>
                   {group.items.map((item) => (
                     <li key={item} className='flex items-center gap-4 text-white'>
                       <span
-                        className='flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#00A5FF]'
+                        className='flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-brand'
                         aria-hidden
                       >
                         <svg
@@ -409,14 +407,14 @@ function VerifiedStandardSection() {
           <div className='mt-8 space-y-4 border-t border-white/10 pt-6 sm:mt-10 sm:pt-10'>
             {VERIFIED_GROUPS.filter((g) => g.title === 'Participant Transparency').map((group) => (
               <div key={group.title}>
-                <h3 className='text-xs font-semibold uppercase tracking-widest text-[#00A5FF]'>
+                <h3 className='text-xs font-semibold uppercase tracking-widest text-brand'>
                   {group.title}
                 </h3>
                 <ul className='mt-4 space-y-3'>
                   {group.items.map((item) => (
                     <li key={item} className='flex items-center gap-4 text-white'>
                       <span
-                        className='flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#00A5FF]'
+                        className='flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-brand'
                         aria-hidden
                       >
                         <svg
@@ -458,7 +456,7 @@ function BusinessModelSection() {
       aria-labelledby='business-heading'
     >
       <div
-        className='absolute inset-0 bg-[radial-gradient(ellipse_70%_50%_at_50%_0%,rgba(0,165,255,0.15),transparent_50%)]'
+        className='absolute inset-0 bg-[radial-gradient(ellipse_70%_50%_at_50%_0%,rgb(var(--brand-rgb)/0.15),transparent_50%)]'
         aria-hidden
       />
       <div className='relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8'>
@@ -471,14 +469,14 @@ function BusinessModelSection() {
               Operational Business Model
             </h2>
             <p className='mt-4 text-white leading-relaxed'>
-              Ellieo operates a hybrid, dual-sided revenue model designed for scalability within New
+              Misaeng operates a hybrid, dual-sided revenue model designed for scalability within New
               York City&apos;s structured shared housing market.
             </p>
             <p className='mt-3 text-white'>Revenue streams include:</p>
             <ul className='mt-6 space-y-3'>
               {REVENUE_ITEMS.map((item) => (
                 <li key={item} className='flex items-start gap-3'>
-                  <span className='mt-1.5 h-2 w-2 shrink-0 rounded-full bg-[#00A5FF]' aria-hidden />
+                  <span className='mt-1.5 h-2 w-2 shrink-0 rounded-full bg-brand' aria-hidden />
                   <span className='min-w-0 text-sm font-medium text-white break-words sm:text-base'>
                     {item}
                   </span>
@@ -487,7 +485,7 @@ function BusinessModelSection() {
             </ul>
             <p className='mt-8 text-sm leading-relaxed text-slate-400'>
               By integrating technology infrastructure with real-world housing coordination in New
-              York City, Ellieo monetizes both supply and demand participation within a regulated
+              York City, Misaeng monetizes both supply and demand participation within a regulated
               and high-density rental ecosystem.
             </p>
             <p className='mt-4 text-sm leading-relaxed text-slate-400'>
@@ -503,7 +501,7 @@ function BusinessModelSection() {
               New York Operational Base
             </h2>
             <p className='mt-4 text-base leading-relaxed text-white'>
-              Ellieo maintains an active operational presence in New York City, coordinating listing
+              Misaeng maintains an active operational presence in New York City, coordinating listing
               intake, structured documentation workflows, partnership development, and resident
               support through local team members.
             </p>
@@ -518,7 +516,7 @@ function BusinessModelSection() {
             >
               <Image
                 src='/img/map_2.png'
-                alt='Map of New York City showing Ellieo operational base'
+                alt='Map of New York City showing Misaeng operational base'
                 fill
                 className='object-cover'
                 sizes='(max-width: 768px) 100vw, 28rem'
@@ -539,7 +537,7 @@ function CTASection() {
       aria-labelledby='cta-heading'
     >
       <div
-        className='absolute inset-0 bg-[radial-gradient(ellipse_80%_50%_at_50%_100%,rgba(0,165,255,0.25),transparent_60%)]'
+        className='absolute inset-0 bg-[radial-gradient(ellipse_80%_50%_at_50%_100%,rgb(var(--brand-rgb)/0.25),transparent_60%)]'
         aria-hidden
       />
       <div className='relative mx-auto max-w-7xl px-4 text-left sm:px-6 sm:text-center lg:px-8'>

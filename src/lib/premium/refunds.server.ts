@@ -85,7 +85,7 @@ const paidAtOf = (invoice: Stripe.Invoice) => invoice.status_transitions?.paid_a
 
 /**
  * Every paid, non-zero Misaeng Premium invoice of a customer, oldest first (all pages; SDK pinned to
- * 2025-02-24.acacia). Invoices for anything else on the shared Stripe account (legacy Ellieo) never count.
+ * 2025-02-24.acacia). Invoices for anything else on the shared Stripe account (legacy backend) never count.
  */
 async function paidInvoices(stripe: Stripe, customer: string) {
   const out: Stripe.Invoice[] = []
@@ -206,7 +206,7 @@ export async function cancelStripeSubscriptionsForUser(uid: string): Promise<num
 /** Cancels a Premium subscription right away and mirrors it (Premium off). Safe to repeat. */
 async function endSubscriptionNow(stripe: Stripe, subscriptionId: string) {
   let sub = await stripe.subscriptions.retrieve(subscriptionId)
-  // Legacy Ellieo subscriptions on the same Stripe account are not ours to cancel.
+  // Legacy-backend subscriptions on the same Stripe account are not ours to cancel.
   if (!(await isPremiumPrice(sub.items?.data?.[0]?.price))) return
   if (sub.status !== 'canceled') sub = await stripe.subscriptions.cancel(subscriptionId, { prorate: false })
   await syncSubscription(sub)

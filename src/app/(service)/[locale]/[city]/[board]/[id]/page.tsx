@@ -98,7 +98,6 @@ export default async function CommunityDetailPage({
   // 피드 board: Misaeng only. With NEXT_PUBLIC_FEED_WEB off the list / nav / composer stay hidden, but a single post
   // opened from the apps' share link (misaeng.com/nyc/feed/<id>) is shown read-only with "앱에서 보기". The API applies
   // the same space / hidden / held / blocked rules as the apps (guests see Korean-space posts only).
-  if (board === 'feed' && BRAND_CONFIG.id !== 'misaeng') notFound()
   const feedReadOnly = board === 'feed' && !FEED_WEB
 
   const redirectTo = getCommunityBoardRedirect(board, city)
@@ -110,8 +109,8 @@ export default async function CommunityDetailPage({
   const t = await getT(locale, 'community')
   const title = t(`categories.${category.id}.title`)
 
-  // 미생: 중고거래 목록·상세는 웹에서도 보여 준다 (쓰기·수정만 준비 중 화면). Ellieo는 그대로 준비 중
-  if (isCommunityBoardWip(board) && (board !== 'marketplace' || BRAND_CONFIG.id !== 'misaeng')) {
+  // 미생: 중고거래 목록·상세는 웹에서도 보여 준다 (쓰기·수정만 준비 중 화면).
+  if (isCommunityBoardWip(board) && board !== 'marketplace') {
     // 중고거래 is app-only for now: a shared listing link still offers to open the listing in the app
     // (misaeng-app AppRouter marketplace/<id>).
     return (

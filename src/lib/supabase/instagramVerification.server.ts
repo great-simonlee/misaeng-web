@@ -6,7 +6,7 @@ import {
 
 /**
  * 인스타그램 DM 인증 요청 — Storage JSON `community-instagram-verifications/<id>.json` (직장인 인증 요청과 같은 버킷).
- * ERP(ellieo-erp misaeng-admin/instagram)가 같은 파일을 읽고 승인·반려한다.
+ * ERP(Misaeng ERP Web misaeng-admin/instagram)가 같은 파일을 읽고 승인·반려한다.
  */
 export type InstagramVerificationRequest = {
   id: string

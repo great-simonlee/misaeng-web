@@ -79,7 +79,7 @@ test('postingCountries for the country filter', async () => {
   assert.equal(regionIsoCountry('Remote'), null)
 })
 
-test('covered countries only (owner 2026-12-15): same rule as ellieo-erp util/postingCountries.mjs', async () => {
+test('covered countries only (owner 2026-12-15): same rule as Misaeng ERP Web util/postingCountries.mjs', async () => {
   const { isPostingCountryCovered, placeCountry, postingFilterCountries, regionIsoCountry } =
     await import('./postingSpace.ts')
   // newly recognised covered countries

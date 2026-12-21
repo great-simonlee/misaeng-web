@@ -32,7 +32,7 @@ export type VerifiedSchool = {
 
 /**
  * 기본 학교 목록 (ERP 학교 목록이 아직 저장되지 않았거나 불러오지 못했을 때 쓰는 값, ERP의 "Seed" 원본).
- * Ellieo 백엔드의 학교 인증 엔드포인트도 이 도메인들을 안다.
+ * 레거시 백엔드의 학교 인증 엔드포인트도 이 도메인들을 안다.
  */
 export const BUILTIN_VERIFIED_SCHOOLS: VerifiedSchool[] = [
   {

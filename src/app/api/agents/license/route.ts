@@ -2,15 +2,13 @@ import { NextResponse } from 'next/server'
 
 import { agentLicenseState, applyAgentLicense } from '@lib/agents/agentLicense.server'
 
-import { errorResponse, loginRequired, notMisaeng, signedInUid } from '@lib/agents/http.server'
+import { errorResponse, loginRequired, signedInUid } from '@lib/agents/http.server'
 
 export const runtime = 'nodejs'
 export const dynamic = 'force-dynamic'
 
 /** My Licensed Agent status (Misaeng only): { status: none|pending|approved|rejected|expired, brokerage, licenseType, expiresOn, rejectReason (always null: internal), profilePhotoUrl (public, or null), … } */
 export async function GET() {
-  const blocked = notMisaeng()
-  if (blocked) return blocked
   try {
     const uid = await signedInUid()
     if (!uid) return loginRequired()
@@ -28,8 +26,6 @@ export async function GET() {
  * selfie. Stored privately; staff see them through 60-second links and they are deleted 30 days after the decision.
  */
 export async function POST(request: Request) {
-  const blocked = notMisaeng()
-  if (blocked) return blocked
   try {
     const uid = await signedInUid()
     if (!uid) return loginRequired()

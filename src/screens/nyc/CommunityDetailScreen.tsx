@@ -29,7 +29,6 @@ import {
   type NycCommunityBoardId,
 } from '@lib/constants/nyc'
 import { useT } from '@lib/i18n/client'
-import { MISAENG_DESIGN } from '@lib/brand/design'
 import type { CommunityPost } from '@/types/nyc'
 import {
   BoardBackLink,
@@ -178,14 +177,12 @@ export function CommunityDetailScreen({
     }
   }
 
-  // Misaeng: one reading width for every post type (owner 11-23 web review). Ellieo: 면접·취업 후기는 회사 페이지와 같은 넓은 폭
+  // One reading width for every post type (owner 11-23 web review)
   // 중고거래 상세: a product page at the navbar width (owner 11-23)
-  const isMarketDetail = boardId === 'marketplace' && MISAENG_DESIGN
+  const isMarketDetail = boardId === 'marketplace'
   const shellWidth = isMarketDetail
     ? 'wide'
-    : MISAENG_DESIGN
-    ? boardId === 'food' ? 'narrow' : 'medium'
-    : boardId === 'job-review' ? 'wide' : 'narrow'
+    : boardId === 'food' ? 'narrow' : 'medium'
 
   if (loading) {
     return (
@@ -467,7 +464,7 @@ export function CommunityDetailScreen({
           )}
 
           {/* Misaeng job reviews show this inside the author's panel (JobReviewDetailContent) */}
-          {isAuthor && (isCptOpt || (isJobReview && !MISAENG_DESIGN)) ? (
+          {isAuthor && isCptOpt ? (
             <ReviewVerificationEntry postId={post.id} className='mt-4' />
           ) : null}
 

@@ -3,7 +3,7 @@ import { NextResponse } from 'next/server'
 import { isInHouseAgent } from '@lib/agents/agentLicense.server'
 import { lookupBuilding, NO_BUILDING } from '@lib/agents/buildingLookup.server'
 
-import { errorResponse, loginRequired, notMisaeng, signedInUid } from '@lib/agents/http.server'
+import { errorResponse, loginRequired, signedInUid } from '@lib/agents/http.server'
 
 export const runtime = 'nodejs'
 export const dynamic = 'force-dynamic'
@@ -14,8 +14,6 @@ export const dynamic = 'force-dynamic'
  * else, an unknown address or bad input → { building: null, matchedAddress: null } (never says whether it exists).
  */
 export async function GET(request: Request) {
-  const blocked = notMisaeng()
-  if (blocked) return blocked
   try {
     const uid = await signedInUid()
     if (!uid) return loginRequired()

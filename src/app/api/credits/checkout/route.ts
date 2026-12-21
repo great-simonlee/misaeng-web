@@ -2,15 +2,13 @@ import { NextResponse } from 'next/server'
 
 import { createCheckout, readTopUpToken } from '@lib/agents/credits.server'
 
-import { errorResponse, jsonBody, loginRequired, creditsOff, notMisaeng, signedInUid } from '@lib/agents/http.server'
+import { errorResponse, jsonBody, loginRequired, creditsOff, signedInUid } from '@lib/agents/http.server'
 
 export const runtime = 'nodejs'
 export const dynamic = 'force-dynamic'
 
 /** { pack, code?, t?, locale? } → { url } (Stripe Checkout). Signed in on the web, or with the app's top-up token. */
 export async function POST(request: Request) {
-  const blocked = notMisaeng()
-  if (blocked) return blocked
   const off = await creditsOff()
   if (off) return off
   try {

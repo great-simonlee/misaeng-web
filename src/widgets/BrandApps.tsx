@@ -1,12 +1,10 @@
 import Image from 'next/image'
 
 import { cn } from '@lib'
-import { brandConfig } from '@lib/brand'
-import { APP_STORE_URL, PLAY_STORE_URL } from '@lib/constants/app-store'
 import { AppStoreBadge, GooglePlayBadge } from '@components/StoreBadges'
 import { MISAENG_APP_STORE_URL, MISAENG_PLAY_STORE_URL } from '@widgets/nyc/MisaengStoreButtons'
 
-/** Misaeng LLC의 두 생활 플랫폼 (회사 사이트 홈·모바일 앱 페이지) — 미생: 한국어·영어, 엘리오: 베트남어·영어 */
+/** Misaeng LLC의 생활 플랫폼 (회사 사이트 홈·모바일 앱 페이지) — 미생: 한국어·영어 */
 export const BRAND_APPS = [
   {
     id: 'misaeng',
@@ -22,20 +20,6 @@ export const BRAND_APPS = [
     appStore: MISAENG_APP_STORE_URL,
     playStore: MISAENG_PLAY_STORE_URL,
     site: { href: '/nyc', label: 'misaeng.com/nyc' },
-  },
-  {
-    id: 'ellieo',
-    name: 'Ellieo',
-    icon: '/img/ellieo_app_icon.png',
-    languages: 'Vietnamese · English',
-    tagline: 'The everyday-life platform for Vietnamese in the U.S.',
-    description:
-      'Rentals and real estate brokerage through New York–licensed agents, roommate matching, and a community for Vietnamese students and professionals in New York City.',
-    accent: '#2f6df6',
-    textAccent: '#2455c4',
-    appStore: APP_STORE_URL,
-    playStore: PLAY_STORE_URL,
-    site: { href: brandConfig('ellieo').productionUrl, label: 'ellieo.com' },
   },
 ] as const
 
@@ -90,7 +74,7 @@ export function BrandAppCard({ app, className, headingLevel = 3 }: { app: BrandA
 
 export function BrandAppCards({ className, headingLevel }: { className?: string; headingLevel?: 2 | 3 }) {
   return (
-    <div className={cn('grid gap-4 sm:gap-6 md:grid-cols-2', className)}>
+    <div className={cn('mx-auto grid max-w-xl gap-4 sm:gap-6', className)}>
       {BRAND_APPS.map((app) => (
         <BrandAppCard key={app.id} app={app} headingLevel={headingLevel} />
       ))}

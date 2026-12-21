@@ -9,13 +9,13 @@ import '../globals.css'
 export const metadata: Metadata = {
   metadataBase: new URL(BRAND_CONFIG.siteUrl),
   icons: { icon: BRAND_CONFIG.assets.favicon },
-  title: 'Misaeng & Ellieo | Everyday-Life Platforms for Housing, Roommates, Jobs & Community',
+  title: 'Misaeng | Everyday-Life Platform for Housing, Roommates, Jobs & Community',
   description:
-    'Misaeng LLC runs Misaeng (Korean · English) and Ellieo (Vietnamese · English), everyday-life platforms for students and professionals in the U.S.: rentals and New York City real estate brokerage, roommate matching, jobs, visa info, a used-goods marketplace and community.',
+    'Misaeng LLC runs Misaeng (Korean · English), an everyday-life platform for students and professionals in the U.S.: rentals and New York City real estate brokerage, roommate matching, jobs, visa info, a used-goods marketplace and community.',
   openGraph: {
-    title: 'Misaeng & Ellieo | Everyday-Life Platforms for Housing, Roommates, Jobs & Community',
+    title: 'Misaeng | Everyday-Life Platform for Housing, Roommates, Jobs & Community',
     description:
-      'Misaeng LLC runs Misaeng (Korean · English) and Ellieo (Vietnamese · English), everyday-life platforms for students and professionals in the U.S.: rentals and New York City real estate brokerage, roommate matching, jobs, visa info, a used-goods marketplace and community.',
+      'Misaeng LLC runs Misaeng (Korean · English), an everyday-life platform for students and professionals in the U.S.: rentals and New York City real estate brokerage, roommate matching, jobs, visa info, a used-goods marketplace and community.',
     url: 'https://misaeng.com',
     siteName: 'Misaeng',
     locale: 'en_US',
@@ -25,15 +25,15 @@ export const metadata: Metadata = {
         url: '/opengraph-image.png',
         width: 1200,
         height: 630,
-        alt: 'Misaeng & Ellieo everyday-life platforms',
+        alt: 'Misaeng everyday-life platform',
       },
     ],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Misaeng & Ellieo | Everyday-Life Platforms for Housing, Roommates, Jobs & Community',
+    title: 'Misaeng | Everyday-Life Platform for Housing, Roommates, Jobs & Community',
     description:
-      'Misaeng LLC runs Misaeng (Korean · English) and Ellieo (Vietnamese · English), everyday-life platforms for students and professionals in the U.S.: rentals and New York City real estate brokerage, roommate matching, jobs, visa info, a used-goods marketplace and community.',
+      'Misaeng LLC runs Misaeng (Korean · English), an everyday-life platform for students and professionals in the U.S.: rentals and New York City real estate brokerage, roommate matching, jobs, visa info, a used-goods marketplace and community.',
     images: ['/twitter-image.png'],
   },
 }

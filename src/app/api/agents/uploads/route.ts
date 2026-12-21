@@ -2,15 +2,13 @@ import { NextResponse } from 'next/server'
 
 import { isUploadRole, uploadListingFile } from '@lib/agents/listings.server'
 
-import { errorResponse, loginRequired, notMisaeng, signedInUid } from '@lib/agents/http.server'
+import { errorResponse, loginRequired, signedInUid } from '@lib/agents/http.server'
 
 export const runtime = 'nodejs'
 export const dynamic = 'force-dynamic'
 
 /** One listing photo (multipart: `file` = JPEG the app already shrank, `role` = photo | thumb | floor_plan). */
 export async function POST(request: Request) {
-  const blocked = notMisaeng()
-  if (blocked) return blocked
   try {
     const uid = await signedInUid()
     if (!uid) return loginRequired()

@@ -1,7 +1,5 @@
 import type { Metadata } from 'next'
-import { notFound } from 'next/navigation'
 
-import { BRAND } from '@lib/brand'
 import { loadCareers, positionBySlug } from '@lib/careers/careers.server'
 import { getMessages } from '@lib/i18n/messages.server'
 import { createTranslator } from '@lib/i18n/translate'
@@ -33,7 +31,6 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 }
 
 export default async function ApplicantRolePage({ params }: Props) {
-  if (BRAND !== 'misaeng') notFound()
   const slug = cleanSlug((await params).slug)
   const { positions } = await loadCareers()
   const open = positions.some((position) => position.slug === slug)

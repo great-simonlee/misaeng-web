@@ -1,24 +1,22 @@
 import Image from 'next/image'
 import Link from 'next/link'
 
-/** 회사 사이트 하단 고정 바 — 미생·엘리오 앱 다운로드 유도 (/mobile-app) */
+/** 회사 사이트 하단 고정 바 — 미생 앱 다운로드 유도 (/mobile-app) */
 export function AppDownloadBar() {
   return (
     <aside
       className='fixed inset-x-0 bottom-0 z-[9990] bg-[#0f172a] shadow-[0_-8px_30px_rgba(15,23,42,0.35)]'
-      aria-label='Download the Misaeng and Ellieo apps'
+      aria-label='Download the Misaeng app'
     >
       <div className='mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-2.5 sm:gap-4 sm:px-6 sm:py-3 lg:px-8'>
         <div className='flex min-w-0 items-center gap-2.5 sm:gap-3'>
-          {/* 두 앱 아이콘을 겹쳐서 (28px) */}
-          <span className='flex shrink-0 -space-x-1.5'>
+          <span className='flex shrink-0'>
             <Image src='/img/app_icon.png' alt='' width={28} height={28} loading='eager' className='size-7 rounded-lg ring-2 ring-[#0f172a]' aria-hidden />
-            <Image src='/img/ellieo_app_icon.png' alt='' width={28} height={28} loading='eager' className='size-7 rounded-lg ring-2 ring-[#0f172a]' aria-hidden />
           </span>
           <div className='min-w-0'>
-            <p className='truncate text-sm font-semibold text-white sm:text-[15px]'>Get the Misaeng &amp; Ellieo apps</p>
+            <p className='truncate text-sm font-semibold text-white sm:text-[15px]'>Get the Misaeng app</p>
             <p className='hidden truncate text-xs text-white/65 sm:block'>
-              Korean · Vietnamese · English · Live on the App Store &amp; Google Play
+              Korean · English · Live on the App Store &amp; Google Play
             </p>
           </div>
         </div>

@@ -2,7 +2,7 @@ import { NextResponse } from 'next/server'
 
 import { confirmAgentEmail, sendAgentEmailCode, updateAgentPhone, updateAgentPreferredName } from '@lib/agents/agentContact.server'
 
-import { errorResponse, jsonBody, loginRequired, notMisaeng, signedInUid } from '@lib/agents/http.server'
+import { errorResponse, jsonBody, loginRequired, signedInUid } from '@lib/agents/http.server'
 
 export const runtime = 'nodejs'
 export const dynamic = 'force-dynamic'
@@ -19,8 +19,6 @@ export const dynamic = 'force-dynamic'
  * CODE_RATE_LIMITED / CODE_TOO_MANY_ATTEMPTS; 400 PREFERRED_NAME_INVALID; 503 SETUP_REQUIRED (preferred name SQL not run). Messages are "한국어 / English".
  */
 export async function POST(request: Request) {
-  const blocked = notMisaeng()
-  if (blocked) return blocked
   try {
     const uid = await signedInUid()
     if (!uid) return loginRequired()

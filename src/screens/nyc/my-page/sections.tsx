@@ -14,7 +14,6 @@ import { LanguagePicker } from '@widgets/LanguagePicker'
 import { ProfileCardAction } from '@widgets/nyc/ProfileCardAction'
 import { MyPageCreditSection } from '@widgets/nyc/MyPageCreditSection'
 import { MyPagePremiumCard } from '@widgets/nyc/MyPagePremiumCard'
-import { MISAENG_DESIGN } from '@lib/brand/design'
 import type { MyPageState } from './useMyPage'
 import {
   ProfileOptionChips,
@@ -95,7 +94,7 @@ export function MyPageProfileColumn({ page }: { page: MyPageState }) {
                 {affiliationLabel}
               </p>
             ) : null}
-            {MISAENG_DESIGN && verifiedChips.length > 0 ? (
+            {verifiedChips.length > 0 ? (
               <ul
                 aria-label={t('verifiedChips.ariaLabel')}
                 className='mt-2.5 flex flex-wrap justify-center gap-1.5'

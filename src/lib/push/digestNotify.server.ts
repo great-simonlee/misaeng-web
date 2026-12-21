@@ -1,4 +1,3 @@
-import { BRAND_CONFIG } from '@lib/brand'
 import { notifyUsersInChunks } from './notify.server'
 import { parseLocalizedText, pickText, type LocalizedText } from './pushTexts'
 import { isVerificationGateOn } from '@lib/verification/memberGate.server'
@@ -18,7 +17,7 @@ import {
 } from './alertTiers.server'
 
 /*
- * Broadcasts written by the ERP's scheduled runs (ellieo-erp lib/scheduledRuns.js, owner 2026-11-17) and the Visa
+ * Broadcasts written by the ERP's scheduled runs (Misaeng ERP Web lib/scheduledRuns.js, owner 2026-11-17) and the Visa
  * Bulletin publish — to Misaeng app users (every kind: school / approved-workplace verified members — postings since
  * 11-17, visa news + Visa Bulletin since 12-12 — plus paid Premium members since 12-13), only when there is
  * something new:
@@ -30,7 +29,7 @@ import {
  * (notify.server.ts → push_devices.locale); a language the ERP left out (an older ERP sends only ko + en) reads en. Once per dedupeKey (notification_dedupe), so a retried ERP
  * step never sends it twice.
  * postings_digest per community (owner 2026-12-14): the ERP also sends `spaces: { ko: { title, body, postingId? }, … }`
- * counting only the postings that space sees (misaeng-web lib/jobs/postingSpace.ts, ellieo-erp postingSpaceRules); each
+ * counting only the postings that space sees (misaeng-web lib/jobs/postingSpace.ts, Misaeng ERP Web postingSpaceRules); each
  * member gets their own space's text, and a space missing from the map (nothing new for it) gets no push. Without
  * `spaces` (older ERP) everyone gets the one text. Data keys are `type` / `…Id` only (Android keeps just those when FCM shows the alert).
  */
@@ -82,8 +81,6 @@ export async function broadcastDigest(kind: DigestKind, body: Record<string, unk
   const message = text(body.body, 160)
   const dedupeKey = String(body.dedupeKey || '').trim().slice(0, 120)
   if (!title || !message || !dedupeKey) return { error: 'title, body and dedupeKey are required.' }
-  // Only misaeng.com serves the app
-  if (BRAND_CONFIG.id !== 'misaeng') return { sent: false, users: 0 }
   // Verification gate (owner 12-11): read now, in the request — the audience runs later in the background
   const audience = verifiedAlertAudience(await isVerificationGateOn())
   // Plan-based posting alerts (alertTiers.server.ts). If the Premium list can't be read, today's push goes out the old

@@ -1,8 +1,8 @@
 /**
  * 서비스(도시 사이트)에서 쓰는 언어. BCP 47 태그이고 URL 접두사·번역 저장 키로 그대로 쓴다.
- * Misaeng·Ellieo 모두 en·ko·vi만 쓴다 (2026-11-05 결정).
+ * en·ko·vi만 쓴다 (2026-11-05 결정).
  * ja·zh-CN·zh-TW·id는 삭제했다. 옛 주소는 proxy가 대체 언어로 301, 저장된 번역의 옛 키는 isLocale로 걸러진다.
- * ellieo-erp의 POSTING_LOCALES와 같은 코드를 써야 한다.
+ * Misaeng ERP Web의 POSTING_LOCALES와 같은 코드를 써야 한다.
  */
 export const LOCALES = ['en', 'ko', 'vi'] as const
 

@@ -6,9 +6,7 @@ import type { ReactNode } from 'react'
 import { AuthorBadges } from '@components'
 import { useCity } from '@hooks/useCity'
 import {
-  getCity,
   hrefForCommunityPost,
-  parseCityId,
 } from '@lib/constants/cities'
 import {
   formatFoodPartySpend,
@@ -18,30 +16,20 @@ import {
   normalizeFoodCuisine,
   resolveCommunityThumbnail,
 } from '@lib/community/food'
-import { getCptOptTimelineDateRange } from '@lib/community/cptOpt'
-import { htmlToPlainText } from '@lib/community/html'
-import { getListingContextTag } from '@lib/community/listingMeta'
-import { BRAND_CONFIG } from '@lib/brand'
-import { MISAENG_DESIGN } from '@lib/brand/design'
 import { formatReviewPeriod } from '@lib/community/reviewPeriod'
-import { JobReviewActivityMeta } from '@widgets/nyc/JobReviewActivityMeta'
 import {
-  formatJobReviewDate,
-  getJobReviewTimelineDateRange,
   getJobReviewTypeStyle,
-  sortJobReviewTimelineByDate,
 } from '@lib/community/jobReview'
 import {
   NYC_COMMUNITY_BOARD_META,
   isAnonymousBoard,
   type NycCommunityBoardId,
 } from '@lib/constants/nyc'
-import { useFormat, useLocale, useT } from '@lib/i18n/client'
+import { useFormat, useT } from '@lib/i18n/client'
 import { cn } from '@lib'
-import type { CommunityPost, JobReviewTimelineEntry } from '@/types/nyc'
+import type { CommunityPost } from '@/types/nyc'
 import { BoardSurface } from '@widgets/nyc/BoardPageShell'
-import { CptOptActivityMeta } from '@widgets/nyc/CptOptActivityMeta'
-import { CptOptTypeBadge, CptOptTypeChip } from '@widgets/nyc/CptOptTypeBadge'
+import { CptOptTypeChip } from '@widgets/nyc/CptOptTypeBadge'
 import { JobReviewTypeBadge } from '@widgets/nyc/JobReviewTypeBadge'
 import { FoodCategoryBadge } from '@widgets/nyc/FoodCategoryBadge'
 import { FoodCardCommentStat } from '@widgets/nyc/FoodCardCommentStat'
@@ -91,9 +79,7 @@ export function CommunityPostCard({ post, boardId }: CommunityPostCardProps) {
     return <FoodListingCard post={post} boardId={boardId} />
   }
   if (boardId === 'status') {
-    // Ellieo keeps the classic card; this layout is Misaeng only
-    if (MISAENG_DESIGN) return <CptOptListingCardMisaeng post={post} />
-    return <CptOptListingCard post={post} boardId={boardId} />
+    return <CptOptListingCardMisaeng post={post} />
   }
   if (boardId === 'job-review') {
     return <JobReviewListingCard post={post} boardId={boardId} />
@@ -251,80 +237,6 @@ function FoodListingCard({
   )
 }
 
-/** CPT/OPT: 타임라인 요약 카드 */
-function CptOptListingCard({
-  post,
-  boardId,
-}: {
-  post: CommunityPost
-  boardId: NycCommunityBoardId
-}) {
-  const t = useT('community')
-  const locale = useLocale()
-  const postHref = usePostHref(post)
-  const postCity = parseCityId(post.city)
-  const stepCount = post.cptOptTimeline?.length ?? 0
-  const dateRange = getCptOptTimelineDateRange(post.cptOptTimeline, locale)
-
-  return (
-    <BoardSurface
-      as='article'
-      className='group overflow-hidden transition duration-300 hover:-translate-y-0.5 hover:shadow-[0_4px_8px_rgba(15,23,42,0.04),0_20px_40px_rgba(15,23,42,0.08)]'
-    >
-      <Link
-        href={postHref}
-        className='block touch-manipulation px-4 py-4 sm:px-5 sm:py-5'
-      >
-        <div className='flex items-start justify-between gap-3'>
-          <div className='flex min-w-0 flex-wrap items-center gap-1.5'>
-            <CptOptTypeBadge type={post.cptOptType} />
-            {postCity ? (
-              <span className='inline-flex items-center rounded-full bg-[#f4f5f7] px-2.5 py-1 text-[11px] font-semibold text-[var(--muted-foreground)] ring-1 ring-black/8'>
-                {getCity(postCity).shortLabel}
-              </span>
-            ) : null}
-            <AuthorBadges schoolId={post.authorSchoolId} workplaceVerified={post.authorWorkplaceVerified} instagramVerified={post.authorInstagramVerified} parent={post.authorParent} anonKind={post.anonBadgeKind} size='md' />
-          </div>
-          <PostLikeButton
-            kind='community'
-            id={post.id}
-            boardId={boardId}
-            variant='icon'
-          />
-        </div>
-
-        <h3 className='mt-2.5 text-[16px] font-semibold leading-snug tracking-[-0.025em] text-[var(--foreground)] sm:text-[17px]'>
-          <span className='line-clamp-2'>{post.title}</span>
-        </h3>
-
-        <p className='mt-2 line-clamp-2 text-[13px] leading-relaxed text-[var(--muted)] sm:text-[14px]'>
-          {post.cptOptTips?.trim() || post.description}
-        </p>
-
-        <TimelineSummaryRow
-          label={
-            stepCount > 0
-              ? t('card.timelineSteps', { count: stepCount })
-              : null
-          }
-          dateRange={dateRange}
-        />
-
-        <TimelineListingFooter
-          post={post}
-          activity={
-            <CptOptActivityMeta
-              createdAt={post.createdAt}
-              updatedAt={post.updatedAt}
-              compact
-            />
-          }
-        />
-      </Link>
-    </BoardSurface>
-  )
-}
-
 /** 취업 후기: 타임라인 요약 카드 */
 function JobReviewListingCard({
   post,
@@ -333,8 +245,6 @@ function JobReviewListingCard({
   post: CommunityPost
   boardId: NycCommunityBoardId
 }) {
-  // Ellieo keeps the classic card; this layout is Misaeng only
-  if (BRAND_CONFIG.id !== 'misaeng') return <JobReviewListingCardClassic post={post} boardId={boardId} />
   return <JobReviewListingCardMisaeng post={post} boardId={boardId} />
 }
 
@@ -647,86 +557,6 @@ function FoodOverlayChip({
 
 /** 취업 후기 목록 카드에 바로 보여줄 최대 단계 수 (나머지는 "n단계 더 보기") */
 
-function TimelineSummaryRow({
-  label,
-  dateRange,
-}: {
-  label: string | null
-  dateRange: string | null
-}) {
-  if (!label && !dateRange) return null
-
-  return (
-    <div className='mt-1.5 flex items-center justify-between gap-3 text-[11px] font-medium text-[var(--muted)]'>
-      <span className='min-w-0'>{label}</span>
-      {dateRange ? (
-        <span className='shrink-0 text-right font-normal'>{dateRange}</span>
-      ) : null}
-    </div>
-  )
-}
-
-function TimelineListingFooter({
-  post,
-  activity,
-}: {
-  post: CommunityPost
-  activity: ReactNode
-}) {
-  return (
-    <div className='mt-1.5 flex items-center justify-between gap-3 border-t border-black/[0.04] pt-2 text-[12px] font-medium text-[var(--muted)]'>
-      <ListingAuthorMeta post={post} />
-      <span className='inline-flex shrink-0 items-center gap-1.5 text-[11px]'>
-        <ListingEngagementCounts
-          viewCount={post.viewCount}
-          recommendCount={post.recommendCount}
-        />
-        <span className='text-black/20' aria-hidden>
-          ·
-        </span>
-        {activity}
-      </span>
-    </div>
-  )
-}
-
-/** 목록 카드: 조회수 · 추천 · 좋아요 (아이콘+숫자) */
-function ListingEngagementCounts({
-  viewCount,
-  recommendCount,
-  likeCount = 0,
-}: {
-  viewCount: number
-  recommendCount: number
-  /** 서버 집계 전 — 개인 찜만 있어 기본 0 */
-  likeCount?: number
-}) {
-  const t = useT('community')
-  const format = useCommunityFormat()
-  return (
-    <span className='inline-flex items-center gap-2.5'>
-      <span className='inline-flex items-center gap-1' title={t('card.views')}>
-        <EyeIcon className='size-3.5 shrink-0' />
-        <span className='tabular-nums'>
-          {format.count(viewCount)}
-        </span>
-      </span>
-      <span className='inline-flex items-center gap-1' title={t('engagement.recommend')}>
-        <RecommendIcon className='size-3.5 shrink-0' />
-        <span className='tabular-nums'>
-          {format.count(recommendCount)}
-        </span>
-      </span>
-      <span className='inline-flex items-center gap-1' title={t('like.like')}>
-        <HeartIcon className='size-3.5 shrink-0' />
-        <span className='tabular-nums'>
-          {format.count(likeCount)}
-        </span>
-      </span>
-    </span>
-  )
-}
-
 function EyeIcon({ className }: { className?: string }) {
   return (
     <svg
@@ -798,23 +628,6 @@ function SealCheckIcon({ className }: { className?: string }) {
   )
 }
 
-function HeartIcon({ className }: { className?: string }) {
-  return (
-    <svg
-      viewBox='0 0 24 24'
-      fill='none'
-      stroke='currentColor'
-      strokeWidth='2'
-      strokeLinecap='round'
-      strokeLinejoin='round'
-      className={className}
-      aria-hidden
-    >
-      <path d='M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z' />
-    </svg>
-  )
-}
-
 function PinIcon({ className }: { className?: string }) {
   return (
     <svg
@@ -844,165 +657,5 @@ function LocationIcon({ className }: { className?: string }) {
       <path d='M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z' />
       <circle cx='12' cy='10' r='2.5' />
     </svg>
-  )
-}
-
-/** Ellieo's job review card (classic design, with the hiring steps) */
-const JOB_REVIEW_LISTING_STEP_LIMIT = 3
-
-function JobReviewListingCardClassic({
-  post,
-  boardId,
-}: {
-  post: CommunityPost
-  boardId: NycCommunityBoardId
-}) {
-  const t = useT('community')
-  const locale = useLocale()
-  const postHref = usePostHref(post)
-  const timeline = sortJobReviewTimelineByDate(post.jobReviewTimeline ?? [])
-  const stepCount = timeline.length
-  const dateRange = getJobReviewTimelineDateRange(timeline, locale)
-  const typeStyle = getJobReviewTypeStyle(post.jobReviewType)
-  const visibleSteps = timeline.slice(0, JOB_REVIEW_LISTING_STEP_LIMIT)
-  const hiddenStepCount = stepCount - visibleSteps.length
-  const contextTag = getListingContextTag(
-    [post.location, post.jobReviewIndustry],
-    post.authorSchoolId,
-    post.authorSchoolName,
-  )
-
-  return (
-    <BoardSurface
-      as='article'
-      className='group overflow-hidden transition duration-300 hover:-translate-y-0.5 hover:shadow-[0_4px_8px_rgba(15,23,42,0.04),0_20px_40px_rgba(15,23,42,0.08)]'
-    >
-      <Link
-        href={postHref}
-        className='block touch-manipulation px-4 py-4 sm:px-5 sm:py-5'
-      >
-        <div className='flex items-start justify-between gap-3'>
-          <div className='flex min-w-0 flex-wrap items-center gap-1.5'>
-            <JobReviewTypeBadge type={post.jobReviewType} />
-            <AuthorBadges schoolId={post.authorSchoolId} workplaceVerified={post.authorWorkplaceVerified} instagramVerified={post.authorInstagramVerified} parent={post.authorParent} anonKind={post.anonBadgeKind} size='md' />
-            {contextTag ? (
-              <span className='inline-flex max-w-full items-center truncate rounded-full bg-[#eef4ff] px-2.5 py-1 text-[11px] font-semibold text-[#3b5bdb] ring-1 ring-[#3b5bdb]/15'>
-                {contextTag}
-              </span>
-            ) : null}
-          </div>
-          <PostLikeButton
-            kind='community'
-            id={post.id}
-            boardId={boardId}
-            variant='icon'
-          />
-        </div>
-
-        <h3 className='mt-2.5 text-[16px] font-semibold leading-snug tracking-[-0.025em] text-[var(--foreground)] sm:text-[17px]'>
-          <span className='line-clamp-2'>{post.title}</span>
-        </h3>
-
-        {visibleSteps.length > 0 ? (
-          <ol className='mt-3 space-y-2'>
-            {visibleSteps.map((entry, index) => (
-              <JobReviewListingStep
-                key={entry.id}
-                entry={entry}
-                stepNumber={index + 1}
-                accentColor={typeStyle.accent}
-                softColor={typeStyle.soft}
-              />
-            ))}
-          </ol>
-        ) : (
-          <p className='mt-2 line-clamp-2 text-[13px] leading-relaxed text-[var(--muted)] sm:text-[14px]'>
-            {post.description}
-          </p>
-        )}
-
-        <TimelineSummaryRow
-          label={
-            stepCount > 0
-              ? hiddenStepCount > 0
-                ? t('card.hiringStepsWithMore', {
-                    count: stepCount,
-                    hidden: hiddenStepCount,
-                  })
-                : t('card.hiringSteps', { count: stepCount })
-              : null
-          }
-          dateRange={dateRange}
-        />
-
-        <TimelineListingFooter
-          post={post}
-          activity={
-            <JobReviewActivityMeta
-              createdAt={post.createdAt}
-              updatedAt={post.updatedAt}
-              compact
-            />
-          }
-        />
-      </Link>
-    </BoardSurface>
-  )
-}
-
-function JobReviewListingStep({
-  entry,
-  stepNumber,
-  accentColor,
-  softColor,
-}: {
-  entry: JobReviewTimelineEntry
-  stepNumber: number
-  accentColor: string
-  softColor: string
-}) {
-  const t = useT('community')
-  const locale = useLocale()
-  const fieldSummary = [
-    entry.stageLabel,
-    entry.platform,
-    entry.interviewRound,
-    entry.outcome,
-  ]
-    .map((value) => value.trim())
-    .filter(Boolean)
-    .join(' · ')
-  const review = htmlToPlainText(entry.stageReviewHtml || '')
-  const description = review || entry.documentsSubmitted.trim()
-  const dateLabel = entry.date
-    ? formatJobReviewDate(entry.date, { compactYear: true, locale })
-    : ''
-
-  return (
-    <li className='flex items-start gap-2.5'>
-      <span
-        className='mt-px inline-flex h-5 min-w-5 shrink-0 items-center justify-center rounded-full px-1 text-[9px] font-bold tabular-nums'
-        style={{ backgroundColor: softColor, color: accentColor }}
-      >
-        {t('card.stepNumber', { n: stepNumber })}
-      </span>
-      <div className='min-w-0 flex-1'>
-        <p className='flex min-w-0 items-baseline gap-1.5 text-[13px] leading-snug'>
-          {dateLabel ? (
-            <span className='shrink-0 text-[11px] font-medium tabular-nums text-[var(--muted)]'>
-              {dateLabel}
-            </span>
-          ) : null}
-          <span className='truncate font-semibold text-[var(--foreground)]'>
-            {fieldSummary || (dateLabel ? '' : t('card.noStepInfo'))}
-          </span>
-        </p>
-        {description ? (
-          <p className='mt-0.5 truncate text-[12.5px] leading-relaxed text-[var(--muted)] sm:text-[13px]'>
-            {description}
-          </p>
-        ) : null}
-      </div>
-    </li>
   )
 }

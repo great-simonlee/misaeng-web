@@ -4,7 +4,7 @@ import { activeLicense } from '@lib/agents/agentLicense.server'
 import { cancelReservation, CreditsError, markRented, purchase } from '@lib/agents/listingPlans.server'
 import { getSupabaseServiceClient } from '@lib/supabase/server'
 
-import { errorResponse, jsonBody, loginRequired, creditsOff, notMisaeng, signedInUid } from '@lib/agents/http.server'
+import { errorResponse, jsonBody, loginRequired, creditsOff, signedInUid } from '@lib/agents/http.server'
 
 export const runtime = 'nodejs'
 export const dynamic = 'force-dynamic'
@@ -17,8 +17,6 @@ export const dynamic = 'force-dynamic'
  * Prices come from the one config; the app never sends one.
  */
 export async function POST(request: Request, { params }: { params: Promise<{ id: string }> }) {
-  const blocked = notMisaeng()
-  if (blocked) return blocked
   const off = await creditsOff()
   if (off) return off
   try {

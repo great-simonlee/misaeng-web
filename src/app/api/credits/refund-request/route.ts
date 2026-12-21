@@ -2,15 +2,13 @@ import { NextResponse } from 'next/server'
 
 import { checkReceiptKey, getPurchase, requestRefund } from '@lib/agents/credits.server'
 
-import { errorResponse, jsonBody, creditsOff, notMisaeng } from '@lib/agents/http.server'
+import { errorResponse, jsonBody, creditsOff } from '@lib/agents/http.server'
 
 export const runtime = 'nodejs'
 export const dynamic = 'force-dynamic'
 
 /** From the receipt page: { id, k, reason } → { ok }. Eligible only within 7 days and if no credit of it was used. */
 export async function POST(request: Request) {
-  const blocked = notMisaeng()
-  if (blocked) return blocked
   const off = await creditsOff()
   if (off) return off
   try {

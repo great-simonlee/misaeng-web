@@ -9,7 +9,7 @@ export const runtime = 'nodejs'
 export const dynamic = 'force-dynamic'
 
 /**
- * Career questions / coffee chats on one interview·job review, set by an admin (ellieo-erp, header x-internal-secret).
+ * Career questions / coffee chats on one interview·job review, set by an admin (Misaeng ERP Web, header x-internal-secret).
  *   GET  ?postId=                                                          → state
  *   POST { postId, reviewerEmail, questionsOpen?, coffeeChatOpen? }        → state after saving
  * state = { questionsOpen, coffeeChatOpen, hasAuthor, mentor: { active, takesCoffee, takesQuestions, source, consented } | null }

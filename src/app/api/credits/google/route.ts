@@ -3,7 +3,7 @@ import { NextResponse } from 'next/server'
 import { claimGooglePurchase } from '@lib/agents/googleCredits.server'
 import { creditBalance } from '@lib/agents/listingPlans.server'
 
-import { errorResponse, jsonBody, loginRequired, creditsOff, notMisaeng, signedInUid } from '@lib/agents/http.server'
+import { errorResponse, jsonBody, loginRequired, creditsOff, signedInUid } from '@lib/agents/http.server'
 
 export const runtime = 'nodejs'
 export const dynamic = 'force-dynamic'
@@ -14,8 +14,6 @@ export const dynamic = 'force-dynamic'
  * else (pending, 5xx, offline) keeps it for the next launch.
  */
 export async function POST(request: Request) {
-  const blocked = notMisaeng()
-  if (blocked) return blocked
   const off = await creditsOff()
   if (off) return off
   try {

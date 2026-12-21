@@ -62,7 +62,7 @@ async function shape(row: SubmissionWithFiles, now: number) {
 }
 
 /**
- * GET /api/internal/verifications?view=pending|recent  (ellieo-erp, header x-internal-secret)
+ * GET /api/internal/verifications?view=pending|recent  (Misaeng ERP Web, header x-internal-secret)
  * → { pendingCount, submissions: [...], dashboard: { deletedToday, due, nextDueAt, failed, overdue, ... }, generatedAt }
  * Listing also kicks off the deletion job in the background (at most every 5 minutes).
  */

@@ -1,6 +1,6 @@
 /**
- * Visa sponsor history per company (ellieo-erp supabase/visa_sponsors.sql, loaded each quarter by
- * ellieo-erp scripts/visa-dol from the U.S. Department of Labor OFLC disclosure files).
+ * Visa sponsor history per company (Misaeng ERP Web supabase/visa_sponsors.sql, loaded each quarter by
+ * Misaeng ERP Web scripts/visa-dol from the U.S. Department of Labor OFLC disclosure files).
  * Returns null when the tables are not there yet (then the API answers 404 and the apps hide the card).
  */
 

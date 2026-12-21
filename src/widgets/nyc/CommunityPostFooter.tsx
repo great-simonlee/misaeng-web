@@ -9,7 +9,6 @@ import { maskAnonymousDisplayName } from '@lib/community/anonymous'
 import { useT } from '@lib/i18n/client'
 import { UserAvatar, AuthorBadges } from '@components'
 import { cn } from '@lib'
-import { MISAENG_DESIGN } from '@lib/brand/design'
 import type { CommunityPost } from '@/types/nyc'
 import { CommunityEngagementBar } from '@widgets/nyc/CommunityEngagementBar'
 import { CommunityPostReportAction } from '@widgets/nyc/CommunityPostReportAction'
@@ -57,7 +56,7 @@ export function CommunityPostFooter({
   return (
     <div
       className={cn(
-        inset && MISAENG_DESIGN
+        inset
           ? 'border-t border-black/[0.05] px-5 py-4 sm:px-8 sm:py-5'
           : 'rounded-2xl border border-black/[0.04] bg-[#f7f8fa] px-4 py-3.5 sm:px-5 sm:py-4'
       )}

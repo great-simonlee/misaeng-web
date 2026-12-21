@@ -31,7 +31,6 @@ const SHARE_IMAGE: Record<ShareKind, string> = {
  * `description` is a short summary for open pages; member-only pages pass nothing and get the members-only line.
  * `title` replaces the per-kind title (a single posting: "Google · Associate Customer Engineer"); the per-kind line then
  * becomes the description. `logoUrl` (a square company logo) replaces the wide preview image with a small-card preview.
- * Misaeng only — Ellieo keeps its own metadata.
  */
 export async function shareMetadata(
   kind: ShareKind,
@@ -44,7 +43,6 @@ export async function shareMetadata(
     logoUrl,
   }: { path: string; description?: string; memberOnly?: boolean; title?: string; logoUrl?: string | null },
 ): Promise<Metadata> {
-  if (BRAND_CONFIG.id !== 'misaeng') return {}
   const t = await getT(isLocale(locale) ? locale : BRAND_CONFIG.serviceDefaultLocale, 'common')
   const kindLine = t(`share.${kind}`)
   const title = customTitle?.trim() || kindLine

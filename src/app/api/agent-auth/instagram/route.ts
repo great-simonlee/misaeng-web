@@ -38,7 +38,7 @@ const DAY_MS = 24 * 60 * 60 * 1000
 /**
  * 인스타그램 DM 인증 (본인).
  * GET → 내 상태. POST { action: 'request', handle } 코드 발급 · 'sent' DM 보냈어요 · 'cancel' 요청 취소.
- * 승인·반려는 ERP(ellieo-erp misaeng-admin/instagram)가 같은 요청 파일과 프로필을 고친다.
+ * 승인·반려는 ERP(Misaeng ERP Web misaeng-admin/instagram)가 같은 요청 파일과 프로필을 고친다.
  */
 export async function GET(request: Request) {
   const t = await getRequestT(request, 'api')

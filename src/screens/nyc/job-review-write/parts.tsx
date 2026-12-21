@@ -7,7 +7,6 @@ import { cn } from '@lib'
 import type { JobReviewTypeId } from '@/types/nyc'
 import { JobReviewTypeBadge } from '@widgets/nyc/JobReviewTypeBadge'
 import { WriteStepCard } from '@widgets/nyc/WriteFormLayout'
-import { MISAENG_DESIGN } from '@lib/brand/design'
 
 export function CreateHero({ writeLabel }: { writeLabel: string }) {
   const t = useT('reviews')
@@ -87,34 +86,12 @@ export function CreateSection({
   description?: string
   children: ReactNode
 }) {
-  if (MISAENG_DESIGN) {
-    return (
-      <div data-autosave-section={`step-${step}`}>
-        <WriteStepCard step={step} title={title} description={description}>
-          {children}
-        </WriteStepCard>
-      </div>
-    )
-  }
   return (
-    <section data-autosave-section={`step-${step}`}>
-      <div className='mb-3 flex items-start gap-3'>
-        <span className='inline-flex size-7 shrink-0 items-center justify-center rounded-full bg-[var(--foreground)] text-[12px] font-bold text-white'>
-          {step}
-        </span>
-        <div className='min-w-0'>
-          <h2 className='text-[15px] font-semibold text-[var(--foreground)]'>
-            {title}
-          </h2>
-          {description ? (
-            <p className='mt-0.5 text-[12px] leading-relaxed text-[var(--muted)]'>
-              {description}
-            </p>
-          ) : null}
-        </div>
-      </div>
-      <div className='pl-10'>{children}</div>
-    </section>
+    <div data-autosave-section={`step-${step}`}>
+      <WriteStepCard step={step} title={title} description={description}>
+        {children}
+      </WriteStepCard>
+    </div>
   )
 }
 

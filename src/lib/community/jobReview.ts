@@ -234,22 +234,6 @@ export function getJobReviewTypeStyle(type: JobReviewTypeId | null | undefined) 
   return JOB_REVIEW_TYPE_STYLES.intern
 }
 
-export function getJobReviewTimelineDateRange(
-  timeline: JobReviewTimelineEntry[] | null | undefined,
-  locale: Locale = 'ko',
-) {
-  const dates = [
-    ...new Set(
-      (timeline ?? [])
-        .map((entry) => entry.date.trim())
-        .filter(Boolean),
-    ),
-  ].sort()
-  if (dates.length === 0) return null
-  if (dates.length === 1) return formatJobReviewDate(dates[0], { compactYear: true, locale })
-  return `${formatJobReviewDate(dates[0], { compactYear: true, locale })} – ${formatJobReviewDate(dates[dates.length - 1], { compactYear: true, locale })}`
-}
-
 function escapeLegacyReviewText(text: string) {
   return text
     .replaceAll('&', '&amp;')

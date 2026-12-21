@@ -1,6 +1,6 @@
 /*
  * Intern season ("intern term") for job postings: "YYYY-season", the season the internship STARTS.
- * Shared contract with ellieo-erp (job_postings.intern_term) and the apps (PublicPosting.internTerm).
+ * Shared contract with Misaeng ERP Web (job_postings.intern_term) and the apps (PublicPosting.internTerm).
  * Pure module (no imports) so node:test can run it directly: internTerm.test.mjs
  */
 
@@ -75,7 +75,7 @@ export function normalizeInternTerm(value: unknown): string | null {
 }
 
 /**
- * Intern term for a posting: intern postings only. The DB column (ellieo-erp) wins when valid;
+ * Intern term for a posting: intern postings only. The DB column (Misaeng ERP Web) wins when valid;
  * otherwise parsed from the title, then the summary work type.
  */
 export function internTermFor(input: {

@@ -15,8 +15,7 @@ export const runtime = 'nodejs'
 export const dynamic = 'force-dynamic'
 
 /**
- * ERP → Misaeng: the Licensed Agents review queue (ellieo-erp Misaeng → Licensed Agents). Misaeng only — Ellieo has
- * its own queue (/api/internal/agents/agent-licenses on misaeng.com).
+ * ERP → Misaeng: the Licensed Agents review queue (Misaeng ERP Web Misaeng → Licensed Agents).
  * Header `x-internal-secret: $INTERNAL_PUSH_SECRET`, `x-admin-id` = the reviewer's email.
  *
  *   GET  ?status=pending|approved|rejected|expired|all → { applications, counts, setupRequired }

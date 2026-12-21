@@ -59,8 +59,8 @@ async function premiumProductId(stripe: Stripe): Promise<string | null> {
 }
 
 /**
- * Only Misaeng Premium counts. The same Stripe account (Misaeng LLC) also carries the legacy Ellieo backend's
- * payments (its own webhook → ellieo.com/v1/api/payment/webhook/stripe), and those must never grant or end Premium.
+ * Only Misaeng Premium counts. The same Stripe account (Misaeng LLC) also carries the legacy backend's
+ * payments (its own webhook on the legacy server), and those must never grant or end Premium.
  * Matched by the Premium product, so subscribers on an older (replaced) price still count.
  */
 export async function isPremiumPrice(price: Stripe.Price | null | undefined): Promise<boolean> {

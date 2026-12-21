@@ -1,6 +1,5 @@
 'use client'
 
-import Link from 'next/link'
 import { useRouter } from 'next/navigation'
 import type { FormEvent } from 'react'
 import { useEffect, useMemo, useState } from 'react'
@@ -46,8 +45,6 @@ import { RoommateWriteOrientationModal, useRoommateWriteOrientation } from '@wid
 import { AccountSuspendedNotice } from '@widgets/nyc/AccountSuspendedNotice'
 import { SortablePhotoGrid } from '@widgets/nyc/SortablePhotoGrid'
 import { SchoolVerificationRequired } from '@widgets/nyc/SchoolVerificationRequired'
-import { MISAENG_DESIGN } from '@lib/brand/design'
-import { WriteDraftActions } from '@widgets/nyc/WriteDraftActions'
 import { CommunityWritingGuidelines } from '@widgets/nyc/CommunityWritingGuidelines'
 import {
   WriteAsideCard,
@@ -58,8 +55,6 @@ import {
 } from '@widgets/nyc/WriteFormLayout'
 import { RoommatePostCard, type RoommateCardPost } from '@widgets/nyc/RoommatePostCard'
 import {
-  CreateHero,
-  UpdateHero,
   CreateSection,
   inputClass,
   inputErrorClass,
@@ -539,7 +534,7 @@ export function RoommateWriteScreen({
     'roommate.write.onePostNotice',
   ).split('{limit}')
 
-  // Same step sections in both layouts (Misaeng cards / classic list)
+  // Step sections (cards)
   const formSections = (
     <>
           <CreateSection step={1} title={t('roommate.write.steps.type')}>
@@ -855,202 +850,101 @@ export function RoommateWriteScreen({
     </>
   )
 
-  if (MISAENG_DESIGN) {
-    // 물건 올리기 layout (owner 11-23): step cards left, type/notice/preview + submit right; no generic rail
-    const missing = [
-      !lookingFor ? t('roommate.write.steps.type') : null,
-      !postTitle.trim() ? t('roommate.write.fields.title') : null,
-      formConfig?.locationRequired && !location.trim() ? formConfig.locationLabel : null,
-      formConfig?.budgetRequired && !budgetMax.trim() ? formConfig.budgetLabel : null,
-      formConfig?.moveInStartRequired && !moveInDate.trim() ? formConfig.moveInStartLabel : null,
-      formConfig?.moveInEndRequired && !moveOutDate.trim() ? formConfig.moveInEndLabel : null,
-      !htmlToPlainText(contentHtml) ? t('roommate.write.steps.details') : null,
-    ].filter((item): item is string => Boolean(item))
-    const primary = (
-      <button
-        type='submit'
-        disabled={submitting || !lookingFor}
-        className={writeSubmitClass}
-      >
-        {submitting
-          ? isEdit
-            ? t('roommate.write.saving')
-            : t('new.submitting')
-          : isEdit
-            ? t('roommate.write.saveEdit')
-            : !lookingFor
-              ? t('roommate.write.errors.typeRequired')
-              : t('roommate.write.submit')}
-      </button>
-    )
-    return (
-      <BoardPageShell width='wide' rail={null}>
-        <WritePageHeader
-          back={
-            <BoardBackLink
-              href={isEdit && editPostId ? href(`/${boardId}/${editPostId}`) : href(`/${boardId}`)}
-              label={isEdit ? t('roommate.write.backToPost') : t('roommate.write.backToList', { board: title })}
-              className='mb-4'
-            />
-          }
-          title={isEdit ? t('roommate.write.updateHero.title') : t('roommate.write.createHero.title')}
-          intro={
+  // 물건 올리기 layout (owner 11-23): step cards left, type/notice/preview + submit right; no generic rail
+  const missing = [
+    !lookingFor ? t('roommate.write.steps.type') : null,
+    !postTitle.trim() ? t('roommate.write.fields.title') : null,
+    formConfig?.locationRequired && !location.trim() ? formConfig.locationLabel : null,
+    formConfig?.budgetRequired && !budgetMax.trim() ? formConfig.budgetLabel : null,
+    formConfig?.moveInStartRequired && !moveInDate.trim() ? formConfig.moveInStartLabel : null,
+    formConfig?.moveInEndRequired && !moveOutDate.trim() ? formConfig.moveInEndLabel : null,
+    !htmlToPlainText(contentHtml) ? t('roommate.write.steps.details') : null,
+  ].filter((item): item is string => Boolean(item))
+  const primary = (
+    <button
+      type='submit'
+      disabled={submitting || !lookingFor}
+      className={writeSubmitClass}
+    >
+      {submitting
+        ? isEdit
+          ? t('roommate.write.saving')
+          : t('new.submitting')
+        : isEdit
+          ? t('roommate.write.saveEdit')
+          : !lookingFor
+            ? t('roommate.write.errors.typeRequired')
+            : t('roommate.write.submit')}
+    </button>
+  )
+  return (
+    <BoardPageShell width='wide' rail={null}>
+      <WritePageHeader
+        back={
+          <BoardBackLink
+            href={isEdit && editPostId ? href(`/${boardId}/${editPostId}`) : href(`/${boardId}`)}
+            label={isEdit ? t('roommate.write.backToPost') : t('roommate.write.backToList', { board: title })}
+            className='mb-4'
+          />
+        }
+        title={isEdit ? t('roommate.write.updateHero.title') : t('roommate.write.createHero.title')}
+        intro={
+          <>
+            <p>{isEdit ? t('roommate.write.updateHero.description') : t('roommate.write.createHero.description')}</p>
+            {!isEdit ? <p className='mt-0.5'>{t('roommate.write.createHero.photoTip')}</p> : null}
+          </>
+        }
+      />
+      <form noValidate onSubmit={(e) => void handleSubmit(e)}>
+        <WriteColumns
+          main={
             <>
-              <p>{isEdit ? t('roommate.write.updateHero.description') : t('roommate.write.createHero.description')}</p>
-              {!isEdit ? <p className='mt-0.5'>{t('roommate.write.createHero.photoTip')}</p> : null}
+              {formSections}
+            </>
+          }
+          aside={
+            <>
+              {!isEdit ? (
+                <WriteAsideCard>
+                  <p className='text-[13px] leading-relaxed text-[var(--muted-foreground)]'>
+                    {onePostBefore}
+                    <strong className='text-[var(--foreground)]'>{t('roommate.write.onePostLimit')}</strong>
+                    {onePostAfter}
+                  </p>
+                </WriteAsideCard>
+              ) : null}
+              {previewPost ? (
+                <WriteAsideCard title={t('roommate.write.previewTitle')}>
+                  <RoommatePostCard post={previewPost} preview />
+                </WriteAsideCard>
+              ) : null}
+              <CommunityWritingGuidelines />
+              <WriteSubmitCard
+                missing={missing}
+                submit={primary}
+                extra={
+                  <>
+                    {!isEdit ? (
+                      <button
+                        type='button'
+                        onClick={handleSaveDraft}
+                        disabled={submitting}
+                        className='inline-flex h-11 w-full items-center justify-center rounded-full bg-white text-[14px] font-semibold text-[var(--foreground)] ring-1 ring-black/[0.08] transition hover:bg-[#f7f8fa] disabled:opacity-50'
+                      >
+                        {tCommon('ui.draft.save')}
+                      </button>
+                    ) : null}
+                    {draftSavedAt && !isEdit ? (
+                      <p className='text-center text-[12px] text-[var(--muted)]'>{tCommon('ui.draft.savedAt', { time: fmt.relative(draftSavedAt) })}</p>
+                    ) : null}
+                    <WriteGuideButton onClick={orientation.show} />
+                  </>
+                }
+              />
             </>
           }
         />
-        <form noValidate onSubmit={(e) => void handleSubmit(e)}>
-          <WriteColumns
-            main={
-              <>
-                {formSections}
-              </>
-            }
-            aside={
-              <>
-                {!isEdit ? (
-                  <WriteAsideCard>
-                    <p className='text-[13px] leading-relaxed text-[var(--muted-foreground)]'>
-                      {onePostBefore}
-                      <strong className='text-[var(--foreground)]'>{t('roommate.write.onePostLimit')}</strong>
-                      {onePostAfter}
-                    </p>
-                  </WriteAsideCard>
-                ) : null}
-                {previewPost ? (
-                  <WriteAsideCard title={t('roommate.write.previewTitle')}>
-                    <RoommatePostCard post={previewPost} preview />
-                  </WriteAsideCard>
-                ) : null}
-                <CommunityWritingGuidelines />
-                <WriteSubmitCard
-                  missing={missing}
-                  submit={primary}
-                  extra={
-                    <>
-                      {!isEdit ? (
-                        <button
-                          type='button'
-                          onClick={handleSaveDraft}
-                          disabled={submitting}
-                          className='inline-flex h-11 w-full items-center justify-center rounded-full bg-white text-[14px] font-semibold text-[var(--foreground)] ring-1 ring-black/[0.08] transition hover:bg-[#f7f8fa] disabled:opacity-50'
-                        >
-                          {tCommon('ui.draft.save')}
-                        </button>
-                      ) : null}
-                      {draftSavedAt && !isEdit ? (
-                        <p className='text-center text-[12px] text-[var(--muted)]'>{tCommon('ui.draft.savedAt', { time: fmt.relative(draftSavedAt) })}</p>
-                      ) : null}
-                      <WriteGuideButton onClick={orientation.show} />
-                    </>
-                  }
-                />
-              </>
-            }
-          />
-        </form>
-        <RoommateWriteOrientationModal
-          open={orientation.open}
-          agreeing={orientation.agreeing}
-          error={orientation.error}
-          onClose={() => void orientation.agree()}
-          readOnly={orientation.readOnly}
-          listHref={href(`/${boardId}`)}
-        />
-      </BoardPageShell>
-    )
-  }
-
-  return (
-    <BoardPageShell width='narrow' rail={null}>
-      <div className='pb-16 pt-4 sm:pt-6'>
-        <BoardBackLink
-          href={
-            isEdit && editPostId
-              ? href(`/${boardId}/${editPostId}`)
-              : href(`/${boardId}`)
-          }
-          label={
-            isEdit
-              ? t('roommate.write.backToPost')
-              : t('roommate.write.backToList', { board: title })
-          }
-          className='mb-5'
-        />
-
-        {isEdit ? (
-          <UpdateHero title={postTitle} lookingFor={lookingFor} />
-        ) : (
-          <CreateHero />
-        )}
-
-        <WriteGuideButton onClick={orientation.show} />
-
-        {!isEdit ? (
-          <div className='mt-4 rounded-xl bg-brand-soft px-4 py-3 text-[13px] leading-relaxed text-[var(--muted-foreground)] ring-1 ring-[var(--brand)]/15'>
-            {onePostBefore}
-            <strong className='text-[var(--foreground)]'>
-              {t('roommate.write.onePostLimit')}
-            </strong>
-            {onePostAfter}
-          </div>
-        ) : null}
-
-        {/* 브라우저 기본 말풍선 대신 칸 아래 문구로 안내 (handleSubmit에서 모두 검사) */}
-        <form noValidate onSubmit={(e) => void handleSubmit(e)} className='mt-6 space-y-8'>
-          {formSections}
-          {previewPost ? (
-            <section>
-              <h2 className='mb-2.5 text-[13px] font-semibold text-[var(--muted)]'>
-                {t('roommate.write.previewTitle')}
-              </h2>
-              <RoommatePostCard post={previewPost} preview />
-            </section>
-          ) : null}
-
-          {isEdit ? (
-            <button
-              type='submit'
-              disabled={submitting || !lookingFor}
-              className='inline-flex h-11 w-full items-center justify-center rounded-full bg-[var(--foreground)] text-[14px] font-semibold text-white touch-manipulation transition hover:opacity-90 disabled:opacity-50 sm:h-12 sm:text-[15px]'
-            >
-              {submitting ? t('roommate.write.saving') : t('roommate.write.saveEdit')}
-            </button>
-          ) : (
-            <WriteDraftActions
-              onSave={handleSaveDraft}
-              savedAt={draftSavedAt}
-              disabled={submitting}
-            >
-              <button
-                type='submit'
-                disabled={submitting || !lookingFor}
-                className='inline-flex h-11 w-full items-center justify-center rounded-full bg-[var(--foreground)] text-[14px] font-semibold text-white touch-manipulation transition hover:opacity-90 disabled:opacity-50 sm:h-12 sm:text-[15px]'
-              >
-                {submitting
-                  ? t('new.submitting')
-                  : !lookingFor
-                    ? t('roommate.write.errors.typeRequired')
-                    : t('roommate.write.submit')}
-              </button>
-            </WriteDraftActions>
-          )}
-          <p className='text-center text-[12px] text-[var(--muted)]'>
-            <Link
-              href={
-                isEdit && editPostId
-                  ? href(`/${boardId}/${editPostId}`)
-                  : href(`/${boardId}`)
-              }
-              className='underline-offset-2 hover:underline'
-            >
-              {t('roommate.write.backToListShort')}
-            </Link>
-          </p>
-        </form>
-      </div>
+      </form>
       <RoommateWriteOrientationModal
         open={orientation.open}
         agreeing={orientation.agreeing}

@@ -9,9 +9,9 @@ import { BRAND_CONFIG } from '@lib/brand'
 import { agentDisplayName, normalizePreferredName } from './agentDisplayName'
 
 /**
- * Misaeng "Licensed Agent" accounts for New York real-estate agents (owner 2026-11-26, ported from Ellieo). Table
+ * Misaeng "Licensed Agent" accounts for New York real-estate agents (owner 2026-11-26). Table
  * misaeng_agent_licenses and the private bucket misaeng-agent-licenses come from supabase/agent_accounts.sql.
- * Approval is per app: Ellieo's approvals (ellieo_agent_licenses) never count here, and the other way round.
+ * Approval is per app: only misaeng_agent_licenses counts here.
  *
  *   member: GET status / POST an application (fields + three JPEGs: license or pocket card, government ID, selfie)
  *           after agreeing to the ID / face image notice (manual review only, no face templates, deleted 30 days

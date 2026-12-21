@@ -1,17 +1,11 @@
 import { NextResponse } from 'next/server'
 
-import { BRAND } from '@lib/brand'
 import { resolveAuthenticatedUser } from '@/app/api/agent-auth/lib/authHelpers'
 
 import { AgentLicenseError } from './agentLicense.server'
 import { creditsEnabled } from './creditsCore.server'
 import { CreditsError } from './listingPlans.server'
 import { ListingError } from './listings.server'
-
-/** Misaeng-only routes (agent accounts, agent listings, credits): 404 on the Ellieo build (same codebase). */
-export function notMisaeng() {
-  return BRAND === 'misaeng' ? null : NextResponse.json({ error: 'Not found' }, { status: 404 })
-}
 
 /** Credits routes: 404 { code: 'CREDITS_OFF' } while credits are switched off (misaeng_settings credits_enabled). */
 export async function creditsOff() {

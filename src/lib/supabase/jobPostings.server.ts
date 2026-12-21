@@ -16,8 +16,8 @@ import { internTermFor } from '@lib/jobs/internTerm'
 import { isLinkOnlySummary, linkOnlyPostingSummary } from '@lib/jobs/linkOnly'
 
 /*
- * 채용 공고는 ellieo-erp 관리자 화면(Jobs → Postings)에서 검토하고 Supabase Postgres에 있다
- * (ellieo-erp/supabase/job_postings.sql). 사용자에게는 아래 조건을 모두 만족하는 공고만 보인다.
+ * 채용 공고는 Misaeng ERP Web 관리자 화면(Jobs → Postings)에서 검토하고 Supabase Postgres에 있다
+ * (Misaeng ERP Web/supabase/job_postings.sql). 사용자에게는 아래 조건을 모두 만족하는 공고만 보인다.
  *   - 승인됨 (status = approved), 마감 안 됨 (closed_at is null)
  *   - 레벨이 인턴·신입·경력 (경력은 예전 앱에 보내지 않는다: forClientLevels), 요약이 공고 내용과 맞음 (summary_status = ok)
  *   - 회사가 사이트에 노출 중 (companies.is_active, 삭제 안 됨)
@@ -69,9 +69,9 @@ type PostingRow = {
     earlyApply?: unknown
     alwaysOpen?: unknown
     degree?: unknown
-    /** ellieo-erp MIN_DEGREES (요약할 때 Claude 가 정함) */
+    /** Misaeng ERP Web MIN_DEGREES (요약할 때 Claude 가 정함) */
     minDegree?: unknown
-    /** { unit, min, max } (ellieo-erp normalizePay) */
+    /** { unit, min, max } (Misaeng ERP Web normalizePay) */
     pay?: unknown
     /** 링크만 있는 공고 (국제기구, src/lib/jobs/linkOnly.ts): 요약은 { linkOnly: true } 뿐 */
     linkOnly?: unknown
@@ -79,9 +79,9 @@ type PostingRow = {
   visa_sponsorship: string | null
   created_at: string
   closed_at?: string | null
-  /** 다른 언어 요약 (ellieo-erp/supabase/job_posting_translations.sql) */
+  /** 다른 언어 요약 (Misaeng ERP Web/supabase/job_posting_translations.sql) */
   summary_translations?: unknown
-  /** 인턴 시작 시즌 "2026-summer" (ellieo-erp job_postings.intern_term, 없는 DB도 있음) */
+  /** 인턴 시작 시즌 "2026-summer" (Misaeng ERP Web job_postings.intern_term, 없는 DB도 있음) */
   intern_term?: string | null
 }
 
@@ -93,12 +93,12 @@ function getSupabaseSecretKey() {
   return process.env.SUPABASE_SERVICE_ROLE_KEY?.trim() || null
 }
 
-/** ellieo-erp/supabase/job_posting_function.sql, job_posting_deadline.sql 등으로 추가되는 컬럼 (intern_term: 인턴 시즌) */
+/** Misaeng ERP Web/supabase/job_posting_function.sql, job_posting_deadline.sql 등으로 추가되는 컬럼 (intern_term: 인턴 시즌) */
 const OPTIONAL_COLUMNS = ['job_function', 'apply_by', 'tags', 'summary_translations', 'intern_term']
 
 const LEVELS: PostingLevel[] = ['intern', 'new_grad', 'experienced']
 
-// ellieo-erp guessDegree() 와 같은 규칙: summary.degree 가 없던 예전 요약은 자격요건 문장으로 추정한다.
+// Misaeng ERP Web guessDegree() 와 같은 규칙: summary.degree 가 없던 예전 요약은 자격요건 문장으로 추정한다.
 const GRAD_WORDS = /\b(mba|master'?s?|phd|ph\.d|doctoral|jd|graduate (degree|student|program))\b|석사|대학원|박사/i
 const UNDERGRAD_WORDS = /\b(bachelor'?s?|ba|bs|undergraduate|undergrad|sophomore|junior|senior year)\b|학사|학부/i
 
@@ -289,7 +289,7 @@ function toLinkOnlyPosting(row: PostingRow, company: ListedCompany): StoredPosti
 /** 사용자에게 보이는 공고 전체 (최근 등록순). 60초 캐시. */
 export async function listPublicPostings(): Promise<StoredPosting[]> {
   if (cache && Date.now() - cache.at < CACHE_TTL_MS) return cache.value
-  // 인턴·신입·경력 (ellieo-erp postingListRules.mjs isLivePosting 과 같은 기준). 레벨 unknown 은 보이지 않는다.
+  // 인턴·신입·경력 (Misaeng ERP Web postingListRules.mjs isLivePosting 과 같은 기준). 레벨 unknown 은 보이지 않는다.
   const filters = `&status=eq.approved&closed_at=is.null&level=in.(${LEVELS.join(',')})&summary_status=eq.ok&order=created_at.desc&limit=1000`
   const [rows, companies, history] = await Promise.all([fetchPostingRows(filters), listActiveCompanies(), listPayHistory()])
   if (!rows) return cache?.value ?? []
@@ -384,7 +384,7 @@ export async function listPayHistory(): Promise<PayHistoryRow[]> {
 
 /**
  * "공고 원문 보기" 클릭 1건 기록 (company_clicks, kind = posting).
- * 사용자에게 보이는 공고만 기록한다. ellieo-erp/supabase/job_posting_clicks.sql 실행 전에는 실패(false).
+ * 사용자에게 보이는 공고만 기록한다. Misaeng ERP Web/supabase/job_posting_clicks.sql 실행 전에는 실패(false).
  */
 export async function recordPostingClick(input: { postingId: string; userId: string | null }): Promise<boolean> {
   const url = getSupabaseUrl()

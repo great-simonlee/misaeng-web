@@ -12,7 +12,6 @@ import { PremiumRequestError, fetchPremiumMe, redeemPremiumCode, type PremiumMe 
 import { BoardPageShell } from '@widgets/nyc/BoardPageShell'
 
 import { BellIcon, ChartIcon, CoinIcon, KEYFRAMES, Mascot, ShieldIcon, TONES } from './PremiumScreen'
-import { byBrand } from '@lib/brand/design'
 
 /**
  * /premium/redeem — enter a Premium code (student council / partner / random). Shareable as
@@ -110,7 +109,7 @@ export function PremiumRedeemScreen() {
   return (
     <BoardPageShell width='wide'>
       <style>{KEYFRAMES}</style>
-      <div className={byBrand('flex w-full flex-col gap-6 pb-20 pt-4 sm:pt-5 lg:pt-6', 'mx-auto flex w-full max-w-[960px] flex-col gap-6 px-1 pb-20 pt-4 sm:pt-5 lg:pt-6')}>
+      <div className='flex w-full flex-col gap-6 pb-20 pt-4 sm:pt-5 lg:pt-6'>
         {until ? (
           <section className='premium-pop mx-auto flex w-full max-w-[560px] flex-col items-center gap-5 rounded-[32px] bg-white px-6 pb-8 pt-10 text-center shadow-[0_24px_60px_-32px_rgba(246,67,16,0.45)] ring-1 ring-[#F6E4DA] sm:px-10'>
             <div className='relative rounded-full bg-[radial-gradient(circle,#FFE3D3_0%,#FFF6EE_60%,transparent_72%)] p-3'>

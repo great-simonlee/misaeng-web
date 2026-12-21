@@ -1,5 +1,5 @@
 /**
- * 팀이 대신 올린 면접/취업 후기 (예: 중국 유학생에게 받은 후기를 번역해 ellieo-erp에서 등록).
+ * 팀이 대신 올린 면접/취업 후기 (예: 중국 유학생에게 받은 후기를 번역해 Misaeng ERP Web에서 등록).
  * 계정이 없는 작성자라 authorUid가 비어 있고 guestAuthor도 없다 — 이메일로 연결(claim)되지 않고,
  * 커피챗·커리어 질문은 받을 수 없다 (둘 다 authorUid가 있어야 열린다).
  * 닉네임은 글마다 새로 뽑고(영어) 회원 닉네임과 같은 색인으로 중복을 막는다.
@@ -24,7 +24,7 @@ export type ProxyNicknameLanguage = 'ko' | 'en'
 
 /**
  * Member nickname rule (English letters and ".", 3–20) — no digits or spaces. Since 2026-11-25 nicknames are
- * English only for both Misaeng and Ellieo, so a Korean review gets an English nickname too (the language
+ * English only, so a Korean review gets an English nickname too (the language
  * parameter stays for the ERP request shape).
  */
 const WORDS = {

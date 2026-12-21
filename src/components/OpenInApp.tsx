@@ -4,7 +4,6 @@ import { useEffect, useState, useSyncExternalStore } from 'react'
 
 import { AppHandoffSheet } from '@components/AppHandoff'
 
-import { BRAND_CONFIG } from '@lib/brand'
 import { useT } from '@lib/i18n/client'
 
 /**
@@ -31,7 +30,7 @@ export function OpenInApp({ appPath }: { appPath: string }) {
 
   useEffect(() => {
     const ua = navigator.userAgent
-    if (BRAND_CONFIG.id !== 'misaeng' || !MOBILE.test(ua) || !IN_APP_BROWSER.test(ua)) return
+    if (!MOBILE.test(ua) || !IN_APP_BROWSER.test(ua)) return
     // once per link per tab, so coming back from the app (or no app) doesn't bounce again
     try {
       const tried = sessionStorage.getItem(TRIED_KEY)
@@ -43,7 +42,7 @@ export function OpenInApp({ appPath }: { appPath: string }) {
     window.location.href = href
   }, [href])
 
-  if (BRAND_CONFIG.id !== 'misaeng' || !mobile) return null
+  if (!mobile) return null
 
   return (
     <>

@@ -39,7 +39,6 @@ import {
   type JobReviewTimelineEntry,
 } from '@lib/community/jobReview'
 import { useFormat, useT } from '@lib/i18n/client'
-import { MISAENG_DESIGN } from '@lib/brand/design'
 import { WriteColumns, WriteSubmitCard, writeSubmitClass } from '@widgets/nyc/WriteFormLayout'
 import { isAccountSuspended } from '@lib/community/schoolGate'
 import { clearWriteDraft, loadWriteDraft, saveWriteDraft } from '@lib/community/writeDraft'
@@ -59,7 +58,6 @@ import { ContactSourcePicker } from '@widgets/nyc/ContactSourcePicker'
 import { isContactSourceComplete } from '@lib/community/contactSources'
 import type { JobReviewOutcomeId } from '@lib/community/jobReview'
 import { isJobReviewCompanyCategory, JobReviewCompanyFields } from '@widgets/nyc/JobReviewCompanyFields'
-import { WriteDraftActions } from '@widgets/nyc/WriteDraftActions'
 import { AutosaveNotice } from '@widgets/nyc/AutosaveNotice'
 import {
   type WriteMode,
@@ -645,8 +643,8 @@ export function JobReviewGuestWriteScreen() {
   )
 
   return (
-    <BoardPageShell width={MISAENG_DESIGN ? 'wide' : 'narrow'} rail={MISAENG_DESIGN ? null : undefined}>
-      <div className={MISAENG_DESIGN ? 'pb-16 pt-4 sm:pt-5 lg:pt-6' : 'pb-16 pt-4 sm:pt-6'}>
+    <BoardPageShell width={'wide'} rail={null}>
+      <div className='pb-16 pt-4 sm:pt-5 lg:pt-6'>
         <BoardBackLink
           href={listHref}
           label={t('guest.backToList')}
@@ -654,7 +652,7 @@ export function JobReviewGuestWriteScreen() {
         />
 
         {phase === 'choose' ? (
-          <div className={MISAENG_DESIGN ? 'max-w-2xl' : undefined}>
+          <div className='max-w-2xl'>
           <ChoosePhase
             canUseGoogle={canUseGoogle}
             acceptedTerms={acceptedTerms}
@@ -683,184 +681,109 @@ export function JobReviewGuestWriteScreen() {
         {phase === 'write' && draftHydrated ? (
           <>
             <WriteHero mode={mode} writeLabel={tCommunity(communityBoardKey(BOARD_ID, 'writeLabel'))} />
-            {MISAENG_DESIGN ? (
             <form onSubmit={(e) => void handleSubmit(e)} onFocus={handleSectionFocus}>
-              <WriteColumns
-                main={
-                  <>
-                    {guestSections}
-                  </>
+            <WriteColumns
+              main={
+                <>
+                  {guestSections}
+                </>
+              }
+              aside={
+                <>
+                  <div className='rounded-[1.375rem] bg-white p-5 ring-1 ring-[var(--card-ring)] [&>section]:space-y-3'>
+            <section className='space-y-3'>
+              <CommunityWritingGuidelines />
+              <label className='flex cursor-pointer items-start gap-3 px-1'>
+                <input
+                  type='checkbox'
+                  checked={guidelinesAccepted}
+                  onChange={(e) => setGuidelinesAccepted(e.target.checked)}
+                  className='mt-0.5 size-4 shrink-0 accent-[var(--brand)]'
+                />
+                <span className='text-[13px] leading-relaxed text-[var(--foreground)]'>
+                  {t('guest.guidelinesAgree')}
+                  <span className='text-[var(--brand)]'> *</span>
+                </span>
+              </label>
+            </section>
+                  </div>
+
+            <CreditPreview timelineCount={timeline.filter(isJobReviewTimelineEntryComplete).length} mode={mode} />
+
+                  <WriteSubmitCard
+                    missing={[
+                      !jobReviewType ? t('jobReview.write.typeSection') : null,
+                      !location.trim() ? t('jobReview.write.company.nameLabel') : null,
+                      !isJobReviewCompanyCategory(industry) ? t('jobReview.write.company.categoryLabel') : null,
+                      !postTitle.trim() ? t('write.titleLabel') : null,
+                      !jobReviewOutcome ? t('jobReview.write.outcomeSection') : null,
+                      !sourceComplete ? t('jobReview.write.sourceSection') : null,
+                    ].filter((item): item is string => Boolean(item))}
+                    submit={
+              <button
+                type='submit'
+                disabled={
+                  submitting || !postTitle.trim() || !jobReviewType || !jobReviewOutcome || !sourceComplete
                 }
-                aside={
-                  <>
-                    <div className='rounded-[1.375rem] bg-white p-5 ring-1 ring-[var(--card-ring)] [&>section]:space-y-3'>
-              <section className='space-y-3'>
-                <CommunityWritingGuidelines />
-                <label className='flex cursor-pointer items-start gap-3 px-1'>
-                  <input
-                    type='checkbox'
-                    checked={guidelinesAccepted}
-                    onChange={(e) => setGuidelinesAccepted(e.target.checked)}
-                    className='mt-0.5 size-4 shrink-0 accent-[var(--brand)]'
-                  />
-                  <span className='text-[13px] leading-relaxed text-[var(--foreground)]'>
-                    {t('guest.guidelinesAgree')}
-                    <span className='text-[var(--brand)]'> *</span>
-                  </span>
-                </label>
-              </section>
-                    </div>
-
-              <CreditPreview timelineCount={timeline.filter(isJobReviewTimelineEntryComplete).length} mode={mode} />
-
-                    <WriteSubmitCard
-                      missing={[
-                        !jobReviewType ? t('jobReview.write.typeSection') : null,
-                        !location.trim() ? t('jobReview.write.company.nameLabel') : null,
-                        !isJobReviewCompanyCategory(industry) ? t('jobReview.write.company.categoryLabel') : null,
-                        !postTitle.trim() ? t('write.titleLabel') : null,
-                        !jobReviewOutcome ? t('jobReview.write.outcomeSection') : null,
-                        !sourceComplete ? t('jobReview.write.sourceSection') : null,
-                      ].filter((item): item is string => Boolean(item))}
-                      submit={
-                <button
-                  type='submit'
-                  disabled={
-                    submitting || !postTitle.trim() || !jobReviewType || !jobReviewOutcome || !sourceComplete
-                  }
-                  className={writeSubmitClass}
-                >
-                  {submitting
-                    ? t('write.submitting')
-                    : !jobReviewType
-                      ? t('write.selectTypeFirst')
-                      : !jobReviewOutcome
-                        ? t('jobReview.write.errors.outcomeRequired')
-                        : !sourceComplete
-                          ? t('jobReview.write.selectSourceFirst')
-                          : mode === 'member'
-                        ? t('write.submit')
-                        : t('guest.submitGuest')}
-                </button>
-                      }
-                      extra={
-                        <>
-                          <button
-                            type='button'
-                            onClick={handleSaveDraft}
-                            disabled={submitting}
-                            className='inline-flex h-11 w-full items-center justify-center rounded-full bg-white text-[14px] font-semibold text-[var(--foreground)] ring-1 ring-black/[0.08] transition hover:bg-[#f7f8fa] disabled:opacity-50'
-                          >
-                            {tCommon('ui.draft.save')}
-                          </button>
-              <AutosaveNotice savedAt={draftSavedAt} />
-
-              <p className='text-center text-[12px] text-[var(--muted)]'>
-                {mode === 'guest' ? (
-                  <>
-                    {t('guest.footnoteBefore')}{' '}
-                    <button
-                      type='button'
-                      onClick={() => {
-                        setPhase('choose')
-                        if (typeof window !== 'undefined') window.scrollTo({ top: 0 })
-                      }}
-                      className='font-medium text-[var(--brand)] underline-offset-2 hover:underline'
-                    >
-                      {t('guest.footnoteLink')}
-                    </button>
-                    {t('guest.footnoteAfter')}
-                  </>
-                ) : (
-                  t('guest.footnoteMember')
-                )}
-              </p>
-                        </>
-                      }
-                    />
-                  </>
-                }
-              />
-            </form>
-            ) : (
-            <form
-              onSubmit={(e) => void handleSubmit(e)}
-              onFocus={handleSectionFocus}
-              className='mt-6 space-y-8'
-            >
-              <AutosaveNotice savedAt={draftSavedAt} />
-              {guestSections}
-              <section className='space-y-3'>
-                <CommunityWritingGuidelines />
-                <label className='flex cursor-pointer items-start gap-3 px-1'>
-                  <input
-                    type='checkbox'
-                    checked={guidelinesAccepted}
-                    onChange={(e) => setGuidelinesAccepted(e.target.checked)}
-                    className='mt-0.5 size-4 shrink-0 accent-[var(--brand)]'
-                  />
-                  <span className='text-[13px] leading-relaxed text-[var(--foreground)]'>
-                    {t('guest.guidelinesAgree')}
-                    <span className='text-[var(--brand)]'> *</span>
-                  </span>
-                </label>
-              </section>
-
-              <CreditPreview timelineCount={timeline.filter(isJobReviewTimelineEntryComplete).length} mode={mode} />
-
-              <WriteDraftActions
-                onSave={handleSaveDraft}
-                savedAt={draftSavedAt}
-                disabled={submitting}
+                className={writeSubmitClass}
               >
-                <button
-                  type='submit'
-                  disabled={
-                    submitting || !postTitle.trim() || !jobReviewType || !jobReviewOutcome || !sourceComplete
-                  }
-                  className='inline-flex h-11 w-full items-center justify-center rounded-full bg-[var(--foreground)] text-[14px] font-semibold text-white touch-manipulation transition hover:opacity-90 disabled:opacity-50 sm:h-12 sm:text-[15px]'
-                >
-                  {submitting
-                    ? t('write.submitting')
-                    : !jobReviewType
-                      ? t('write.selectTypeFirst')
-                      : !jobReviewOutcome
-                        ? t('jobReview.write.errors.outcomeRequired')
-                        : !sourceComplete
-                          ? t('jobReview.write.selectSourceFirst')
-                          : mode === 'member'
-                        ? t('write.submit')
-                        : t('guest.submitGuest')}
-                </button>
-              </WriteDraftActions>
+                {submitting
+                  ? t('write.submitting')
+                  : !jobReviewType
+                    ? t('write.selectTypeFirst')
+                    : !jobReviewOutcome
+                      ? t('jobReview.write.errors.outcomeRequired')
+                      : !sourceComplete
+                        ? t('jobReview.write.selectSourceFirst')
+                        : mode === 'member'
+                      ? t('write.submit')
+                      : t('guest.submitGuest')}
+              </button>
+                    }
+                    extra={
+                      <>
+                        <button
+                          type='button'
+                          onClick={handleSaveDraft}
+                          disabled={submitting}
+                          className='inline-flex h-11 w-full items-center justify-center rounded-full bg-white text-[14px] font-semibold text-[var(--foreground)] ring-1 ring-black/[0.08] transition hover:bg-[#f7f8fa] disabled:opacity-50'
+                        >
+                          {tCommon('ui.draft.save')}
+                        </button>
+            <AutosaveNotice savedAt={draftSavedAt} />
 
-              <p className='text-center text-[12px] text-[var(--muted)]'>
-                {mode === 'guest' ? (
-                  <>
-                    {t('guest.footnoteBefore')}{' '}
-                    <button
-                      type='button'
-                      onClick={() => {
-                        setPhase('choose')
-                        if (typeof window !== 'undefined') window.scrollTo({ top: 0 })
-                      }}
-                      className='font-medium text-[var(--brand)] underline-offset-2 hover:underline'
-                    >
-                      {t('guest.footnoteLink')}
-                    </button>
-                    {t('guest.footnoteAfter')}
-                  </>
-                ) : (
-                  t('guest.footnoteMember')
-                )}
-              </p>
+            <p className='text-center text-[12px] text-[var(--muted)]'>
+              {mode === 'guest' ? (
+                <>
+                  {t('guest.footnoteBefore')}{' '}
+                  <button
+                    type='button'
+                    onClick={() => {
+                      setPhase('choose')
+                      if (typeof window !== 'undefined') window.scrollTo({ top: 0 })
+                    }}
+                    className='font-medium text-[var(--brand)] underline-offset-2 hover:underline'
+                  >
+                    {t('guest.footnoteLink')}
+                  </button>
+                  {t('guest.footnoteAfter')}
+                </>
+              ) : (
+                t('guest.footnoteMember')
+              )}
+            </p>
+                      </>
+                    }
+                  />
+                </>
+              }
+            />
             </form>
-            )}
           </>
         ) : null}
 
         {phase === 'done' && result ? (
-          <div className={MISAENG_DESIGN ? 'max-w-2xl' : undefined}>
+          <div className='max-w-2xl'>
           <DonePhase
             post={result.post}
             credit={result.credit}

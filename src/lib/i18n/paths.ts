@@ -1,4 +1,4 @@
-import { BRAND_CONFIG, brandLocalePath } from '@lib/brand'
+import { BRAND_CONFIG, serviceLocalePath } from '@lib/brand'
 import { isCityId } from '@lib/constants/cities'
 
 import { isLocale, type Locale } from './locales'
@@ -12,7 +12,7 @@ import { isLocale, type Locale } from './locales'
 
 /** `localePath('vi', '/nyc/housing')` → `/vi/nyc/housing`, 기본 언어면 그대로 */
 export function localePath(locale: Locale, path: string): string {
-  return brandLocalePath(BRAND_CONFIG, locale, path)
+  return serviceLocalePath(locale, path)
 }
 
 /** 경로 앞의 언어 접두사를 떼어 낸다. `/vi/nyc/food` → { locale: 'vi', path: '/nyc/food' } */

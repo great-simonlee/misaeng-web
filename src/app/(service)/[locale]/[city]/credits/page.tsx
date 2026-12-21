@@ -1,7 +1,6 @@
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 
-import { BRAND } from '@lib/brand'
 import { parseLocale } from '@lib/i18n/locales'
 import { localePath } from '@lib/i18n/paths'
 import { DEFAULT_CREDITS_CONFIG, describeHint, getCreditsConfig, packHints, paymentsEnabled } from '@lib/agents/credits.server'
@@ -29,7 +28,6 @@ function hintVi(h: { premiumListings: number; regularListings: number[] }) {
 
 /** misaeng.com/credits — credit packs (Stripe Checkout once Misaeng's keys are set; "coming soon" until then). */
 export default async function MisaengCreditsPage({ params }: Props) {
-  if (BRAND !== 'misaeng') notFound()
   if (!(await creditsEnabled().catch(() => false))) notFound()
   const { locale } = await params
   const [config, hints] = await Promise.all([getCreditsConfig().catch(() => DEFAULT_CREDITS_CONFIG), packHints().catch(() => [])])

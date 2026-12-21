@@ -18,7 +18,6 @@ import { LanguageMenu } from '@widgets/LanguageMenu'
 import { CitySelectModal } from '@widgets/nyc/CitySelectModal'
 import { AppHandoffButton } from '@components/AppHandoff'
 import { marketUnreadCount } from '@lib/marketplace/inquiries.client'
-import { byBrand, MISAENG_DESIGN } from '@lib/brand/design'
 import { FEED_WEB } from '@lib/community/feedWeb'
 
 /** 문구: nav.links.<key> */
@@ -29,7 +28,6 @@ const NAV_LINKS = [
   { path: '/marketplace', key: 'marketplace' },
   { path: '/status', key: 'status' },
   { path: '/job-review', key: 'jobReview' },
-  { path: '/roommate', key: 'roommate', ellieoOnly: true },
   // 피드 (owner 12-10): NEXT_PUBLIC_FEED_WEB=1 → 피드 (/feed, board 'feed') instead of 질문·자유
   FEED_WEB ? { path: '/feed', key: 'feed' } : { path: '/anonymous', key: 'anonymous' },
 ] as const
@@ -79,22 +77,22 @@ export function NycNavbar() {
   const { user, loading, avatarURL, displayName, avatarName, isMisaengUser } = useAuth()
   const t = useT('nav')
   const tCommon = useT('common')
-  const navLinks = NAV_LINKS.filter((item) => !('ellieoOnly' in item && item.ellieoOnly && MISAENG_DESIGN)).map((item) => ({
+  const navLinks = NAV_LINKS.map((item) => ({
     ...item,
     label: t(`links.${item.key}`),
     href: href(item.path),
-    also: 'also' in item && MISAENG_DESIGN ? item.also.map((path) => href(path)) : [],
+    also: 'also' in item ? item.also.map((path) => href(path)) : [],
   }))
   const supportConfig = useSupportConfig()
   const baseAccountLinks = [
     ...ACCOUNT_LINKS,
-    ...(MISAENG_DESIGN ? [MARKET_INBOX_LINK] : []),
+    MARKET_INBOX_LINK,
     ...(supportConfig?.inquiries ? [INQUIRY_LINK] : []),
   ]
   // 중고거래 안 읽은 메시지: avatar dot + count on the menu row (checked on each page and every minute)
   const [marketUnread, setMarketUnread] = useState(0)
   useEffect(() => {
-    if (!user || !MISAENG_DESIGN) return
+    if (!user) return
     let alive = true
     const check = () => void marketUnreadCount().then((n) => alive && setMarketUnread(n)).catch(() => {})
     const first = window.setTimeout(check, 0)
@@ -330,14 +328,14 @@ export function NycNavbar() {
     <>
       <header
         className={cn(
-          byBrand('fixed top-0 left-0 right-0 z-[10000] overflow-visible border-b border-black/[0.06]', 'fixed top-0 left-0 right-0 z-[10000] overflow-visible border-b border-[var(--border)]'),
+          'fixed top-0 left-0 right-0 z-[10000] overflow-visible border-b border-black/[0.06]',
           mobileOpen
             ? 'bg-[var(--background)]'
-            : byBrand('bg-white/85 backdrop-blur-xl backdrop-saturate-150 supports-[backdrop-filter]:bg-white/70', 'bg-[var(--background)]/95 backdrop-blur supports-[backdrop-filter]:bg-[var(--background)]/80'),
+            : 'bg-white/85 backdrop-blur-xl backdrop-saturate-150 supports-[backdrop-filter]:bg-white/70',
         )}
       >
         <div className='relative mx-auto grid h-14 w-full max-w-7xl min-w-0 grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-2 px-4 sm:h-16 sm:gap-3 sm:px-6 lg:px-8'>
-          {/* 로고 | 핀 + 도시 ▾ (Ellieo 헤더와 같은 구성) */}
+          {/* 로고 | 핀 + 도시 ▾ */}
           <div className='flex min-h-[44px] shrink-0 items-center gap-2 justify-self-start sm:gap-2.5'>
             <Link
               href={href()}
@@ -356,13 +354,8 @@ export function NycNavbar() {
                 priority
               />
               {/* Misaeng logo is a USPTO registered mark */}
-              <sup
-                className={byBrand(
-                  // tucked against the wordmark's top-right instead of floating above it
-                  'ml-px self-start text-[8px] font-semibold leading-none text-[var(--muted)] [vertical-align:0] mt-[3px] sm:mt-[5px] sm:text-[9px]',
-                  'ml-0.5 self-start text-[9px] font-semibold text-[var(--muted)]',
-                )}
-              >
+              {/* tucked against the wordmark's top-right instead of floating above it */}
+              <sup className='ml-px self-start text-[8px] font-semibold leading-none text-[var(--muted)] [vertical-align:0] mt-[3px] sm:mt-[5px] sm:text-[9px]'>
                 ®
               </sup>
             </Link>
@@ -382,7 +375,7 @@ export function NycNavbar() {
           </div>
 
           <nav
-            className={byBrand('hidden min-w-0 items-center justify-center gap-0.5 self-stretch overflow-hidden xl:flex', 'hidden min-w-0 items-center justify-center gap-4 overflow-hidden xl:flex 2xl:gap-6')}
+            className='hidden min-w-0 items-center justify-center gap-0.5 self-stretch overflow-hidden xl:flex'
             aria-label={t('menuAria', { city: cityInfo.shortLabel })}
           >
             {navLinks.map(({ href: itemHref, label, also }) => (
@@ -391,10 +384,10 @@ export function NycNavbar() {
                 href={itemHref}
                 className={cn(
                   // Tabs: the current board is bold with a brand underline on the header's bottom edge; others tint on hover
-                  byBrand('relative inline-flex h-9 shrink-0 items-center whitespace-nowrap rounded-full px-2.5 text-[13px] transition-colors 2xl:px-3.5 2xl:text-sm', 'shrink-0 whitespace-nowrap text-[13px] transition-colors 2xl:text-sm'),
+                  'relative inline-flex h-9 shrink-0 items-center whitespace-nowrap rounded-full px-2.5 text-[13px] transition-colors 2xl:px-3.5 2xl:text-sm',
                   (isActive(itemHref) || also.some(isActive))
-                    ? byBrand('font-semibold text-[var(--foreground)] after:absolute after:inset-x-2.5 after:-bottom-[14px] after:h-[2px] after:rounded-full after:bg-[var(--brand)] 2xl:after:inset-x-3.5', 'font-semibold text-[var(--foreground)]')
-                    : byBrand('font-medium text-[var(--muted-foreground)] hover:bg-black/[0.04] hover:text-[var(--foreground)]', 'font-medium text-[var(--muted-foreground)] hover:text-[var(--foreground)]'),
+                    ? 'font-semibold text-[var(--foreground)] after:absolute after:inset-x-2.5 after:-bottom-[14px] after:h-[2px] after:rounded-full after:bg-[var(--brand)] 2xl:after:inset-x-3.5'
+                    : 'font-medium text-[var(--muted-foreground)] hover:bg-black/[0.04] hover:text-[var(--foreground)]',
                 )}
               >
                 {label}
@@ -421,7 +414,7 @@ export function NycNavbar() {
                 {!mobileOpen && (
                   <Link
                     href={cityLoginPath(city, pathname)}
-                    className={byBrand('inline-flex h-9 items-center rounded-full bg-[var(--foreground)] px-3.5 text-[13px] font-semibold text-white transition hover:bg-black', 'inline-flex h-9 items-center rounded-full border border-[var(--border)] px-3.5 text-sm font-medium text-[var(--foreground)] transition hover:bg-[var(--surface)]')}
+                    className='inline-flex h-9 items-center rounded-full bg-[var(--foreground)] px-3.5 text-[13px] font-semibold text-white transition hover:bg-black'
                   >
                     {t('login')}
                   </Link>

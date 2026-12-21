@@ -11,7 +11,7 @@
  * other countries are hidden by isPostingCountryCovered (jobPostings.server.ts), with no DB change.
  *
  * Places come from the posting's `regions` labels ("Seoul", "Tokyo, Japan", "Incheon (Songdo), South Korea", …).
- * Twin of ellieo-erp src/app/util/postingCountries.mjs (the collectors use the same words and rule) — keep identical.
+ * Twin of Misaeng ERP Web src/app/util/postingCountries.mjs (the collectors use the same words and rule) — keep identical.
  */
 import type { CommunitySpace } from '@lib/community/space'
 

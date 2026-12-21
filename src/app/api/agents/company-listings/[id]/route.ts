@@ -1,7 +1,7 @@
 import { NextResponse } from 'next/server'
 
 import { editCompanyListing, setCompanyListingStatus } from '@lib/agents/companyListings.server'
-import { errorResponse, jsonBody, loginRequired, notMisaeng, signedInUid } from '@lib/agents/http.server'
+import { errorResponse, jsonBody, loginRequired, signedInUid } from '@lib/agents/http.server'
 
 export const runtime = 'nodejs'
 export const dynamic = 'force-dynamic'
@@ -10,8 +10,6 @@ type Params = { params: Promise<{ id: string }> }
 
 /** POST { action: 'hide' | 'show' } → { item } (lib/agents/companyListings.server.ts). */
 export async function POST(request: Request, { params }: Params) {
-  const blocked = notMisaeng()
-  if (blocked) return blocked
   try {
     const uid = await signedInUid()
     if (!uid) return loginRequired()
@@ -28,8 +26,6 @@ export async function POST(request: Request, { params }: Params) {
 
 /** PATCH { description?, youtubeUrl?, images?: [url] } → { item } (prices / concessions stay the ERP's). */
 export async function PATCH(request: Request, { params }: Params) {
-  const blocked = notMisaeng()
-  if (blocked) return blocked
   try {
     const uid = await signedInUid()
     if (!uid) return loginRequired()

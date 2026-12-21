@@ -1,7 +1,6 @@
 import Image from 'next/image'
 import Link from 'next/link'
 
-import { brandConfig } from '@lib/brand'
 import { FooterLinkGroup, SOCIAL_LINKS } from '@widgets/NycFooter'
 
 /** 회사 사이트(misaeng.com) 푸터 — 도시 서비스 푸터(NycFooter)와 같은 모양, 회사용 링크 */
@@ -14,10 +13,8 @@ const COMPANY_LINKS = [
 
 const PRODUCT_LINKS = [
   { href: '/mobile-app#misaeng', label: 'Misaeng app' },
-  { href: '/mobile-app#ellieo', label: 'Ellieo app' },
   { href: '/nyc', label: 'Misaeng NYC community' },
   { href: '/boston', label: 'Misaeng Boston community' },
-  { href: brandConfig('ellieo').siteUrl, label: 'Ellieo website', external: true },
 ]
 
 const SUPPORT_LINKS = [
@@ -45,7 +42,7 @@ export function CorporateFooter() {
               <span className='text-[15px] font-semibold tracking-tight text-white'>Misaeng</span>
             </Link>
             <p className='mt-2 max-w-sm text-[13px] leading-snug text-white/45'>
-              Misaeng LLC runs Misaeng (Korean · English) and Ellieo (Vietnamese · English), everyday-life platforms for
+              Misaeng LLC runs Misaeng (Korean · English), an everyday-life platform for
               housing, roommates, jobs and community in the U.S.
             </p>
           </div>

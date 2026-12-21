@@ -8,7 +8,7 @@ export const runtime = 'nodejs'
 export const dynamic = 'force-dynamic'
 
 /**
- * ERP → web after an admin linked a guest post to an account (ellieo-erp misaeng-food/[id]/link-author).
+ * ERP → web after an admin linked a guest post to an account (Misaeng ERP Web misaeng-food/[id]/link-author).
  * Header `x-internal-secret`. { postId, uid }. Ledger only: creates / refreshes the review claim like a
  * self-link does. Before cutover it does nothing (the ERP still pays the legacy credit itself).
  */

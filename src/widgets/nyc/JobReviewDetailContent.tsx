@@ -29,7 +29,6 @@ import { ReviewAuthorRow } from '@widgets/nyc/ReviewAuthorRow'
 import { ReviewTipsNote } from '@widgets/nyc/ReviewTipsNote'
 import { TimelineFieldGrid } from '@widgets/nyc/TimelineFieldGrid'
 import type { NycCommunityBoardId } from '@lib/constants/nyc'
-import { MISAENG_DESIGN } from '@lib/brand/design'
 import { ReviewVerificationEntry } from '@widgets/nyc/reviewDocs/ReviewVerificationEntry'
 import { ReviewFreshnessHint } from '@widgets/nyc/protect/ReviewProtection'
 
@@ -129,7 +128,7 @@ export function JobReviewDetailContent({
   })
 
   // Misaeng (owner 11-23 web review): the post first; the author's tools sit in one panel at the end
-  const ownerPanel = isAuthor && MISAENG_DESIGN ? (
+  const ownerPanel = isAuthor ? (
     <section className='mt-8'>
       <SectionLabel>{tCommunity('detail.ownerPanelTitle')}</SectionLabel>
       <div className='mt-4 flex flex-col gap-3'>
@@ -153,37 +152,6 @@ export function JobReviewDetailContent({
 
   return (
     <article>
-      {isAuthor && !MISAENG_DESIGN ? (
-        <div className='mb-5 px-1 sm:px-0'>
-          <BoardSurface className='flex flex-col gap-3 p-4 sm:flex-row sm:items-center sm:justify-between sm:p-5'>
-            <div>
-              <p className='text-[13px] font-semibold text-[var(--foreground)]'>
-                {t('jobReview.detail.authorTitle')}
-              </p>
-              <p className='mt-0.5 text-[12px] leading-relaxed text-[var(--muted)]'>
-                {t('jobReview.detail.authorBody')}
-              </p>
-            </div>
-            <Link
-              href={hrefForCommunityPost(post, city, 'edit')}
-              className='inline-flex h-10 shrink-0 items-center justify-center rounded-full bg-[var(--brand)] px-4 text-[13px] font-semibold text-white touch-manipulation transition hover:bg-[var(--brand-hover)]'
-            >
-              {t('jobReview.detail.addEntry')}
-            </Link>
-          </BoardSurface>
-        </div>
-      ) : null}
-
-      {isAuthor && !MISAENG_DESIGN ? (
-        <div className='mb-5 px-1 sm:px-0'>
-          <CreditReviewRequestCard
-            post={post}
-            boardId={boardId}
-            isAuthor={isAuthor}
-          />
-        </div>
-      ) : null}
-
       <h1 lang={contentLang} className='px-1 text-[1.55rem] font-semibold leading-[1.25] tracking-[-0.035em] text-[var(--foreground)] sm:px-0 sm:text-[1.9rem]'>
         {post.title}
       </h1>
@@ -203,26 +171,6 @@ export function JobReviewDetailContent({
             </span>
           </>
         ) : null}
-        {MISAENG_DESIGN ? null : (
-          <>
-            <span className='text-black/20' aria-hidden>
-              ·
-            </span>
-            <JobReviewActivityMeta
-              createdAt={post.createdAt}
-              updatedAt={post.updatedAt}
-              compact
-            />
-            <span className='text-black/20' aria-hidden>
-              ·
-            </span>
-            <span>
-              {t('detail.views', {
-                views: formatViewCount(format.number, post.viewCount),
-              })}
-            </span>
-          </>
-        )}
         {post.jobReviewIndustry?.trim() ? (
           <span className='inline-flex rounded-full bg-[#f4f5f7] px-2.5 py-1 text-[11px] font-semibold text-[var(--muted-foreground)] ring-1 ring-black/8'>
             {post.jobReviewIndustry.trim()}
@@ -230,26 +178,24 @@ export function JobReviewDetailContent({
         ) : null}
       </div>
 
-      {MISAENG_DESIGN ? (
-        // 추천 sits with the author, right under the title (owner 12-04, same as the app)
-        <ReviewAuthorRow
-          post={post}
-          boardId='job-review'
-          loginNext={hrefForCommunityPost(post, city)}
-          className='mx-1 sm:mx-0'
-          meta={
-            <>
-              <JobReviewActivityMeta createdAt={post.createdAt} updatedAt={post.updatedAt} compact className='!text-[12px]' />
-              <span className='text-black/20' aria-hidden>
-                ·
-              </span>
-              <span>{t('detail.views', { views: formatViewCount(format.number, post.viewCount) })}</span>
-            </>
-          }
-        />
-      ) : null}
+      {/* 추천 sits with the author, right under the title (owner 12-04, same as the app) */}
+      <ReviewAuthorRow
+        post={post}
+        boardId='job-review'
+        loginNext={hrefForCommunityPost(post, city)}
+        className='mx-1 sm:mx-0'
+        meta={
+          <>
+            <JobReviewActivityMeta createdAt={post.createdAt} updatedAt={post.updatedAt} compact className='!text-[12px]' />
+            <span className='text-black/20' aria-hidden>
+              ·
+            </span>
+            <span>{t('detail.views', { views: formatViewCount(format.number, post.viewCount) })}</span>
+          </>
+        }
+      />
 
-      {timeline.length > 0 && MISAENG_DESIGN ? (
+      {timeline.length > 0 ? (
         <section className='mt-8'>
           <TimelineAccordion
             title={t('jobReview.detail.timelineTitle', { count: timeline.length })}
@@ -296,7 +242,7 @@ export function JobReviewDetailContent({
         </section>
       )}
 
-      {tipsHtml && MISAENG_DESIGN ? (
+      {tipsHtml ? (
         <div className='mt-6'>
           <ReviewTipsNote title={t('jobReview.detail.tipsTitle')} html={tipsHtml} />
         </div>
@@ -304,22 +250,13 @@ export function JobReviewDetailContent({
         <section className='mt-8'>
           <SectionLabel>{t('jobReview.detail.tipsTitle')}</SectionLabel>
           <BoardSurface className='mt-4 overflow-hidden'>
-            <div className={MISAENG_DESIGN ? 'flex gap-3 bg-[linear-gradient(150deg,#FFF4EE,#FFFFFF_75%)] p-4 sm:p-5' : 'flex gap-3 bg-[#fffbeb] p-4 sm:p-5'}>
-              {MISAENG_DESIGN ? (
-                // A tip, not a warning: brand light bulb
-                <span className='inline-flex size-8 shrink-0 items-center justify-center rounded-full bg-[#FFE3D3] text-[var(--brand)]' aria-hidden>
-                  <svg viewBox='0 0 24 24' fill='none' stroke='currentColor' strokeWidth='2' strokeLinecap='round' strokeLinejoin='round' className='size-4'>
-                    <path d='M9 18h6M10 21h4M12 3a6 6 0 0 0-3.6 10.8c.6.5 1 1.2 1.1 2V16h5v-.2c.1-.8.5-1.5 1.1-2A6 6 0 0 0 12 3z' />
-                  </svg>
-                </span>
-              ) : (
-                <span
-                  className='inline-flex size-8 shrink-0 items-center justify-center rounded-full bg-[#fef3c7] text-[15px]'
-                  aria-hidden
-                >
-                  ⚠️
-                </span>
-              )}
+            <div className='flex gap-3 bg-[linear-gradient(150deg,#FFF4EE,#FFFFFF_75%)] p-4 sm:p-5'>
+              {/* A tip, not a warning: brand light bulb */}
+              <span className='inline-flex size-8 shrink-0 items-center justify-center rounded-full bg-[#FFE3D3] text-[var(--brand)]' aria-hidden>
+                <svg viewBox='0 0 24 24' fill='none' stroke='currentColor' strokeWidth='2' strokeLinecap='round' strokeLinejoin='round' className='size-4'>
+                  <path d='M9 18h6M10 21h4M12 3a6 6 0 0 0-3.6 10.8c.6.5 1 1.2 1.1 2V16h5v-.2c.1-.8.5-1.5 1.1-2A6 6 0 0 0 12 3z' />
+                </svg>
+              </span>
               <div className='min-w-0 flex-1'>
                 <CommunityRichBody
                   html={tipsHtml}
@@ -343,7 +280,7 @@ export function JobReviewDetailContent({
           loginNext={hrefForCommunityPost(post, city)}
           editLabel={t('detail.editLabel')}
           onDelete={onDelete}
-          showRecommend={!MISAENG_DESIGN}
+          showRecommend={false}
         />
       </div>
 

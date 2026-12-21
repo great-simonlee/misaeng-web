@@ -55,7 +55,6 @@ import {
 import { HousingSegmentTabs } from '@widgets/nyc/HousingSegmentTabs'
 import { EmptyState } from '@widgets/nyc/EmptyState'
 import { PagedListFooter } from '@widgets/nyc/PagedListFooter'
-import { byBrand, MISAENG_DESIGN } from '@lib/brand/design'
 import {
   QuickChip,
   SheetChip,
@@ -480,12 +479,12 @@ export function HousingListScreen() {
         />
       }
     >
-      <header className={byBrand('pt-4 sm:pt-5 lg:pt-6', 'pt-5 sm:pt-8 lg:pt-10')}>
-        <h1 className={byBrand('font-bold leading-[1.1] tracking-[-0.035em] text-[var(--foreground)] text-[1.75rem] sm:text-[2.1rem] lg:text-[2.5rem]', 'text-[1.5rem] font-semibold leading-none tracking-[-0.04em] text-[var(--foreground)] sm:text-[1.75rem] lg:text-[2rem]')}>
+      <header className='pt-4 sm:pt-5 lg:pt-6'>
+        <h1 className='font-bold leading-[1.1] tracking-[-0.035em] text-[var(--foreground)] text-[1.75rem] sm:text-[2.1rem] lg:text-[2.5rem]'>
           {t('list.title')}
         </h1>
         {/* Misaeng desktop: the 렌트 / 룸메이트 switch is at the top of 매물 찾기 in the right rail */}
-        {MISAENG_DESIGN ? <HousingSegmentTabs active='rent' className='mt-4 lg:hidden' /> : null}
+        <HousingSegmentTabs active='rent' className='mt-4 lg:hidden' />
         <p className='mt-3 max-w-2xl text-[13px] leading-[1.45] text-[var(--muted)] sm:mt-3.5 sm:text-[14px] sm:leading-relaxed lg:text-[15px]'>
           {t('list.subtitle', {
             brand: BRAND_CONFIG.name,
@@ -494,7 +493,7 @@ export function HousingListScreen() {
         </p>
 
         {/* 필터 + 빠른 태그 (예전 디자인). Misaeng desktop: in the right rail instead */}
-        <div className={cn('mt-4 flex items-center gap-2 sm:mt-5 sm:gap-2.5', MISAENG_DESIGN && 'lg:hidden')}>
+        <div className={cn('mt-4 flex items-center gap-2 sm:mt-5 sm:gap-2.5', 'lg:hidden')}>
           <button
             type='button'
             onClick={openFilters}
@@ -632,7 +631,7 @@ export function HousingListScreen() {
             <p className='mb-3.5 text-[12px] font-medium text-[var(--muted)] sm:mb-4 sm:text-[13px]'>
               {summaryLabel}
             </p>
-            <div className={cn('grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-4 md:grid-cols-3 lg:gap-5', !MISAENG_DESIGN && 'lg:grid-cols-4')}>
+            <div className='grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-4 md:grid-cols-3 lg:gap-5'>
               {filteredPosts.map((listing) => (
                 <HousingPostCard
                   key={listing.id}

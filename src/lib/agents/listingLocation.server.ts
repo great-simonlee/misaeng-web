@@ -7,7 +7,7 @@ import mtaStations from './mtaSubwayStations.json'
 /**
  * Agent listings' location (owner 2026-11-27): the ZIP table (area + neighborhoods, shared with the iOS composer via
  * scripts/agent-listing-options.mjs) and "가까운 지하철" from the building's street address, in the same
- * "🚇 N min walk to Station (lines)" lines staff (ERP) listings carry (ellieo-erp src/app/api/maps/nearby-subway).
+ * "🚇 N min walk to Station (lines)" lines staff (ERP) listings carry (Misaeng ERP Web src/app/api/maps/nearby-subway).
  *
  * Geocoding: Google Geocoding with GOOGLE_MAPS_API_KEY (the key the web already uses for community places), else the
  * free NYC Planning Labs GeoSearch (NYC addresses only, no key). Stations: the MTA station list (same file the ERP

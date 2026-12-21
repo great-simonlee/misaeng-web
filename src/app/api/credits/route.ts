@@ -6,7 +6,7 @@ import { isGoogleCreditsConfigured } from '@lib/agents/googleCredits.server'
 import { isInHouse } from '@lib/agents/inHouse.server'
 import { creditBalance, creditLedger } from '@lib/agents/listingPlans.server'
 
-import { errorResponse, loginRequired, creditsOff, notMisaeng, signedInUid } from '@lib/agents/http.server'
+import { errorResponse, loginRequired, creditsOff, signedInUid } from '@lib/agents/http.server'
 
 export const runtime = 'nodejs'
 export const dynamic = 'force-dynamic'
@@ -17,8 +17,6 @@ export const dynamic = 'force-dynamic'
  * balance (never sample numbers). In-house members: staff credits only, canBuy = false (no Top up).
  */
 export async function GET() {
-  const blocked = notMisaeng()
-  if (blocked) return blocked
   const off = await creditsOff()
   if (off) return off
   try {

@@ -256,19 +256,6 @@ export function getCptOptTypeStyle(type: CptOptTypeId | null | undefined) {
   return CPT_OPT_TYPE_STYLES.cpt
 }
 
-export function getCptOptTimelineDateRange(
-  timeline: CptOptTimelineEntry[] | null | undefined,
-  locale: Locale = 'ko',
-) {
-  const dates = (timeline ?? [])
-    .map((entry) => entry.date.trim())
-    .filter(Boolean)
-    .sort()
-  if (dates.length === 0) return null
-  if (dates.length === 1) return formatCptOptDate(dates[0], { compactYear: true, locale })
-  return `${formatCptOptDate(dates[0], { compactYear: true, locale })} – ${formatCptOptDate(dates[dates.length - 1], { compactYear: true, locale })}`
-}
-
 export function normalizeCptOptTimeline(raw: unknown): CptOptTimelineEntry[] {
   if (!Array.isArray(raw)) return []
   return raw

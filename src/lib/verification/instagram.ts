@@ -1,7 +1,7 @@
 /**
  * 인스타그램 DM 인증 — 사용자가 받은 코드를 미생 공식 계정(@misaeng.ny)에 DM으로 보내고, 운영자가 ERP에서 확인해 승인한다.
  * 아이디는 본인과 운영자만 본다. 다른 사람에게는 "인스타 인증" 배지만 보인다.
- * 요청 JSON 형식은 ellieo-erp src/app/api/misaeng-admin/instagram 과 맞춘다.
+ * 요청 JSON 형식은 Misaeng ERP Web src/app/api/misaeng-admin/instagram 과 맞춘다.
  */
 
 export const MISAENG_INSTAGRAM_HANDLE = 'misaeng.ny'

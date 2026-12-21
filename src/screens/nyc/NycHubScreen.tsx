@@ -12,7 +12,6 @@ import { AppDownloadPrompt } from '@widgets/nyc/AppDownloadPrompt'
 import Link from 'next/link'
 import { HeroAppCard } from '@widgets/nyc/HeroAppCard'
 import { HubLiveSections } from '@widgets/nyc/HubLiveSections'
-import { NycHubScreenClassic } from '@screens/nyc/NycHubScreenClassic'
 // import { FirebaseConfigBanner } from '@widgets/nyc/FirebaseConfigBanner'
 import { PartnerSchoolsMarquee } from '@widgets/nyc/PartnerSchoolsMarquee'
 
@@ -28,12 +27,6 @@ const HUB_BOARDS = [
 ] as const
 
 export function NycHubScreen() {
-  // Ellieo keeps its own design; this redesign is Misaeng only
-  if (BRAND_CONFIG.id !== 'misaeng') return <NycHubScreenClassic />
-  return <MisaengHubScreen />
-}
-
-function MisaengHubScreen() {
   const cityInfo = useCityInfo()
   const href = useCityPath()
   const t = useT('hub')

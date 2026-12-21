@@ -72,7 +72,7 @@ export default function AccountDeletionPage() {
           <a className="underline" href="https://misaeng.com/nyc/privacy-policy">
             개인정보처리방침
           </a>{' '}
-          9항(보유 및 삭제)을 참고해 주세요. 같은 계정을 쓰는 Ellieo 계정도 함께 삭제돼요.
+          9항(보유 및 삭제)을 참고해 주세요.
         </p>
       </Section>
 

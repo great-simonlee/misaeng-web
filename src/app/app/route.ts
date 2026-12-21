@@ -20,10 +20,9 @@ const DESCRIPTION = '하우징 · 채용 공고 · 비자 · 커뮤니티를 앱
 
 /**
  * misaeng.com/app — the install link (QR codes, flyers, bios): iPhone/iPad → App Store, Android → Google Play,
- * anything else (a computer) → a small page with both store buttons. Misaeng only; other brands go home.
+ * anything else (a computer) → a small page with both store buttons.
  */
 export function GET(request: Request) {
-  if (BRAND_CONFIG.id !== 'misaeng') return NextResponse.redirect(new URL('/', request.url), 307)
   const ua = request.headers.get('user-agent') || ''
   if (LINK_PREVIEW_BOT.test(ua)) return page()
   if (IOS.test(ua)) return NextResponse.redirect(MISAENG_APP_STORE_URL, 302)

@@ -2,7 +2,6 @@
 
 import { NYC_PAGE_SHELL_CLASS } from '@lib/constants/nyc'
 import { cn } from '@lib'
-import { byBrand } from '@lib/brand/design'
 import { ProfileVerificationSection } from '@widgets/nyc/ProfileVerificationSection'
 import { MyPageSkeleton } from '@widgets/nyc/MyPageSkeleton'
 import { MyPageReferralSection } from '@widgets/nyc/MyPageReferralSection'
@@ -14,7 +13,6 @@ import {
   ParentAccountCard,
   QuizCard,
 } from '@widgets/nyc/MyPageOnboardingCards'
-import { MISAENG_DESIGN } from '@lib/brand/design'
 import { MyPageReviewVerifications } from '@widgets/nyc/reviewDocs/MyPageReviewVerifications'
 import { MyPageBlockedUsersSection } from '@widgets/nyc/MyPageBlockedUsersSection'
 import { useMyPage } from './my-page/useMyPage'
@@ -62,10 +60,10 @@ export function MyPageScreen() {
   }
 
   return (
-    <div className={byBrand('flex flex-1 flex-col bg-white', 'flex flex-1 flex-col bg-[linear-gradient(180deg,#f4f5f7_0%,#ffffff_55%,#ffffff_100%)]')}>
+    <div className='flex flex-1 flex-col bg-white'>
       <div
         className={cn(
-          byBrand('flex flex-1 flex-col pb-14 pt-4 sm:pt-5 lg:pt-6 sm:pb-16 lg:pb-20', 'flex flex-1 flex-col pb-14 pt-8 sm:pb-16 sm:pt-10 lg:pb-20 lg:pt-12'),
+          'flex flex-1 flex-col pb-14 pt-4 sm:pt-5 lg:pt-6 sm:pb-16 lg:pb-20',
           NYC_PAGE_SHELL_CLASS,
         )}
       >
@@ -92,27 +90,27 @@ export function MyPageScreen() {
 
             <MyPageLanguageSection page={page} />
 
-            {MISAENG_DESIGN && showAfterVerifyLine ? (
+            {showAfterVerifyLine ? (
               <JustVerifiedLine quizAvailable={!profile?.onboardingQuizCompletedAt} />
             ) : null}
 
-            {MISAENG_DESIGN && isParent ? <ParentAccountCard /> : null}
+            {isParent ? <ParentAccountCard /> : null}
 
             {/* 1.0.9 (미생만): 학부모 → 자녀 (연결·프리미엄 결제), 회원 → 부모님 (요청 수락·연결 끊기) */}
-            {MISAENG_DESIGN ? <MyPageFamilySection isParent={isParent} /> : null}
+            <MyPageFamilySection isParent={isParent} />
 
             <MyPageReferralSection />
 
             {/* 1.0.7 (미생만): 부모님 초대 30P · 최대 2명, 미생 퀴즈 10P */}
-            {MISAENG_DESIGN && !isParent ? <MyPageParentInviteSection /> : null}
-            {MISAENG_DESIGN && !isParent && identityVerified ? (
+            {!isParent ? <MyPageParentInviteSection /> : null}
+            {!isParent && identityVerified ? (
               <QuizCard completed={Boolean(profile?.onboardingQuizCompletedAt)} rewardPoints={10} />
             ) : null}
 
             <MyPageBlockedUsersSection />
 
             {/* 새 채용 공고 알림(평일 오후 1시)은 학교·직장 인증 회원만 받는다 (미생만) */}
-            {MISAENG_DESIGN && !isParent && !identityVerified ? (
+            {!isParent && !identityVerified ? (
               <JobAlertVerifyCard
                 workplacePending={workplaceStatus === 'pending'}
                 onVerifySchool={() => setSchoolVerifyOpen(true)}

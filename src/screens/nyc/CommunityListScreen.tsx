@@ -66,7 +66,6 @@ import {
 } from '@widgets/nyc/MarketListing'
 import { EmptyState } from '@widgets/nyc/EmptyState'
 import { RoommateListScreen } from '@screens/nyc/RoommateListScreen'
-import { MISAENG_DESIGN } from '@lib/brand/design'
 import {
   FoodCategoryStickyBar,
   EmployerFilterSection,
@@ -142,7 +141,7 @@ function CommunityBoardListScreen({ boardId, title }: CommunityListScreenProps) 
   const isCptOptBoard = boardId === 'status'
   const isJobReviewBoard = boardId === 'job-review'
   const reviewSorts =
-    MISAENG_DESIGN && isJobReviewBoard
+    isJobReviewBoard
       ? JOB_REVIEW_SORTS.map((id) => ({
           id,
           label: t(id === 'newest' ? 'list.sortLatest' : id === 'recommend' ? 'list.sortRecommend' : 'list.sortViews'),
@@ -376,7 +375,7 @@ function CommunityBoardListScreen({ boardId, title }: CommunityListScreenProps) 
         : verifyCta
   // 질문·자유: 인증한 학생에게 "부모님도 여기서 질문할 수 있어요" (미생만, 학부모 본인에게는 안 보인다)
   const showParentBanner =
-    MISAENG_DESIGN && boardId === 'anonymous' && isIdentityVerified(profile) && !isParentAccount(profile)
+    boardId === 'anonymous' && isIdentityVerified(profile) && !isParentAccount(profile)
   const showWriteCta = !authLoading && Boolean(user) && !suspended
   // 중고거래: 휴대폰에서는 앱 다운로드 안내 카드도 (MarketAppBanner, owner 11-23)
   const isMarketBoard = boardId === 'marketplace'
@@ -456,7 +455,7 @@ function CommunityBoardListScreen({ boardId, title }: CommunityListScreenProps) 
         />
       )}
       {/* Empty board on a phone (no rail): point to the boards that have posts */}
-      {MISAENG_DESIGN && !isFoodBoard && !loading && !error && boardEmpty ? (
+      {!isFoodBoard && !loading && !error && boardEmpty ? (
         <SisterBoardChips boardId={boardId} className='lg:hidden' />
       ) : null}
 
@@ -465,13 +464,13 @@ function CommunityBoardListScreen({ boardId, title }: CommunityListScreenProps) 
           className={
             isFoodBoard
               ? 'grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-5 md:grid-cols-3 lg:gap-5'
-              : isMarketBoard && MISAENG_DESIGN
+              : isMarketBoard
                 ? 'grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4'
                 : 'flex flex-col gap-4 sm:gap-5'
           }
         >
           {filteredPosts.map((post) =>
-            isMarketBoard && MISAENG_DESIGN ? (
+            isMarketBoard ? (
               <MarketPostCard key={post.id} post={post} />
             ) : (
               <CommunityPostCard key={post.id} post={post} boardId={boardId} />
@@ -653,7 +652,7 @@ function CommunityBoardListScreen({ boardId, title }: CommunityListScreenProps) 
 
       {isFoodBoard ? (
         // Misaeng desktop: the same chips live in the right rail (맛집 찾기)
-        <div className={MISAENG_DESIGN ? 'lg:hidden' : undefined}>
+        <div className='lg:hidden'>
         <FoodCategoryStickyBar
           foodCategory={foodCategory}
           setFoodCategory={setFoodCategory}

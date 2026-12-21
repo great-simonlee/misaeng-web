@@ -129,8 +129,8 @@ const SERVICES = [
 
 /**
  * 회사 사이트 랜딩 페이지 (misaeng.com/)
- * - Hero: 두 앱 다운로드
- * - 아래: 미생(한국어·영어)·엘리오(베트남어·영어) 생활 플랫폼 소개와 서비스
+ * - Hero: 앱 다운로드
+ * - 아래: 미생(한국어·영어) 생활 플랫폼 소개와 서비스
  */
 export function HomeScreen() {
   return (
@@ -174,7 +174,7 @@ export function HomeScreen() {
         </div>
       </section>
 
-      {/* Two platforms — Misaeng (Korean·English) and Ellieo (Vietnamese·English) */}
+      {/* Platform — Misaeng (Korean·English) */}
       <section
         id='platforms'
         className='relative overflow-hidden bg-[var(--background)] py-12 sm:py-20 md:py-24'
@@ -183,27 +183,26 @@ export function HomeScreen() {
         <div className='mx-auto max-w-7xl px-4 sm:px-6 lg:px-8'>
           <div className='mx-auto max-w-3xl text-center'>
             <span className='inline-block text-[10px] font-semibold uppercase tracking-[0.28em] text-brand'>
-              Our platforms
+              Our platform
             </span>
             <h2
               id='platforms-heading'
               className='mt-3 text-2xl font-bold tracking-tight text-[var(--foreground)] sm:mt-4 sm:text-4xl md:text-[2.75rem] md:leading-[1.15]'
             >
-              Two everyday-life platforms,
+              An everyday-life platform,
               <br />
               <span className='text-brand'>in your language.</span>
             </h2>
             <p className='mt-3 text-sm leading-relaxed text-[var(--muted-foreground)] sm:mt-4 sm:text-lg'>
               Misaeng LLC runs <strong className='font-semibold text-[var(--foreground)]'>Misaeng</strong> for
-              Korean speakers and <strong className='font-semibold text-[var(--foreground)]'>Ellieo</strong> for
-              Vietnamese speakers—both in English too. Housing, roommates and community in one app.
+              Korean speakers—in English too. Housing, roommates and community in one app.
             </p>
           </div>
           <BrandAppCards className='mt-8 sm:mt-12' />
         </div>
       </section>
 
-      {/* What you can do — services shared by both platforms */}
+      {/* What you can do */}
       <section
         id='our-service'
         className='relative overflow-hidden border-t border-[var(--border)] bg-[var(--background)] py-12 sm:py-20 md:py-24'
@@ -332,7 +331,7 @@ export function HomeScreen() {
             id='partners-heading'
             className='text-xl font-bold tracking-tight text-[var(--foreground)] sm:text-3xl md:text-4xl'
           >
-            Partner with Misaeng &amp; Ellieo
+            Partner with Misaeng
           </h2>
           <p className='mt-3 text-sm leading-relaxed text-[var(--muted-foreground)] sm:mt-4 sm:text-base sm:text-lg'>
             Landlords and strategic partners: <br className='sm:hidden' /> we’re

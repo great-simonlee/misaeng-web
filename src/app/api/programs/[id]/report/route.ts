@@ -12,7 +12,7 @@ type Context = { params: Promise<{ id: string }> }
 /**
  * POST /api/programs/{id}/report { url?, note? } → { ok, duplicate } — "It's open now": a member tells staff the program
  * opened (optionally with the link). Login needed; reporting is open to unverified members (verification gate: read /
- * search / report stay open). Staff confirm or dismiss in ellieo-erp (Jobs → Programs → Member reports); the status
+ * search / report stay open). Staff confirm or dismiss in Misaeng ERP Web (Jobs → Programs → Member reports); the status
  * changes only then. One pending report per member per program, at most PROGRAM_REPORTS_PER_DAY a day.
  */
 export async function POST(request: Request, context: Context) {

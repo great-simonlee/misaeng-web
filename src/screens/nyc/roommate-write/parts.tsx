@@ -4,7 +4,6 @@ import type { ReactNode } from 'react'
 import { getRoommateLookingForLabel, getRoommateLookingForStyle, type RoommateLookingFor } from '@lib/community/roommate'
 import { useT } from '@lib/i18n/client'
 import { cn } from '@lib'
-import { MISAENG_DESIGN } from '@lib/brand/design'
 import { WriteStepCard } from '@widgets/nyc/WriteFormLayout'
 
 export function CreateHero() {
@@ -81,32 +80,10 @@ export function CreateSection({
   description?: string
   children: ReactNode
 }) {
-  if (MISAENG_DESIGN) {
-    return (
-      <WriteStepCard step={step} title={title} description={description}>
-        {children}
-      </WriteStepCard>
-    )
-  }
   return (
-    <section>
-      <div className='mb-3 flex items-start gap-3'>
-        <span className='inline-flex size-7 shrink-0 items-center justify-center rounded-full bg-[var(--foreground)] text-[12px] font-bold text-white'>
-          {step}
-        </span>
-        <div className='min-w-0'>
-          <h2 className='text-[15px] font-semibold text-[var(--foreground)]'>
-            {title}
-          </h2>
-          {description ? (
-            <p className='mt-0.5 text-[12px] leading-relaxed text-[var(--muted)]'>
-              {description}
-            </p>
-          ) : null}
-        </div>
-      </div>
-      <div className='pl-10'>{children}</div>
-    </section>
+    <WriteStepCard step={step} title={title} description={description}>
+      {children}
+    </WriteStepCard>
   )
 }
 

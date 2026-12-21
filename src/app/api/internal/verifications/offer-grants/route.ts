@@ -14,7 +14,7 @@ export const runtime = 'nodejs'
 export const dynamic = 'force-dynamic'
 
 /**
- * 합격 인증 given by an admin (ellieo-erp, header x-internal-secret), for reviews without an upload.
+ * 합격 인증 given by an admin (Misaeng ERP Web, header x-internal-secret), for reviews without an upload.
  *   GET  ?postIds=a,b,c                                         → { verified: { [postId]: { resultLabel, adminGrant } } }
  *   POST { action: 'grant', postId, reviewerEmail, resultLabel } → { ok, resultLabel }   job-review posts only
  *   POST { action: 'revoke', postId, reviewerEmail }             → { ok, revoked }      admin grants only

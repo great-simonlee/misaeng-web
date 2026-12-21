@@ -1,6 +1,5 @@
 import { adminFindUserByEmail } from '@lib/auth/supabaseAuth.server'
 import { SUPER_ADMIN_EMAIL } from '@lib/support/staffPush.server'
-import { BRAND_CONFIG } from '@lib/brand'
 import {
   isSpaceScopedBoard,
   postCommunitySpace,
@@ -46,8 +45,6 @@ export function notifyNewBoardPost(
     space?: CommunityPost['space']
   },
 ) {
-  // Only misaeng.com serves the app
-  if (BRAND_CONFIG.id !== 'misaeng') return
   const board = post.categoryId
   if (!isBoardAlertBoard(board) || !post.id || post.id.startsWith('mock-') || post.pendingApproval) return
   void run(board, post).catch((error) => console.error('New board post push error:', error))

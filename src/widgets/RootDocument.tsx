@@ -6,7 +6,6 @@ import { ConsentLocaleProvider } from '@components/consent/ConsentLocaleProvider
 import { ReconsentGate } from '@components/consent/ReconsentGate'
 import { NicknameResetGate } from '@components/NicknameResetGate'
 import { AnalyticsTracker } from '@components/analytics/AnalyticsTracker'
-import { BRAND } from '@lib/brand'
 import { LocaleProvider } from '@lib/i18n/client'
 import type { Locale } from '@lib/i18n/locales'
 import type { MessageTree } from '@lib/i18n/translate'
@@ -38,16 +37,16 @@ export function RootDocument({
         <ConsentLocaleProvider>
           <ToastProvider>
             {service ? <PreferredLocaleSync /> : null}
-            {service && BRAND === 'misaeng' ? <ProfileSetupPrompt /> : null}
+            {service ? <ProfileSetupPrompt /> : null}
             <NicknameResetGate />
             <SiteHeader />
 
             <SiteMain>
-              {BRAND === 'misaeng' ? <AnalyticsTracker /> : null}
+              <AnalyticsTracker />
               <ReconsentGate>
                 {children}
                 {/* inside the gate: never above the re-consent modal */}
-                {service && BRAND === 'misaeng' ? <VerifyAlertsPrompt /> : null}
+                {service ? <VerifyAlertsPrompt /> : null}
               </ReconsentGate>
             </SiteMain>
 
@@ -59,7 +58,7 @@ export function RootDocument({
   )
 
   return (
-    <html lang={i18n.locale} data-brand={BRAND} suppressHydrationWarning>
+    <html lang={i18n.locale} suppressHydrationWarning>
       {/* overflow-x-clip (not hidden): hidden turns <body> into a scroll container and breaks position: sticky.
           Horizontal scroll is still blocked by html { overflow-x: hidden } in globals.css. */}
       <body

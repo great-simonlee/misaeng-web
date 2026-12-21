@@ -102,7 +102,7 @@ export async function POST(request: Request) {
       ...(state.trialAvailable ? { trial_period_days: TRIAL_DAYS } : {}),
     },
     payment_method_collection: 'always',
-    // No promotion-code box: the Stripe account also holds legacy Ellieo coupons that must not apply to Premium.
+    // No promotion-code box: the Stripe account also holds legacy-backend coupons that must not apply to Premium.
     success_url: `${page}?status=success`,
     cancel_url: `${page}?status=cancel`,
     locale: locale === 'ko' ? 'ko' : locale === 'vi' ? 'vi' : 'en',

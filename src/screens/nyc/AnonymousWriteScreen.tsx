@@ -1,8 +1,7 @@
 'use client'
 
-import Link from 'next/link'
 import { useRouter } from 'next/navigation'
-import type { FormEvent, ReactNode } from 'react'
+import type { FormEvent } from 'react'
 import { useEffect, useState } from 'react'
 
 import { LoadingState, TipTapEditor } from '@components'
@@ -35,7 +34,6 @@ import {
   type NycCommunityBoardId,
 } from '@lib/constants/nyc'
 import { useFormat, useT } from '@lib/i18n/client'
-import { MISAENG_DESIGN } from '@lib/brand/design'
 import { CommunityWritingGuidelines } from '@widgets/nyc/CommunityWritingGuidelines'
 import { WriteAsideCard, WriteColumns, WritePageHeader, WriteStepCard, WriteSubmitCard, writeSubmitClass } from '@widgets/nyc/WriteFormLayout'
 import { WriteGuideButton } from '@widgets/nyc/WriteGuideButton'
@@ -47,7 +45,6 @@ import {
 } from '@widgets/nyc/CptOptWriteOrientationModal'
 import { AccountSuspendedNotice } from '@widgets/nyc/AccountSuspendedNotice'
 import { SchoolVerificationRequired } from '@widgets/nyc/SchoolVerificationRequired'
-import { WriteDraftActions } from '@widgets/nyc/WriteDraftActions'
 import { PostingGuidelines } from '@widgets/nyc/protect/ReviewProtection'
 
 type AnonymousWriteDraft = {
@@ -259,301 +256,146 @@ export function AnonymousWriteScreen({
     return <SchoolVerificationRequired nextPath={loginNext} boardId={boardId} />
   }
 
-  if (MISAENG_DESIGN) {
-    // 물건 올리기 layout (owner 11-23): topic/title/body cards left; who it shows as + guidelines + submit right
-    const missing = [
-      !postTitle.trim() ? t('write.titleLabel') : null,
-      !htmlToPlainText(contentHtml) ? t('write.bodyLabel') : null,
-    ].filter((item): item is string => Boolean(item))
-    return (
-      <BoardPageShell width='wide' rail={null}>
-        <WritePageHeader
-          back={
-            <BoardBackLink
-              href={isEdit && editPostId ? href(`/${boardId}/${editPostId}`) : href(`/${boardId}`)}
-              label={isEdit ? t('write.backToPost') : t('detail.backToList', { board: title })}
-              className='mb-4'
+  // 물건 올리기 layout (owner 11-23): topic/title/body cards left; who it shows as + guidelines + submit right
+  const missing = [
+    !postTitle.trim() ? t('write.titleLabel') : null,
+    !htmlToPlainText(contentHtml) ? t('write.bodyLabel') : null,
+  ].filter((item): item is string => Boolean(item))
+  return (
+    <BoardPageShell width='wide' rail={null}>
+      <WritePageHeader
+        back={
+          <BoardBackLink
+            href={isEdit && editPostId ? href(`/${boardId}/${editPostId}`) : href(`/${boardId}`)}
+            label={isEdit ? t('write.backToPost') : t('detail.backToList', { board: title })}
+            className='mb-4'
+          />
+        }
+        title={isEdit ? t('write.editTitle', { board: title }) : t('anonymousWrite.createTitle')}
+        intro={isEdit ? postTitle : t('anonymousWrite.createDescription')}
+      />
+      <form onSubmit={(e) => void handleSubmit(e)}>
+        <PostingGuidelines className='mb-5' />
+        <WriteColumns
+          main={
+            <>
+              <WriteStepCard step={1} title={t('anonymousWrite.topicTitle')} description={t('anonymousWrite.topicDescription')}>
+          <div
+            className='flex flex-wrap gap-1.5'
+            aria-label={t('anonymousWrite.topicAria')}
+          >
+            <BoardQuickChip
+              label={t('list.none')}
+              active={!topic}
+              onClick={() => setTopic('')}
             />
-          }
-          title={isEdit ? t('write.editTitle', { board: title }) : t('anonymousWrite.createTitle')}
-          intro={isEdit ? postTitle : t('anonymousWrite.createDescription')}
-        />
-        <form onSubmit={(e) => void handleSubmit(e)}>
-          <PostingGuidelines className='mb-5' />
-          <WriteColumns
-            main={
-              <>
-                <WriteStepCard step={1} title={t('anonymousWrite.topicTitle')} description={t('anonymousWrite.topicDescription')}>
-            <div
-              className='flex flex-wrap gap-1.5'
-              aria-label={t('anonymousWrite.topicAria')}
-            >
+            {ANONYMOUS_TOPICS.map((item) => (
               <BoardQuickChip
-                label={t('list.none')}
-                active={!topic}
-                onClick={() => setTopic('')}
+                key={item}
+                label={topicLabel(item)}
+                active={topic === item}
+                onClick={() => setTopic(item)}
               />
-              {ANONYMOUS_TOPICS.map((item) => (
-                <BoardQuickChip
-                  key={item}
-                  label={topicLabel(item)}
-                  active={topic === item}
-                  onClick={() => setTopic(item)}
-                />
+            ))}
+          </div>
+              </WriteStepCard>
+              <WriteStepCard
+                step={2}
+                title={t('write.titleLabel')}
+                description={t('anonymousWrite.titleDescription')}
+                trailing={`${postTitle.length}/${ANONYMOUS_TITLE_MAX}`}
+              >
+          <input
+            required
+            value={postTitle}
+            maxLength={ANONYMOUS_TITLE_MAX}
+            onChange={(e) =>
+              setPostTitle(e.target.value.slice(0, ANONYMOUS_TITLE_MAX))
+            }
+            className={inputClass}
+            placeholder={t(communityBoardKey(boardId, 'titlePlaceholder'))}
+          />
+              </WriteStepCard>
+              <WriteStepCard step={3} title={t('write.bodyLabel')} description={t('anonymousWrite.bodyDescription')}>
+          <TipTapEditor
+            value={contentHtml}
+            onChange={setContentHtml}
+            placeholder={t(communityBoardKey(boardId, 'descriptionPlaceholder'))}
+            minHeightClassName='min-h-[200px]'
+            contentClassName='!text-[13px] !leading-[1.65]'
+            simpleToolbar
+            maxLength={COMMUNITY_BODY_MAX}
+          />
+              </WriteStepCard>
+            </>
+          }
+          aside={
+            <>
+              <WriteAsideCard title={t('anonymousWrite.authorLabel')}>
+          {/* Who the post shows as: anonymous (default) or the writer's nickname with their verification marks */}
+          <div className='mt-4 flex items-center gap-3'>
+            <span className='text-[13px] font-medium text-[var(--muted-foreground)]'>{t('anonymousWrite.authorLabel')}</span>
+            <div className='inline-flex rounded-full bg-black/[0.05] p-0.5' role='radiogroup' aria-label={t('anonymousWrite.authorLabel')}>
+              {([false, true] as const).map((value) => (
+                <button
+                  key={String(value)}
+                  type='button'
+                  role='radio'
+                  aria-checked={showNickname === value}
+                  onClick={() => setShowNickname(value)}
+                  className={`h-8 rounded-full px-3.5 text-[13px] font-semibold transition ${
+                    showNickname === value ? 'bg-white text-[var(--foreground)] shadow-sm' : 'text-[var(--muted-foreground)]'
+                  }`}
+                >
+                  {t(value ? 'anonymousWrite.authorNickname' : 'anonymousWrite.authorAnonymous')}
+                </button>
               ))}
             </div>
-                </WriteStepCard>
-                <WriteStepCard
-                  step={2}
-                  title={t('write.titleLabel')}
-                  description={t('anonymousWrite.titleDescription')}
-                  trailing={`${postTitle.length}/${ANONYMOUS_TITLE_MAX}`}
-                >
-            <input
-              required
-              value={postTitle}
-              maxLength={ANONYMOUS_TITLE_MAX}
-              onChange={(e) =>
-                setPostTitle(e.target.value.slice(0, ANONYMOUS_TITLE_MAX))
-              }
-              className={inputClass}
-              placeholder={t(communityBoardKey(boardId, 'titlePlaceholder'))}
-            />
-                </WriteStepCard>
-                <WriteStepCard step={3} title={t('write.bodyLabel')} description={t('anonymousWrite.bodyDescription')}>
-            <TipTapEditor
-              value={contentHtml}
-              onChange={setContentHtml}
-              placeholder={t(communityBoardKey(boardId, 'descriptionPlaceholder'))}
-              minHeightClassName='min-h-[200px]'
-              contentClassName='!text-[13px] !leading-[1.65]'
-              simpleToolbar
-              maxLength={COMMUNITY_BODY_MAX}
-            />
-                </WriteStepCard>
-              </>
-            }
-            aside={
-              <>
-                <WriteAsideCard title={t('anonymousWrite.authorLabel')}>
-            {/* Who the post shows as: anonymous (default) or the writer's nickname with their verification marks */}
-            <div className='mt-4 flex items-center gap-3'>
-              <span className='text-[13px] font-medium text-[var(--muted-foreground)]'>{t('anonymousWrite.authorLabel')}</span>
-              <div className='inline-flex rounded-full bg-black/[0.05] p-0.5' role='radiogroup' aria-label={t('anonymousWrite.authorLabel')}>
-                {([false, true] as const).map((value) => (
-                  <button
-                    key={String(value)}
-                    type='button'
-                    role='radio'
-                    aria-checked={showNickname === value}
-                    onClick={() => setShowNickname(value)}
-                    className={`h-8 rounded-full px-3.5 text-[13px] font-semibold transition ${
-                      showNickname === value ? 'bg-white text-[var(--foreground)] shadow-sm' : 'text-[var(--muted-foreground)]'
-                    }`}
-                  >
-                    {t(value ? 'anonymousWrite.authorNickname' : 'anonymousWrite.authorAnonymous')}
-                  </button>
-                ))}
-              </div>
-            </div>
-                </WriteAsideCard>
-                <CommunityWritingGuidelines anonymous className='rounded-[1.375rem] p-5' />
-                <WriteSubmitCard
-                  missing={missing}
-                  submit={isEdit ? (
+          </div>
+              </WriteAsideCard>
+              <CommunityWritingGuidelines anonymous className='rounded-[1.375rem] p-5' />
+              <WriteSubmitCard
+                missing={missing}
+                submit={isEdit ? (
+          <button
+            type='submit'
+            disabled={submitting || !postTitle.trim()}
+            className={writeSubmitClass}
+          >
+            {submitting ? t('comments.saving') : t('comments.saveEdit')}
+          </button>
+                ) : (
             <button
               type='submit'
               disabled={submitting || !postTitle.trim()}
               className={writeSubmitClass}
             >
-              {submitting ? t('comments.saving') : t('comments.saveEdit')}
+              {submitting ? t('comments.submitting') : t('write.submit')}
             </button>
-                  ) : (
-              <button
-                type='submit'
-                disabled={submitting || !postTitle.trim()}
-                className={writeSubmitClass}
-              >
-                {submitting ? t('comments.submitting') : t('write.submit')}
-              </button>
-                  )}
-                  extra={
-                    <>
-                      {!isEdit ? (
-                        <button
-                          type='button'
-                          onClick={handleSaveDraft}
-                          disabled={submitting}
-                          className='inline-flex h-11 w-full items-center justify-center rounded-full bg-white text-[14px] font-semibold text-[var(--foreground)] ring-1 ring-black/[0.08] transition hover:bg-[#f7f8fa] disabled:opacity-50'
-                        >
-                          {tCommon('ui.draft.save')}
-                        </button>
-                      ) : null}
-                      {draftSavedAt && !isEdit ? (
-                        <p className='text-center text-[12px] text-[var(--muted)]'>{tCommon('ui.draft.savedAt', { time: fmt.relative(draftSavedAt) })}</p>
-                      ) : null}
-                      <WriteGuideButton onClick={orientation.show} />
-                    </>
-                  }
-                />
-              </>
-            }
-          />
-        </form>
-        <AnonymousWriteOrientationModal
-          open={orientation.open}
-          agreeing={orientation.agreeing}
-          error={orientation.error}
-          onClose={() => void orientation.agree()}
-          readOnly={orientation.readOnly}
-          listHref={href(`/${boardId}`)}
-        />
-      </BoardPageShell>
-    )
-  }
-
-  return (
-    <BoardPageShell width='narrow' rail={null}>
-      <div className='pb-16 pt-4 sm:pt-6'>
-        <BoardBackLink
-          href={
-            isEdit && editPostId
-              ? href(`/${boardId}/${editPostId}`)
-              : href(`/${boardId}`)
-          }
-          label={
-            isEdit ? t('write.backToPost') : t('detail.backToList', { board: title })
-          }
-          className='mb-5'
-        />
-
-        {isEdit ? (
-          <UpdateHero title={postTitle} topic={topic ? topicLabel(topic) : ''} />
-        ) : (
-          <CreateHero />
-        )}
-
-        <WriteGuideButton onClick={orientation.show} />
-
-        <form onSubmit={(e) => void handleSubmit(e)} className='mt-5 space-y-6'>
-          <PostingGuidelines className='mb-5' />
-          <CreateSection
-            step={1}
-            title={t('anonymousWrite.topicTitle')}
-            description={t('anonymousWrite.topicDescription')}
-          >
-            <div
-              className='flex flex-wrap gap-1.5'
-              aria-label={t('anonymousWrite.topicAria')}
-            >
-              <BoardQuickChip
-                label={t('list.none')}
-                active={!topic}
-                onClick={() => setTopic('')}
+                )}
+                extra={
+                  <>
+                    {!isEdit ? (
+                      <button
+                        type='button'
+                        onClick={handleSaveDraft}
+                        disabled={submitting}
+                        className='inline-flex h-11 w-full items-center justify-center rounded-full bg-white text-[14px] font-semibold text-[var(--foreground)] ring-1 ring-black/[0.08] transition hover:bg-[#f7f8fa] disabled:opacity-50'
+                      >
+                        {tCommon('ui.draft.save')}
+                      </button>
+                    ) : null}
+                    {draftSavedAt && !isEdit ? (
+                      <p className='text-center text-[12px] text-[var(--muted)]'>{tCommon('ui.draft.savedAt', { time: fmt.relative(draftSavedAt) })}</p>
+                    ) : null}
+                    <WriteGuideButton onClick={orientation.show} />
+                  </>
+                }
               />
-              {ANONYMOUS_TOPICS.map((item) => (
-                <BoardQuickChip
-                  key={item}
-                  label={topicLabel(item)}
-                  active={topic === item}
-                  onClick={() => setTopic(item)}
-                />
-              ))}
-            </div>
-            {/* Who the post shows as: anonymous (default) or the writer's nickname with their verification marks */}
-            <div className='mt-4 flex items-center gap-3'>
-              <span className='text-[13px] font-medium text-[var(--muted-foreground)]'>{t('anonymousWrite.authorLabel')}</span>
-              <div className='inline-flex rounded-full bg-black/[0.05] p-0.5' role='radiogroup' aria-label={t('anonymousWrite.authorLabel')}>
-                {([false, true] as const).map((value) => (
-                  <button
-                    key={String(value)}
-                    type='button'
-                    role='radio'
-                    aria-checked={showNickname === value}
-                    onClick={() => setShowNickname(value)}
-                    className={`h-8 rounded-full px-3.5 text-[13px] font-semibold transition ${
-                      showNickname === value ? 'bg-white text-[var(--foreground)] shadow-sm' : 'text-[var(--muted-foreground)]'
-                    }`}
-                  >
-                    {t(value ? 'anonymousWrite.authorNickname' : 'anonymousWrite.authorAnonymous')}
-                  </button>
-                ))}
-              </div>
-            </div>
-          </CreateSection>
-
-          <CreateSection
-            step={2}
-            title={t('write.titleLabel')}
-            description={t('anonymousWrite.titleDescription')}
-            trailing={`${postTitle.length}/${ANONYMOUS_TITLE_MAX}`}
-          >
-            <input
-              required
-              value={postTitle}
-              maxLength={ANONYMOUS_TITLE_MAX}
-              onChange={(e) =>
-                setPostTitle(e.target.value.slice(0, ANONYMOUS_TITLE_MAX))
-              }
-              className={inputClass}
-              placeholder={t(communityBoardKey(boardId, 'titlePlaceholder'))}
-            />
-          </CreateSection>
-
-          <CreateSection
-            step={3}
-            title={t('write.bodyLabel')}
-            description={t('anonymousWrite.bodyDescription')}
-          >
-            <TipTapEditor
-              value={contentHtml}
-              onChange={setContentHtml}
-              placeholder={t(communityBoardKey(boardId, 'descriptionPlaceholder'))}
-              minHeightClassName='min-h-[200px]'
-              contentClassName='!text-[13px] !leading-[1.65]'
-              simpleToolbar
-              maxLength={COMMUNITY_BODY_MAX}
-            />
-          </CreateSection>
-
-          {isEdit ? (
-            <button
-              type='submit'
-              disabled={submitting || !postTitle.trim()}
-              className='inline-flex h-11 w-full items-center justify-center rounded-full bg-[var(--foreground)] text-[14px] font-semibold text-white touch-manipulation transition hover:opacity-90 disabled:opacity-50 sm:h-12 sm:text-[15px]'
-            >
-              {submitting ? t('comments.saving') : t('comments.saveEdit')}
-            </button>
-          ) : (
-            <WriteDraftActions
-              onSave={handleSaveDraft}
-              savedAt={draftSavedAt}
-              disabled={submitting}
-            >
-              <button
-                type='submit'
-                disabled={submitting || !postTitle.trim()}
-                className='inline-flex h-11 w-full items-center justify-center rounded-full bg-[var(--foreground)] text-[14px] font-semibold text-white touch-manipulation transition hover:opacity-90 disabled:opacity-50 sm:h-12 sm:text-[15px]'
-              >
-                {submitting ? t('comments.submitting') : t('write.submit')}
-              </button>
-            </WriteDraftActions>
-          )}
-
-          <p className='text-center text-[12px] text-[var(--muted)]'>
-            <Link
-              href={
-                isEdit && editPostId
-                  ? href(`/${boardId}/${editPostId}`)
-                  : href(`/${boardId}`)
-              }
-              className='underline-offset-2 hover:underline'
-            >
-              {t('write.backToList')}
-            </Link>
-          </p>
-        </form>
-      </div>
+            </>
+          }
+        />
+      </form>
       <AnonymousWriteOrientationModal
         open={orientation.open}
         agreeing={orientation.agreeing}
@@ -563,88 +405,6 @@ export function AnonymousWriteScreen({
         listHref={href(`/${boardId}`)}
       />
     </BoardPageShell>
-  )
-}
-
-function CreateHero() {
-  const t = useT('community')
-  return (
-    <div>
-      <h1 className='text-[1.35rem] font-semibold tracking-[-0.03em] text-[var(--foreground)] sm:text-[1.55rem]'>
-        {t('anonymousWrite.createTitle')}
-      </h1>
-      <p className='mt-2 text-[13px] leading-relaxed text-[var(--muted)]'>
-        {t('anonymousWrite.createDescription')}
-      </p>
-    </div>
-  )
-}
-
-function UpdateHero({ title, topic }: { title: string; topic: string }) {
-  const t = useT('community')
-  return (
-    <div className='overflow-hidden rounded-2xl bg-brand-soft ring-1 ring-black/[0.06]'>
-      <div className='border-b border-black/[0.06] px-4 py-4 sm:px-5'>
-        <p className='text-[11px] font-semibold tracking-[0.08em] text-[var(--brand)]'>
-          {t('write.editEyebrow')}
-        </p>
-        <h1 className='mt-1.5 text-[1.25rem] font-semibold tracking-[-0.03em] text-[var(--foreground)] sm:text-[1.4rem]'>
-          {t('anonymousWrite.editTitle')}
-        </h1>
-      </div>
-      <div className='flex flex-wrap items-center gap-2 bg-white/75 px-4 py-3 sm:px-5'>
-        {topic ? (
-          <span className='inline-flex items-center rounded-full bg-white px-2.5 py-1 text-[11px] font-semibold text-[var(--foreground)] ring-1 ring-black/[0.08]'>
-            {topic}
-          </span>
-        ) : null}
-        <span className='min-w-0 truncate text-[13px] font-medium text-[var(--foreground)]'>
-          {title || t('write.untitled')}
-        </span>
-      </div>
-    </div>
-  )
-}
-
-function CreateSection({
-  step,
-  title,
-  description,
-  trailing,
-  children,
-}: {
-  step: number
-  title: string
-  description?: string
-  trailing?: string
-  children: ReactNode
-}) {
-  return (
-    <section>
-      <div className='mb-2 flex items-start gap-3'>
-        <span className='inline-flex size-7 shrink-0 items-center justify-center rounded-full bg-[var(--foreground)] text-[12px] font-bold text-white'>
-          {step}
-        </span>
-        <div className='min-w-0 flex-1'>
-          <div className='flex items-baseline justify-between gap-3'>
-            <h2 className='text-[15px] font-semibold text-[var(--foreground)]'>
-              {title}
-            </h2>
-            {trailing ? (
-              <span className='shrink-0 text-[11px] font-medium tabular-nums text-[var(--muted)]'>
-                {trailing}
-              </span>
-            ) : null}
-          </div>
-          {description ? (
-            <p className='mt-0.5 text-[12px] leading-relaxed text-[var(--muted)]'>
-              {description}
-            </p>
-          ) : null}
-        </div>
-      </div>
-      <div className='pl-10'>{children}</div>
-    </section>
   )
 }
 

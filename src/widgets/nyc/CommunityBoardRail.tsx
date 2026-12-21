@@ -31,7 +31,7 @@ const RAIL_CARD = 'rounded-[1.375rem] bg-white p-5 shadow-[0_1px_2px_rgba(15,23,
 
 /**
  * Desktop right rail of a Misaeng community list (owner 11-23 web review): write card, other boards, app download.
- * Lives in BoardPageShell's `rail` slot, so it only shows from lg up and never on Ellieo.
+ * Lives in BoardPageShell's `rail` slot, so it only shows from lg up.
  */
 export function CommunityBoardRail({
   boardId,

@@ -1,7 +1,6 @@
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 
-import { BRAND } from '@lib/brand'
 import { DEFAULT_CREDITS_CONFIG, checkReceiptKey, getCreditsConfig, getPurchase, isRefundable } from '@lib/agents/credits.server'
 import { AgentReceiptActions } from '@screens/agents/AgentReceiptActions'
 import { creditsEnabled } from '@lib/agents/creditsCore.server'
@@ -25,7 +24,6 @@ const STATUS: Record<string, string> = {
 
 /** Printable receipt for one credit pack (for expense reports). Opened with the signed link (?k=). */
 export default async function MisaengReceiptPage({ params, searchParams }: Props) {
-  if (BRAND !== 'misaeng') notFound()
   if (!(await creditsEnabled().catch(() => false))) notFound()
   const [{ id, locale }, { k }] = await Promise.all([params, searchParams])
   if (!checkReceiptKey(id, k)) notFound()

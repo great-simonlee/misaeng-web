@@ -17,15 +17,15 @@ export const FALLBACK_POSITIONS: JobPosition[] = [
     compensation: null,
     applyBy: null,
     summary:
-      'Support partnership outreach, operations, and day-to-day execution as we scale Ellieo in New York City. Ideal for someone detail-oriented and eager to learn startup operations.',
+      'Support partnership outreach, operations, and day-to-day execution as we scale Misaeng in New York City. Ideal for someone detail-oriented and eager to learn startup operations.',
     sections: {
       roleOverview:
-        'We are looking for a results-driven Partnership Intern to join our team in New York. This role is focused on the front-line expansion of our housing platform, Ellieo. You will be responsible for identifying potential housing providers and assisting students in discovering verified housing options. This is a hands-on role where your efforts in market outreach directly impact our growth in the New York City market.',
+        'We are looking for a results-driven Partnership Intern to join our team in New York. This role is focused on the front-line expansion of our housing platform, Misaeng. You will be responsible for identifying potential housing providers and assisting students in discovering verified housing options. This is a hands-on role where your efforts in market outreach directly impact our growth in the New York City market.',
       keyResponsibilities: [
         'Identify potential housing partners, including independent landlords, property management companies, licensed real estate brokers, and co-living spaces across New York City.',
         'Visit potential properties to verify their condition and collect necessary visual/descriptive data for platform listing.',
         'Schedule and coordinate introductory meetings between senior management and potential partners.',
-        'Represent Misaeng/Ellieo at campus events or student housing fairs to drive user community growth.',
+        'Represent Misaeng at campus events or student housing fairs to drive user community growth.',
         'Document outreach data and partnership leads in our internal CRM/tracking system.',
         'Prepare weekly reports on outreach success rates and partner feedback.',
         'Collaborate with the marketing team to align partnership pitches with current promotional campaigns.',
@@ -56,10 +56,10 @@ export const FALLBACK_POSITIONS: JobPosition[] = [
     compensation: null,
     applyBy: null,
     summary:
-      'Build Ellieo’s brand presence and community engagement through viral-ready content, social channels, and New York City trend-driven marketing. Ideal for someone creative and trend-savvy.',
+      'Build Misaeng’s brand presence and community engagement through viral-ready content, social channels, and New York City trend-driven marketing. Ideal for someone creative and trend-savvy.',
     sections: {
       roleOverview:
-        'We are looking for a creative and trend-savvy Marketing Intern to join our team in New York. This role focuses on supporting Ellieo’s brand presence through AI-driven storytelling. Working closely with the Operations Manager, you will assist in creating content and managing social channels. This is a hands-on role where you will learn to use cutting-edge AI technology to fuel our user growth and platform credibility.',
+        'We are looking for a creative and trend-savvy Marketing Intern to join our team in New York. This role focuses on supporting Misaeng’s brand presence through AI-driven storytelling. Working closely with the Operations Manager, you will assist in creating content and managing social channels. This is a hands-on role where you will learn to use cutting-edge AI technology to fuel our user growth and platform credibility.',
       keyResponsibilities: [
         'AI-Powered Content Execution: Support the production of high-fidelity short-form videos (Reels/TikToks) by utilizing the Higgsfield Creator Plan under the guidance of the management team.',
         'Content Production: Script, film, and edit high-quality short-form videos (Reels/TikToks) focusing on New York City lifestyle, housing tips, and property showcases.',
@@ -78,7 +78,7 @@ export const FALLBACK_POSITIONS: JobPosition[] = [
       performanceCareerPath: [
         'Weekly Creative Sync: Individual meetings to review content performance (engagement, reach) and brainstorm upcoming trend-based campaigns.',
         'Career Growth: High-performing interns will be considered for Full-time Creative Lead or Marketing Management positions after a 2-month evaluation period.',
-        'Assessment: Based on the quality/consistency of content produced and the growth of Ellieo’s digital community engagement.',
+        'Assessment: Based on the quality/consistency of content produced and the growth of Misaeng’s digital community engagement.',
       ],
     },
     interviewMinutes: 60,
@@ -89,7 +89,7 @@ export const FALLBACK_POSITIONS: JobPosition[] = [
 export const FALLBACK_CAREERS_PAGE: CareersPage = {
   heroEyebrow: 'Careers',
   heroTitle: 'Join Misaeng',
-  heroSubtitle: 'We are building Ellieo—next-gen housing for New York City.\nWe’re looking for driven interns to help us grow from the ground up.',
+  heroSubtitle: 'We are building Misaeng—next-gen housing for New York City.\nWe’re looking for driven interns to help us grow from the ground up.',
   openingsTitle: 'Open positions',
   openingsBody:
     '**Partnership & Operations Intern**—support partnership outreach and day-to-day execution.\n**Marketing & Content Strategy Intern**—shape our brand, content, and growth channels. Both roles are New York City-based and ideal for those eager to learn startup operations.',

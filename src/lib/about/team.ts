@@ -53,7 +53,7 @@ export const DEFAULT_ABOUT_TEAM: AboutTeamMember[] = [
     position: 'Partnership & Operations Intern',
     role: 'Client Outreach & Housing Relations',
     description:
-      'As a Partnership & Operations Intern at Misaeng, I focus on expanding Ellieo\'s reach by identifying housing providers across New York City and building relationships with clients. Through accurate data collection and organized communication, I connect the right partners with the right opportunities. My hands-on approach to developing a trusted housing community supports platform growth and partner success. By combining outreach efforts and a driven mindset with Ellieo\'s mission, I help students access verified, quality housing.',
+      'As a Partnership & Operations Intern at Misaeng, I focus on expanding Misaeng\'s reach by identifying housing providers across New York City and building relationships with clients. Through accurate data collection and organized communication, I connect the right partners with the right opportunities. My hands-on approach to developing a trusted housing community supports platform growth and partner success. By combining outreach efforts and a driven mindset with Misaeng\'s mission, I help students access verified, quality housing.',
     email: 'eunice@misaeng.com',
     photoURL: '/img/eunice.png',
     agentId: null,

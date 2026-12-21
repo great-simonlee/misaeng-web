@@ -107,7 +107,7 @@ export function previousPayFor(
 const PAY_UNITS: PayUnit[] = ['year', 'month', 'biweek', 'week', 'hour', 'total']
 
 /**
- * 공고의 급여: 요약에 저장된 숫자(summary.pay, ellieo-erp normalizePay)가 있으면 그것, 없으면 급여 문장에서 추정.
+ * 공고의 급여: 요약에 저장된 숫자(summary.pay, Misaeng ERP Web normalizePay)가 있으면 그것, 없으면 급여 문장에서 추정.
  * 숫자는 Claude 가 공고에서 바로 읽은 값이라 문장 추정보다 정확하다.
  */
 export function storedPay(value: unknown, compensation: string | null | undefined): PostingPay | null {

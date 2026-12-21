@@ -19,7 +19,7 @@ import {
  * 오늘의 질문 (owner 2026-12-11): an admin picks one feed question per community space in ERP → Feed picks, and it is
  * pushed that evening between 8 and 9 PM New York time so members drop in and answer. No question that day → a poll
  * can be picked instead. At most one per space per day (the unique index on feed_question_picks), nothing is chosen
- * automatically. The ERP cron calls dispatch every evening (ellieo-erp vercel.json); a pick made after 9 PM goes out
+ * automatically. The ERP cron calls dispatch every evening (Misaeng ERP Web vercel.json); a pick made after 9 PM goes out
  * the next evening.
  *
  * Audience = computeAudience() with the member switch 질문·투표 알림 (push_preferences.feed_question) and no cooldown
