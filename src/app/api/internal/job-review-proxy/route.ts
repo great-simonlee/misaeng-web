@@ -2,7 +2,6 @@ import { timingSafeEqual } from 'node:crypto'
 import { after, NextResponse } from 'next/server'
 import { autoTranslateAfterSave } from '@lib/translations/autoTranslate.server'
 
-import { BRAND_CONFIG } from '@lib/brand'
 import { parseContactSourceInput } from '@lib/community/contactSources'
 import { COMMUNITY_BODY_MAX } from '@lib/community/food'
 import { htmlToPlainText, sanitizeCommunityHtml } from '@lib/community/html'
@@ -29,7 +28,7 @@ export const runtime = 'nodejs'
 export const dynamic = 'force-dynamic'
 
 /**
- * Job reviews the team posts on someone's behalf (ellieo-erp "Add job review"), e.g. reviews collected from
+ * Job reviews the team posts on someone's behalf (Misaeng ERP Web "Add job review"), e.g. reviews collected from
  * Chinese students and translated. Header `x-internal-secret` (INTERNAL_POINTS_SECRET or INTERNAL_PUSH_SECRET,
  * like /api/internal/push). The author has no account: no claim by email, no coffee chat, no career questions.
  * GET ?language=ko|en → { nickname }: a random nickname nobody uses yet.
@@ -88,7 +87,6 @@ export async function POST(request: Request) {
   const jobReviewOutcome = body.jobReviewOutcome
   const jobReviewSource = parseContactSourceInput(
     await getContactSourceConfig(),
-    BRAND_CONFIG.id,
     body.jobReviewSource,
     body.jobReviewSourceOrgId,
   )

@@ -1,6 +1,5 @@
 import { supportRest } from './rest.server'
 import { parseSpaceAssignees, parseStaffRoles, type SpaceAssignees, type StaffRoles } from './routing'
-import type { SupportBrand } from './types'
 
 export type SupportSettings = {
   'support.enabled': boolean
@@ -35,22 +34,6 @@ export const SUPPORT_DEFAULTS: SupportSettings = {
   'staff.roles': {},
 }
 
-/**
- * Keys a brand can override with `<key>.<brand>` in support_settings (e.g. `inquiry.assignee.ellieo`).
- * Not here: reports.assignee (community reports are not tied to a conversation brand) and the rotation cursors.
- */
-export const BRAND_OVERRIDABLE_KEYS = [
-  'support.enabled',
-  'inquiry.enabled',
-  'inquiry.assignee',
-  'admins',
-  'escalation.final',
-  'housing.hours',
-  'housing.escalate_minutes',
-  'email.delay_minutes',
-  'testers',
-] as const satisfies readonly (keyof SupportSettings)[]
-
 type RawSettings = Map<string, unknown>
 
 let cache: { at: number; value: RawSettings } | null = null
@@ -68,31 +51,21 @@ async function rawSettings(): Promise<RawSettings | null> {
   }
 }
 
-/**
- * The one place brand settings are resolved: Misaeng always reads the base key; Ellieo reads `<key>.ellieo` when that
- * row exists, else the base key; missing → defaults.
- */
-export function resolveSupportSettings(raw: RawSettings, brand: SupportBrand = 'misaeng'): SupportSettings {
+/** The one place settings are resolved: each key from its row; missing → defaults. */
+export function resolveSupportSettings(raw: RawSettings): SupportSettings {
   const value: SupportSettings = { ...SUPPORT_DEFAULTS }
   for (const key of Object.keys(value) as (keyof SupportSettings)[]) {
     if (raw.has(key)) (value as Record<string, unknown>)[key] = raw.get(key)
   }
-  if (brand !== 'misaeng') {
-    for (const key of BRAND_OVERRIDABLE_KEYS) {
-      const brandKey = `${key}.${brand}`
-      if (raw.has(brandKey)) (value as Record<string, unknown>)[key] = raw.get(brandKey)
-    }
-  }
-  // Misaeng only: Ellieo has no communities, and its leads never use Misaeng's community owners
-  value['housing.space_assignees'] = brand === 'misaeng' ? parseSpaceAssignees(value['housing.space_assignees']) : {}
+  value['housing.space_assignees'] = parseSpaceAssignees(value['housing.space_assignees'])
   value['staff.roles'] = parseStaffRoles(value['staff.roles'])
   return value
 }
 
-/** Settings for a brand (default Misaeng) with defaults for missing keys. Missing table → defaults (features stay off). */
-export async function getSupportSettings(brand: SupportBrand = 'misaeng'): Promise<SupportSettings> {
+/** Settings with defaults for missing keys. Missing table → defaults (features stay off). */
+export async function getSupportSettings(): Promise<SupportSettings> {
   const raw = await rawSettings()
-  return resolveSupportSettings(raw ?? new Map(), brand)
+  return resolveSupportSettings(raw ?? new Map())
 }
 
 export function invalidateSupportSettings() {

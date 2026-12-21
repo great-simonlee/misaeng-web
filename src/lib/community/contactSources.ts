@@ -1,9 +1,8 @@
-import type { BrandId } from '@lib/brand'
 import type { Locale } from '@lib/i18n/locales'
 
 /**
  * 면접/취업 · 비자 글쓰기의 "어떤 경로로 연락받으셨나요?".
- * ellieo-erp(Team Directory › Contact sources)가 storage `config/contact-sources.json`에 저장한다:
+ * Misaeng ERP Web(Team Directory › Contact sources)가 storage `config/contact-sources.json`에 저장한다:
  * - categories — 글쓰기의 줄 ("학생회를 통해", "Givo를 통해", "지인 소개" …): 이름 · 줄 제목 · 설명(언어별) · 아이콘 · 브랜드
  * - organizations — 카테고리 안의 선택지 (NYU KISO, Givo New York …). 조직이 있는 카테고리는 열어서 하나를 고르고,
  *   없는 카테고리는 그 자체가 선택지. 조직은 지역(도시 id)으로 묶여 보인다 (글쓴이 도시 먼저)
@@ -16,6 +15,9 @@ import type { Locale } from '@lib/i18n/locales'
  * - 예전 'kiso' → student-org + nyu-kiso. 예전 앱은 조직 id를 source로 보낸다 → 그 조직의 카테고리 + 조직
  * - 조직이 있는 카테고리를 조직 없이 (Givo 지점 생기기 전 글) → 첫 조직 (학생회는 제외)
  */
+
+/** 이 사이트의 브랜드 (ERP 설정의 category.brands 값) */
+const CONTACT_SOURCE_BRAND = 'misaeng'
 
 export type ContactSourceText = Partial<Record<Locale, string>>
 
@@ -38,7 +40,8 @@ export type ContactSourceCategory = {
   titles: ContactSourceText
   descriptions: ContactSourceText
   icon: ContactSourceIcon
-  brands: BrandId[]
+  /** 이 카테고리를 보여 주는 브랜드 (ERP 설정 그대로. 이 사이트는 'misaeng'이 든 것만 쓴다) */
+  brands: string[]
   active: boolean
   /** ERP 알림 제목 등에 쓰는 짧은 영어 이름. 없으면 names.en */
   shortName: string | null
@@ -123,7 +126,7 @@ function category(
   titles: ContactSourceText,
   descriptions: ContactSourceText,
   icon: ContactSourceIcon,
-  brands: BrandId[],
+  brands: string[],
   shortName: string
 ): ContactSourceCategory {
   return { id, names, titles, descriptions, icon, brands, active: true, shortName }
@@ -140,15 +143,6 @@ export const DEFAULT_CONTACT_SOURCES: ContactSourceConfig = {
       'letter',
       ['misaeng'],
       'Misaeng'
-    ),
-    category(
-      'ellieo',
-      { en: 'Ellieo', ko: '엘리오', vi: 'Ellieo' },
-      { en: 'Through Ellieo', ko: '엘리오를 통해', vi: 'Qua Ellieo' },
-      { en: 'Ellieo reached out to me', ko: '엘리오에서 연락을 받았어요', vi: 'Ellieo đã liên hệ với tôi' },
-      'letter',
-      ['ellieo'],
-      'Ellieo'
     ),
     category(
       STUDENT_ORG_CATEGORY,
@@ -178,7 +172,7 @@ export const DEFAULT_CONTACT_SOURCES: ContactSourceConfig = {
       { en: 'Friend or acquaintance', ko: '지인 소개', vi: 'Bạn bè / người quen' },
       { en: 'Someone I know introduced me', ko: '아는 사람에게 소개받았어요', vi: 'Người quen giới thiệu' },
       'people',
-      ['misaeng', 'ellieo'],
+      ['misaeng'],
       'Personal Network'
     ),
     category(
@@ -187,7 +181,7 @@ export const DEFAULT_CONTACT_SOURCES: ContactSourceConfig = {
       { en: 'Other', ko: '기타', vi: 'Khác' },
       { en: 'Some other way', ko: '그 외 다른 경로', vi: 'Cách khác' },
       'more',
-      ['misaeng', 'ellieo'],
+      ['misaeng'],
       'Other Channels'
     ),
   ],
@@ -241,10 +235,8 @@ function text(value: unknown): ContactSourceText {
   return out
 }
 
-function brands(value: unknown): BrandId[] {
-  return Array.isArray(value)
-    ? (value.filter((brand) => brand === 'misaeng' || brand === 'ellieo') as BrandId[])
-    : []
+function brands(value: unknown): string[] {
+  return Array.isArray(value) ? value.filter((brand): brand is string => typeof brand === 'string') : []
 }
 
 function isIcon(value: unknown): value is ContactSourceIcon {
@@ -369,16 +361,15 @@ function sortByArea<T extends { area: string | null }>(orgs: T[], city: string |
 
 type ListOptions = { city?: string | null; areaLabel: (area: string) => string }
 
-/** 이 브랜드 글쓰기의 카테고리 (활성만, ERP 순서). 조직이 모두 꺼진 카테고리는 뺀다 */
+/** 미생 글쓰기의 카테고리 (활성만, ERP 순서). 조직이 모두 꺼진 카테고리는 뺀다 */
 export function listContactSourceCategories(
   config: ContactSourceConfig,
-  brand: BrandId,
   locale: Locale,
   { city, areaLabel }: ListOptions
 ): ContactSourceCategoryView[] {
   const out: ContactSourceCategoryView[] = []
   for (const cat of config.categories) {
-    if (!cat.active || !cat.brands.includes(brand)) continue
+    if (!cat.active || !cat.brands.includes(CONTACT_SOURCE_BRAND)) continue
     const all = organizationsOf(config, cat.id)
     const orgs = all.filter((org) => org.active)
     if (all.length > 0 && orgs.length === 0) continue
@@ -408,14 +399,13 @@ export function listContactSourceCategories(
  */
 export function listContactSourceOptions(
   config: ContactSourceConfig,
-  brand: BrandId,
   locale: Locale,
   options: ListOptions
 ): LegacyContactSourceOption[] {
   const legacyKind = (id: string): LegacyContactSourceOption['kind'] =>
-    id === 'misaeng' || id === 'ellieo' ? 'direct' : id === 'referral' || id === 'other' ? id : 'partner'
+    id === 'misaeng' ? 'direct' : id === 'referral' || id === 'other' ? id : 'partner'
   const out: LegacyContactSourceOption[] = []
-  for (const cat of listContactSourceCategories(config, brand, locale, options)) {
+  for (const cat of listContactSourceCategories(config, locale, options)) {
     const stored = config.categories.find((item) => item.id === cat.id)!
     if (cat.options.length === 0) {
       out.push({
@@ -486,17 +476,16 @@ function resolveContactSource(config: ContactSourceConfig, source: unknown, orgI
   return cat.id === STUDENT_ORG_CATEGORY ? null : { source: cat.id, orgId: orgs[0].id }
 }
 
-/** 글쓰기 요청 검증: 이 브랜드의 카테고리(비활성 포함)와 맞아야 한다 */
+/** 글쓰기 요청 검증: 미생 카테고리(비활성 포함)와 맞아야 한다 */
 export function parseContactSourceInput(
   config: ContactSourceConfig,
-  brand: BrandId,
   source: unknown,
   orgId: unknown
 ): ContactSourceValue | null {
   const value = resolveContactSource(config, source, orgId)
   if (!value) return null
   const cat = config.categories.find((item) => item.id === value.source)
-  return cat?.brands.includes(brand) ? value : null
+  return cat?.brands.includes(CONTACT_SOURCE_BRAND) ? value : null
 }
 
 /** 연락 경로를 다 골랐는지 (조직이 있는 카테고리는 picker가 조직을 고른 뒤에야 값을 넣는다) */

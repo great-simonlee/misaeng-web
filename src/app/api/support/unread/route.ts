@@ -1,5 +1,4 @@
 import { getRequestT } from '@lib/i18n/server'
-import { SERVER_SUPPORT_BRAND } from '@lib/support/brand'
 import { supportErrorResponse, supportJson } from '@lib/support/http.server'
 import { userUnreadTotal } from '@lib/support/service.server'
 
@@ -14,7 +13,7 @@ export async function GET(request: Request) {
   try {
     const user = await resolveAuthenticatedUser()
     if (!user?.uid) return supportJson({ count: 0 })
-    return supportJson({ count: await userUnreadTotal(user.uid, SERVER_SUPPORT_BRAND) })
+    return supportJson({ count: await userUnreadTotal(user.uid) })
   } catch (error) {
     return supportErrorResponse(t, error)
   }

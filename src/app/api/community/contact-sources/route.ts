@@ -1,6 +1,5 @@
 import { NextResponse } from 'next/server'
 
-import { BRAND_CONFIG } from '@lib/brand'
 import { CITIES, isCityId } from '@lib/constants/cities'
 import { listContactSourceCategories, listContactSourceOptions } from '@lib/community/contactSources'
 import { getRequestLocale, getT } from '@lib/i18n/server'
@@ -30,8 +29,8 @@ export async function GET(request: Request) {
   }
   if (params.get('v') === '2') {
     return NextResponse.json({
-      categories: listContactSourceCategories(config, BRAND_CONFIG.id, locale, list),
+      categories: listContactSourceCategories(config, locale, list),
     })
   }
-  return NextResponse.json({ options: listContactSourceOptions(config, BRAND_CONFIG.id, locale, list) })
+  return NextResponse.json({ options: listContactSourceOptions(config, locale, list) })
 }

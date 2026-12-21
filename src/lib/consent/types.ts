@@ -1,11 +1,10 @@
-import type { BrandId } from '@lib/brand'
 import type { Locale } from '@lib/i18n/locales'
 
 /** 동의 화면을 보여 준 언어 (사용자가 실제로 읽은 언어). 법적 기준은 항상 영문본이다. */
 export type ConsentUiLanguage = Locale
 
-/** 동의한 사이트 */
-export type ConsentBrand = BrandId
+/** 동의한 사이트. 새 기록은 항상 misaeng (예전 기록에는 종료한 다른 브랜드가 남아 있을 수 있다) */
+export type ConsentBrand = string
 
 export type ConsentMethod =
   | 'signup_checkbox'

@@ -31,8 +31,8 @@ Facade hooks never throw; keep the existing `try/catch` around them anyway.
 | Where | Call |
 |---|---|
 | `src/app/api/agent-auth/profile/route.ts` PATCH, after `upsertSupabaseProfile` | if the profile went from incomplete to complete (`isProfileCompleteForPoints(before) === false && isProfileCompleteForPoints(after)`, from `@lib/points/account.server`): `onProfileCompleted(user.uid)` |
-| ellieo-erp, after approving a **workplace** verification (profile `workplaceStatus='approved'` saved) | `POST {web}/api/internal/points/verification` `{ uid, kind: 'work_email', identifier: workEmail }` |
-| ellieo-erp, after approving an **Instagram** verification (profile `instagramVerified`, `instagramReviewedAt` saved) | `POST {web}/api/internal/points/verification` `{ uid, kind: 'instagram', identifier: handle }` (next to the existing `/api/internal/push` call in `misaengPush.js`) |
+| Misaeng ERP Web, after approving a **workplace** verification (profile `workplaceStatus='approved'` saved) | `POST {web}/api/internal/points/verification` `{ uid, kind: 'work_email', identifier: workEmail }` |
+| Misaeng ERP Web, after approving an **Instagram** verification (profile `instagramVerified`, `instagramReviewedAt` saved) | `POST {web}/api/internal/points/verification` `{ uid, kind: 'instagram', identifier: handle }` (next to the existing `/api/internal/push` call in `misaengPush.js`) |
 | Verification-documents feature (other agent), when a review document is approved | `onReviewDocumentVerified({ postId, actor })` → adds / pays the `verified` component |
 | Instagram-code route (`src/app/api/agent-auth/instagram/route.ts`) | nothing: Instagram points are paid on ERP approval only |
 

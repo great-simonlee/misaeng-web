@@ -1,6 +1,5 @@
 import { parseCommunitySpace, profileCommunitySpace } from '@lib/community/space'
 import { getSupabaseProfile } from '@lib/supabase/profile.server'
-import { SERVER_SUPPORT_BRAND } from '@lib/support/brand'
 import { supportJson } from '@lib/support/http.server'
 import { spaceContactFor } from '@lib/support/staffCard.server'
 
@@ -16,7 +15,6 @@ export const dynamic = 'force-dynamic'
  * ignored); signed out → `?space=` (ko, vi, …). Misaeng only; never an error (null when anything is missing).
  */
 export async function GET(request: Request) {
-  if (SERVER_SUPPORT_BRAND !== 'misaeng') return supportJson({ contact: null })
   try {
     const user = await resolveAuthenticatedUser().catch(() => null)
     const space = user?.uid

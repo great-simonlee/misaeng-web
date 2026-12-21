@@ -37,7 +37,6 @@ async function rest(path: string, init: { method: string; body: unknown; prefer?
 
 /** Saves one message. → its id, or null when it could not be saved (logged; the caller still mails). */
 export async function saveContactMessage(input: {
-  brand: 'misaeng' | 'ellieo'
   name: string
   email: string
   message: string
@@ -50,7 +49,7 @@ export async function saveContactMessage(input: {
       method: 'POST',
       prefer: 'return=representation',
       body: {
-        brand: input.brand,
+        brand: 'misaeng',
         name: input.name.slice(0, 100),
         email: input.email.slice(0, 254),
         message: input.message.slice(0, 2000),

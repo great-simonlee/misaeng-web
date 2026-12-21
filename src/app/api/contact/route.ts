@@ -1,6 +1,5 @@
 import { NextResponse } from 'next/server'
 
-import { BRAND_CONFIG } from '@lib/brand'
 import { getClientIp, getClientUserAgent } from '@lib/consent/requestMeta'
 import { saveContactMessage, setContactMailStatus, type ContactSpamReason } from '@lib/contact/store.server'
 import { notifyContactMessage } from '@lib/erp/notifyContactMessage'
@@ -121,7 +120,6 @@ export async function POST(request: Request) {
       : emptyOrJunkReason(message) ||
         (Number.isFinite(elapsedMs) && elapsedMs < MIN_FILL_MS ? 'too_fast' : null)
   const saved = await saveContactMessage({
-    brand: BRAND_CONFIG.id === 'ellieo' ? 'ellieo' : 'misaeng',
     name,
     email,
     message,

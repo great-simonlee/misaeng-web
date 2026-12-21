@@ -34,7 +34,7 @@ export function pointsErrorResponse(t: Translate, error: unknown, fallbackKey = 
 }
 
 /**
- * Server-to-server auth for ellieo-erp: header `x-internal-secret: $INTERNAL_POINTS_SECRET`
+ * Server-to-server auth for Misaeng ERP Web: header `x-internal-secret: $INTERNAL_POINTS_SECRET`
  * (falls back to INTERNAL_PUSH_SECRET, the secret /api/internal/push already uses).
  */
 export function isInternalAuthorized(request: Request) {

@@ -1,5 +1,5 @@
 import { getRequestT } from '@lib/i18n/server'
-import { SERVER_SUPPORT_BRAND } from '@lib/support/brand'
+import { SUPPORT_BRAND } from '@lib/support/brand'
 import { supportErrorResponse, supportJson } from '@lib/support/http.server'
 import { realtimeClientConfig, userTopic } from '@lib/support/realtime.server'
 import { supportRest, eq } from '@lib/support/rest.server'
@@ -25,7 +25,7 @@ export async function GET(request: Request) {
     const open = conversation
       ? /^[0-9a-f-]{36}$/i.test(conversation)
         ? await supportRest<{ id: string }[]>(
-            `support_conversations?id=${eq(conversation)}&user_uid=${eq(user.uid)}&brand=${eq(SERVER_SUPPORT_BRAND)}&select=id&limit=1`,
+            `support_conversations?id=${eq(conversation)}&user_uid=${eq(user.uid)}&brand=${eq(SUPPORT_BRAND)}&select=id&limit=1`,
           )
         : []
       : await supportRest<{ id: string }[]>(

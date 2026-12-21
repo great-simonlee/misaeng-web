@@ -1,8 +1,7 @@
 import { isApnsConfigured, sendApns, type ApnsEnvironment } from '@lib/push/apns.server'
 
-import { staffBrandPrefix } from './brand'
 import { inList, supportRest } from './rest.server'
-import type { HousingProfile, SupportBrand } from './types'
+import type { HousingProfile } from './types'
 
 /**
  * Push to the "Misaeng ERP" staff app (APNs, same team key as the user app, topic STAFF_APNS_BUNDLE_ID).
@@ -32,8 +31,6 @@ export type StaffPush = {
    * built by its Notification Service Extension from these fields. `avatarUrl` = the user's profile photo, if any.
    */
   sender?: { id: string; name: string; avatarUrl?: string | null }
-  /** Brand of the conversation: Ellieo titles get an "[Ellieo] " prefix (Misaeng unchanged). */
-  brand?: SupportBrand | string | null
 }
 
 /** `review`: a new job review through a partner. */
@@ -66,7 +63,7 @@ export async function sendStaffPush(
       return none
     }
     const payload = {
-      title: `${staffBrandPrefix(message.brand)}${message.title}`,
+      title: message.title,
       subtitle: message.subtitle,
       body: message.body,
       threadId: message.threadId,

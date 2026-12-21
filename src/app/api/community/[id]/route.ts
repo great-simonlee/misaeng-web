@@ -8,7 +8,6 @@ import { apiErrorMessage } from '@lib/i18n/apiError'
 import { formatNumber } from '@lib/i18n/format'
 import { getRequestContentLocale, getRequestLocale, getRequestT, getT } from '@lib/i18n/server'
 
-import { BRAND_CONFIG } from '@lib/brand'
 import { parseContactSourceInput } from '@lib/community/contactSources'
 import { getContactSourceConfig } from '@lib/supabase/contactSources.server'
 import { resolveAuthenticatedUser } from '../../agent-auth/lib/authHelpers'
@@ -494,7 +493,6 @@ export async function PATCH(request: Request, context: RouteContext) {
   const jobReviewSource = asksContactSource
     ? parseContactSourceInput(
         await getContactSourceConfig(),
-        BRAND_CONFIG.id,
         body.jobReviewSource,
         body.jobReviewSourceOrgId,
       )

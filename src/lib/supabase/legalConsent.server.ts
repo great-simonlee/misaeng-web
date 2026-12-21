@@ -1,4 +1,3 @@
-import { BRAND } from '@lib/brand'
 import { DEFAULT_POLICY } from '@lib/consent/copy'
 import type {
   ConsentLog,
@@ -13,15 +12,15 @@ import { isConsentUiLanguage } from '@lib/consent/copy'
 const DEFAULT_BUCKET = 'housing'
 const FALLBACK_BUCKET = 'avatars'
 /**
- * Misaeng and Ellieo share members but not their legal texts (2026-11-26): each brand has its own policy and its own
- * "latest consent" pointer, so agreeing on one site never re-asks (or wrongly satisfies) the other. Misaeng keeps the
- * original paths; Ellieo reads/writes legal/ellieo/…. The shared legacy pointer is still read as a fallback when the
- * record there was made on the same brand.
+ * Members are shared with a retired brand that had its own legal texts (2026-11-26), so Misaeng keeps its own
+ * "latest consent" pointer (legal/misaeng/consent-latest/…) and only counts consents given on Misaeng. The shared
+ * legacy pointer is still read as a fallback when the record there was made on Misaeng.
  */
-const POLICY_PATH = BRAND === 'ellieo' ? 'legal/ellieo/policy.json' : 'legal/policy.json'
+const CONSENT_BRAND = 'misaeng'
+const POLICY_PATH = 'legal/policy.json'
 const LOG_PREFIX = 'legal/consent-logs/'
 const LATEST_PREFIX = 'legal/consent-latest/'
-const BRAND_LATEST_PREFIX = `legal/${BRAND}/consent-latest/`
+const BRAND_LATEST_PREFIX = `legal/${CONSENT_BRAND}/consent-latest/`
 const WRITE_LOG_PREFIX = 'legal/write-consent-logs/'
 const WRITE_LATEST_PREFIX = 'legal/write-consent-latest/'
 
@@ -168,7 +167,7 @@ function normalizeLog(raw: unknown): ConsentLog | null {
           : null,
     consent_method: (method || 'signup_checkbox') as ConsentMethod,
     ui_language: isConsentUiLanguage(uiLanguage) ? uiLanguage : 'en',
-    brand: data.brand === 'ellieo' ? 'ellieo' : 'misaeng',
+    brand: typeof data.brand === 'string' && data.brand ? data.brand : CONSENT_BRAND,
   }
 }
 
@@ -225,7 +224,7 @@ export async function getLatestConsent(userId: string): Promise<ConsentLog | nul
   if (own) return own
   // Before brand pointers: the shared pointer counts only if it was written on this brand.
   const legacy = normalizeLog(await fetchJsonObject(bucket, latestObjectPath(id)))
-  return legacy && legacy.brand === BRAND ? legacy : null
+  return legacy && legacy.brand === CONSENT_BRAND ? legacy : null
 }
 
 export function needsReconsent(
@@ -297,14 +296,14 @@ export async function appendConsentLog(input: {
     user_agent: input.userAgent || null,
     consent_method: input.consentMethod,
     ui_language: input.uiLanguage,
-    brand: BRAND,
+    brand: CONSENT_BRAND,
   }
 
   const bucket = await resolveBucket()
   await upsertJsonObject(bucket, logObjectPath(id), log)
   await upsertJsonObject(bucket, brandLatestObjectPath(log.user_id), log)
-  // Misaeng also keeps the shared pointer (older readers); Ellieo never overwrites it.
-  if (BRAND === 'misaeng') await upsertJsonObject(bucket, latestObjectPath(log.user_id), log)
+  // Also the shared pointer (older readers)
+  await upsertJsonObject(bucket, latestObjectPath(log.user_id), log)
   return log
 }
 

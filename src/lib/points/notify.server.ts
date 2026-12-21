@@ -1,4 +1,3 @@
-import { BRAND } from '@lib/brand'
 import { notifyUsers, previewText } from '@lib/push/notify.server'
 import type { Translate } from '@lib/i18n/translate'
 
@@ -7,7 +6,7 @@ import type { Translate } from '@lib/i18n/translate'
  * Texts: api.points.push.* ; the points name comes from the `points` namespace.
  */
 
-export const POINTS_NAME_KEY = BRAND === 'ellieo' ? 'points.nameEllieo' : 'points.name'
+export const POINTS_NAME_KEY = 'points.name'
 
 function reasonLabel(t: Translate, reason: string) {
   const key = `points.reasons.${reason}`

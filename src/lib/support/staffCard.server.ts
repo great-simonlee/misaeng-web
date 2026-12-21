@@ -22,7 +22,7 @@ async function agentProfiles(emails: string[]) {
  * (support_staff, avatars, staff.roles, licensed agents), cached a minute. Key = assignee email. Never throws: a
  * failed lookup leaves that assignee out (the conversation then shows `staff: null`).
  */
-export async function staffCardsFor(rows: Pick<ConversationRow, 'assignee_email' | 'brand'>[]): Promise<Map<string, StaffCard>> {
+export async function staffCardsFor(rows: Pick<ConversationRow, 'assignee_email'>[]): Promise<Map<string, StaffCard>> {
   const out = new Map<string, StaffCard>()
   const assignees = [...new Set(rows.map((r) => normalizeEmail(r.assignee_email)).filter(Boolean))].sort()
   if (!assignees.length) return out
@@ -35,14 +35,13 @@ export async function staffCardsFor(rows: Pick<ConversationRow, 'assignee_email'
     const roles = settings['staff.roles']
     const agentEmails = [...new Set(assignees.map((e) => roles[e]?.licensedAgent).filter((e): e is string => Boolean(e)))].sort()
     const agents = await agentProfiles(agentEmails)
-    const brandOf = new Map(rows.map((r) => [normalizeEmail(r.assignee_email), r.brand]))
     for (const email of assignees) {
       const role = roles[email] ?? null
       const agent = role?.licensedAgent ? (agents.get(role.licensedAgent) ?? null) : null
       out.set(
         email,
         buildStaffCard({
-          name: staffSenderName(staff.get(email)?.display_name, email, brandOf.get(email)),
+          name: staffSenderName(staff.get(email)?.display_name, email),
           avatar: avatars.get(email) ?? null,
           role,
           agent,
@@ -60,7 +59,7 @@ const contactCache = new TtlCache<SpaceContact | null>(60_000, 20)
 
 /**
  * The community assignee a member of this space sees under the licensed agent on a listing (owner 2026-12-17),
- * cached a minute per space. Misaeng only (Ellieo's settings have no space assignees). Never throws: null.
+ * cached a minute per space. Never throws: null.
  */
 export async function spaceContactFor(space: string | null): Promise<SpaceContact | null> {
   if (!space) return null

@@ -2,7 +2,6 @@ import { isStatusEmployerCategoryLabel } from '@lib/constants/statusEmployer'
 import { after, NextResponse } from 'next/server'
 import { notifyJobReviewCreated } from '@lib/erp/notifyJobReview'
 import { autoTranslateAfterSave } from '@lib/translations/autoTranslate.server'
-import { BRAND_CONFIG } from '@lib/brand'
 import { parseContactSourceInput } from '@lib/community/contactSources'
 import { getContactSourceConfig } from '@lib/supabase/contactSources.server'
 
@@ -223,7 +222,6 @@ export async function POST(request: Request) {
   const jobReviewIndustry = String(body.jobReviewIndustry || '').trim() || null
   const jobReviewSource = parseContactSourceInput(
     await getContactSourceConfig(),
-    BRAND_CONFIG.id,
     body.jobReviewSource,
     body.jobReviewSourceOrgId,
   )

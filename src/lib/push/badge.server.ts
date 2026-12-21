@@ -1,4 +1,3 @@
-import { SERVER_SUPPORT_BRAND } from '@lib/support/brand'
 import { userUnreadTotal } from '@lib/support/service.server'
 import { unreadCount } from './inbox.server'
 
@@ -9,7 +8,7 @@ import { unreadCount } from './inbox.server'
 export async function appBadgeCount(uid: string): Promise<number> {
   const [notifications, messages] = await Promise.all([
     unreadCount(uid).catch(() => 0),
-    userUnreadTotal(uid, SERVER_SUPPORT_BRAND).catch(() => 0),
+    userUnreadTotal(uid).catch(() => 0),
   ])
   return notifications + messages
 }

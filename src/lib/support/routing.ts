@@ -96,9 +96,8 @@ export function staffFirstName(displayName: string | null | undefined, email: st
 }
 
 /** "Mimi · Misaeng": the name staff messages carry (ERP staffDisplayName: first name · brand). */
-export function staffSenderName(displayName: string | null | undefined, email: string, brand: string | null | undefined) {
-  const label = brand === 'ellieo' ? 'Ellieo' : 'Misaeng'
-  return `${staffFirstName(displayName, email) || label} · ${label}`
+export function staffSenderName(displayName: string | null | undefined, email: string) {
+  return `${staffFirstName(displayName, email) || 'Misaeng'} · Misaeng`
 }
 
 // MARK: - Community contact (listing detail, owner 2026-12-17)

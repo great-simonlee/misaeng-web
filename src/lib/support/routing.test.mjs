@@ -61,8 +61,8 @@ test('license labels', () => {
 })
 
 test('staff sender name', () => {
-  assert.equal(staffSenderName('mimi Nguyen', 'mimi@misaeng.com', 'misaeng'), 'Mimi · Misaeng')
-  assert.equal(staffSenderName(null, 'simon@misaeng.com', 'ellieo'), 'Simon · Ellieo')
+  assert.equal(staffSenderName('mimi Nguyen', 'mimi@misaeng.com'), 'Mimi · Misaeng')
+  assert.equal(staffSenderName(null, 'simon@misaeng.com'), 'Simon · Misaeng')
 })
 
 test('staff card', () => {

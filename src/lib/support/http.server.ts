@@ -97,7 +97,7 @@ function incomeKey(thousands: number): HousingProfile['income'] {
 
 /**
  * Cleans the housing form (spec §4.1, §15). Returns null when a required field is missing.
- * `required: false` (Ellieo web board inquiry): keeps whatever valid details were given, nothing is required.
+ * `required: false` (전문가 상담): keeps whatever valid details were given, nothing is required.
  */
 export function parseHousingProfile(input: unknown, { required: checkRequired = true }: { required?: boolean } = {}): HousingProfile | null {
   const raw = (input && typeof input === 'object' ? input : {}) as Record<string, unknown>

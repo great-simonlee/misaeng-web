@@ -17,7 +17,7 @@ export const runtime = 'nodejs'
 export const dynamic = 'force-dynamic'
 
 /**
- * Pushes triggered by ellieo-erp (server to server). Header `x-internal-secret: $INTERNAL_PUSH_SECRET`.
+ * Pushes triggered by Misaeng ERP Web (server to server). Header `x-internal-secret: $INTERNAL_PUSH_SECRET`.
  * { type: 'posting', postingId }                         — a posting was approved → followers of its company
  * { type: 'credit', uid, amount, balance, reason?, label? } — credits awarded by an admin
  * { type: 'verification', uid, kind: 'instagram', result: 'approved' | 'rejected' } — a verification was reviewed
@@ -67,7 +67,7 @@ export async function POST(request: Request) {
     }
     if (!isEmailConfigured()) return NextResponse.json({ sent: false, error: 'RESEND_API_KEY is not set.' })
     try {
-      await sendEmail({ to, subject, text, html: html || `<pre>${text.replace(/</g, '&lt;')}</pre>`, brand: 'misaeng' })
+      await sendEmail({ to, subject, text, html: html || `<pre>${text.replace(/</g, '&lt;')}</pre>` })
       return NextResponse.json({ sent: true })
     } catch (error) {
       return NextResponse.json({ sent: false, error: (error as Error)?.message || 'send failed' })

@@ -69,7 +69,7 @@ export const POINT_RULE_DEFAULTS = {
 
   // 4.1 spending (active)
   'spend.review_unlock': { value: 10, enabled: true, public: true, description: 'Interview/job and visa reviews. Food is always free' },
-  'quota.free_unlocks_lifetime': { value: 5, enabled: true, public: true, description: 'Lifetime free unlocks per account (Misaeng + Ellieo)' },
+  'quota.free_unlocks_lifetime': { value: 5, enabled: true, public: true, description: 'Lifetime free unlocks per account' },
   'spend.coffee_chat': { value: 120, enabled: true, public: true, description: 'Held on request, captured on completion / no-show, released on cancel / decline / expiry' },
   'cap.coffee_chat_monthly': { value: 1, enabled: true, public: true, description: 'Coffee chat requests per month (legacy limit)' },
   'spend.review_question': { value: 30, enabled: true, public: true, description: 'Per private question to an interview/job review author. Held on send, captured on answer, released when declined or unanswered in 7 days' },

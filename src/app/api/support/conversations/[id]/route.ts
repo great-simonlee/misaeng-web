@@ -1,5 +1,5 @@
 import { getRequestT } from '@lib/i18n/server'
-import { supportBrand, SERVER_SUPPORT_BRAND } from '@lib/support/brand'
+import { isSupportBrandRow } from '@lib/support/brand'
 import { staffAvatars } from '@lib/support/staffAvatars.server'
 import { staffCardsFor } from '@lib/support/staffCard.server'
 import { supportErrorResponse, supportJson, toUserConversation, toUserMessage } from '@lib/support/http.server'
@@ -18,7 +18,7 @@ export async function GET(request: Request, context: { params: Promise<{ id: str
     if (!user?.uid) return supportJson({ error: t('common.loginRequired') }, 401)
     const { id } = await context.params
     const row = await getConversation(id)
-    if (!row || row.user_uid !== user.uid || supportBrand(row.brand) !== SERVER_SUPPORT_BRAND) return supportJson({ error: t('support.notFound') }, 404)
+    if (!row || row.user_uid !== user.uid || !isSupportBrandRow(row.brand)) return supportJson({ error: t('support.notFound') }, 404)
     const [messages, avatars, cards] = await Promise.all([listMessages(row.id), staffAvatars(), staffCardsFor([row])])
     await markUserRead(row)
     return supportJson({ conversation: { ...toUserConversation(row, cards), unread: 0 }, messages: messages.map((m) => toUserMessage(m, avatars)) })
