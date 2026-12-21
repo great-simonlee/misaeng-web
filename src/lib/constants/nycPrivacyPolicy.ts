@@ -1,15 +1,15 @@
 import type { LegalDocument } from '@lib/constants/legalDocument'
 
-/** Misaeng · Ellieo Privacy Policy (apps + misaeng.com) — English controls; Korean and Vietnamese are convenience translations */
+/** Misaeng Privacy Policy (apps + misaeng.com) — English controls; Korean and Vietnamese are convenience translations */
 export const NYC_PRIVACY_POLICY: LegalDocument = {
   eyebrow: 'LEGAL',
   title: 'Privacy Policy',
   titleKo: '개인정보처리방침',
-  version: '2026-11-24',
-  lastUpdated: 'November 24, 2026',
-  lastUpdatedKo: '2026년 11월 24일',
-  effectiveDate: 'November 24, 2026',
-  effectiveDateKo: '2026년 11월 24일',
+  version: '2026-12-21',
+  lastUpdated: 'December 21, 2026',
+  lastUpdatedKo: '2026년 12월 21일',
+  effectiveDate: 'December 21, 2026',
+  effectiveDateKo: '2026년 12월 21일',
   contactEmail: 'info@misaeng.com',
   companyName: 'Misaeng LLC',
   companyAddress:
@@ -20,8 +20,8 @@ export const NYC_PRIVACY_POLICY: LegalDocument = {
   },
   intro: [
     {
-      en: 'Misaeng LLC (“Company,” “we,” “us,” or “Misaeng”) provides this Privacy Policy (the “Policy”) to explain how we collect, use, store, and share personal information in connection with the Misaeng mobile apps for iOS and Android, the misaeng.com websites (including our New York and Boston communities), the multilingual edition Ellieo, and related services (the “Services”). Misaeng and Ellieo share one account system and one database, so this Policy applies to both.',
-      ko: 'Misaeng LLC(이하 “회사”, “당사”, “Misaeng”)는 iOS · Android용 미생 모바일 앱, misaeng.com 웹사이트(뉴욕 · 보스턴 커뮤니티 포함), 다국어 서비스 Ellieo 및 관련 서비스(이하 “서비스”)를 제공하면서 이용자의 개인정보를 소중히 다루기 위해 본 개인정보처리방침(이하 “본 방침”)을 공개합니다. 미생과 Ellieo는 하나의 계정 체계와 데이터베이스를 공유하므로 본 방침은 두 서비스 모두에 적용됩니다.',
+      en: 'Misaeng LLC (“Company,” “we,” “us,” or “Misaeng”) provides this Privacy Policy (the “Policy”) to explain how we collect, use, store, and share personal information in connection with the Misaeng mobile apps for iOS and Android, the misaeng.com websites (including our New York and Boston communities), and related services (the “Services”).',
+      ko: 'Misaeng LLC(이하 “회사”, “당사”, “Misaeng”)는 iOS · Android용 미생 모바일 앱, misaeng.com 웹사이트(뉴욕 · 보스턴 커뮤니티 포함) 및 관련 서비스(이하 “서비스”)를 제공하면서 이용자의 개인정보를 소중히 다루기 위해 본 개인정보처리방침(이하 “본 방침”)을 공개합니다.',
     },
     {
       en: 'This Policy describes what information we collect, how we use it, what choices and rights you may have, and how to contact us. In some cases, continued use of the Services may be treated as acceptance of the processing described here. If you do not agree, please stop using the Services.',
@@ -357,8 +357,8 @@ export const NYC_PRIVACY_POLICY: LegalDocument = {
           type: 'ul',
           items: [
             {
-              en: 'Listings—including photos, price, accepted payment methods, status, view count, ZIP code, and the approximate area on a map—are visible to other Users of Misaeng NYC and Ellieo, and to anyone who opens a shared link to the listing, together with your display name and profile photo. Listings may be shown in translation.',
-              ko: '등록 글(사진, 가격, 받는 결제 방법, 거래 상태, 조회수, ZIP 코드, 지도상의 대략적인 지역 포함)은 이용자의 표시 이름 · 프로필 사진과 함께 Misaeng NYC와 Ellieo의 다른 이용자, 그리고 공유된 링크를 연 누구에게나 보일 수 있으며, 번역문으로 표시될 수 있습니다.',
+              en: 'Listings—including photos, price, accepted payment methods, status, view count, ZIP code, and the approximate area on a map—are visible to other Users of Misaeng NYC, and to anyone who opens a shared link to the listing, together with your display name and profile photo. Listings may be shown in translation.',
+              ko: '등록 글(사진, 가격, 받는 결제 방법, 거래 상태, 조회수, ZIP 코드, 지도상의 대략적인 지역 포함)은 이용자의 표시 이름 · 프로필 사진과 함께 Misaeng NYC의 다른 이용자, 그리고 공유된 링크를 연 누구에게나 보일 수 있으며, 번역문으로 표시될 수 있습니다.',
             },
             {
               en: 'Inquiry messages are visible only to the buyer and the seller in that conversation (each sees the other’s display name and profile photo), and to the Company where needed to operate the Services, review reports, prevent fraud, or comply with law.',
@@ -454,8 +454,8 @@ export const NYC_PRIVACY_POLICY: LegalDocument = {
               ko: '게시 · 댓글 · 찜 · 알림 · 검색 등 커뮤니티 기능 제공',
             },
             {
-              en: 'Translating posts, comments, and listings into other languages and showing them on Misaeng NYC and Ellieo in your preferred language (see the Terms of Use, Section 6)',
-              ko: '게시물 · 댓글 · 매물을 다른 언어로 번역하여 Misaeng NYC와 Ellieo에서 이용자의 선호 언어로 표시(이용약관 제6조 참고)',
+              en: 'Translating posts, comments, and listings into other languages and showing them on Misaeng NYC in your preferred language (see the Terms of Use, Section 6)',
+              ko: '게시물 · 댓글 · 매물을 다른 언어로 번역하여 Misaeng NYC에서 이용자의 선호 언어로 표시(이용약관 제6조 참고)',
             },
             {
               en: 'Managing School Email Verification and posting permissions',
@@ -607,11 +607,11 @@ export const NYC_PRIVACY_POLICY: LegalDocument = {
               ko: 'Supabase, Inc.(미국): 데이터베이스, 로그인, 파일 저장(계정, 프로필, 게시물, 사진, 인증 서류). 보관 기간은 제10조와 같습니다.',
             },
             {
-              en: 'Amazon Web Services, Inc. (United States): servers that run the misaeng.com website and the shared Misaeng/Ellieo account service, including server logs.',
-              ko: 'Amazon Web Services, Inc.(미국): misaeng.com 웹사이트와 미생 · Ellieo 공용 계정 서비스를 운영하는 서버(서버 로그 포함).',
+              en: 'Amazon Web Services, Inc. (United States): servers for an older part of our sign-in service that confirms a returning member’s previous password once, which we are retiring, including server logs.',
+              ko: 'Amazon Web Services, Inc.(미국): 기존 회원의 이전 비밀번호를 한 번 확인하는, 종료 예정인 이전 로그인 서비스용 서버(서버 로그 포함).',
             },
             {
-              en: 'Vercel Inc. (United States): hosting for our internal administration tools that staff use to review reports, verifications, and support requests.',
+              en: 'Vercel Inc. (United States): hosting for the misaeng.com website and its server functions and scheduled tasks (including server logs), and for our internal administration tools that staff use to review reports, verifications, and support requests.',
               ko: 'Vercel Inc.(미국): 신고 · 인증 · 문의 검토에 쓰는 내부 관리 도구의 호스팅.',
             },
             {
@@ -754,8 +754,8 @@ export const NYC_PRIVACY_POLICY: LegalDocument = {
         },
         {
           type: 'p',
-          en: 'Account deletion. You can delete your account at any time in the app (Profile > Delete account) or on the website (My Page). When you do, we immediately clear your profile and delete your verification information and documents, push tokens and alert settings, notifications, saved posts, your mentor card, roommate/sublet posts, Marketplace listings (with their photos), and Marketplace conversations you are part of. Open Coffee Chats and pending Career Questions are canceled (points on hold are released). Your other posts and comments stay so that discussions remain readable, but they are shown as “Deleted user” without your name, photo, or badges. Web (Stripe) Premium subscriptions are canceled at the same time; App Store subscriptions are not canceled automatically, so cancel them first in iPhone Settings > Apple ID > Subscriptions. If you used Sign in with Apple, we revoke the connection with Apple. Your Misaeng account and the Ellieo account that shares it are deleted together. Copies in backups are overwritten within 30 days. We keep a minimal record that the account was deleted, the versions of the Terms and Privacy Policy you accepted, and records we must keep by law (such as payment and tax records).',
-          ko: '계정 삭제. 앱(프로필 > 회원 탈퇴) 또는 웹사이트(마이페이지)에서 언제든 계정을 삭제할 수 있습니다. 삭제하면 프로필을 즉시 비우고, 인증 정보와 서류, 푸시 토큰과 알림 설정, 알림, 저장한 글, 멘토 카드, 룸메이트 · 서블렛 글, 중고거래 등록 글(사진 포함), 참여한 중고거래 대화를 삭제합니다. 진행 중인 커피챗과 답변 대기 중인 커리어 질문은 취소되며(보류된 포인트는 해제) 그 밖의 게시글과 댓글은 대화 흐름을 위해 남지만 이름 · 사진 · 배지 없이 “탈퇴한 회원”으로 표시됩니다. 웹(Stripe) Premium 구독은 함께 해지되며, App Store 구독은 자동으로 해지되지 않으므로 먼저 iPhone 설정 > Apple ID > 구독에서 해지해 주세요. Apple로 로그인을 사용했다면 Apple과의 연결을 해제합니다. 미생 계정과 같은 계정을 쓰는 Ellieo 계정도 함께 삭제됩니다. 백업 사본은 30일 이내에 덮어써집니다. 계정이 삭제되었다는 최소한의 기록, 동의한 이용약관 · 개인정보처리방침 버전, 결제 · 세무 기록 등 법령상 보관 의무가 있는 기록은 보관합니다.',
+          en: 'Account deletion. You can delete your account at any time in the app (Profile > Delete account) or on the website (My Page). When you do, we immediately clear your profile and delete your verification information and documents, push tokens and alert settings, notifications, saved posts, your mentor card, roommate/sublet posts, Marketplace listings (with their photos), and Marketplace conversations you are part of. Open Coffee Chats and pending Career Questions are canceled (points on hold are released). Your other posts and comments stay so that discussions remain readable, but they are shown as “Deleted user” without your name, photo, or badges. Web (Stripe) Premium subscriptions are canceled at the same time; App Store subscriptions are not canceled automatically, so cancel them first in iPhone Settings > Apple ID > Subscriptions. If you used Sign in with Apple, we revoke the connection with Apple. Copies in backups are overwritten within 30 days. We keep a minimal record that the account was deleted, the versions of the Terms and Privacy Policy you accepted, and records we must keep by law (such as payment and tax records).',
+          ko: '계정 삭제. 앱(프로필 > 회원 탈퇴) 또는 웹사이트(마이페이지)에서 언제든 계정을 삭제할 수 있습니다. 삭제하면 프로필을 즉시 비우고, 인증 정보와 서류, 푸시 토큰과 알림 설정, 알림, 저장한 글, 멘토 카드, 룸메이트 · 서블렛 글, 중고거래 등록 글(사진 포함), 참여한 중고거래 대화를 삭제합니다. 진행 중인 커피챗과 답변 대기 중인 커리어 질문은 취소되며(보류된 포인트는 해제) 그 밖의 게시글과 댓글은 대화 흐름을 위해 남지만 이름 · 사진 · 배지 없이 “탈퇴한 회원”으로 표시됩니다. 웹(Stripe) Premium 구독은 함께 해지되며, App Store 구독은 자동으로 해지되지 않으므로 먼저 iPhone 설정 > Apple ID > 구독에서 해지해 주세요. Apple로 로그인을 사용했다면 Apple과의 연결을 해제합니다. 백업 사본은 30일 이내에 덮어써집니다. 계정이 삭제되었다는 최소한의 기록, 동의한 이용약관 · 개인정보처리방침 버전, 결제 · 세무 기록 등 법령상 보관 의무가 있는 기록은 보관합니다.',
         },
         {
           type: 'p',

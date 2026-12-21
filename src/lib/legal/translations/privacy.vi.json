@@ -2,7 +2,6 @@
   "texts": {
     "2526541f": "Chính sách Quyền riêng tư",
     "49a755fe": "Bản tiếng Anh của Chính sách Quyền riêng tư này là bản chính thức và có giá trị quyết định. Các bản bằng ngôn ngữ khác (tiếng Hàn, tiếng Việt, tiếng Nhật, tiếng Trung giản thể, tiếng Trung phồn thể và tiếng Indonesia) là bản dịch tham khảo chỉ được cung cấp nhằm mục đích thuận tiện. Trường hợp có bất kỳ mâu thuẫn hoặc không thống nhất nào giữa bản tiếng Anh và bất kỳ bản dịch nào, bản tiếng Anh sẽ được ưu tiên áp dụng.",
-    "68c49d49": "Misaeng LLC (“Công ty”, “chúng tôi” hoặc “Misaeng”) cung cấp Chính sách Quyền riêng tư này (“Chính sách”) để giải thích cách chúng tôi thu thập, sử dụng, lưu trữ và chia sẻ thông tin cá nhân liên quan đến trang web Misaeng NYC, phiên bản đa ngôn ngữ Ellieo của trang web này và các dịch vụ liên quan (“Dịch vụ”). Misaeng NYC và Ellieo sử dụng chung một hệ thống tài khoản và một cơ sở dữ liệu, do đó Chính sách này áp dụng cho cả hai.",
     "ff13b238": "Chính sách này mô tả những thông tin chúng tôi thu thập, cách chúng tôi sử dụng thông tin đó, những lựa chọn và quyền mà bạn có thể có, và cách thức liên hệ với chúng tôi. Trong một số trường hợp, việc tiếp tục sử dụng Dịch vụ có thể được coi là chấp nhận việc xử lý được mô tả tại đây. Nếu bạn không đồng ý, vui lòng ngừng sử dụng Dịch vụ.",
     "b32b3bd4": "Chính sách này được áp dụng cùng với Điều khoản Sử dụng của chúng tôi. Các thuật ngữ được sử dụng tại đây có thể có cùng nghĩa như trong Điều khoản Sử dụng.",
     "17d6b8dc": "1. Chúng tôi là ai",
@@ -50,7 +49,6 @@
     "a0b9cacf": "Thông báo: mã thông báo đẩy (push notification token) của thiết bị bạn, được dùng để thông báo cho bạn về các câu hỏi và tin nhắn mới",
     "ad829122": "Chúng tôi không yêu cầu địa chỉ chính xác của bạn, và chúng tôi không nhận hoặc xử lý thông tin thanh toán (chẳng hạn như thông tin tài khoản ngân hàng, Zelle hoặc Venmo) cho các giao dịch trên Chợ đồ cũ. Việc thanh toán diễn ra trực tiếp giữa các Người dùng bên ngoài Dịch vụ.",
     "b63b0472": "Những gì Người dùng khác có thể thấy:",
-    "b498e753": "Tin đăng—bao gồm ảnh, giá, các phương thức thanh toán được chấp nhận, trạng thái, số lượt xem, mã ZIP và khu vực ước lượng trên bản đồ—được hiển thị cho các Người dùng khác của Misaeng NYC và Ellieo, và cho bất kỳ ai mở liên kết được chia sẻ đến tin đăng, cùng với tên hiển thị và ảnh hồ sơ của bạn. Tin đăng có thể được hiển thị dưới dạng bản dịch.",
     "85734ca1": "Tin nhắn hỏi đáp chỉ hiển thị cho người mua và người bán trong cuộc trò chuyện đó (mỗi bên thấy tên hiển thị và ảnh hồ sơ của bên kia), và cho Công ty khi cần thiết để vận hành Dịch vụ, xem xét báo cáo, ngăn chặn gian lận hoặc tuân thủ pháp luật.",
     "67b1f7f4": "Bất kỳ nội dung nào bạn viết trong tin đăng hoặc tin nhắn, bao gồm thông tin liên hệ, đều có thể được phía bên kia nhìn thấy. Không đưa vào số điện thoại, địa chỉ email, ID ứng dụng nhắn tin hoặc địa chỉ nhà.",
     "e6cbc5e1": "Nhà cung cấp bản đồ và vị trí:",
@@ -60,7 +58,6 @@
     "6af2f103": "Chúng tôi sử dụng thông tin thu thập được cho các mục đích sau:",
     "98d5d585": "Tạo và xác thực tài khoản, duy trì phiên và cung cấp Trang của tôi",
     "d8a2270f": "Cung cấp các tính năng cộng đồng như bài đăng, bình luận, lưu, thông báo và tìm kiếm",
-    "c31d9d9e": "Dịch bài đăng, bình luận và tin đăng sang ngôn ngữ khác và hiển thị chúng trên Misaeng NYC và Ellieo bằng ngôn ngữ ưu tiên của bạn (xem Điều khoản Sử dụng, Mục 6)",
     "04e8df29": "Quản lý Xác minh Email Trường học và quyền đăng bài",
     "dd4d2ab5": "Hỗ trợ các tính năng duyệt xem/gửi tin Nhà ở và ở ghép",
     "34169e43": "Vận hành Chợ đồ cũ: hiển thị tin đăng và khu vực giao dịch ước lượng, gửi tin nhắn hỏi đáp và thông báo, và điều tra các báo cáo về gian lận hoặc lạm dụng (xem Mục 5)",
@@ -149,6 +146,8 @@
     "6b5836f3": "Tài khoản phụ huynh: nếu bạn tham gia qua đường liên kết mời phụ huynh của một sinh viên, tài khoản của bạn là tài khoản phụ huynh được liên kết với sinh viên đã mời. Chúng tôi lưu giữ thông tin liên kết (ai đã mời ai và thời điểm phụ huynh tham gia); quản trị viên có thể xem thông tin này và chúng tôi sử dụng nó để ngăn chặn lạm dụng và trả phần thưởng mời. Tài khoản phụ huynh không thực hiện xác minh trường học hoặc nơi làm việc",
     "33a8caa0": "Các bài viết và bình luận ẩn danh trên bảng Hỏi đáp · Tự do được tạo sau khi tính năng này ra mắt (tháng 11 năm 2026) sẽ hiển thị loại huy hiệu xác minh của tác giả — “Sinh viên”, “Đã xác minh nơi làm việc” hoặc “Phụ huynh”. Chúng không bao giờ hiển thị biệt danh hoặc tên trường của tác giả. Các bài viết và bình luận ẩn danh được tạo trước thay đổi này vẫn hoàn toàn ẩn danh.",
     "fe528b4f": "Giấy tờ xác minh nơi làm việc: bị xóa trong vòng 72 giờ sau khi có quyết định và không muộn hơn 7 ngày sau khi tải lên; chỉ kết quả được lưu giữ. Các bài viết được viết trong khi xác minh nơi làm việc đang được xem xét và vẫn ở chế độ riêng tư sau khi bị từ chối sẽ bị xóa 30 ngày sau khi bị từ chối",
-    "6ec5cb0f": "Thông tin liên kết tài khoản phụ huynh: trong thời gian cả hai tài khoản còn tồn tại, và một khoảng thời gian hợp lý sau đó khi cần thiết cho việc ngăn chặn lạm dụng và hồ sơ phần thưởng"
+    "6ec5cb0f": "Thông tin liên kết tài khoản phụ huynh: trong thời gian cả hai tài khoản còn tồn tại, và một khoảng thời gian hợp lý sau đó khi cần thiết cho việc ngăn chặn lạm dụng và hồ sơ phần thưởng",
+    "0a1096e3": "Dịch bài đăng, bình luận và tin đăng sang ngôn ngữ khác và hiển thị chúng trên Misaeng NYC bằng ngôn ngữ ưu tiên của bạn (xem Điều khoản Sử dụng, Mục 6)",
+    "64cd47a4": "Tin đăng—bao gồm ảnh, giá, các phương thức thanh toán được chấp nhận, trạng thái, số lượt xem, mã ZIP và khu vực ước lượng trên bản đồ—được hiển thị cho các Người dùng khác của Misaeng NYC, và cho bất kỳ ai mở liên kết được chia sẻ đến tin đăng, cùng với tên hiển thị và ảnh hồ sơ của bạn. Tin đăng có thể được hiển thị dưới dạng bản dịch."
   }
 }

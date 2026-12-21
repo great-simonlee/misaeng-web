@@ -1,15 +1,15 @@
 import type { LegalDocument } from '@lib/constants/legalDocument'
 
-/** Misaeng · Ellieo Terms of Use (apps + misaeng.com) — English controls; Korean and Vietnamese are convenience translations */
+/** Misaeng Terms of Use (apps + misaeng.com) — English controls; Korean and Vietnamese are convenience translations */
 export const NYC_TERMS_OF_USE: LegalDocument = {
   eyebrow: 'LEGAL',
   title: 'Terms of Use',
   titleKo: '이용약관',
-  version: '2026-11-24',
-  lastUpdated: 'November 24, 2026',
-  lastUpdatedKo: '2026년 11월 24일',
-  effectiveDate: 'November 24, 2026',
-  effectiveDateKo: '2026년 11월 24일',
+  version: '2026-12-21',
+  lastUpdated: 'December 21, 2026',
+  lastUpdatedKo: '2026년 12월 21일',
+  effectiveDate: 'December 21, 2026',
+  effectiveDateKo: '2026년 12월 21일',
   contactEmail: 'info@misaeng.com',
   companyName: 'Misaeng LLC',
   companyAddress:
@@ -20,8 +20,8 @@ export const NYC_TERMS_OF_USE: LegalDocument = {
   },
   intro: [
     {
-      en: 'These Terms of Use (the “Terms”) govern your access to and use of the Misaeng mobile apps for iOS and Android, the misaeng.com websites (including our New York and Boston communities), and related online services operated by Misaeng LLC (“Company,” “we,” “us,” or “Misaeng”), including the community platform for international students and professionals known as “Misaeng” and its multilingual edition “Ellieo” (collectively, the “Services”). Misaeng and Ellieo share one account system and the same community Content, so one account works on both, and these Terms apply to both.',
-      ko: '본 이용약관(이하 “본 약관”)은 Misaeng LLC(이하 “회사”, “당사”, “Misaeng”)가 운영하는 iOS · Android용 미생 모바일 앱, misaeng.com 웹사이트(뉴욕 · 보스턴 커뮤니티 포함) 및 관련 온라인 서비스, 특히 유학생 · 직장인을 위한 커뮤니티 플랫폼 “미생(Misaeng)”과 그 다국어 서비스 “Ellieo”(이하 통칭 “서비스”)의 이용 조건과 회사와 이용자 간의 권리 · 의무를 정합니다. 미생과 Ellieo는 하나의 계정 체계와 같은 커뮤니티 게시물을 공유하므로 하나의 계정으로 두 서비스를 모두 이용할 수 있으며, 본 약관은 두 서비스 모두에 적용됩니다.',
+      en: 'These Terms of Use (the “Terms”) govern your access to and use of the Misaeng mobile apps for iOS and Android, the misaeng.com websites (including our New York and Boston communities), and related online services operated by Misaeng LLC (“Company,” “we,” “us,” or “Misaeng”), including the community platform for international students and professionals known as “Misaeng” (collectively, the “Services”).',
+      ko: '본 이용약관(이하 “본 약관”)은 Misaeng LLC(이하 “회사”, “당사”, “Misaeng”)가 운영하는 iOS · Android용 미생 모바일 앱, misaeng.com 웹사이트(뉴욕 · 보스턴 커뮤니티 포함) 및 관련 온라인 서비스, 특히 유학생 · 직장인을 위한 커뮤니티 플랫폼 “미생(Misaeng)”(이하 통칭 “서비스”)의 이용 조건과 회사와 이용자 간의 권리 · 의무를 정합니다.',
     },
     {
       en: 'By accessing, browsing, registering for, posting on, commenting on, contacting us through, using Misaeng Points or Premium in, or otherwise using the Services, you acknowledge that you have read, understood, and agree to be bound by these Terms. If you do not agree, do not use the Services.',
@@ -256,8 +256,8 @@ export const NYC_TERMS_OF_USE: LegalDocument = {
               ko: '파트너 · 인플루언서 · 전문 서비스 안내 등 정보성 페이지',
             },
             {
-              en: 'Multilingual access: the Services are offered in several languages, and Content may be shown on both Misaeng NYC and Ellieo in its original language or in translation (see Section 6)',
-              ko: '다국어 이용: 서비스는 여러 언어로 제공되며, 게시물은 원문 또는 번역문으로 Misaeng NYC와 Ellieo 양쪽에 표시될 수 있습니다(제6조 참고)',
+              en: 'Multilingual access: the Services are offered in several languages, and Content may be shown on Misaeng NYC in its original language or in translation (see Section 6)',
+              ko: '다국어 이용: 서비스는 여러 언어로 제공되며, 게시물은 원문 또는 번역문으로 Misaeng NYC에 표시될 수 있습니다(제6조 참고)',
             },
             {
               en: 'Customer inquiries via email, contact forms, social channels, and similar',
@@ -291,8 +291,8 @@ export const NYC_TERMS_OF_USE: LegalDocument = {
           type: 'ul',
           items: [
             {
-              en: 'Subject to these Terms, you retain ownership of your Content. You grant the Company a worldwide, non-exclusive, royalty-free, transferable, and sublicensable license to use, reproduce, modify, translate into other languages (including with automated or AI-assisted tools), distribute, publicly display, and perform your Content, in its original language and in translation, on Misaeng NYC, Ellieo, and related services, as needed to operate, improve, secure, promote, archive, and legally defend the Services.',
-              ko: '게시물의 소유권은 원칙적으로 작성 이용자에게 귀속됩니다. 다만 이용자는 회사에 대해, 서비스 운영 · 개선 · 보안 · 홍보 · 아카이빙 · 법령 대응에 필요한 범위에서 게시물을 원문 및 번역문으로 Misaeng NYC, Ellieo 및 관련 서비스에서 사용 · 복제 · 수정 · 다른 언어로 번역(자동 · AI 보조 도구 이용 포함) · 배포 · 공중송신 · 표시할 수 있는 전 세계적 · 비독점적 · 무상 · 양도 가능한(하위 라이선스 가능) 권한을 부여합니다.',
+              en: 'Subject to these Terms, you retain ownership of your Content. You grant the Company a worldwide, non-exclusive, royalty-free, transferable, and sublicensable license to use, reproduce, modify, translate into other languages (including with automated or AI-assisted tools), distribute, publicly display, and perform your Content, in its original language and in translation, on Misaeng NYC and related services, as needed to operate, improve, secure, promote, archive, and legally defend the Services.',
+              ko: '게시물의 소유권은 원칙적으로 작성 이용자에게 귀속됩니다. 다만 이용자는 회사에 대해, 서비스 운영 · 개선 · 보안 · 홍보 · 아카이빙 · 법령 대응에 필요한 범위에서 게시물을 원문 및 번역문으로 Misaeng NYC 및 관련 서비스에서 사용 · 복제 · 수정 · 다른 언어로 번역(자동 · AI 보조 도구 이용 포함) · 배포 · 공중송신 · 표시할 수 있는 전 세계적 · 비독점적 · 무상 · 양도 가능한(하위 라이선스 가능) 권한을 부여합니다.',
             },
             {
               en: 'Translations of your Content are created by the Company and are deleted when you delete the original Content.',
@@ -507,8 +507,8 @@ export const NYC_TERMS_OF_USE: LegalDocument = {
       blocks: [
         {
           type: 'p',
-          en: '10.1 What the Marketplace is. The Marketplace lets Members list personal items (for example furniture, electronics, household goods, clothing, books, and tickets or gift cards), including moving sales and free giveaways, and lets other Members contact the seller through in-Service inquiry messages. A listing may include a title, a description, up to six photos, a category, an asking price (or “free”), the payment methods the seller accepts (cash, Zelle, Venmo, or other), the ZIP code of the trade area, and a trade status. Listings may be shown on Misaeng NYC and Ellieo in their original language or in translation (see Section 6).',
-          ko: '10.1 중고거래의 의미. 중고거래에서 회원은 개인 물품(예: 가구, 전자기기, 생활용품, 의류 · 잡화, 책 · 교재, 티켓 · 기프트)을 무빙세일 · 무료 나눔을 포함하여 등록할 수 있고, 다른 회원은 서비스 내 문의 메시지로 판매자에게 연락할 수 있습니다. 등록 글에는 제목, 설명, 사진(최대 6장), 카테고리, 희망 가격(또는 “나눔”), 판매자가 받는 결제 방법(현금, Zelle, Venmo, 그 외), 거래 지역의 ZIP 코드, 거래 상태가 포함될 수 있습니다. 등록 글은 원문 또는 번역문으로 Misaeng NYC와 Ellieo에 표시될 수 있습니다(제6조 참고).',
+          en: '10.1 What the Marketplace is. The Marketplace lets Members list personal items (for example furniture, electronics, household goods, clothing, books, and tickets or gift cards), including moving sales and free giveaways, and lets other Members contact the seller through in-Service inquiry messages. A listing may include a title, a description, up to six photos, a category, an asking price (or “free”), the payment methods the seller accepts (cash, Zelle, Venmo, or other), the ZIP code of the trade area, and a trade status. Listings may be shown on Misaeng NYC in their original language or in translation (see Section 6).',
+          ko: '10.1 중고거래의 의미. 중고거래에서 회원은 개인 물품(예: 가구, 전자기기, 생활용품, 의류 · 잡화, 책 · 교재, 티켓 · 기프트)을 무빙세일 · 무료 나눔을 포함하여 등록할 수 있고, 다른 회원은 서비스 내 문의 메시지로 판매자에게 연락할 수 있습니다. 등록 글에는 제목, 설명, 사진(최대 6장), 카테고리, 희망 가격(또는 “나눔”), 판매자가 받는 결제 방법(현금, Zelle, Venmo, 그 외), 거래 지역의 ZIP 코드, 거래 상태가 포함될 수 있습니다. 등록 글은 원문 또는 번역문으로 Misaeng NYC에 표시될 수 있습니다(제6조 참고).',
         },
         {
           type: 'p',

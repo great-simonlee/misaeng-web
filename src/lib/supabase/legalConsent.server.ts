@@ -227,6 +227,12 @@ export async function getLatestConsent(userId: string): Promise<ConsentLog | nul
   return legacy && legacy.brand === CONSENT_BRAND ? legacy : null
 }
 
+/** Versions are dates (YYYY-MM-DD): a consent to the required version or a later one counts. */
+function olderThan(accepted: string | null | undefined, required: string) {
+  const a = String(accepted || '')
+  return /^\d{4}-\d{2}-\d{2}$/.test(a) && /^\d{4}-\d{2}-\d{2}$/.test(required) ? a < required : a !== required
+}
+
 export function needsReconsent(
   policy: LegalPolicy,
   latest: Pick<ConsentLog, 'terms_version' | 'privacy_version'> | null,
@@ -234,13 +240,13 @@ export function needsReconsent(
   if (!latest) return 'never'
   if (
     policy.termsChangeType === 'material' &&
-    latest.terms_version !== policy.termsVersion
+    olderThan(latest.terms_version, policy.termsVersion)
   ) {
     return 'material_terms'
   }
   if (
     policy.privacyChangeType === 'material' &&
-    latest.privacy_version !== policy.privacyVersion
+    olderThan(latest.privacy_version, policy.privacyVersion)
   ) {
     return 'material_privacy'
   }

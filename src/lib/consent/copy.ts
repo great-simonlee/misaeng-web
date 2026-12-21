@@ -16,9 +16,13 @@ export const PRIVACY_PATH = '/privacy-policy'
 export const TERMS_ARBITRATION_PATH = '/terms-of-use#governing-law'
 export const ARBITRATION_OPT_OUT_EMAIL = 'info@misaeng.com'
 
+/**
+ * Re-consent is asked for the last MATERIAL change (2026-11-24: analytics, parent links, Google Play). The documents can
+ * be newer without asking again: 2026-12-21 only removed the retired Ellieo edition and named Vercel as the host.
+ */
 export const DEFAULT_POLICY: LegalPolicy = {
-  termsVersion: DEFAULT_TERMS_VERSION,
-  privacyVersion: DEFAULT_PRIVACY_VERSION,
+  termsVersion: '2026-11-24',
+  privacyVersion: '2026-11-24',
   termsChangeType: 'material',
   privacyChangeType: 'material',
   summaryEn:
