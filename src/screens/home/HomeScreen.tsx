@@ -282,7 +282,7 @@ export function HomeScreen() {
               <p className='mt-2 text-sm leading-relaxed text-[var(--muted-foreground)] sm:mt-3 sm:text-base'>
                 Misaeng&apos;s jobs, visa and community services work wherever you study in the U.S.{' '}
                 <br className='sm:hidden' /> Local housing and city guides start in
-                New York City and Boston and grow one city at a time—Chicago and LA next.
+                New York City and grow one city at a time—Boston, Chicago and LA next.
               </p>
               <div className='mt-4 flex flex-wrap items-center gap-2 sm:mt-5'>
                 <span className='inline-flex items-center gap-1.5 rounded-full bg-[var(--surface)] px-3 py-1.5 text-xs font-semibold text-[var(--foreground)] sm:px-3.5 sm:py-2 sm:text-sm'>
