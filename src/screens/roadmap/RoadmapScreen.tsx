@@ -412,10 +412,10 @@ export function RoadmapScreen() {
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="relative overflow-hidden rounded-2xl shadow-lg">
             <Image
-              src="/img/roadmap/cta-grads.jpg"
-              alt="Four smiling graduates in caps and gowns"
+              src="/img/roadmap/cta-selfie.jpg"
+              alt="Graduates in caps and gowns taking a selfie together"
               fill
-              className="object-cover object-[70%_30%]"
+              className="-scale-x-100 object-cover object-[35%_30%]"
               sizes="(max-width: 1280px) 100vw, 1280px"
             />
             <div className="absolute inset-0 bg-gradient-to-r from-black/65 via-black/30 to-transparent" aria-hidden />
