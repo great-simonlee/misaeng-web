@@ -3,8 +3,6 @@ import Link from 'next/link'
 
 /* ─── Single source of truth: roadmap data (update here for future edits) ─── */
 const ROADMAP = {
-  trustSystem:
-    'school email verification, workplace verification, New York–licensed agents for housing, and reporting, blocking and clear safety rules.',
   kpis: [
     { label: 'App languages', value: '7', sub: 'English, Korean, Vietnamese, Chinese (Simplified & Traditional), Japanese, Thai', targetLabel: 'Live now' },
     { label: 'Communities', value: '7', sub: 'Korean, Vietnamese, Chinese, Taiwanese, Japanese, Thai, Global', targetLabel: 'Live now' },
@@ -157,37 +155,9 @@ function PhaseIcon({ icon }: { icon: string }) {
 export function RoadmapScreen() {
   return (
     <div className="min-h-screen min-w-0 overflow-x-hidden bg-[var(--background)]">
-      {/* ─── Hero ─── */}
-      <header className="bg-[var(--background)]">
-        <div className="mx-auto max-w-7xl px-4 py-8 text-center sm:px-6 sm:py-8 sm:text-left lg:px-8 lg:py-10">
-          <p className="text-[10px] font-semibold uppercase tracking-[0.28em] text-[var(--muted)]">
-            Roadmap
-          </p>
-          <h1 className="mt-3 text-2xl font-bold tracking-tight text-[var(--foreground)] sm:text-4xl lg:text-[2.75rem] lg:leading-[1.15]">
-            Built for your whole journey.{' '}
-            <br className="sm:hidden" />
-            Growing with you.
-          </h1>
-          <p className="mt-2 text-sm font-medium text-brand sm:text-base">
-            Careers, visas, housing and community{' '}
-            <br className="sm:hidden" />
-            in one app, in 7 languages.
-            <br />
-            Live in New York,{' '}
-            <br className="sm:hidden" />
-            growing along the East Coast.
-          </p>
-          <p className="mt-3 max-w-xl text-sm leading-[1.65] text-[var(--muted-foreground)] sm:mt-4 sm:text-base sm:leading-[1.7]">
-            Jobs, visa and community features already work anywhere in the U.S. Local housing and city
-            content grow one city at a time, with the same verified approach. Our trust system includes{' '}
-            {ROADMAP.trustSystem}
-          </p>
-        </div>
-      </header>
-
       {/* ─── East Coast expansion: one photo card per phase ─── */}
       <section
-        className="relative overflow-hidden border-t border-[var(--border)] bg-[var(--surface)] py-14 sm:py-20 lg:py-24"
+        className="relative overflow-hidden bg-[var(--background)] pt-10 pb-14 sm:pt-14 sm:pb-20 lg:pb-24"
         aria-labelledby="phases-heading"
       >
         <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
@@ -195,9 +165,9 @@ export function RoadmapScreen() {
             <p className="text-[10px] font-semibold uppercase tracking-[0.28em] text-brand">
               Roadmap
             </p>
-            <h2 id="phases-heading" className="mt-2 text-2xl font-bold tracking-tight text-[var(--foreground)] sm:text-3xl lg:text-4xl">
+            <h1 id="phases-heading" className="mt-2 text-2xl font-bold tracking-tight text-[var(--foreground)] sm:text-3xl lg:text-4xl">
               From New York, along the East Coast
-            </h2>
+            </h1>
             <p className="mt-3 max-w-2xl text-sm leading-relaxed text-[var(--muted-foreground)] sm:text-base">
               Jobs, visa and community already work anywhere in the U.S. Region by region, we add what only works
               locally: housing with licensed agents, roommates and city content.
