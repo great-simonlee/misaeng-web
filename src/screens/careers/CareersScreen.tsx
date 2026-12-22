@@ -273,10 +273,19 @@ export function CareersScreen({ data }: { data: CareersData }) {
               <RichText value={page.applyBody} />
             </p>
             <ol className='mt-6 space-y-3 text-sm text-[var(--foreground)]'>
-              {['Attach your resume and cover letter', 'Use the subject line shown', 'We reply to qualified candidates'].map((step, n) => (
-                <li key={step} className='flex items-center gap-3'>
+              {[
+                <>
+                  Email your resume and cover letter to{' '}
+                  <a href={`mailto:${page.contactEmail}`} className='font-semibold text-brand underline-offset-2 hover:underline'>
+                    {page.contactEmail}
+                  </a>
+                </>,
+                <>Use the subject line shown</>,
+                <>We reply to qualified candidates</>,
+              ].map((step, n) => (
+                <li key={n} className='flex items-center gap-3'>
                   <span className='flex size-6 shrink-0 items-center justify-center rounded-full bg-brand text-[11px] font-bold text-white'>{n + 1}</span>
-                  {step}
+                  <span>{step}</span>
                 </li>
               ))}
             </ol>
