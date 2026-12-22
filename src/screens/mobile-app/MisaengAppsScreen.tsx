@@ -97,21 +97,22 @@ export function MisaengAppsScreen() {
           The all-in-one app for international students in the U.S. Free on iOS and Android.
         </p>
 
-        <div className='mt-9 flex flex-wrap items-center justify-center gap-3'>
-          <AppStoreBadge href={MISAENG_APP_STORE_URL} className='ring-1 ring-white/15' />
-          <GooglePlayBadge href={MISAENG_PLAY_STORE_URL} className='ring-1 ring-white/15' />
-        </div>
-
-        {qr && (
-          <div className='mt-10 hidden items-center justify-center gap-3 lg:flex'>
-            <img src={qr} alt='QR code to download the Misaeng app' className='size-[72px] rounded-xl bg-white p-1' />
-            <p className='text-left text-xs leading-snug text-white/45'>
-              Scan with your
-              <br />
-              phone camera
-            </p>
+        {/* Download: badges + QR grouped in one glass panel */}
+        <div className='mx-auto mt-8 inline-flex items-stretch gap-4 rounded-2xl bg-white/[0.06] p-3 ring-1 ring-white/10 backdrop-blur-md sm:mt-9'>
+          <div className='flex flex-row justify-center gap-2.5 lg:flex-col lg:[&>a]:w-full lg:[&>a]:justify-start'>
+            <AppStoreBadge href={MISAENG_APP_STORE_URL} className='ring-1 ring-white/15' />
+            <GooglePlayBadge href={MISAENG_PLAY_STORE_URL} className='ring-1 ring-white/15' />
           </div>
-        )}
+          {qr && (
+            <>
+              <span className='hidden w-px bg-white/10 lg:block' aria-hidden />
+              <div className='hidden flex-col items-center justify-center gap-1.5 lg:flex'>
+                <img src={qr} alt='QR code to download the Misaeng app' className='size-[76px] rounded-lg bg-white p-1' />
+                <p className='text-[10px] font-medium tracking-wide text-white/50'>Scan to download</p>
+              </div>
+            </>
+          )}
+        </div>
       </div>
     </section>
   )
