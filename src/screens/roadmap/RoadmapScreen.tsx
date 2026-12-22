@@ -23,7 +23,7 @@ const EXPANSION = [
     n: 1,
     region: 'New York',
     states: 'NY · NJ · CT · RI',
-    status: 'In progress',
+    status: 'Live',
     image: '/img/cities/nyc.jpg',
     alt: 'New York City',
     description:
@@ -33,7 +33,7 @@ const EXPANSION = [
     n: 1,
     region: 'Boston',
     states: 'MA · NH · ME',
-    status: 'In progress',
+    status: 'Live',
     image: '/img/cities/boston.jpg',
     alt: 'Old State House in downtown Boston',
     position: 'object-[center_70%]',
@@ -43,7 +43,7 @@ const EXPANSION = [
     n: 1,
     region: 'Washington DC',
     states: 'DC · VA · MD',
-    status: 'In progress',
+    status: 'Live',
     image: '/img/cities/dc.jpg',
     alt: 'U.S. Capitol at dusk, Washington DC',
     position: 'object-top translate-y-[12%] [mask-image:linear-gradient(to_bottom,transparent,black_14%)]',
@@ -150,7 +150,7 @@ const KPIS = [
 const CURRENT_PHASE = 1
 
 const STATUS_STYLE: Record<(typeof EXPANSION)[number]['status'], string> = {
-  'In progress': 'inline-flex items-center gap-1.5 rounded-full bg-emerald-500 px-2.5 py-1 text-xs font-bold text-white',
+  'Live': 'inline-flex items-center gap-1.5 rounded-full bg-emerald-500 px-2.5 py-1 text-xs font-bold text-white',
   Next: 'inline-flex items-center gap-1.5 rounded-full border border-white/70 bg-black/30 px-2.5 py-1 text-xs font-bold text-white backdrop-blur-sm',
 }
 
@@ -191,7 +191,7 @@ function PhaseCard({ phase, className }: { phase: PhaseCardData; className: stri
         <div className="absolute top-3 left-3 right-3 flex items-center justify-between">
           <span className="rounded-full bg-white/90 px-2.5 py-1 text-xs font-bold text-[var(--foreground)]">Phase {phase.n}</span>
           <span className={STATUS_STYLE[phase.status]}>
-            {phase.status === 'In progress' && <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-white" aria-hidden />}
+            {phase.status === 'Live' && <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-white" aria-hidden />}
             {phase.status}
           </span>
         </div>
