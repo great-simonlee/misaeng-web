@@ -308,14 +308,14 @@ export function RoadmapScreen() {
     <div className='min-h-screen min-w-0 overflow-x-hidden bg-[var(--background)]'>
       <PageHeader
         eyebrow='Roadmap'
-        title='Roadmap'
+        title='Where Misaeng is going'
         description='Built in New York and growing along the East Coast. Jobs, visa info and the community already work anywhere in the U.S.'
       />
 
       {/* ─── Expansion ─── */}
       <section
         id='expansion'
-        className='border-t border-[var(--border)] bg-[var(--surface)] py-14 sm:py-20 md:py-24'
+        className='bg-[var(--surface)] pt-10 pb-14 sm:pt-12 sm:pb-20 md:pb-24'
         aria-labelledby='expansion-heading'
       >
         <div className='mx-auto max-w-7xl px-4 sm:px-6 lg:px-8'>
@@ -323,7 +323,7 @@ export function RoadmapScreen() {
             <Eyebrow>U.S. expansion</Eyebrow>
             <h2
               id='expansion-heading'
-              className='mt-3 text-2xl font-bold tracking-tight text-[var(--foreground)] sm:mt-4 sm:text-4xl md:text-[2.75rem] md:leading-[1.15]'
+              className='mt-3 text-2xl sm:text-3xl font-bold tracking-tight text-[var(--foreground)] sm:mt-4'
             >
               New York first.
               <br />
@@ -367,7 +367,7 @@ export function RoadmapScreen() {
               <Eyebrow>Live today</Eyebrow>
               <h2
                 id='live-heading'
-                className='mt-3 text-2xl font-bold tracking-tight text-[var(--foreground)] sm:mt-4 sm:text-4xl md:leading-[1.15]'
+                className='mt-3 text-2xl sm:text-3xl font-bold tracking-tight text-[var(--foreground)] sm:mt-4'
               >
                 Already in the app.
               </h2>
@@ -427,7 +427,7 @@ export function RoadmapScreen() {
             <Eyebrow>What&apos;s next</Eyebrow>
             <h2
               id='next-heading'
-              className='mt-3 text-2xl font-bold tracking-tight text-[var(--foreground)] sm:mt-4 sm:text-4xl md:leading-[1.15]'
+              className='mt-3 text-2xl sm:text-3xl font-bold tracking-tight text-[var(--foreground)] sm:mt-4'
             >
               Where the product goes from here.
             </h2>
@@ -462,7 +462,7 @@ export function RoadmapScreen() {
           className='absolute inset-0 bg-[radial-gradient(ellipse_70%_90%_at_50%_120%,rgb(var(--brand-rgb)/0.35),transparent)]'
         />
         <div className='relative mx-auto max-w-3xl px-4 text-center sm:px-6'>
-          <h2 id='roadmap-cta-heading' className='text-2xl font-bold tracking-tight text-white sm:text-4xl'>
+          <h2 id='roadmap-cta-heading' className='text-2xl sm:text-3xl font-bold tracking-tight text-white'>
             Come along for the ride.
           </h2>
           <p className='mt-3 text-sm text-white/80 sm:text-lg'>

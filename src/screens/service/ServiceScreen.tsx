@@ -136,7 +136,7 @@ function Track({ eyebrow, title, steps, icon }: { eyebrow: string; title: string
         </span>
         <div>
           <p className='text-[10px] font-semibold uppercase tracking-[0.24em] text-[var(--muted)]'>{eyebrow}</p>
-          <h3 className='text-xl font-bold tracking-tight text-[var(--foreground)] sm:text-2xl'>{title}</h3>
+          <h3 className='text-xl font-bold tracking-tight text-[var(--foreground)] sm:text-2xl sm:text-3xl'>{title}</h3>
         </div>
       </div>
       <ol className='relative space-y-4'>
@@ -169,13 +169,13 @@ function Track({ eyebrow, title, steps, icon }: { eyebrow: string; title: string
 
 function HowItWorksSection() {
   return (
-    <section className='bg-[var(--background)] py-14 sm:py-20 md:py-24' aria-labelledby='how-heading'>
+    <section className='bg-[var(--background)] pt-10 pb-14 sm:pt-12 sm:pb-20 md:pb-24' aria-labelledby='how-heading'>
       <div className='mx-auto max-w-7xl px-4 sm:px-6 lg:px-8'>
         <div className='mx-auto max-w-3xl text-center'>
           <Eyebrow>How Misaeng works</Eyebrow>
           <h2
             id='how-heading'
-            className='mt-3 text-2xl font-bold tracking-tight text-[var(--foreground)] sm:text-4xl md:text-[2.75rem] md:leading-[1.15]'
+            className='mt-3 text-2xl sm:text-3xl font-bold tracking-tight text-[var(--foreground)]'
           >
             Two tracks, one app—
             <br />
@@ -270,7 +270,7 @@ function SpotlightsSection() {
               </div>
               <h2
                 id={`${id}-heading`}
-                className='mt-3 text-2xl font-bold tracking-tight text-[var(--foreground)] sm:text-3xl md:text-4xl md:leading-[1.15]'
+                className='mt-3 text-2xl sm:text-3xl font-bold tracking-tight text-[var(--foreground)]'
               >
                 {title}
               </h2>
@@ -324,7 +324,7 @@ function TrustSection() {
       <div className='relative mx-auto grid max-w-7xl grid-cols-1 items-center gap-10 px-4 sm:px-6 lg:grid-cols-[1.2fr_1fr] lg:gap-14 lg:px-8'>
         <div>
           <Eyebrow light>Trust & safety</Eyebrow>
-          <h2 id='trust-heading' className='mt-3 text-2xl font-bold tracking-tight text-white sm:text-4xl md:leading-[1.15]'>
+          <h2 id='trust-heading' className='mt-3 text-2xl sm:text-3xl font-bold tracking-tight text-white'>
             The Misaeng Verified Standard
           </h2>
           <p className='mt-4 text-sm leading-relaxed text-white/75 sm:text-lg'>
@@ -379,7 +379,7 @@ function PremiumSection() {
           <div className='grid gap-8 lg:grid-cols-[0.9fr_1.4fr] lg:gap-12'>
             <div>
               <span className='inline-flex rounded-full bg-brand px-3 py-1 text-xs font-bold text-white'>Misaeng Premium</span>
-              <h2 id='premium-heading' className='mt-4 text-2xl font-bold tracking-tight text-[var(--foreground)] sm:text-4xl md:leading-[1.15]'>
+              <h2 id='premium-heading' className='mt-4 text-2xl sm:text-3xl font-bold tracking-tight text-[var(--foreground)]'>
                 Everyday tools are free.
                 <br />
                 <span className='text-brand'>Go deeper when you need to.</span>
@@ -433,7 +433,7 @@ function CompanySection() {
       <div className='mx-auto grid max-w-7xl gap-6 px-4 sm:px-6 lg:grid-cols-2 lg:px-8'>
         <div className='rounded-3xl border border-[var(--border)] bg-[var(--surface-elevated)] p-6 sm:p-8'>
           <Eyebrow>Business model</Eyebrow>
-          <h2 id='business-heading' className='mt-3 text-2xl font-bold tracking-tight text-[var(--foreground)] sm:text-3xl'>
+          <h2 id='business-heading' className='mt-3 text-2xl sm:text-3xl font-bold tracking-tight text-[var(--foreground)]'>
             Free at the core
           </h2>
           <p className='mt-3 text-sm leading-relaxed text-[var(--muted-foreground)] sm:text-base'>
@@ -467,7 +467,7 @@ function CompanySection() {
           </div>
           <div className='p-6 sm:p-8'>
             <Eyebrow>Based in New York</Eyebrow>
-            <h2 className='mt-3 text-2xl font-bold tracking-tight text-[var(--foreground)] sm:text-3xl'>A local team in NYC</h2>
+            <h2 className='mt-3 text-2xl sm:text-3xl font-bold tracking-tight text-[var(--foreground)]'>A local team in NYC</h2>
             <p className='mt-3 text-sm leading-relaxed text-[var(--muted-foreground)] sm:text-base'>
               Misaeng LLC is based in New York City. Our local team supports members, works with New York–licensed real
               estate agents, and keeps housing and city content up to date. Jobs, visa and community features work

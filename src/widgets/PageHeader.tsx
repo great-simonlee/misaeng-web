@@ -14,12 +14,15 @@ export function PageHeader({
   children?: React.ReactNode
 }) {
   return (
-    <header className='border-b border-[var(--border)] bg-[var(--surface)]'>
-      <div className='mx-auto max-w-7xl px-4 py-8 sm:px-6 sm:py-10 lg:px-8'>
-        <p className='text-[11px] font-semibold uppercase tracking-[0.2em] text-brand'>{eyebrow}</p>
-        <h1 className='mt-2 text-2xl font-bold tracking-tight text-[var(--foreground)] sm:text-3xl'>{title}</h1>
+    <header className='border-b border-[var(--border)] bg-[var(--background)]'>
+      <div className='mx-auto max-w-7xl px-4 pt-10 pb-8 sm:px-6 sm:pt-14 sm:pb-10 lg:px-8'>
+        <p className='text-sm font-medium text-[var(--muted-foreground)]'>
+          Misaeng <span className='mx-1 text-[var(--border)]'>/</span>{' '}
+          <span className='text-brand'>{eyebrow}</span>
+        </p>
+        <h1 className='mt-3 text-3xl font-bold tracking-tight text-[var(--foreground)] sm:text-4xl'>{title}</h1>
         {description && (
-          <p className='mt-2 max-w-2xl text-sm leading-relaxed text-[var(--muted-foreground)] sm:text-base'>{description}</p>
+          <p className='mt-3 max-w-2xl text-base leading-relaxed text-[var(--muted-foreground)] sm:text-lg'>{description}</p>
         )}
         {children}
       </div>

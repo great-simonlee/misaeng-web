@@ -180,7 +180,7 @@ export function AboutTeamSection({ members }: { members: AboutTeamMember[] }) {
         <p className='text-[10px] font-semibold uppercase tracking-[0.28em] text-brand'>Team</p>
         <h2
           id='about-team-heading'
-          className='mt-3 text-2xl font-bold tracking-tight text-[var(--foreground)] sm:mt-4 sm:text-4xl md:text-[2.75rem] md:leading-[1.15]'
+          className='mt-3 text-2xl sm:text-3xl font-bold tracking-tight text-[var(--foreground)] sm:mt-4'
         >
           The people behind Misaeng
         </h2>

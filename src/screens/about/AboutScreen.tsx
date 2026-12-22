@@ -16,7 +16,7 @@ import { AboutTeamSection } from './AboutTeamSection'
 
 const EYEBROW = 'inline-block text-[10px] font-semibold uppercase tracking-[0.28em] text-brand'
 const H2 =
-  'mt-3 text-2xl font-bold tracking-tight text-[var(--foreground)] sm:mt-4 sm:text-4xl md:text-[2.75rem] md:leading-[1.15]'
+  'mt-3 text-2xl sm:text-3xl font-bold tracking-tight text-[var(--foreground)] sm:mt-4'
 
 /** 앱 화면을 닮은 카드 틀 (홈 MockCard와 같은 모양) */
 function MockCard({ children, label, title }: { children: React.ReactNode; label: string; title: string }) {
@@ -265,7 +265,7 @@ export function AboutScreen({ members }: { members: AboutTeamMember[] }) {
       {/* Story */}
       <section
         id='story'
-        className='border-t border-[var(--border)] bg-[var(--surface)] py-14 sm:py-20 md:py-24'
+        className='bg-[var(--surface)] pt-10 pb-14 sm:pt-12 sm:pb-20 md:pb-24'
         aria-labelledby='story-heading'
       >
         <div className='mx-auto grid max-w-7xl gap-10 px-4 sm:px-6 lg:grid-cols-12 lg:gap-16 lg:px-8'>
@@ -367,7 +367,7 @@ export function AboutScreen({ members }: { members: AboutTeamMember[] }) {
               <article key={eyebrow} className='flex flex-col'>
                 <div className='text-center lg:text-left'>
                   <span className='inline-block rounded-full bg-brand/10 px-2.5 py-1 text-[11px] font-semibold text-brand'>{eyebrow}</span>
-                  <h3 className='mt-3 text-xl font-bold tracking-tight text-[var(--foreground)] sm:text-2xl'>{title}</h3>
+                  <h3 className='mt-3 text-xl font-bold tracking-tight text-[var(--foreground)] sm:text-2xl sm:text-3xl'>{title}</h3>
                   <p className='mt-2 text-sm leading-relaxed text-[var(--muted-foreground)]'>{body}</p>
                 </div>
                 <div className='mt-6 lg:mt-auto lg:pt-6'>
@@ -436,7 +436,7 @@ export function AboutScreen({ members }: { members: AboutTeamMember[] }) {
               </div>
               <div className='p-5 sm:p-8 lg:p-10'>
                 <span className={EYEBROW}>Where we&apos;re going</span>
-                <h2 id='expansion-heading' className='mt-2 text-2xl font-bold tracking-tight text-[var(--foreground)] sm:text-3xl'>
+                <h2 id='expansion-heading' className='mt-2 text-2xl sm:text-3xl font-bold tracking-tight text-[var(--foreground)]'>
                   New York first—then up and down the East Coast.
                 </h2>
                 <p className='mt-3 text-sm leading-relaxed text-[var(--muted-foreground)] sm:text-base'>
@@ -493,7 +493,7 @@ export function AboutScreen({ members }: { members: AboutTeamMember[] }) {
           <div className='grid gap-4 md:grid-cols-2'>
             <div className='rounded-2xl bg-brand/[0.06] p-6 sm:p-8'>
               <span className={EYEBROW}>Partner with us</span>
-              <h2 id='contact-heading' className='mt-2 text-xl font-bold tracking-tight text-[var(--foreground)] sm:text-2xl'>
+              <h2 id='contact-heading' className='mt-2 text-xl font-bold tracking-tight text-[var(--foreground)] sm:text-2xl sm:text-3xl'>
                 Universities, student groups, employers and landlords
               </h2>
               <p className='mt-2 text-sm leading-relaxed text-[var(--muted-foreground)]'>
@@ -508,7 +508,7 @@ export function AboutScreen({ members }: { members: AboutTeamMember[] }) {
             </div>
             <div className='rounded-2xl border border-[var(--border)] bg-[var(--surface-elevated)] p-6 sm:p-8'>
               <span className={EYEBROW}>Office &amp; contact</span>
-              <p className='mt-2 text-xl font-bold tracking-tight text-[var(--foreground)] sm:text-2xl'>Misaeng LLC</p>
+              <p className='mt-2 text-xl font-bold tracking-tight text-[var(--foreground)] sm:text-2xl sm:text-3xl'>Misaeng LLC</p>
               <p className='mt-2 text-sm text-[var(--muted-foreground)]'>45 Rockefeller Plaza, Fl 20, New York, NY 10111</p>
               <a
                 href='mailto:info@misaeng.com'
