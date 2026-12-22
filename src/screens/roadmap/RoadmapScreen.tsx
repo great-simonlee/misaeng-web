@@ -3,8 +3,6 @@ import Link from 'next/link'
 
 /* ─── Single source of truth: roadmap data (update here for future edits) ─── */
 const ROADMAP = {
-  launchCity: { city: 'New York City', year: 'Live now' },
-  nextMarkets: ['NJ · CT · RI', 'MA · NH · ME', 'DC · VA · MD', 'NC · SC · GA · FL'],
   trustSystem:
     'school email verification, workplace verification, New York–licensed agents for housing, and reporting, blocking and clear safety rules.',
   kpis: [
@@ -99,6 +97,7 @@ const EXPANSION = [
     status: 'In progress',
     image: '/img/cities/dc.jpg',
     alt: 'U.S. Capitol at dusk, Washington DC',
+    position: 'object-top',
     description: 'Now expanding into the DC area, bringing housing and city content to students in DC, Virginia and Maryland.',
   },
   {
@@ -106,8 +105,8 @@ const EXPANSION = [
     region: 'The Southeast',
     states: 'NC · SC · GA · FL',
     status: 'Planned',
-    image: null,
-    alt: '',
+    image: '/img/cities/southeast.jpg',
+    alt: 'Miami skyline across Biscayne Bay at sunset',
     description: 'Then down the coast to North Carolina, South Carolina, Georgia and Florida.',
   },
 ] as const
@@ -186,58 +185,6 @@ export function RoadmapScreen() {
         </div>
       </header>
 
-      {/* ─── Next markets card ─── */}
-      <section
-        className="mx-auto max-w-7xl px-4 pt-6 pb-12 sm:px-6 sm:pt-8 sm:pb-16 lg:px-8"
-        aria-labelledby="nyc-first-heading"
-      >
-        <h2 id="nyc-first-heading" className="sr-only">
-          Where Misaeng is live
-        </h2>
-        <div className="overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--surface-elevated)] shadow-lg md:grid md:grid-cols-[1.1fr_1fr]">
-          <div className="relative aspect-[16/10] w-full min-h-[180px] sm:min-h-[200px] md:aspect-auto md:min-h-[280px]">
-            <Image
-              src="/img/banner_1.png"
-              alt="New York City skyline, where Misaeng is based"
-              fill
-              className="object-cover object-center"
-              sizes="(max-width: 768px) 100vw, 55vw"
-              priority={false}
-            />
-            <div className="absolute inset-0 bg-gradient-to-r from-transparent via-transparent to-black/20 md:to-transparent" />
-            <span className="absolute bottom-3 left-3 rounded-full bg-brand px-2.5 py-1 text-xs font-semibold text-white shadow-md sm:bottom-4 sm:left-4 sm:px-3 sm:py-1.5">
-              {ROADMAP.launchCity.city} · {ROADMAP.launchCity.year}
-            </span>
-          </div>
-          <div className="flex min-w-0 flex-col justify-center p-4 sm:p-6 md:p-8">
-            <p className="text-[10px] font-semibold uppercase tracking-[0.22em] text-brand">
-              Next markets
-            </p>
-            <p className="mt-2 text-sm leading-relaxed text-[var(--muted-foreground)] sm:mt-3 sm:text-base">
-              From New York to New Jersey, Connecticut and Rhode Island, then Boston and northern New England,
-              the DC area (in progress) and the Southeast. Jobs, visa and community already work wherever you are.
-            </p>
-            <div className="mt-5 flex flex-wrap gap-2">
-              {ROADMAP.nextMarkets.map((city) => (
-                <span
-                  key={city}
-                  className="inline-flex items-center gap-1.5 rounded-full bg-[var(--surface)] px-3 py-1.5 text-xs font-semibold text-[var(--foreground)] sm:px-3.5 sm:py-2 sm:text-sm"
-                >
-                  <span className="h-1.5 w-1.5 rounded-full bg-brand" aria-hidden />
-                  {city}
-                </span>
-              ))}
-            </div>
-            <Link
-              href="/mobile-app"
-              className="mt-6 inline-flex min-h-[44px] w-full items-center justify-center rounded-xl bg-brand px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-brand-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 sm:w-auto"
-            >
-              Download Misaeng
-            </Link>
-          </div>
-        </div>
-      </section>
-
       {/* ─── East Coast expansion: one photo card per phase ─── */}
       <section
         className="relative overflow-hidden border-t border-[var(--border)] bg-[var(--surface)] py-14 sm:py-20 lg:py-24"
@@ -246,7 +193,7 @@ export function RoadmapScreen() {
         <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="text-center sm:text-left">
             <p className="text-[10px] font-semibold uppercase tracking-[0.28em] text-brand">
-              Expansion plan
+              Roadmap
             </p>
             <h2 id="phases-heading" className="mt-2 text-2xl font-bold tracking-tight text-[var(--foreground)] sm:text-3xl lg:text-4xl">
               From New York, along the East Coast
@@ -271,7 +218,7 @@ export function RoadmapScreen() {
                       src={phase.image}
                       alt={phase.alt}
                       fill
-                      className="object-cover object-center"
+                      className={`object-cover ${'position' in phase ? phase.position : 'object-center'}`}
                       sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
                     />
                   ) : (
