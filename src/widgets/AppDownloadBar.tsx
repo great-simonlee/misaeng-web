@@ -16,7 +16,7 @@ export function AppDownloadBar() {
           <div className='min-w-0'>
             <p className='truncate text-sm font-semibold text-white sm:text-[15px]'>Get the Misaeng app</p>
             <p className='hidden truncate text-xs text-white/65 sm:block'>
-              Korean · English · Live on the App Store &amp; Google Play
+              7 languages · Live on the App Store &amp; Google Play
             </p>
           </div>
         </div>

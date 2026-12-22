@@ -10,10 +10,10 @@ export const BRAND_APPS = [
     id: 'misaeng',
     name: 'Misaeng',
     icon: '/img/app_icon.png',
-    languages: 'Korean · English',
-    tagline: 'The everyday-life platform for Koreans in the U.S.',
+    languages: 'English · 한국어 · Tiếng Việt · 中文 · 日本語 · ไทย',
+    tagline: 'The all-in-one app for international students in the U.S.',
     description:
-      'A community for students and professionals in New York City and Boston, with rentals and real estate brokerage through New York–licensed agents in NYC, roommate matching, jobs and visa info, and a used-goods marketplace.',
+      'Internships and jobs summarized in your language, visa news and sponsorship data, interview reviews and coffee chats, housing and roommates, and communities for Korean, Vietnamese, Chinese, Taiwanese, Japanese, Thai and global students.',
     accent: '#F64310',
     /** Small text on white: darker than the brand colour for 4.5:1 contrast */
     textAccent: '#C2380C',

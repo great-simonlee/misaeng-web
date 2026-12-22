@@ -101,29 +101,29 @@ function IconChat() {
 /** 두 플랫폼이 함께 제공하는 서비스 */
 const SERVICES = [
   {
-    title: 'Real Estate Brokerage',
-    body: 'New York–licensed agents help you find, tour and lease apartments in New York City.',
-    Icon: IconHome,
-  },
-  {
-    title: 'Roommate Matching',
-    body: 'Get matched by lifestyle, budget and location. Identity verification keeps everyone accountable.',
-    Icon: IconRoommates,
-  },
-  {
-    title: 'Jobs & Visa',
-    body: 'In Misaeng: open positions, interview reviews, coffee chats with people already working here, and OPT and visa know-how.',
+    title: 'Internships & Jobs',
+    body: 'New internship and new-grad postings every day, summarized in your language, plus program open-date alerts so you never miss a season.',
     Icon: IconBriefcase,
   },
   {
-    title: 'Community & Marketplace',
-    body: 'Boards for every part of life, plus a used-goods marketplace in the Misaeng app for buying and selling with neighbors.',
+    title: 'Visa & Careers',
+    body: 'USCIS and Visa Bulletin updates, H-1B and green-card sponsorship history by company, interview reviews and coffee chats with people already working here.',
+    Icon: IconVerified,
+  },
+  {
+    title: 'Housing & Roommates',
+    body: 'Rentals with New York–licensed agents, roommates and sublets, and local tips from students who already live here.',
+    Icon: IconHome,
+  },
+  {
+    title: 'Community in Your Language',
+    body: 'Korean, Vietnamese, Chinese, Taiwanese, Japanese, Thai and global communities—ask questions, share tips, and buy and sell with neighbors.',
     Icon: IconChat,
   },
   {
     title: 'Verified & Safe',
-    body: 'School email and identity checks, reporting and blocking, and safety rules built into every flow.',
-    Icon: IconVerified,
+    body: 'School and workplace verification, reporting and blocking, and safety rules built into every flow.',
+    Icon: IconRoommates,
   },
 ] as const;
 
@@ -189,13 +189,13 @@ export function HomeScreen() {
               id='platforms-heading'
               className='mt-3 text-2xl font-bold tracking-tight text-[var(--foreground)] sm:mt-4 sm:text-4xl md:text-[2.75rem] md:leading-[1.15]'
             >
-              An everyday-life platform,
+              One app for life abroad,
               <br />
               <span className='text-brand'>in your language.</span>
             </h2>
             <p className='mt-3 text-sm leading-relaxed text-[var(--muted-foreground)] sm:mt-4 sm:text-lg'>
               Misaeng LLC runs <strong className='font-semibold text-[var(--foreground)]'>Misaeng</strong> for
-              Korean speakers—in English too. Housing, roommates and community in one app.
+              international students and young professionals in the U.S.—careers, visas, housing and community in one app.
             </p>
           </div>
           <BrandAppCards className='mt-8 sm:mt-12' />
@@ -218,13 +218,13 @@ export function HomeScreen() {
                 id='services-heading'
                 className='mt-3 text-2xl font-bold tracking-tight text-[var(--foreground)] sm:mt-4 sm:text-4xl md:text-[2.75rem] md:leading-[1.15]'
               >
-                Everything for
+                From your first semester
                 <br />
-                <span className='text-brand'>life in a new city.</span>
+                <span className='text-brand'>to your first job.</span>
               </h2>
               <p className='mt-3 text-sm text-[var(--muted-foreground)] sm:mt-4 sm:text-lg'>
-                From finding a home and roommates
-                <br className='sm:hidden' /> to your first job and your neighbors.
+                Everything an international student needs,
+                <br className='sm:hidden' /> from people who walked the same path.
               </p>
             </div>
             <div className='grid gap-6 sm:grid-cols-2 sm:gap-8 lg:col-span-7 lg:pt-2'>
@@ -277,12 +277,12 @@ export function HomeScreen() {
                 id='roadmap-heading'
                 className='mt-1.5 text-lg font-bold tracking-tight text-[var(--foreground)] sm:mt-2 sm:text-2xl md:text-3xl'
               >
-                New York City first—then we scale
+                New York City first—then every campus
               </h2>
               <p className='mt-2 text-sm leading-relaxed text-[var(--muted-foreground)] sm:mt-3 sm:text-base'>
-                Misaeng&apos;s community is live in New York City and Boston.{' '}
-                <br className='sm:hidden' /> Our housing and brokerage service starts in
-                New York City and grows one city at a time—Boston, Chicago, and LA next.
+                Misaeng&apos;s jobs, visa and community services work wherever you study in the U.S.{' '}
+                <br className='sm:hidden' /> Local housing and city guides start in
+                New York City and Boston and grow one city at a time—Chicago and LA next.
               </p>
               <div className='mt-4 flex flex-wrap items-center gap-2 sm:mt-5'>
                 <span className='inline-flex items-center gap-1.5 rounded-full bg-[var(--surface)] px-3 py-1.5 text-xs font-semibold text-[var(--foreground)] sm:px-3.5 sm:py-2 sm:text-sm'>
@@ -334,12 +334,12 @@ export function HomeScreen() {
             Partner with Misaeng
           </h2>
           <p className='mt-3 text-sm leading-relaxed text-[var(--muted-foreground)] sm:mt-4 sm:text-base sm:text-lg'>
-            Landlords and strategic partners: <br className='sm:hidden' /> we’re
-            building the future of verified, <br className='sm:hidden' />{' '}
-            student-friendly housing together. <br />
-            <br className='sm:hidden' /> Get in touch to list properties,{' '}
-            <br className='sm:hidden' /> explore integrations, or join our
-            ecosystem.
+            Universities, student organizations, employers and landlords: <br className='sm:hidden' />
+            let&apos;s help international students <br className='sm:hidden' />{' '}
+            succeed in the U.S. together. <br />
+            <br className='sm:hidden' /> Get in touch to reach students,{' '}
+            <br className='sm:hidden' /> list properties or explore a
+            partnership.
           </p>
           <Link
             href='/contact'

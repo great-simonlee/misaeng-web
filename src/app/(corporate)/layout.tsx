@@ -9,13 +9,13 @@ import '../globals.css'
 export const metadata: Metadata = {
   metadataBase: new URL(BRAND_CONFIG.siteUrl),
   icons: { icon: BRAND_CONFIG.assets.favicon },
-  title: 'Misaeng | Everyday-Life Platform for Housing, Roommates, Jobs & Community',
+  title: 'Misaeng | The All-in-One App for International Students in the U.S.',
   description:
-    'Misaeng LLC runs Misaeng (Korean · English), an everyday-life platform for students and professionals in the U.S.: rentals and New York City real estate brokerage, roommate matching, jobs, visa info, a used-goods marketplace and community.',
+    'Misaeng LLC runs Misaeng, the all-in-one app for international students and young professionals in the U.S.: internships and jobs, visa news and H-1B sponsor data, interview reviews and coffee chats, housing and roommates, and communities in 7 languages.',
   openGraph: {
-    title: 'Misaeng | Everyday-Life Platform for Housing, Roommates, Jobs & Community',
+    title: 'Misaeng | The All-in-One App for International Students in the U.S.',
     description:
-      'Misaeng LLC runs Misaeng (Korean · English), an everyday-life platform for students and professionals in the U.S.: rentals and New York City real estate brokerage, roommate matching, jobs, visa info, a used-goods marketplace and community.',
+      'Misaeng LLC runs Misaeng, the all-in-one app for international students and young professionals in the U.S.: internships and jobs, visa news and H-1B sponsor data, interview reviews and coffee chats, housing and roommates, and communities in 7 languages.',
     url: 'https://misaeng.com',
     siteName: 'Misaeng',
     locale: 'en_US',
@@ -25,15 +25,15 @@ export const metadata: Metadata = {
         url: '/opengraph-image.png',
         width: 1200,
         height: 630,
-        alt: 'Misaeng everyday-life platform',
+        alt: 'Misaeng, the app for international students in the U.S.',
       },
     ],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Misaeng | Everyday-Life Platform for Housing, Roommates, Jobs & Community',
+    title: 'Misaeng | The All-in-One App for International Students in the U.S.',
     description:
-      'Misaeng LLC runs Misaeng (Korean · English), an everyday-life platform for students and professionals in the U.S.: rentals and New York City real estate brokerage, roommate matching, jobs, visa info, a used-goods marketplace and community.',
+      'Misaeng LLC runs Misaeng, the all-in-one app for international students and young professionals in the U.S.: internships and jobs, visa news and H-1B sponsor data, interview reviews and coffee chats, housing and roommates, and communities in 7 languages.',
     images: ['/twitter-image.png'],
   },
 }
