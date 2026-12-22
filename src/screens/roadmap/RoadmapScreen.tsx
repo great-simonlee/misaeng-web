@@ -410,16 +410,22 @@ export function RoadmapScreen() {
       {/* ─── Closing: photo banner ─── */}
       <section className="bg-[var(--surface)] pb-10 sm:pb-12 lg:pb-14" aria-labelledby="roadmap-cta-heading">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="relative overflow-hidden rounded-2xl shadow-lg">
-            <Image
-              src="/img/roadmap/cta-campus-grads.jpg"
-              alt="Graduates taking a selfie in front of their university building"
-              fill
-              className="-scale-x-100 object-cover object-[center_72%]"
-              sizes="(max-width: 1280px) 100vw, 1280px"
-            />
-            <div className="absolute inset-0 bg-gradient-to-r from-black/65 via-black/30 to-transparent" aria-hidden />
-            <div className="relative max-w-xl px-6 py-12 sm:px-10 sm:py-16">
+          <div className="relative overflow-hidden rounded-2xl bg-[#1a1410] shadow-lg">
+            {/* Photo on the right half; on phones it fills the banner behind the text */}
+            <div className="absolute inset-y-0 right-0 w-full sm:w-[58%]">
+              <Image
+                src="/img/roadmap/cta-grad-campus.jpg"
+                alt="A smiling graduate holding her diploma in front of a university building"
+                fill
+                className="object-cover object-[center_40%]"
+                sizes="(max-width: 640px) 100vw, 60vw"
+              />
+              <div
+                className="absolute inset-0 bg-black/55 sm:bg-transparent sm:bg-gradient-to-r sm:from-[#1a1410] sm:via-[#1a1410]/30 sm:to-transparent"
+                aria-hidden
+              />
+            </div>
+            <div className="relative max-w-md px-6 py-12 sm:px-10 sm:py-16 lg:max-w-lg">
               <h2 id="roadmap-cta-heading" className="text-2xl font-bold tracking-tight text-white sm:text-3xl">
                 Start your U.S. journey with Misaeng
               </h2>
