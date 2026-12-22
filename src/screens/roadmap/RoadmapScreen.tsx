@@ -27,7 +27,7 @@ const EXPANSION = [
     image: '/img/cities/nyc.jpg',
     alt: 'New York City',
     description:
-      'Where Misaeng started. Housing with **New York–licensed agents** is live, and local content is expanding into **New Jersey, Connecticut and Rhode Island**.',
+      'Where Misaeng started. Housing with New York–licensed agents is live, and local content is expanding into New Jersey, Connecticut and Rhode Island.',
   },
   {
     n: 2,
@@ -36,7 +36,7 @@ const EXPANSION = [
     status: 'Next',
     image: '/img/cities/boston.jpg',
     alt: 'Old State House in downtown Boston',
-    description: '**Boston and its campuses** next, then up through **New Hampshire and Maine**.',
+    description: 'Boston and its campuses next, then up through New Hampshire and Maine.',
   },
   {
     n: 3,
@@ -47,7 +47,7 @@ const EXPANSION = [
     alt: 'U.S. Capitol at dusk, Washington DC',
     position: 'object-top translate-y-[12%] [mask-image:linear-gradient(to_bottom,transparent,black_14%)]',
     shiftDown: true,
-    description: 'Then **the DC area**, bringing housing and city content to students in **DC, Virginia and Maryland**.',
+    description: 'Then the DC area, bringing housing and city content to students in DC, Virginia and Maryland.',
   },
   {
     n: 4,
@@ -56,7 +56,7 @@ const EXPANSION = [
     status: 'Planned',
     image: '/img/cities/southeast.jpg',
     alt: 'Miami skyline across Biscayne Bay at sunset',
-    description: 'Then down the coast to **North Carolina, South Carolina, Georgia and Florida**.',
+    description: 'Then down the coast to North Carolina, South Carolina, Georgia and Florida.',
   },
 ] as const
 
@@ -68,9 +68,9 @@ const PLAN = [
     image: '/img/roadmap/plan-2027.jpg',
     alt: 'Brick university buildings around a green lawn',
     items: [
-      ['Grow wide', 'New York region established; **Boston, Massachusetts, New Hampshire and Maine** launched, with **campus partnerships** at more universities'],
-      ['Grow deep', '**Smarter job matching** and alerts, and **Premium** visa and salary data for every member who wants it'],
-      ['Business', 'Grow **Premium subscriptions** and the **licensed-agent network**'],
+      ['Grow wide', 'New York region established; **Boston, Massachusetts, New Hampshire and Maine** launched, with campus partnerships at more universities'],
+      ['Grow deep', '**Smarter job matching** and alerts, and Premium visa and salary data for every member who wants it'],
+      ['Business', 'Grow **Premium subscriptions** and the licensed-agent network'],
     ],
   },
   {
@@ -79,8 +79,8 @@ const PLAN = [
     image: '/img/roadmap/plan-2028.jpg',
     alt: 'Diverse team working together around a laptop',
     items: [
-      ['Grow wide', '**Washington DC, Virginia and Maryland** launched, reaching more students and **young professionals**'],
-      ['Grow deep', 'Deeper career tools: **more verified mentors** and **interview prep**'],
+      ['Grow wide', '**Washington DC, Virginia and Maryland** launched, reaching more students and young professionals'],
+      ['Grow deep', 'Deeper career tools: **more verified mentors** and interview prep'],
       ['Business', 'Partnerships with **employers hiring international talent**'],
     ],
   },
@@ -90,7 +90,7 @@ const PLAN = [
     image: '/img/roadmap/plan-2029.jpg',
     alt: 'Graduates in caps at a commencement ceremony',
     items: [
-      ['Grow wide', '**North Carolina, South Carolina, Georgia and Florida** launched: **every campus on the East Coast**'],
+      ['Grow wide', '**North Carolina, South Carolina, Georgia and Florida** launched: every campus on the East Coast'],
       ['Grow deep', 'One app from **first semester to full-time offer and visa**'],
       ['Business', 'The **go-to platform** for international students across the U.S.'],
     ],
@@ -102,14 +102,14 @@ const GROWTH = [
     key: 'wide',
     label: 'Grow wide',
     title: 'More students, more schools',
-    body: 'The **same service** for **more users and more campuses**: new regions along the East Coast, **university partnerships** and student organizations.',
+    body: 'The **same service** for more users and more campuses: new regions along the East Coast, university partnerships and student organizations.',
     points: ['New regions, one phase at a time', 'Campus and student-organization partnerships', 'More communities and languages'],
   },
   {
     key: 'deep',
     label: 'Grow deep',
     title: 'A better service for every member',
-    body: '**Advancing the service** itself, so each member gets more out of Misaeng: **smarter career tools**, richer visa data and **verified mentors**.',
+    body: '**Advancing the service** itself, so each member gets more out of Misaeng: smarter career tools, richer visa data and verified mentors.',
     points: ['Smarter job matching and alerts', 'Richer visa and salary data', 'More mentors and interview prep'],
   },
 ] as const
@@ -117,17 +117,17 @@ const GROWTH = [
 const REVENUE = [
   {
     title: 'Premium subscriptions',
-    body: '**Visa sponsorship data**, salary data and more alerts for members who want to go further. **The core app stays free.**',
+    body: 'Visa sponsorship data, salary data and more alerts for members who want to go further. The core app stays free.',
     status: 'Live',
   },
   {
     title: 'Housing brokerage',
-    body: 'Rentals through **New York–licensed agents**, and agents who list and promote their units on Misaeng.',
+    body: 'Rentals through New York–licensed agents, and agents who list and promote their units on Misaeng.',
     status: 'Live',
   },
   {
     title: 'Partnerships',
-    body: '**Universities, student organizations and employers** that want to reach international students.',
+    body: 'Universities, student organizations and employers that want to reach international students.',
     status: 'Next',
   },
 ] as const
@@ -158,7 +158,7 @@ export function RoadmapScreen() {
               From New York, along the East Coast
             </h1>
             <p className="mt-3 max-w-2xl text-sm leading-[1.65] text-[var(--muted-foreground)] sm:mt-4 sm:text-base sm:leading-[1.7]">
-              <Hl text="**Jobs, visa and community** already work anywhere in the U.S. Region by region, we add what only works locally: **housing with licensed agents, roommates and city content**." />
+              Jobs, visa and community already work anywhere in the U.S. Region by region, we add what only works locally: housing with licensed agents, roommates and city content.
             </p>
           </div>
 
