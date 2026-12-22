@@ -408,17 +408,17 @@ export function RoadmapScreen() {
       </section>
 
       {/* ─── Closing: photo banner ─── */}
-      <section className="bg-[var(--background)] py-10 sm:py-12 lg:py-14" aria-labelledby="roadmap-cta-heading">
+      <section className="bg-[var(--surface)] pb-10 sm:pb-12 lg:pb-14" aria-labelledby="roadmap-cta-heading">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="relative overflow-hidden rounded-2xl shadow-lg">
             <Image
-              src="/img/roadmap/cta.jpg"
-              alt="People walking down a city street at night"
+              src="/img/roadmap/cta-friends.jpg"
+              alt="Friends laughing together outdoors on a sunny day"
               fill
               className="object-cover object-center"
               sizes="(max-width: 1280px) 100vw, 1280px"
             />
-            <div className="absolute inset-0 bg-gradient-to-r from-black/80 via-black/55 to-black/20" aria-hidden />
+            <div className="absolute inset-0 bg-gradient-to-r from-black/65 via-black/30 to-transparent" aria-hidden />
             <div className="relative max-w-xl px-6 py-12 sm:px-10 sm:py-16">
               <h2 id="roadmap-cta-heading" className="text-2xl font-bold tracking-tight text-white sm:text-3xl">
                 Start your U.S. journey with Misaeng
