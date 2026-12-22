@@ -97,20 +97,31 @@ const PLAN = [
   },
 ] as const
 
+/** How Misaeng grows: wide = the same app for more students and schools; deep = a better app for each member. */
 const GROWTH = [
   {
     key: 'wide',
     label: 'Grow wide',
-    title: 'More students, more schools',
-    body: 'The **same service** for more users and more campuses: new regions along the East Coast, university partnerships and student organizations.',
-    points: ['New regions, one phase at a time', 'Campus and student-organization partnerships', 'More communities and languages'],
+    title: 'From New York campuses to the whole East Coast',
+    body: 'Today Misaeng serves students in **New York** in 7 language communities. We take the same app to more regions, campuses and people.',
+    points: [
+      ['Regions', 'New York → Boston and New England → the DC area → the Southeast'],
+      ['Campuses', 'Partnerships with international student offices and student clubs at every new campus'],
+      ['Communities', 'Korean, Vietnamese, Chinese, Taiwanese, Japanese, Thai and Global communities in every region, and new languages as students arrive'],
+      ['People', 'From students to young professionals, and the parents who support them'],
+    ],
   },
   {
     key: 'deep',
     label: 'Grow deep',
-    title: 'A better service for every member',
-    body: '**Advancing the service** itself, so each member gets more out of Misaeng: smarter career tools, richer visa data and verified mentors.',
-    points: ['Smarter job matching and alerts', 'Richer visa and salary data', 'More mentors and interview prep'],
+    title: 'From information to real outcomes',
+    body: 'Today members get **job postings, visa news and community answers**. Next, Misaeng helps each member get the offer, the visa and the home.',
+    points: [
+      ['Jobs', 'From daily postings in 7 languages to matches by school, major and visa status'],
+      ['Visa', 'From USCIS news and DOL data to company-by-company H-1B, green-card and salary insights'],
+      ['People', 'From coffee chats to more verified mentors at more companies, and interview prep'],
+      ['Housing', 'From New York licensed-agent rentals to the same verified housing in every new region'],
+    ],
   },
 ] as const
 
@@ -265,11 +276,13 @@ export function RoadmapScreen() {
                 <p className="mt-4 text-sm leading-relaxed text-[var(--muted-foreground)] sm:text-base">
                   <Hl text={g.body} />
                 </p>
-                <ul className="mt-4 space-y-2">
-                  {g.points.map((pt) => (
-                    <li key={pt} className="flex items-start gap-2 text-sm text-[var(--foreground)]">
-                      <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-brand" aria-hidden />
-                      {pt}
+                <ul className="mt-5 space-y-3 border-t border-[var(--border)] pt-5">
+                  {g.points.map(([label, text]) => (
+                    <li key={label} className="flex items-start gap-3 text-sm leading-relaxed">
+                      <span className="mt-0.5 w-24 shrink-0 text-xs font-semibold uppercase tracking-wider text-brand">
+                        {label}
+                      </span>
+                      <span className="text-[var(--foreground)]">{text}</span>
                     </li>
                   ))}
                 </ul>
