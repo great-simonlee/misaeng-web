@@ -43,6 +43,61 @@ const EXPANSION = [
   },
 ] as const
 
+/** 3-year plan (owner 12-21: Roadmap = company direction). Plans only — no numeric targets until the owner gives them. */
+const PLAN = [
+  {
+    year: '2027',
+    title: 'Build the East Coast base',
+    image: '/img/roadmap/campus.jpg',
+    alt: 'University building with a clock tower',
+    items: [
+      ['Expansion', 'New York region established; Boston, Massachusetts, New Hampshire and Maine launched'],
+      ['Product', 'Campus partnerships with universities and student organizations'],
+      ['Business', 'Grow Premium subscriptions and the licensed-agent network'],
+    ],
+  },
+  {
+    year: '2028',
+    title: 'Grow with employers',
+    image: '/img/roadmap/coffee.jpg',
+    alt: 'Two people talking over coffee',
+    items: [
+      ['Expansion', 'Washington DC, Virginia and Maryland launched'],
+      ['Product', 'Deeper career tools: more verified mentors and interview prep'],
+      ['Business', 'Partnerships with employers hiring international talent'],
+    ],
+  },
+  {
+    year: '2029',
+    title: 'Every campus on the East Coast',
+    image: '/img/cities/southeast.jpg',
+    alt: 'Miami skyline at sunset',
+    items: [
+      ['Expansion', 'North Carolina, South Carolina, Georgia and Florida launched'],
+      ['Product', 'One app from first semester to full-time offer and visa'],
+      ['Business', 'The go-to platform for international students across the U.S.'],
+    ],
+  },
+] as const
+
+const REVENUE = [
+  {
+    title: 'Premium subscriptions',
+    body: 'Visa sponsorship data, salary data and more alerts for members who want to go further. The core app stays free.',
+    status: 'Live',
+  },
+  {
+    title: 'Housing brokerage',
+    body: 'Rentals through New York–licensed agents, and agents who list and promote their units on Misaeng.',
+    status: 'Live',
+  },
+  {
+    title: 'Partnerships',
+    body: 'Universities, student organizations and employers that want to reach international students.',
+    status: 'Next',
+  },
+] as const
+
 /** The phase Misaeng is in now (highlighted card). */
 const CURRENT_PHASE = 1
 
@@ -128,6 +183,95 @@ export function RoadmapScreen() {
               </li>
             ))}
           </ol>
+        </div>
+      </section>
+
+      {/* ─── 3-year plan ─── */}
+      <section
+        className="border-t border-[var(--border)] bg-[var(--surface)] py-14 sm:py-20 lg:py-24"
+        aria-labelledby="plan-heading"
+      >
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="text-center sm:text-left">
+            <p className="text-[10px] font-semibold uppercase tracking-[0.28em] text-[var(--muted)]">
+              3-year plan
+            </p>
+            <h2 id="plan-heading" className="mt-3 text-2xl font-bold tracking-tight text-[var(--foreground)] sm:text-3xl lg:text-4xl">
+              2027 to 2029
+            </h2>
+            <p className="mt-3 max-w-2xl text-sm leading-[1.65] text-[var(--muted-foreground)] sm:mt-4 sm:text-base sm:leading-[1.7]">
+              Where we are taking Misaeng over the next three years. These are plans, and we will update them as we
+              go.
+            </p>
+          </div>
+
+          <ol className="mt-10 grid gap-5 sm:mt-12 lg:grid-cols-3">
+            {PLAN.map((year) => (
+              <li
+                key={year.year}
+                className="flex flex-col overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--surface-elevated)] shadow-lg"
+              >
+                <div className="relative aspect-[16/10] w-full overflow-hidden">
+                  <Image
+                    src={year.image}
+                    alt={year.alt}
+                    fill
+                    className="object-cover object-center"
+                    sizes="(max-width: 1024px) 100vw, 33vw"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-black/10" aria-hidden />
+                  <div className="absolute inset-x-0 bottom-0 p-5">
+                    <p className="text-4xl font-bold tracking-tight text-white">{year.year}</p>
+                    <h3 className="mt-1 text-lg font-semibold text-white/90">{year.title}</h3>
+                  </div>
+                </div>
+                <dl className="flex-1 divide-y divide-[var(--border)] px-5">
+                  {year.items.map(([label, text]) => (
+                    <div key={label} className="py-4">
+                      <dt className="text-[10px] font-semibold uppercase tracking-[0.2em] text-brand">{label}</dt>
+                      <dd className="mt-1 text-sm leading-relaxed text-[var(--foreground)]">{text}</dd>
+                    </div>
+                  ))}
+                </dl>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
+
+      {/* ─── Business model ─── */}
+      <section className="bg-[var(--background)] pt-14 sm:pt-20" aria-labelledby="revenue-heading">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="text-center sm:text-left">
+            <p className="text-[10px] font-semibold uppercase tracking-[0.28em] text-[var(--muted)]">
+              Business model
+            </p>
+            <h2 id="revenue-heading" className="mt-3 text-2xl font-bold tracking-tight text-[var(--foreground)] sm:text-3xl lg:text-4xl">
+              How Misaeng grows as a business
+            </h2>
+          </div>
+          <ul className="mt-8 grid gap-5 sm:grid-cols-3">
+            {REVENUE.map((r) => (
+              <li
+                key={r.title}
+                className="rounded-2xl border border-[var(--border)] bg-[var(--surface-elevated)] p-6 shadow-lg"
+              >
+                <div className="flex items-center justify-between gap-3">
+                  <h3 className="text-lg font-bold tracking-tight text-[var(--foreground)]">{r.title}</h3>
+                  <span
+                    className={
+                      r.status === 'Live'
+                        ? 'inline-flex items-center gap-1.5 rounded-full bg-emerald-500 px-2.5 py-1 text-xs font-bold text-white'
+                        : 'inline-flex items-center rounded-full border border-[var(--border)] px-2.5 py-1 text-xs font-bold text-[var(--muted-foreground)]'
+                    }
+                  >
+                    {r.status}
+                  </span>
+                </div>
+                <p className="mt-3 text-sm leading-relaxed text-[var(--muted-foreground)]">{r.body}</p>
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
 
