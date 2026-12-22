@@ -64,13 +64,13 @@ function MemberCard({
     <button
       type='button'
       onClick={onOpen}
-      className='group flex w-full flex-col items-center rounded-2xl border border-[var(--border)] bg-[var(--surface-elevated)] px-3 py-5 text-center touch-manipulation transition hover:-translate-y-0.5 hover:border-brand/40 hover:shadow-[0_16px_40px_-20px_rgba(15,23,42,0.3)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand'
+      className='group flex w-full flex-col items-center text-center touch-manipulation focus-visible:outline-none'
       aria-haspopup='dialog'
       aria-label={`${member.name} — view profile`}
     >
       <Portrait
         member={member}
-        className='size-20 rounded-full ring-1 ring-[var(--border)] transition duration-200 group-hover:ring-2 group-hover:ring-brand/60 sm:size-24'
+        className='size-20 rounded-full ring-1 ring-black/[0.06] transition duration-200 group-hover:ring-2 group-hover:ring-brand/60 group-focus-visible:ring-2 group-focus-visible:ring-brand sm:size-24'
         sizes='96px'
         priority={priority}
       />
@@ -78,7 +78,7 @@ function MemberCard({
         {member.name}
       </h3>
       {member.position ? (
-        <p className='mt-0.5 text-[12px] leading-snug text-[var(--muted-foreground)]'>{member.position}</p>
+        <p className='mt-0.5 text-[12px] leading-snug text-[var(--muted)]'>{member.position}</p>
       ) : null}
     </button>
   )
@@ -105,7 +105,7 @@ function MemberDialog({ member, onClose }: { member: AboutTeamMember; onClose: (
       onClick={onClose}
     >
       <div
-        className='relative max-h-[88dvh] w-full max-w-xl overflow-y-auto rounded-t-3xl border border-[var(--border)] bg-[var(--surface-elevated)] p-6 shadow-2xl sm:rounded-3xl sm:p-8'
+        className='relative max-h-[88dvh] w-full max-w-xl overflow-y-auto rounded-t-3xl bg-white p-6 shadow-2xl sm:rounded-3xl sm:p-8'
         onClick={(event) => event.stopPropagation()}
       >
         <button
@@ -171,33 +171,26 @@ export function AboutTeamSection({ members }: { members: AboutTeamMember[] }) {
 
   return (
     <section
-      id='team'
-      className='border-t border-[var(--border)] bg-[var(--background)] py-14 sm:py-20 md:py-24'
+      className='mx-auto max-w-7xl border-t border-[var(--border)] px-4 py-12 sm:px-6 sm:py-16 lg:px-8'
       aria-labelledby='about-team-heading'
     >
-      <div className='mx-auto max-w-7xl px-4 sm:px-6 lg:px-8'>
-      <div className='mx-auto max-w-3xl text-center'>
-        <p className='text-[10px] font-semibold uppercase tracking-[0.28em] text-brand'>Team</p>
-        <h2
-          id='about-team-heading'
-          className='mt-3 text-2xl sm:text-3xl font-bold tracking-tight text-[var(--foreground)] sm:mt-4'
-        >
-          The people behind Misaeng
+      <div className='max-w-2xl'>
+        <p className='text-[11px] font-semibold uppercase tracking-[0.24em] text-brand'>Team</p>
+        <h2 id='about-team-heading' className='mt-2 text-3xl font-bold tracking-tight text-[var(--foreground)] sm:text-4xl'>
+          Meet the Misaeng team
         </h2>
-        <p className='mt-3 text-sm leading-relaxed text-[var(--muted-foreground)] sm:mt-4 sm:text-lg'>
-          Based in New York City and here to help—with your questions, your housing and getting you settled.
+        <p className='mt-3 text-base leading-relaxed text-[var(--muted-foreground)]'>
+          The people behind Misaeng — based in New York, here to help with your questions, housing, and getting you settled.
         </p>
       </div>
 
       {team.length ? (
-        <div className='mx-auto mt-10 grid max-w-5xl grid-cols-2 gap-3 sm:mt-12 sm:grid-cols-3 sm:gap-4 lg:grid-cols-5'>
+        <div className='mt-10 grid max-w-4xl grid-cols-2 gap-x-4 gap-y-8 sm:grid-cols-3 lg:grid-cols-5'>
           {team.map((member, index) => (
             <MemberCard key={member.id} member={member} priority={index < 3} onOpen={() => setOpenId(member.id)} />
           ))}
         </div>
       ) : null}
-
-      </div>
 
       {open ? <MemberDialog member={open} onClose={() => setOpenId(null)} /> : null}
     </section>

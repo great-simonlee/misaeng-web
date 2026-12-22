@@ -89,8 +89,7 @@ export const FALLBACK_POSITIONS: JobPosition[] = [
 export const FALLBACK_CAREERS_PAGE: CareersPage = {
   heroEyebrow: 'Careers',
   heroTitle: 'Join Misaeng',
-  heroSubtitle:
-    'We’re building Misaeng, the all-in-one app for international students and young professionals in the U.S.\nJoin a small New York team shipping it in 7 languages.',
+  heroSubtitle: 'We are building Misaeng—the all-in-one app for international students in the U.S.\nWe’re looking for driven interns to help us grow from the ground up.',
   openingsTitle: 'Open positions',
   openingsBody:
     '**Partnership & Operations Intern**—support partnership outreach and day-to-day execution.\n**Marketing & Content Strategy Intern**—shape our brand, content, and growth channels. Both roles are New York City-based and ideal for those eager to learn startup operations.',
@@ -104,29 +103,4 @@ export const FALLBACK_CAREERS: CareersData = {
   page: FALLBACK_CAREERS_PAGE,
   positions: FALLBACK_POSITIONS,
   source: 'fallback',
-}
-
-/*
- * Ellieo guard: older ERP rows still describe the company as "Ellieo". Until they are fixed in ERP → Admin → Hiring,
- * /careers shows the built-in Misaeng copy for any page field (or a role's summary / sections, when the role has
- * built-in copy) that mentions it. Applied on the server so the old text never reaches the page.
- */
-const mentionsEllieo = (value: unknown) =>
-  /ellieo/i.test(typeof value === 'string' ? value : JSON.stringify(value ?? ''))
-
-export function withoutEllieo(data: CareersData): CareersData {
-  const page = { ...data.page }
-  for (const key of Object.keys(page) as (keyof CareersPage)[]) {
-    if (mentionsEllieo(page[key])) page[key] = FALLBACK_CAREERS_PAGE[key]
-  }
-  const positions = data.positions.map((position) => {
-    const fallback = FALLBACK_POSITIONS.find((p) => p.slug === position.slug)
-    if (!fallback) return position
-    return {
-      ...position,
-      summary: mentionsEllieo(position.summary) ? fallback.summary : position.summary,
-      sections: mentionsEllieo(position.sections) ? fallback.sections : position.sections,
-    }
-  })
-  return { ...data, page, positions }
 }

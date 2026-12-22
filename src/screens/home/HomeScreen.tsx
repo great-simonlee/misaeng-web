@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import Image from 'next/image';
+import { BrandAppCards } from '@widgets/BrandApps';
 import { Hero } from '@widgets/Hero';
-import { FinalCta, JourneySection, SpotlightSection } from './HomeShowcase';
 
 /** 아이콘: 검증 배지 */
 function IconVerified() {
@@ -129,17 +129,78 @@ const SERVICES = [
 
 /**
  * 회사 사이트 랜딩 페이지 (misaeng.com/)
- * - Hero → 여정 5단계 → 기능 쇼케이스 → 서비스 → 로드맵 → 파트너 → 채용 → 다운로드
- *   (2026-12-21 리디자인: 유학생 종합 플랫폼)
+ * - Hero: 앱 다운로드
+ * - 아래: 미생(한국어·영어) 생활 플랫폼 소개와 서비스
  */
 export function HomeScreen() {
   return (
     <div className='flex min-w-0 flex-col overflow-x-hidden'>
       <Hero />
 
-      <JourneySection />
+      {/* We're hiring — compact CTA strip */}
+      <section
+        id='careers'
+        className='relative overflow-hidden bg-[var(--foreground)] py-12 sm:py-20 md:py-24'
+        aria-labelledby='careers-heading'
+      >
+        <div className='absolute inset-0 bg-[radial-gradient(ellipse_80%_80%_at_50%_0%,rgb(var(--brand-rgb)/0.2),transparent)]' />
+        <div className='relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8'>
+          <div className='flex flex-col items-center gap-5 text-center sm:flex-row sm:justify-between sm:gap-8 sm:text-left'>
+            <div>
+              <p className='text-[10px] font-semibold uppercase tracking-[0.28em] text-brand'>
+                We&apos;re hiring
+              </p>
+              <h2
+                id='careers-heading'
+                className='mt-1.5 text-lg font-bold tracking-tight text-white sm:mt-2 sm:text-2xl'
+              >
+                Join Misaeng in New York City
+              </h2>
+              <p className='mt-1 max-w-xl text-sm text-white/80 sm:mt-1.5'>
+                Partnership & Operations Intern. <br className='sm:hidden' />
+                Marketing & Content Strategy Intern.{' '}
+                <br className='sm:hidden' />
+                <br className='sm:hidden' />
+                Grow with us from the ground up.{' '}
+              </p>
+            </div>
+            <Link
+              href='/careers'
+              className='shrink-0 rounded-full border-2 border-white bg-white px-5 py-2.5 text-sm font-semibold text-[var(--foreground)] transition active:scale-[0.98] hover:border-white/90 hover:bg-white/95 sm:px-6 sm:py-3'
+            >
+              View open positions →
+            </Link>
+          </div>
+        </div>
+      </section>
 
-      <SpotlightSection />
+      {/* Platform — Misaeng (Korean·English) */}
+      <section
+        id='platforms'
+        className='relative overflow-hidden bg-[var(--background)] py-12 sm:py-20 md:py-24'
+        aria-labelledby='platforms-heading'
+      >
+        <div className='mx-auto max-w-7xl px-4 sm:px-6 lg:px-8'>
+          <div className='mx-auto max-w-3xl text-center'>
+            <span className='inline-block text-[10px] font-semibold uppercase tracking-[0.28em] text-brand'>
+              Our platform
+            </span>
+            <h2
+              id='platforms-heading'
+              className='mt-3 text-2xl font-bold tracking-tight text-[var(--foreground)] sm:mt-4 sm:text-4xl md:text-[2.75rem] md:leading-[1.15]'
+            >
+              One app for life abroad,
+              <br />
+              <span className='text-brand'>in your language.</span>
+            </h2>
+            <p className='mt-3 text-sm leading-relaxed text-[var(--muted-foreground)] sm:mt-4 sm:text-lg'>
+              Misaeng LLC runs <strong className='font-semibold text-[var(--foreground)]'>Misaeng</strong> for
+              international students and young professionals in the U.S. No more juggling ten group chats, three job boards and a spreadsheet of deadlines.
+            </p>
+          </div>
+          <BrandAppCards className='mt-8 sm:mt-12' />
+        </div>
+      </section>
 
       {/* What you can do */}
       <section
@@ -166,12 +227,9 @@ export function HomeScreen() {
                 <br className='sm:hidden' /> so you don&apos;t have to figure it out alone.
               </p>
             </div>
-            <div className='grid gap-4 sm:grid-cols-2 lg:col-span-7 lg:pt-2'>
+            <div className='grid gap-6 sm:grid-cols-2 sm:gap-8 lg:col-span-7 lg:pt-2'>
               {SERVICES.map((service) => (
-                <div
-                  key={service.title}
-                  className='space-y-2 rounded-2xl border border-[var(--border)] bg-[var(--surface-elevated)] p-5 transition hover:-translate-y-0.5 hover:border-brand/40 hover:shadow-[0_16px_40px_-20px_rgba(15,23,42,0.3)]'
-                >
+                <div key={service.title} className='space-y-2'>
                   <div className='flex items-center justify-center gap-3 sm:justify-start'>
                     <span className='flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-brand/15 text-brand sm:h-10 sm:w-10'>
                       <service.Icon />
@@ -222,20 +280,32 @@ export function HomeScreen() {
                 New York first—then the East Coast
               </h2>
               <p className='mt-2 text-sm leading-relaxed text-[var(--muted-foreground)] sm:mt-3 sm:text-base'>
-                Jobs, visa and community already work wherever you study in the U.S.{' '}
-                <br className='sm:hidden' /> Local housing and city guides start in New York, then grow along the
-                East Coast—New England, the DC area and the Southeast.
+                Misaeng&apos;s jobs, visa and community services work wherever you study in the U.S.{' '}
+                <br className='sm:hidden' /> Local housing and city guides start in
+                New York and grow along the East Coast—New England, the DC area and the Southeast.
               </p>
               <div className='mt-4 flex flex-wrap items-center gap-2 sm:mt-5'>
-                {['NJ · CT · RI', 'MA · NH · ME', 'DC · VA · MD', 'NC · SC · GA · FL'].map((label) => (
+                <span className='inline-flex items-center gap-1.5 rounded-full bg-[var(--surface)] px-3 py-1.5 text-xs font-semibold text-[var(--foreground)] sm:px-3.5 sm:py-2 sm:text-sm'>
                   <span
-                    key={label}
-                    className='inline-flex items-center gap-1.5 rounded-full bg-[var(--surface)] px-3 py-1.5 text-xs font-semibold text-[var(--foreground)] sm:px-3.5 sm:py-2 sm:text-sm'
-                  >
-                    <span className='h-1.5 w-1.5 rounded-full bg-brand' aria-hidden />
-                    {label}
-                  </span>
-                ))}
+                    className='h-1.5 w-1.5 rounded-full bg-brand'
+                    aria-hidden
+                  />
+                  Boston · NH · ME
+                </span>
+                <span className='inline-flex items-center gap-1.5 rounded-full bg-[var(--surface)] px-3 py-1.5 text-xs font-semibold text-[var(--foreground)] sm:px-3.5 sm:py-2 sm:text-sm'>
+                  <span
+                    className='h-1.5 w-1.5 rounded-full bg-brand'
+                    aria-hidden
+                  />
+                  DC · VA · MD
+                </span>
+                <span className='inline-flex items-center gap-1.5 rounded-full bg-[var(--surface)] px-3 py-1.5 text-xs font-semibold text-[var(--foreground)] sm:px-3.5 sm:py-2 sm:text-sm'>
+                  <span
+                    className='h-1.5 w-1.5 rounded-full bg-brand'
+                    aria-hidden
+                  />
+                  NC · SC · GA · FL
+                </span>
                 <Link
                   href='/roadmap'
                   className='inline-flex items-center gap-1 text-xs font-semibold text-brand transition hover:text-brand-hover sm:text-sm'
@@ -279,44 +349,6 @@ export function HomeScreen() {
           </Link>
         </div>
       </section>
-
-      {/* We're hiring — compact CTA strip */}
-      <section
-        id='careers'
-        className='relative overflow-hidden border-t border-[var(--border)] bg-[var(--background)] py-10 sm:py-14'
-        aria-labelledby='careers-heading'
-      >
-        <div className='relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8'>
-          <div className='flex flex-col items-center gap-5 rounded-2xl bg-brand/[0.06] px-5 py-7 text-center sm:flex-row sm:justify-between sm:gap-8 sm:px-8 sm:text-left'>
-            <div>
-              <p className='text-[10px] font-semibold uppercase tracking-[0.28em] text-brand'>
-                We&apos;re hiring
-              </p>
-              <h2
-                id='careers-heading'
-                className='mt-1.5 text-lg font-bold tracking-tight text-[var(--foreground)] sm:mt-2 sm:text-2xl'
-              >
-                Join Misaeng in New York City
-              </h2>
-              <p className='mt-1 max-w-xl text-sm text-[var(--muted-foreground)] sm:mt-1.5'>
-                Partnership & Operations Intern. <br className='sm:hidden' />
-                Marketing & Content Strategy Intern.{' '}
-                <br className='sm:hidden' />
-                <br className='sm:hidden' />
-                Grow with us from the ground up.{' '}
-              </p>
-            </div>
-            <Link
-              href='/careers'
-              className='shrink-0 rounded-full bg-[var(--foreground)] px-5 py-2.5 text-sm font-semibold text-[var(--background)] transition active:scale-[0.98] hover:opacity-90 sm:px-6 sm:py-3'
-            >
-              View open positions →
-            </Link>
-          </div>
-        </div>
-      </section>
-
-      <FinalCta />
     </div>
   );
 }
