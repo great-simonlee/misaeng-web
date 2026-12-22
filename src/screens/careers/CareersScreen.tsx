@@ -35,34 +35,40 @@ function RichText({ value, brClassName }: { value: string; brClassName?: string 
   )
 }
 
-function JobCard({ job, onClick }: { job: JobPosition; onClick: () => void }) {
+function JobRow({ job, onClick }: { job: JobPosition; onClick: () => void }) {
   return (
-    <button
-      type='button'
-      onClick={onClick}
-      className='group relative flex w-full cursor-pointer flex-col overflow-hidden rounded-xl border border-[var(--border)] bg-[var(--surface-elevated)] p-4 text-left shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-brand/30 hover:shadow-md hover:shadow-brand/[0.06] sm:p-5'
-    >
-      <div className='flex flex-wrap items-start justify-between gap-2'>
-        <p className='text-[10px] font-semibold uppercase tracking-[0.2em] text-brand'>
-          {EMPLOYMENT_LABELS[job.employmentType]}
-        </p>
-        <span className='rounded-full bg-brand/10 px-2.5 py-1 text-[10px] font-medium text-brand'>
-          {positionPill(job)}
+    <li>
+      <button
+        type='button'
+        onClick={onClick}
+        className='group flex w-full cursor-pointer items-center gap-4 px-5 py-5 text-left transition-colors hover:bg-[var(--surface)] sm:gap-6 sm:px-7 sm:py-6'
+      >
+        <div className='min-w-0 flex-1'>
+          <div className='flex flex-wrap items-center gap-2'>
+            <span className='rounded-full bg-brand/10 px-2.5 py-0.5 text-[11px] font-semibold text-brand'>
+              {EMPLOYMENT_LABELS[job.employmentType]}
+            </span>
+            <span className='rounded-full bg-[var(--surface)] px-2.5 py-0.5 text-[11px] font-medium text-[var(--muted-foreground)] ring-1 ring-[var(--border)]'>
+              {positionPill(job)}
+            </span>
+          </div>
+          <h3 className='mt-2.5 text-lg font-bold tracking-tight text-[var(--foreground)] transition-colors group-hover:text-brand sm:text-xl'>
+            {job.title}
+          </h3>
+          <p className='mt-1.5 line-clamp-2 max-w-3xl text-sm leading-relaxed text-[var(--muted-foreground)]'>
+            {job.summary}
+          </p>
+        </div>
+        <span
+          className='flex size-10 shrink-0 items-center justify-center rounded-full border border-[var(--border)] text-[var(--muted-foreground)] transition-all group-hover:border-brand group-hover:bg-brand group-hover:text-white'
+          aria-hidden
+        >
+          <svg viewBox='0 0 24 24' fill='none' stroke='currentColor' strokeWidth='2' className='size-4 transition-transform group-hover:translate-x-0.5'>
+            <path strokeLinecap='round' strokeLinejoin='round' d='M5 12h14m-6-6 6 6-6 6' />
+          </svg>
         </span>
-      </div>
-      <h3 className='mt-3 line-clamp-2 text-base font-bold tracking-tight text-[var(--foreground)] sm:text-lg'>
-        {job.title}
-      </h3>
-      <p className='mt-2 line-clamp-3 text-xs leading-[1.5] text-[var(--muted-foreground)]'>
-        {job.summary}
-      </p>
-      <span className='mt-3 inline-flex items-center gap-1 text-xs font-semibold text-brand'>
-        View details
-        <span className='transition group-hover:translate-x-0.5' aria-hidden>
-          →
-        </span>
-      </span>
-    </button>
+      </button>
+    </li>
   )
 }
 
@@ -222,59 +228,32 @@ export function CareersScreen({ data }: { data: CareersData }) {
             </p>
           </div>
 
-          {/* Open positions – glass card */}
-          <div
-            className='mt-6 rounded-2xl border border-[var(--border)]/80 bg-[var(--surface)]/80 p-5 shadow-lg shadow-[var(--foreground)]/[0.03] backdrop-blur-xl sm:mt-8 sm:p-8'
-            style={{ backgroundColor: 'color-mix(in srgb, var(--surface) 92%, transparent)' }}
-          >
-            <p className='text-[10px] font-semibold uppercase tracking-[0.22em] text-[var(--muted)]'>
-              {page.openingsTitle}
-            </p>
-            {/* Roles come only from the position cards below (edited in ERP → Admin → Hiring → Positions); the old
-                openings blurb named roles by hand and went stale, so it is no longer shown. */}
-            <p className='mt-3 text-sm leading-relaxed text-[var(--foreground)] sm:text-base'>
-              {positions.length > 0
-                ? `${positions.length} open ${positions.length === 1 ? 'role' : 'roles'} — tap a card below for the full job description.`
-                : 'No open roles right now. Check back soon.'}
-            </p>
-            <div className='mt-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center'>
-              <a
-                href='#apply'
-                className='animate-shimmer inline-flex min-h-[48px] w-full min-w-0 items-center justify-center gap-2 rounded-xl px-6 py-3 text-sm font-semibold text-white shadow-lg shadow-brand/25 transition duration-300 hover:shadow-brand/35 active:scale-[0.98] sm:w-auto sm:min-w-[140px]'
-              >
-                How to apply
-                <span className='text-white/90' aria-hidden>
-                  ↓
-                </span>
-              </a>
-              <Link
-                href='/contact'
-                className='inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-xl border border-[var(--border)] bg-[var(--surface-elevated)] px-6 py-3 text-sm font-semibold text-[var(--foreground)] transition duration-200 hover:border-[var(--border-muted)] hover:bg-[var(--surface)] active:scale-[0.98] sm:w-auto'
-              >
-                Contact us
-                <span aria-hidden>→</span>
-              </Link>
-            </div>
-          </div>
         </div>
       </header>
 
-      {/* Job cards – 4-column grid */}
-      <section
-        className='mx-auto max-w-7xl px-4 pt-6 pb-14 sm:px-6 sm:pt-8 sm:pb-20 lg:px-8'
-        aria-labelledby='openings-heading'
-      >
-        <h2 id='openings-heading' className='sr-only'>
-          {page.openingsTitle}
-        </h2>
+      {/* Open positions */}
+      <section className='mx-auto max-w-7xl px-4 pb-14 sm:px-6 sm:pb-20 lg:px-8' aria-labelledby='openings-heading'>
+        <div className='flex items-end justify-between gap-4 border-b border-[var(--border)] pb-4'>
+          <h2 id='openings-heading' className='flex items-center gap-3 text-xl font-bold tracking-tight text-[var(--foreground)] sm:text-2xl'>
+            {page.openingsTitle}
+            <span className='rounded-full bg-[var(--foreground)] px-2.5 py-0.5 text-xs font-semibold text-[var(--background)]'>
+              {positions.length}
+            </span>
+          </h2>
+          <a href='#apply' className='inline-flex items-center gap-1 text-sm font-semibold text-brand hover:underline'>
+            How to apply
+            <span aria-hidden>↓</span>
+          </a>
+        </div>
+
         {positions.length > 0 ? (
-          <div className='grid grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-4 lg:grid-cols-3'>
+          <ul className='mt-6 divide-y divide-[var(--border)] overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--surface-elevated)] shadow-[0_20px_50px_-30px_rgba(15,23,42,0.25)]'>
             {positions.map((job) => (
-              <JobCard key={job.slug} job={job} onClick={() => setSelectedJob(job)} />
+              <JobRow key={job.slug} job={job} onClick={() => setSelectedJob(job)} />
             ))}
-          </div>
+          </ul>
         ) : (
-          <p className='rounded-xl border border-dashed border-[var(--border)] px-4 py-6 text-center text-sm text-[var(--muted-foreground)]'>
+          <p className='mt-6 rounded-2xl border border-dashed border-[var(--border)] px-4 py-10 text-center text-sm text-[var(--muted-foreground)]'>
             No open roles right now. Check back soon.
           </p>
         )}
@@ -282,52 +261,69 @@ export function CareersScreen({ data }: { data: CareersData }) {
 
       {selectedJob && <JobDetailModal job={selectedJob} onClose={() => setSelectedJob(null)} />}
 
-      <div className='h-4 sm:h-6' />
-
       {/* How to apply */}
-      <section
-        id='apply'
-        className='z-20 rounded-t-3xl border-t border-[var(--border)] bg-[var(--surface)]/90 shadow-[0_-8px_32px_rgba(15,23,42,0.18)] backdrop-blur-xl'
-        aria-labelledby='apply-heading'
-        style={{ backgroundColor: 'color-mix(in srgb, var(--surface) 94%, transparent)' }}
-      >
-        <div className='mx-auto max-w-7xl px-5 py-5 sm:px-6 sm:py-6 lg:px-8'>
-          <h2
-            id='apply-heading'
-            className='text-[10px] font-semibold uppercase tracking-[0.28em] text-[var(--muted)]'
-          >
-            {page.applyTitle}
-          </h2>
-          <p className='mt-2 text-sm leading-relaxed text-[var(--foreground)] sm:text-base'>
-            <RichText value={page.applyBody} />
-          </p>
-          <div className='mt-4 grid gap-4 sm:grid-cols-3 sm:gap-x-6'>
-            <div className='flex flex-col gap-0.5 sm:gap-1'>
-              <span className='text-[10px] font-semibold uppercase tracking-[0.18em] text-[var(--muted)]'>
-                Email
-              </span>
+      <section id='apply' className='scroll-mt-20 border-t border-[var(--border)] bg-[var(--surface)]' aria-labelledby='apply-heading'>
+        <div className='mx-auto grid max-w-7xl gap-10 px-4 py-14 sm:px-6 sm:py-20 lg:grid-cols-[1fr_1.15fr] lg:items-center lg:gap-16 lg:px-8'>
+          <div>
+            <p className='text-[10px] font-semibold uppercase tracking-[0.28em] text-brand'>{page.applyTitle}</p>
+            <h2 id='apply-heading' className='mt-3 text-2xl font-bold tracking-tight text-[var(--foreground)] sm:text-3xl'>
+              Apply by email
+            </h2>
+            <p className='mt-4 max-w-md text-sm leading-relaxed text-[var(--muted-foreground)] sm:text-base'>
+              <RichText value={page.applyBody} />
+            </p>
+            <ol className='mt-6 space-y-3 text-sm text-[var(--foreground)]'>
+              {['Attach your resume and cover letter', 'Use the subject line shown', 'We reply to qualified candidates'].map((step, n) => (
+                <li key={step} className='flex items-center gap-3'>
+                  <span className='flex size-6 shrink-0 items-center justify-center rounded-full bg-brand text-[11px] font-bold text-white'>{n + 1}</span>
+                  {step}
+                </li>
+              ))}
+            </ol>
+          </div>
+
+          {/* Email preview */}
+          <div className='overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--surface-elevated)] shadow-[0_30px_70px_-35px_rgba(15,23,42,0.35)]'>
+            <div className='flex items-center gap-1.5 border-b border-[var(--border)] bg-[var(--surface)] px-4 py-3' aria-hidden>
+              <span className='size-2.5 rounded-full bg-[#ff5f57]' />
+              <span className='size-2.5 rounded-full bg-[#febc2e]' />
+              <span className='size-2.5 rounded-full bg-[#28c840]' />
+              <span className='ml-3 text-xs font-medium text-[var(--muted-foreground)]'>New message</span>
+            </div>
+            <dl className='divide-y divide-[var(--border)] text-sm'>
+              <div className='flex gap-4 px-5 py-3.5'>
+                <dt className='w-16 shrink-0 text-[var(--muted-foreground)]'>To</dt>
+                <dd className='font-medium text-[var(--foreground)]'>{page.contactEmail}</dd>
+              </div>
+              <div className='flex gap-4 px-5 py-3.5'>
+                <dt className='w-16 shrink-0 text-[var(--muted-foreground)]'>Subject</dt>
+                <dd className='min-w-0 font-medium text-[var(--foreground)]'>
+                  [Role] Your Name
+                </dd>
+              </div>
+              <div className='flex gap-4 px-5 py-3.5'>
+                <dt className='w-16 shrink-0 text-[var(--muted-foreground)]'>Attach</dt>
+                <dd className='flex flex-wrap gap-2'>
+                  {['resume.pdf', 'cover-letter.pdf'].map((f) => (
+                    <span key={f} className='inline-flex items-center gap-1.5 rounded-lg bg-[var(--surface)] px-2.5 py-1 text-xs font-medium text-[var(--foreground)] ring-1 ring-[var(--border)]'>
+                      <svg viewBox='0 0 24 24' fill='none' stroke='currentColor' strokeWidth='2' className='size-3.5 text-brand' aria-hidden>
+                        <path strokeLinecap='round' strokeLinejoin='round' d='M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8zM14 3v5h5' />
+                      </svg>
+                      {f}
+                    </span>
+                  ))}
+                </dd>
+              </div>
+            </dl>
+            <div className='flex flex-col gap-3 border-t border-[var(--border)] px-5 py-4 sm:flex-row sm:items-center sm:justify-between'>
+              <p className='text-xs text-[var(--muted-foreground)]'>Example: [{exampleRole}] Jane Doe</p>
               <a
                 href={`mailto:${page.contactEmail}`}
-                className='font-mono text-sm font-medium text-[var(--foreground)] underline decoration-[var(--border)] underline-offset-2 transition hover:decoration-brand/50 hover:text-brand'
+                className='inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl bg-brand px-5 text-sm font-semibold text-white shadow-lg shadow-brand/25 transition hover:bg-brand-hover active:scale-[0.98]'
               >
-                {page.contactEmail}
+                Open email
+                <span aria-hidden>→</span>
               </a>
-            </div>
-            <div className='flex flex-col gap-0.5 sm:gap-1'>
-              <span className='text-[10px] font-semibold uppercase tracking-[0.18em] text-[var(--muted)]'>
-                Subject
-              </span>
-              <span className='font-mono text-sm text-[var(--foreground)]'>
-                [Intern – Role] Your Name
-              </span>
-            </div>
-            <div className='flex flex-col gap-0.5 sm:gap-1'>
-              <span className='text-[10px] font-semibold uppercase tracking-[0.18em] text-[var(--muted)]'>
-                Example
-              </span>
-              <span className='font-mono text-sm text-[var(--foreground)]'>
-                [{exampleRole}] Jane Doe
-              </span>
             </div>
           </div>
         </div>
