@@ -45,15 +45,18 @@ const TODAY = [
   },
 ] as const
 
-const TRUST = [
-  { icon: '🎓', title: 'School verification', body: 'Members confirm their school email.' },
-  { icon: '💼', title: 'Workplace verification', body: 'Mentors confirm where they work.' },
-  { icon: '🛡️', title: 'Report & block', body: 'One tap to report or block anyone.' },
-  { icon: '📋', title: 'Clear safety rules', body: 'Community rules on every board.' },
-  { icon: '👨‍👩‍👧', title: 'Parent accounts', body: 'Parents can link to their student.' },
-] as const
+export type AboutStats = { postings: number; companies: number; h1b: number | null; greenCard: number | null }
 
-export function AboutScreen({ members }: { members: AboutTeamMember[] }) {
+const fmt = (n: number) => n.toLocaleString('en-US')
+
+export function AboutScreen({ members, stats }: { members: AboutTeamMember[]; stats: AboutStats | null }) {
+  const numbers = [
+    { value: stats ? fmt(stats.postings) : '1,300+', label: 'Internship & job postings', note: 'Updated every day' },
+    { value: stats ? fmt(stats.companies) : '490+', label: 'Companies tracked', note: 'With interview reviews' },
+    { value: stats?.h1b ? fmt(stats.h1b) : '390+', label: 'H-1B sponsors', note: 'From U.S. Department of Labor data' },
+    { value: stats?.greenCard ? fmt(stats.greenCard) : '330+', label: 'Green-card sponsors', note: 'PERM filings by company' },
+    { value: '7', label: 'Languages', note: 'English, 한국어, Tiếng Việt, 中文, 日本語, ไทย' },
+  ]
   return (
     <div className='min-h-screen min-w-0 overflow-x-hidden bg-[var(--background)]'>
       {/* Hero */}
@@ -178,28 +181,23 @@ export function AboutScreen({ members }: { members: AboutTeamMember[] }) {
         </ul>
       </section>
 
-      {/* Built on trust */}
+      {/* Misaeng in numbers (live from the app's data) */}
       <section className='mx-auto max-w-7xl border-t border-[var(--border)] px-4 pt-8 pb-8 text-center sm:px-6 sm:pt-12 sm:pb-14 sm:text-left lg:px-8'>
         <h2 className='text-2xl font-bold tracking-tight text-[var(--foreground)] sm:text-3xl'>
-          Built on Trust
+          Misaeng in Numbers
         </h2>
-        <p className='mt-3 max-w-2xl text-base text-[var(--muted-foreground)] sm:mx-0'>
-          Answers come from real people who have walked the same path, so we make sure they are real.
+        <p className='mt-3 text-base text-[var(--muted-foreground)]'>
+          Live from the app, updated as it grows.
         </p>
-        <ul className='mt-6 grid grid-cols-2 gap-3 text-left sm:mt-8 sm:gap-4 lg:grid-cols-5'>
-          {TRUST.map((t) => (
-            <li
-              key={t.title}
-              className='rounded-2xl border border-[var(--border)] bg-[var(--surface-elevated)] p-4 shadow-sm sm:p-5'
-            >
-              <span className='flex h-10 w-10 items-center justify-center rounded-xl bg-brand/10 text-xl' aria-hidden>
-                {t.icon}
-              </span>
-              <h3 className='mt-3 text-sm font-bold text-[var(--foreground)] sm:text-base'>{t.title}</h3>
-              <p className='mt-1 text-xs leading-relaxed text-[var(--muted-foreground)] sm:text-sm'>{t.body}</p>
-            </li>
+        <dl className='mt-6 grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--border)] text-left shadow-sm sm:mt-8 lg:grid-cols-5'>
+          {numbers.map((n, i) => (
+            <div key={n.label} className={`bg-[var(--surface-elevated)] p-5 sm:p-6 ${i === 4 ? 'col-span-2 lg:col-span-1' : ''}`}>
+              <dt className='text-sm font-semibold text-[var(--foreground)]'>{n.label}</dt>
+              <dd className='mt-2 text-3xl font-bold tracking-tight text-brand sm:text-4xl'>{n.value}</dd>
+              <dd className='mt-1 text-xs leading-relaxed text-[var(--muted-foreground)]'>{n.note}</dd>
+            </div>
           ))}
-        </ul>
+        </dl>
       </section>
 
       <AboutTeamSection members={members} />
