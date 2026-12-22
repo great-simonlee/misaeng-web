@@ -17,8 +17,6 @@ import {
  * open roles (ERP) → hiring process → closing CTA. Page text + positions still come from the ERP (Admin → Hiring).
  */
 
-const EYEBROW = 'inline-block text-[10px] font-semibold uppercase tracking-[0.28em] text-brand'
-const H2 = 'mt-3 text-2xl font-bold tracking-tight text-[var(--foreground)] sm:mt-4 sm:text-4xl md:leading-[1.15]'
 
 function RichText({ value }: { value: string }) {
   return (
@@ -52,43 +50,7 @@ const VALUES = [
 
 /* ── Pieces ─────────────────────────────────────────────────────────────────────────────────────────────────────── */
 
-function Tag({ children, accent }: { children: React.ReactNode; accent?: boolean }) {
-  return (
-    <span
-      className={
-        accent
-          ? 'rounded-full bg-brand/10 px-2.5 py-1 text-[11px] font-semibold text-brand'
-          : 'rounded-full border border-[var(--border)] bg-[var(--surface)] px-2.5 py-1 text-[11px] font-medium text-[var(--muted-foreground)]'
-      }
-    >
-      {children}
-    </span>
-  )
-}
 
-function JobCard({ job, onClick }: { job: JobPosition; onClick: () => void }) {
-  return (
-    <button
-      type='button'
-      onClick={onClick}
-      className='group relative flex w-full min-w-0 cursor-pointer flex-col rounded-2xl border border-[var(--border)] bg-[var(--surface-elevated)] p-5 text-left transition duration-200 hover:-translate-y-0.5 hover:border-brand/40 hover:shadow-[0_16px_40px_-20px_rgba(15,23,42,0.3)] sm:p-6'
-    >
-      <div className='flex flex-wrap gap-1.5'>
-        <Tag accent>{EMPLOYMENT_LABELS[job.employmentType]}</Tag>
-        {job.team && <Tag>{job.team}</Tag>}
-        {job.workMode && <Tag>{job.workMode}</Tag>}
-      </div>
-      <h3 className='mt-4 text-lg font-bold tracking-tight text-[var(--foreground)] sm:text-xl'>{job.title}</h3>
-      <p className='mt-2 line-clamp-3 text-sm leading-relaxed text-[var(--muted-foreground)]'>{job.summary}</p>
-      <span className='mt-5 inline-flex items-center gap-1 text-sm font-semibold text-brand'>
-        View role
-        <span className='transition group-hover:translate-x-0.5' aria-hidden>
-          →
-        </span>
-      </span>
-    </button>
-  )
-}
 
 function DetailList({ title, items }: { title: string; items: string[] }) {
   if (items.length === 0) return null
@@ -198,134 +160,150 @@ export function CareersScreen({ data }: { data: CareersData }) {
 
   return (
     <div className='min-h-screen min-w-0 overflow-x-hidden bg-[var(--background)]'>
-      {/* Hero */}
-      <header className='relative overflow-hidden bg-[var(--background)]'>
-        <div
-          aria-hidden
-          className='pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_80%_60%_at_50%_-10%,rgb(var(--brand-rgb)/0.16),transparent_70%)]'
-        />
-        <div className='relative mx-auto max-w-4xl px-4 pt-14 pb-12 text-center sm:px-6 sm:pt-20 sm:pb-16 md:pt-24 lg:px-8'>
-          <span className={EYEBROW}>{page.heroEyebrow}</span>
-          <h1 className='mt-4 text-[2rem] font-bold leading-[1.15] tracking-tight text-[var(--foreground)] sm:text-5xl md:text-6xl md:leading-[1.08]'>
+      {/* Hero: left-aligned, quiet */}
+      <header className='border-b border-[var(--border)] bg-[var(--background)]'>
+        <div className='mx-auto max-w-6xl px-4 pt-16 pb-14 sm:px-6 sm:pt-24 sm:pb-20 lg:px-8'>
+          <p className='text-sm font-medium text-[var(--muted-foreground)]'>{page.heroEyebrow}</p>
+          <h1 className='mt-3 max-w-3xl text-4xl font-semibold tracking-tight text-[var(--foreground)] sm:text-5xl md:text-6xl md:leading-[1.05]'>
             {page.heroTitle}
           </h1>
-          <p className='mx-auto mt-5 max-w-2xl text-base leading-relaxed text-[var(--muted-foreground)] sm:text-lg'>
+          <p className='mt-6 max-w-2xl text-base leading-relaxed text-[var(--muted-foreground)] sm:text-lg'>
             <RichText value={page.heroSubtitle} />
           </p>
-          <div className='mt-8 flex flex-col items-stretch justify-center gap-3 sm:flex-row sm:items-center'>
+          <div className='mt-10 flex flex-col gap-6 sm:flex-row sm:items-center sm:gap-10'>
             <a
               href='#roles'
-              className='animate-shimmer inline-flex min-h-[48px] items-center justify-center gap-2 rounded-xl px-7 py-3 text-sm font-semibold text-white shadow-lg shadow-brand/25 transition hover:shadow-brand/35 active:scale-[0.98]'
+              className='inline-flex min-h-[44px] w-fit items-center gap-2 rounded-lg bg-[var(--foreground)] px-5 py-2.5 text-sm font-semibold text-[var(--background)] transition hover:opacity-90'
             >
-              See open roles
-              <span aria-hidden>↓</span>
+              View open positions
+              <span aria-hidden>→</span>
             </a>
+            <dl className='flex flex-wrap gap-x-10 gap-y-3 text-sm'>
+              <div>
+                <dt className='text-[var(--muted-foreground)]'>Headquarters</dt>
+                <dd className='mt-0.5 font-medium text-[var(--foreground)]'>New York, NY</dd>
+              </div>
+              <div>
+                <dt className='text-[var(--muted-foreground)]'>Company</dt>
+                <dd className='mt-0.5 font-medium text-[var(--foreground)]'>Misaeng LLC</dd>
+              </div>
+              <div>
+                <dt className='text-[var(--muted-foreground)]'>Open positions</dt>
+                <dd className='mt-0.5 font-medium text-[var(--foreground)]'>{positions.length}</dd>
+              </div>
+            </dl>
           </div>
         </div>
       </header>
 
-      {/* How we work */}
-      <section
-        className='border-t border-[var(--border)] bg-[var(--surface)] py-14 sm:py-20'
-        aria-labelledby='values-heading'
-      >
-        <div className='mx-auto grid max-w-7xl gap-10 px-4 sm:px-6 lg:grid-cols-12 lg:gap-16 lg:px-8'>
-          <div className='lg:col-span-4'>
-            <span className={EYEBROW}>Our values</span>
-            <h2 id='values-heading' className={H2}>
-              What we believe at Misaeng.
+      {/* Values */}
+      <section className='border-b border-[var(--border)] bg-[var(--background)] py-16 sm:py-24' aria-labelledby='values-heading'>
+        <div className='mx-auto grid max-w-6xl gap-10 px-4 sm:px-6 lg:grid-cols-3 lg:gap-16 lg:px-8'>
+          <div>
+            <h2 id='values-heading' className='text-2xl font-semibold tracking-tight text-[var(--foreground)] sm:text-3xl'>
+              Our values
             </h2>
+            <p className='mt-3 text-sm leading-relaxed text-[var(--muted-foreground)] sm:text-base'>
+              The principles that guide how we build Misaeng and how we work together.
+            </p>
           </div>
-          <ol className='grid gap-x-8 gap-y-6 sm:grid-cols-2 lg:col-span-8'>
+          <dl className='grid gap-px overflow-hidden rounded-xl border border-[var(--border)] bg-[var(--border)] sm:grid-cols-2 lg:col-span-2'>
             {VALUES.map((value) => (
-              <li key={value.n} className='border-t-2 border-brand/30 pt-4'>
-                <span className='text-xs font-bold text-brand'>{value.n}</span>
-                <h3 className='mt-1 text-lg font-bold text-[var(--foreground)]'>{value.title}</h3>
-                <p className='mt-1.5 text-sm leading-relaxed text-[var(--muted-foreground)]'>{value.body}</p>
-              </li>
+              <div key={value.n} className='bg-[var(--background)] p-6 sm:p-7'>
+                <dt className='flex items-baseline gap-3'>
+                  <span className='font-mono text-xs text-brand'>{value.n}</span>
+                  <span className='text-base font-semibold text-[var(--foreground)]'>{value.title}</span>
+                </dt>
+                <dd className='mt-2 text-sm leading-relaxed text-[var(--muted-foreground)]'>{value.body}</dd>
+              </div>
             ))}
-          </ol>
+          </dl>
         </div>
       </section>
 
-      {/* Open roles */}
-      <section
-        id='roles'
-        className='scroll-mt-20 border-t border-[var(--border)] bg-[var(--surface)] py-14 sm:py-20'
-        aria-labelledby='openings-heading'
-      >
-        <div className='mx-auto max-w-7xl px-4 sm:px-6 lg:px-8'>
-          <div className='flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between'>
-            <div>
-              <span className={EYEBROW}>Join the team</span>
-              <h2 id='openings-heading' className={H2}>
-                {page.openingsTitle}
-              </h2>
-            </div>
+      {/* Open positions: list rows */}
+      <section id='roles' className='scroll-mt-20 bg-[var(--background)] py-16 sm:py-24' aria-labelledby='openings-heading'>
+        <div className='mx-auto max-w-6xl px-4 sm:px-6 lg:px-8'>
+          <div className='flex items-end justify-between gap-4'>
+            <h2 id='openings-heading' className='text-2xl font-semibold tracking-tight text-[var(--foreground)] sm:text-3xl'>
+              {page.openingsTitle}
+            </h2>
             <p className='text-sm text-[var(--muted-foreground)]'>
-              {positions.length > 0
-                ? `${positions.length} open ${positions.length === 1 ? 'role' : 'roles'} · tap a card for details`
-                : 'No open roles right now.'}
+              {positions.length} {positions.length === 1 ? 'position' : 'positions'}
             </p>
           </div>
 
           {positions.length > 0 ? (
-            <div className='mt-8 grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3'>
+            <ul className='mt-8 divide-y divide-[var(--border)] border-y border-[var(--border)]'>
               {positions.map((job) => (
-                <JobCard key={job.slug} job={job} onClick={() => setSelectedJob(job)} />
+                <li key={job.slug}>
+                  <button
+                    type='button'
+                    onClick={() => setSelectedJob(job)}
+                    className='group grid w-full gap-2 py-6 text-left transition sm:grid-cols-12 sm:items-center sm:gap-6'
+                  >
+                    <div className='sm:col-span-6'>
+                      <p className='text-base font-semibold text-[var(--foreground)] group-hover:text-brand sm:text-lg'>{job.title}</p>
+                      {job.summary && (
+                        <p className='mt-1 line-clamp-2 text-sm leading-relaxed text-[var(--muted-foreground)]'>{job.summary}</p>
+                      )}
+                    </div>
+                    <p className='text-sm text-[var(--muted-foreground)] sm:col-span-2'>{job.team}</p>
+                    <p className='text-sm text-[var(--muted-foreground)] sm:col-span-3'>
+                      {EMPLOYMENT_LABELS[job.employmentType]}
+                      {job.workMode ? ` · ${job.workMode}` : ''}
+                    </p>
+                    <span className='hidden justify-self-end text-[var(--muted-foreground)] transition group-hover:translate-x-0.5 group-hover:text-brand sm:col-span-1 sm:block' aria-hidden>
+                      →
+                    </span>
+                  </button>
+                </li>
               ))}
-            </div>
+            </ul>
           ) : (
-            <p className='mt-8 rounded-2xl border border-dashed border-[var(--border)] px-4 py-8 text-center text-sm text-[var(--muted-foreground)]'>
-              No open roles right now. Check back soon, or write to us below.
+            <p className='mt-8 border-y border-[var(--border)] py-10 text-center text-sm text-[var(--muted-foreground)]'>
+              There are no open positions right now. Please check back soon.
             </p>
           )}
 
           {/* How to apply */}
-          <div
-            id='apply'
-            className='mt-8 scroll-mt-20 rounded-2xl border border-[var(--border)] bg-[var(--surface-elevated)] p-5 sm:p-7'
-            aria-labelledby='apply-heading'
-          >
-            <h3 id='apply-heading' className='text-[10px] font-semibold uppercase tracking-[0.28em] text-brand'>
-              {page.applyTitle}
-            </h3>
-            <p className='mt-2 text-sm leading-relaxed text-[var(--foreground)] sm:text-base'>
-              <RichText value={page.applyBody} />
-            </p>
-            <dl className='mt-5 grid gap-4 sm:grid-cols-3 sm:gap-x-6'>
-              <div className='min-w-0'>
-                <dt className='text-[10px] font-semibold uppercase tracking-[0.18em] text-[var(--muted-foreground)]'>
-                  Email
-                </dt>
-                <dd className='mt-1'>
-                  <a
-                    href={`mailto:${page.contactEmail}`}
-                    className='break-all font-mono text-sm font-medium text-[var(--foreground)] underline decoration-[var(--border)] underline-offset-2 transition hover:text-brand hover:decoration-brand/50'
-                  >
-                    {page.contactEmail}
-                  </a>
-                </dd>
-              </div>
-              <div className='min-w-0'>
-                <dt className='text-[10px] font-semibold uppercase tracking-[0.18em] text-[var(--muted-foreground)]'>
-                  Subject
-                </dt>
-                <dd className='mt-1 font-mono text-sm text-[var(--foreground)]'>[Role] Your Name</dd>
-              </div>
-              <div className='min-w-0'>
-                <dt className='text-[10px] font-semibold uppercase tracking-[0.18em] text-[var(--muted-foreground)]'>
-                  Example
-                </dt>
-                <dd className='mt-1 break-words font-mono text-sm text-[var(--foreground)]'>[{exampleRole}] Jane Doe</dd>
-              </div>
-            </dl>
+          <div id='apply' className='mt-14 scroll-mt-20 grid gap-6 lg:grid-cols-3 lg:gap-16' aria-labelledby='apply-heading'>
+            <div>
+              <h3 id='apply-heading' className='text-lg font-semibold text-[var(--foreground)]'>
+                {page.applyTitle}
+              </h3>
+            </div>
+            <div className='lg:col-span-2'>
+              <p className='text-sm leading-relaxed text-[var(--muted-foreground)] sm:text-base'>
+                <RichText value={page.applyBody} />
+              </p>
+              <dl className='mt-6 grid gap-4 rounded-xl border border-[var(--border)] p-5 sm:grid-cols-3 sm:gap-x-6'>
+                <div className='min-w-0'>
+                  <dt className='text-xs text-[var(--muted-foreground)]'>Email</dt>
+                  <dd className='mt-1'>
+                    <a
+                      href={`mailto:${page.contactEmail}`}
+                      className='break-all text-sm font-medium text-[var(--foreground)] underline decoration-[var(--border)] underline-offset-4 hover:text-brand'
+                    >
+                      {page.contactEmail}
+                    </a>
+                  </dd>
+                </div>
+                <div className='min-w-0'>
+                  <dt className='text-xs text-[var(--muted-foreground)]'>Subject</dt>
+                  <dd className='mt-1 text-sm font-medium text-[var(--foreground)]'>[Role] Your Name</dd>
+                </div>
+                <div className='min-w-0'>
+                  <dt className='text-xs text-[var(--muted-foreground)]'>Example</dt>
+                  <dd className='mt-1 break-words text-sm font-medium text-[var(--foreground)]'>[{exampleRole}] Jane Doe</dd>
+                </div>
+              </dl>
+            </div>
           </div>
         </div>
       </section>
 
       {selectedJob && <JobDetailModal job={selectedJob} onClose={() => setSelectedJob(null)} />}
-
     </div>
   )
 }
