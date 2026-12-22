@@ -126,22 +126,18 @@ const GROWTH = [
   },
 ] as const
 
-const REVENUE = [
-  {
-    title: 'Premium subscriptions',
-    body: 'Visa sponsorship data, salary data and more alerts for members who want to go further. The core app stays free.',
-    status: 'Live',
-  },
-  {
-    title: 'Housing brokerage',
-    body: 'Rentals through New York–licensed agents, and agents who list and promote their units on Misaeng.',
-    status: 'Live',
-  },
-  {
-    title: 'Partnerships',
-    body: 'Universities, student organizations and employers that want to reach international students.',
-    status: 'Next',
-  },
+/**
+ * Target KPIs per year. DRAFT numbers (12-21) — confirm with the owner before deploying.
+ * Edit here only; the table below reads this.
+ */
+const KPI_YEARS = ['2027', '2028', '2029'] as const
+const KPIS = [
+  { label: 'Revenue', unit: 'Target', values: ['$1M', '$3M', '$7.5M'] },
+  { label: 'Revenue growth', unit: 'Year over year', values: ['—', '3x', '2.5x'] },
+  { label: 'Members', unit: 'Total sign-ups', values: ['30K', '100K', '250K'] },
+  { label: 'Premium subscribers', unit: 'Paying', values: ['2K', '8K', '20K'] },
+  { label: 'Partner campuses', unit: 'Universities & student orgs', values: ['15', '40', '100'] },
+  { label: 'Regions', unit: 'Live', values: ['2', '3', '4'] },
 ] as const
 
 /** The phase Misaeng is in now (highlighted card). */
@@ -340,41 +336,74 @@ export function RoadmapScreen() {
         </div>
       </section>
 
-      {/* ─── Business model ─── */}
-      <section className="border-t border-[var(--border)] bg-[var(--surface)] py-10 sm:py-12 lg:py-14" aria-labelledby="revenue-heading">
+      {/* ─── Target KPIs ─── */}
+      <section
+        className="border-t border-[var(--border)] bg-[var(--surface)] py-10 sm:py-12 lg:py-14"
+        aria-labelledby="kpi-heading"
+      >
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="text-center sm:text-left">
             <p className="text-[10px] font-semibold uppercase tracking-[0.28em] text-[var(--muted)]">
-              Business model
+              Target KPIs
             </p>
-            <h2 id="revenue-heading" className="mt-3 text-2xl font-bold tracking-tight text-[var(--foreground)] sm:text-3xl lg:text-4xl">
-              How Misaeng grows as a business
+            <h2 id="kpi-heading" className="mt-3 text-2xl font-bold tracking-tight text-[var(--foreground)] sm:text-3xl lg:text-4xl">
+              Our goals, year by year
             </h2>
+            <p className="mt-3 max-w-2xl text-sm leading-[1.65] text-[var(--muted-foreground)] sm:mt-4 sm:text-base sm:leading-[1.7]">
+              Targets, not results. We will update them as we grow.
+            </p>
           </div>
-          <ul className="mt-8 grid gap-5 sm:grid-cols-3">
-            {REVENUE.map((r) => (
+
+          {/* Revenue headline cards */}
+          <ol className="mt-8 grid gap-5 sm:mt-10 sm:grid-cols-3">
+            {KPI_YEARS.map((year, i) => (
               <li
-                key={r.title}
+                key={year}
                 className="rounded-2xl border border-[var(--border)] bg-[var(--surface-elevated)] p-6 shadow-lg"
               >
-                <div className="flex items-center justify-between gap-3">
-                  <h3 className="text-lg font-bold tracking-tight text-[var(--foreground)]">{r.title}</h3>
-                  <span
-                    className={
-                      r.status === 'Live'
-                        ? 'inline-flex items-center gap-1.5 rounded-full bg-emerald-500 px-2.5 py-1 text-xs font-bold text-white'
-                        : 'inline-flex items-center rounded-full border border-[var(--border)] px-2.5 py-1 text-xs font-bold text-[var(--muted-foreground)]'
-                    }
-                  >
-                    {r.status}
-                  </span>
-                </div>
-                <p className="mt-3 text-sm leading-relaxed text-[var(--muted-foreground)]">
-                  <Hl text={r.body} />
+                <p className="text-sm font-semibold text-[var(--muted-foreground)]">{year} revenue target</p>
+                <p className="mt-2 text-4xl font-bold tracking-tight text-[var(--foreground)] sm:text-5xl">
+                  {KPIS[0].values[i]}
+                </p>
+                <p className="mt-2 text-sm font-semibold text-brand">
+                  {KPIS[1].values[i] === '—' ? 'Base year' : `${KPIS[1].values[i]} year over year`}
                 </p>
               </li>
             ))}
-          </ul>
+          </ol>
+
+          {/* Full KPI table */}
+          <div className="mt-5 overflow-x-auto rounded-2xl border border-[var(--border)] bg-[var(--surface-elevated)] shadow-lg">
+            <table className="w-full min-w-[520px] text-left text-sm">
+              <thead>
+                <tr className="border-b border-[var(--border)]">
+                  <th scope="col" className="px-5 py-4 text-[10px] font-semibold uppercase tracking-[0.2em] text-[var(--muted)]">
+                    KPI
+                  </th>
+                  {KPI_YEARS.map((year) => (
+                    <th key={year} scope="col" className="px-5 py-4 text-right text-base font-bold text-[var(--foreground)]">
+                      {year}
+                    </th>
+                  ))}
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-[var(--border)]">
+                {KPIS.slice(2).map((kpi) => (
+                  <tr key={kpi.label}>
+                    <th scope="row" className="px-5 py-4 font-normal">
+                      <span className="block font-semibold text-[var(--foreground)]">{kpi.label}</span>
+                      <span className="block text-xs text-[var(--muted-foreground)]">{kpi.unit}</span>
+                    </th>
+                    {kpi.values.map((v, i) => (
+                      <td key={i} className="px-5 py-4 text-right text-base font-semibold tabular-nums text-[var(--foreground)]">
+                        {v}
+                      </td>
+                    ))}
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
         </div>
       </section>
 
@@ -383,8 +412,8 @@ export function RoadmapScreen() {
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="relative overflow-hidden rounded-2xl shadow-lg">
             <Image
-              src="/img/main_banner_1.png"
-              alt="Brooklyn Bridge, New York City at sunset"
+              src="/img/roadmap/cta.jpg"
+              alt="People walking down a city street at night"
               fill
               className="object-cover object-center"
               sizes="(max-width: 1280px) 100vw, 1280px"
