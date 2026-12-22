@@ -5,6 +5,46 @@ import Image from 'next/image'
 import { AboutTeamSection } from './AboutTeamSection'
 import type { AboutTeamMember } from '@lib/about/team'
 
+/** What Misaeng does today (moved from Roadmap, owner 12-21). Photos: Unsplash License. */
+const TODAY = [
+  {
+    tag: 'Careers & visa',
+    title: 'Jobs and visa, in your language',
+    subtitle: 'Postings · Tracker · Sponsor data',
+    image: '/img/roadmap/careers.jpg',
+    alt: 'Student working on a laptop',
+    description:
+      'Daily internship and job postings summarized in your language, an internship program tracker, USCIS news and H-1B and green-card sponsorship history by company.',
+  },
+  {
+    tag: 'Community',
+    title: '7 communities',
+    subtitle: 'Korean · Vietnamese · Chinese · Taiwanese · Japanese · Thai · Global',
+    image: '/img/roadmap/community.jpg',
+    alt: 'Group of students sitting together outdoors',
+    description:
+      'Ask anything in your own language, tap to translate, and hear from verified students and professionals who have been there.',
+  },
+  {
+    tag: 'Housing',
+    title: 'Housing and roommates',
+    subtitle: 'Licensed agents · Roommates · Sublets',
+    image: '/img/cities/nyc.jpg',
+    alt: 'Brooklyn Bridge, New York City',
+    description:
+      'Rent your first U.S. apartment with New York–licensed agents, or find a roommate or a sublet from the community.',
+  },
+  {
+    tag: 'Mentors',
+    title: 'Coffee chats and reviews',
+    subtitle: 'Verified people · Interview reviews',
+    image: '/img/roadmap/coffee.jpg',
+    alt: 'Two people talking over coffee',
+    description:
+      'Read real interview reviews and book a coffee chat with verified people already working at the companies you want to join.',
+  },
+] as const
+
 export function AboutScreen({ members }: { members: AboutTeamMember[] }) {
   return (
     <div className='min-h-screen min-w-0 overflow-x-hidden bg-[var(--background)]'>
@@ -89,6 +129,45 @@ export function AboutScreen({ members }: { members: AboutTeamMember[] }) {
             </div>
           </article>
         </div>
+      </section>
+
+      {/* What Misaeng does today — photo cards */}
+      <section className='mx-auto max-w-7xl border-t border-[var(--border)] px-4 pt-8 pb-8 text-center sm:px-6 sm:pt-12 sm:pb-14 sm:text-left lg:px-8'>
+        <h2 className='text-2xl font-bold tracking-tight text-[var(--foreground)] sm:text-3xl'>
+          What Misaeng Does Today
+        </h2>
+        <p className='mt-3 text-base text-[var(--muted-foreground)]'>
+          Live on iOS and Android, for students anywhere in the U.S., in 7 languages.
+        </p>
+        <ul className='mt-6 grid gap-5 text-left sm:mt-8 sm:grid-cols-2 lg:grid-cols-4'>
+          {TODAY.map((item) => (
+            <li
+              key={item.title}
+              className='flex flex-col overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--surface-elevated)] shadow-lg'
+            >
+              <div className='relative aspect-[4/5] w-full overflow-hidden'>
+                <Image
+                  src={item.image}
+                  alt={item.alt}
+                  fill
+                  className='object-cover object-center'
+                  sizes='(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw'
+                />
+                <div className='absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-black/10' aria-hidden />
+                <span className='absolute top-3 left-3 rounded-full bg-white/90 px-2.5 py-1 text-xs font-bold text-[var(--foreground)]'>
+                  {item.tag}
+                </span>
+                <div className='absolute inset-x-0 bottom-0 p-4 sm:p-5'>
+                  <h3 className='text-xl font-bold tracking-tight text-white'>{item.title}</h3>
+                  <p className='mt-1 text-sm font-semibold text-white/85'>{item.subtitle}</p>
+                </div>
+              </div>
+              <p className='flex-1 p-4 text-sm leading-relaxed text-[var(--muted-foreground)] sm:p-5'>
+                {item.description}
+              </p>
+            </li>
+          ))}
+        </ul>
       </section>
 
       {/* SECTION 2 — How we help */}
