@@ -63,7 +63,7 @@ const ROADMAP = {
     {
       label: 'Next',
       value: 'East Coast',
-      details: 'Boston · DC area (in progress) · the Southeast',
+      details: 'Boston · the DC area · the Southeast',
     },
   ],
 } as const
@@ -92,12 +92,12 @@ const EXPANSION = [
     n: 3,
     region: 'Washington DC',
     states: 'DC · VA · MD',
-    status: 'In progress',
+    status: 'Planned',
     image: '/img/cities/dc.jpg',
     alt: 'U.S. Capitol at dusk, Washington DC',
     position: 'object-top translate-y-[12%] [mask-image:linear-gradient(to_bottom,transparent,black_14%)]',
     shiftDown: true,
-    description: 'Now expanding into the DC area, bringing housing and city content to students in DC, Virginia and Maryland.',
+    description: 'Then the DC area, bringing housing and city content to students in DC, Virginia and Maryland.',
   },
   {
     n: 4,
@@ -115,7 +115,6 @@ const CURRENT_PHASE = 1
 
 const STATUS_STYLE: Record<(typeof EXPANSION)[number]['status'], string> = {
   Live: 'inline-flex items-center gap-1.5 rounded-full bg-emerald-500 px-2.5 py-1 text-xs font-bold text-white',
-  'In progress': 'inline-flex items-center gap-1.5 rounded-full bg-brand px-2.5 py-1 text-xs font-bold text-white',
   Next: 'inline-flex items-center gap-1.5 rounded-full border border-white/70 bg-black/30 px-2.5 py-1 text-xs font-bold text-white backdrop-blur-sm',
   Planned: 'inline-flex items-center gap-1.5 rounded-full border border-dashed border-white/70 bg-black/20 px-2.5 py-1 text-xs font-bold text-white',
 }
