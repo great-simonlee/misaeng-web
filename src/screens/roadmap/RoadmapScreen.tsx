@@ -411,26 +411,21 @@ export function RoadmapScreen() {
       <section className="bg-[var(--surface)] pb-10 sm:pb-12 lg:pb-14" aria-labelledby="roadmap-cta-heading">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           {/* Photo options (owner 12-21): A = /img/roadmap/cta-option-a.jpg (four grads, columned building), B = cta-option-b.jpg (domed building) */}
-          <div className="relative overflow-hidden rounded-2xl bg-[#1a1410] shadow-lg">
-            {/* Photo on the right half; on phones it fills the banner behind the text */}
-            <div className="absolute inset-y-0 right-0 w-full sm:w-[58%]">
-              <Image
-                src="/img/roadmap/cta-option-b.jpg"
-                alt="Four graduates celebrating in front of a domed university building"
-                fill
-                className="object-cover object-[center_30%]"
-                sizes="(max-width: 640px) 100vw, 60vw"
-              />
-              <div
-                className="absolute inset-0 bg-black/55 sm:bg-transparent sm:bg-gradient-to-r sm:from-[#1a1410] sm:via-[#1a1410]/30 sm:to-transparent"
-                aria-hidden
-              />
-            </div>
+          <div className="relative overflow-hidden rounded-2xl shadow-lg">
+            <Image
+              src="/img/roadmap/cta-option-b.jpg"
+              alt="Four graduates celebrating in front of a domed university building"
+              fill
+              className="object-cover object-[center_30%] brightness-110"
+              sizes="(max-width: 1280px) 100vw, 1280px"
+            />
+            {/* Light, left-weighted shade so the photo stays bright and the text stays readable */}
+            <div className="absolute inset-0 bg-gradient-to-r from-black/55 via-black/20 to-transparent" aria-hidden />
             <div className="relative max-w-md px-6 py-12 sm:px-10 sm:py-16 lg:max-w-lg">
-              <h2 id="roadmap-cta-heading" className="text-2xl font-bold tracking-tight text-white sm:text-3xl">
+              <h2 id="roadmap-cta-heading" className="text-2xl font-bold tracking-tight text-white drop-shadow-md sm:text-3xl">
                 Start your U.S. journey with Misaeng
               </h2>
-              <p className="mt-3 text-sm leading-relaxed text-white/85 sm:text-base">
+              <p className="mt-3 text-sm leading-relaxed text-white/95 drop-shadow sm:text-base">
                 Internship alerts, visa updates, housing and a community that speaks your language—free on iOS and
                 Android.
               </p>
