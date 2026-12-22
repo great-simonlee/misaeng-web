@@ -17,6 +17,7 @@ export default async function AboutPage() {
               hiringCompanies: stats.jobs.companies,
               new24h: stats.jobs.new24h,
               new7d: stats.jobs.new7d,
+              new7dCompanies: stats.jobs.new7dCompanies,
               companies: stats.companies.total,
               h1b: stats.companies.h1b,
               greenCard: stats.companies.greenCard,

@@ -51,6 +51,7 @@ export type AboutStats = {
   hiringCompanies: number
   new24h: { companies: number; postings: number }
   new7d: number
+  new7dCompanies: number
   companies: number
   h1b: number | null
   greenCard: number | null
@@ -215,22 +216,10 @@ export function AboutScreen({ members, stats }: { members: AboutTeamMember[]; st
             <div className='relative overflow-hidden rounded-2xl bg-[var(--foreground)] p-6 text-[var(--background)] shadow-lg sm:p-8 lg:col-span-2'>
               <div className='absolute inset-0 bg-[radial-gradient(ellipse_70%_90%_at_100%_0%,rgb(var(--brand-rgb)/0.35),transparent)]' aria-hidden />
               <div className='relative'>
-                <p className='text-xs font-semibold uppercase tracking-[0.2em] opacity-70'>
-                  {stats.new24h.postings > 0 ? 'Last 24 hours' : 'This week'}
-                </p>
-                <p className='mt-3 text-5xl font-bold tracking-tight sm:text-6xl'>
-                  {fmt(stats.new24h.postings > 0 ? stats.new24h.postings : stats.new7d)}
-                </p>
+                <p className='text-xs font-semibold uppercase tracking-[0.2em] opacity-70'>This week</p>
+                <p className='mt-3 text-5xl font-bold tracking-tight sm:text-6xl'>{fmt(stats.new7d)}</p>
                 <p className='mt-2 text-lg font-semibold sm:text-xl'>
-                  {stats.new24h.postings > 0 ? (
-                    <>
-                      new openings at <span className='text-brand'>{fmt(stats.new24h.companies)} companies</span>
-                    </>
-                  ) : (
-                    <>
-                      new openings, <span className='text-brand'>{fmt(stats.postings)} open now</span>
-                    </>
-                  )}
+                  new openings at <span className='text-brand'>{fmt(stats.new7dCompanies)} companies</span>
                 </p>
                 <p className='mt-4 max-w-md text-sm opacity-70'>
                   Internships, new-grad and experienced roles collected from company career sites, summarized in your
@@ -238,8 +227,8 @@ export function AboutScreen({ members, stats }: { members: AboutTeamMember[]; st
                 </p>
                 <div className='mt-6 flex flex-wrap gap-x-8 gap-y-3 border-t border-white/15 pt-5 text-sm'>
                   <p>
-                    <span className='block text-2xl font-bold'>{fmt(stats.new7d)}</span>
-                    <span className='opacity-70'>new this week</span>
+                    <span className='block text-2xl font-bold'>{fmt(stats.new24h.postings)}</span>
+                    <span className='opacity-70'>new today</span>
                   </p>
                   <p>
                     <span className='block text-2xl font-bold'>{fmt(stats.postings)}</span>
@@ -264,22 +253,6 @@ export function AboutScreen({ members, stats }: { members: AboutTeamMember[]; st
             </div>
           </div>
 
-          {/* Supporting numbers */}
-          <dl className='mt-4 grid grid-cols-1 gap-4 text-left sm:grid-cols-3'>
-            {[
-              { value: stats.companies, label: 'Companies tracked', note: 'with interview reviews and visa history' },
-              { value: stats.h1b, label: 'H-1B sponsors', note: 'from U.S. Department of Labor data' },
-              { value: stats.greenCard, label: 'Green-card sponsors', note: 'PERM filings by company' },
-            ]
-              .filter((n) => n.value != null)
-              .map((n) => (
-                <div key={n.label} className='rounded-2xl border border-[var(--border)] bg-[var(--surface-elevated)] p-5 shadow-sm'>
-                  <dt className='text-sm font-semibold text-[var(--foreground)]'>{n.label}</dt>
-                  <dd className='mt-1 text-3xl font-bold tracking-tight text-brand'>{fmt(n.value as number)}</dd>
-                  <dd className='mt-1 text-xs text-[var(--muted-foreground)]'>{n.note}</dd>
-                </div>
-              ))}
-          </dl>
         </section>
       )}
 

@@ -453,6 +453,7 @@ export type OpenPostingCounts = {
   postings: number
   new24h: { companies: number; postings: number }
   new7d: number
+  new7dCompanies: number
 }
 
 export async function countOpenPostings(): Promise<OpenPostingCounts | null> {
@@ -479,6 +480,7 @@ export async function countOpenPostings(): Promise<OpenPostingCounts | null> {
   const active = new Set(companies.map((c) => c.id))
   const hiring = new Set<string>()
   const hiring24h = new Set<string>()
+  const hiring7d = new Set<string>()
   let postings = 0
   let new24h = 0
   let new7d = 0
@@ -502,10 +504,13 @@ export async function countOpenPostings(): Promise<OpenPostingCounts | null> {
         new24h += 1
         hiring24h.add(row.company_id)
       }
-      if (age < 7 * 24 * 3_600_000) new7d += 1
+      if (age < 7 * 24 * 3_600_000) {
+        new7d += 1
+        hiring7d.add(row.company_id)
+      }
     }
     if (rows.length < PAGE_SIZE) {
-      return { companies: hiring.size, postings, new24h: { companies: hiring24h.size, postings: new24h }, new7d }
+      return { companies: hiring.size, postings, new24h: { companies: hiring24h.size, postings: new24h }, new7d, new7dCompanies: hiring7d.size }
     }
   }
 }

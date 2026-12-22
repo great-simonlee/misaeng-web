@@ -54,7 +54,7 @@ async function loadSiteStats(): Promise<SiteStats> {
     listActiveCompanies().catch(() => []),
     getVisaSponsorCompanyIds().catch(() => null),
   ])
-  const jobs = openPostings ?? { companies: 0, postings: 0, new24h: { companies: 0, postings: 0 }, new7d: 0 }
+  const jobs = openPostings ?? { companies: 0, postings: 0, new24h: { companies: 0, postings: 0 }, new7d: 0, new7dCompanies: 0 }
   const activeIds = new Set(activeCompanies.map((company) => String(company.id)))
   const sponsorCount = (ids: Set<string> | undefined) =>
     ids ? [...ids].filter((id) => activeIds.has(id)).length : null
