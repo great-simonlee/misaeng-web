@@ -1,5 +1,6 @@
 'use client'
 
+import { PageHeader } from '@widgets/PageHeader'
 import { useState, useEffect, useRef } from 'react'
 
 import { TurnstileWidget, type TurnstileHandle } from '@widgets/TurnstileWidget'
@@ -85,9 +86,14 @@ export function ContactScreen() {
 
   return (
     <div className="min-h-screen min-w-0 overflow-x-hidden bg-[var(--background)]">
+      <PageHeader
+        eyebrow="Contact"
+        title="Contact us"
+        description="Partnerships, job applications, ideas or questions—our team in New York will get back to you."
+      />
       {/* ─── Send a message: 첫 파트 텍스트 통합 + 다크 풀블리드 + 글래스 폼 ─── */}
       <section
-        className="relative min-h-screen overflow-hidden py-6 sm:py-8 lg:py-10"
+        className="relative overflow-hidden py-10 sm:py-14"
         style={{ background: 'linear-gradient(165deg, #0f172a 0%, #1e293b 50%, #0f172a 100%)' }}
       >
         <div
@@ -96,18 +102,7 @@ export function ContactScreen() {
         />
         <div className="absolute inset-0 bg-[linear-gradient(to_right,rgba(255,255,255,0.02)_1px,transparent_1px),linear-gradient(to_bottom,rgba(255,255,255,0.02)_1px,transparent_1px)] bg-[size:4rem_4rem]" aria-hidden />
         <div className="relative mx-auto max-w-xl min-w-0 px-4 sm:px-6 lg:px-8">
-          {/* Contact · Reach out first · 문단 · 알약 */}
-          <p className="text-center text-[10px] font-semibold uppercase tracking-[0.25em] text-brand sm:tracking-[0.3em]">
-            Contact
-          </p>
-          <h1 className="mt-3 text-center text-2xl font-bold leading-tight tracking-tight text-white sm:mt-4 sm:text-3xl sm:text-4xl lg:text-[2.75rem]">
-            Reach out first.
-          </h1>
-          <p className="mx-auto mt-3 max-w-md text-center text-sm leading-relaxed text-white/70 sm:mt-4 sm:text-base">
-            Partnerships, job applications, ideas, or questions—we want to hear from you. Get in
-            touch and our team in New York will respond.
-          </p>
-          <div className="mt-6 flex flex-wrap justify-center gap-2 sm:mt-8 sm:gap-3">
+          <div className="flex flex-wrap justify-center gap-2 sm:gap-3">
             {['Business Partnerships', 'Job Applications', 'Investment', 'General Inquiries', 'Campus & Institutions', 'Feedback & Ideas'].map(
               (label) => (
                 <span

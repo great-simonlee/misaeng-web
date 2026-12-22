@@ -1,3 +1,4 @@
+import { PageHeader } from '@widgets/PageHeader'
 import Link from 'next/link'
 import { AppStoreBadge, GooglePlayBadge } from '@components/StoreBadges'
 import { MISAENG_APP_STORE_URL, MISAENG_PLAY_STORE_URL } from '@widgets/nyc/MisaengStoreButtons'
@@ -305,41 +306,11 @@ const PLANS = [
 export function RoadmapScreen() {
   return (
     <div className='min-h-screen min-w-0 overflow-x-hidden bg-[var(--background)]'>
-      {/* ─── Hero ─── */}
-      <header className='relative overflow-hidden bg-[var(--background)]'>
-        <div
-          aria-hidden
-          className='pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_60%_70%_at_80%_0%,rgb(var(--brand-rgb)/0.12),transparent_70%)]'
-        />
-        <div className='relative mx-auto max-w-7xl px-4 pt-12 pb-10 sm:px-6 sm:pt-16 sm:pb-14 lg:px-8 lg:pt-20'>
-          <div className='max-w-3xl'>
-            <Eyebrow>Roadmap</Eyebrow>
-            <h1 className='mt-3 text-3xl font-bold tracking-tight text-[var(--foreground)] sm:mt-4 sm:text-5xl lg:text-[3.5rem] lg:leading-[1.08]'>
-              Built in New York.
-              <br />
-              <span className='text-brand'>Growing along the East Coast.</span>
-            </h1>
-            <p className='mt-4 max-w-2xl text-base leading-relaxed text-[var(--muted-foreground)] sm:mt-5 sm:text-lg'>
-              Jobs, visa info and the community already work anywhere in the U.S. City by city, we add what only
-              works locally: housing, roommates and city content.
-            </p>
-          </div>
-
-          <dl className='mt-8 grid max-w-3xl grid-cols-2 gap-3 sm:mt-10 sm:grid-cols-4'>
-            {[
-              ['Nationwide', 'Jobs · visa · community'],
-              ['New York', 'Housing live'],
-              ['7', 'App languages'],
-              ['iOS · Android', 'Free on both'],
-            ].map(([value, label]) => (
-              <div key={label} className='rounded-2xl border border-[var(--border)] bg-[var(--surface-elevated)] px-4 py-3'>
-                <dt className='text-[11px] font-medium text-[var(--muted-foreground)]'>{label}</dt>
-                <dd className='mt-0.5 text-base font-bold tracking-tight text-[var(--foreground)] sm:text-lg'>{value}</dd>
-              </div>
-            ))}
-          </dl>
-        </div>
-      </header>
+      <PageHeader
+        eyebrow='Roadmap'
+        title='Roadmap'
+        description='Built in New York and growing along the East Coast. Jobs, visa info and the community already work anywhere in the U.S.'
+      />
 
       {/* ─── Expansion ─── */}
       <section

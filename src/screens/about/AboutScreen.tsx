@@ -1,3 +1,4 @@
+import { PageHeader } from '@widgets/PageHeader'
 import Image from 'next/image'
 import Link from 'next/link'
 
@@ -63,43 +64,6 @@ function Badge({ children, tone }: { children: React.ReactNode; tone: 'sky' | 'e
   return <span className={`shrink-0 rounded-full px-2 py-0.5 text-[10px] font-semibold ${cls}`}>{children}</span>
 }
 
-/* ───────────────────────── Hero: 앱 홈 화면 예시 ───────────────────────── */
-function AppHomeMock() {
-  const chips = ['Housing', 'Interview reviews', 'OPT · Visa · Green card', 'Food', 'Roommates · Sublets', 'Market']
-  const today = [
-    { k: 'Jobs', t: 'New internships this morning', tag: 'New' },
-    { k: 'Visa', t: 'This month’s Visa Bulletin, explained', tag: 'Updated' },
-    { k: 'Community', t: 'Which banks work without an SSN?', tag: 'Answered' },
-  ]
-  return (
-    <MockCard title='Misaeng · New York' label='Example of the Misaeng app home screen with categories and today’s updates'>
-      <p className='text-[10px] font-semibold uppercase tracking-[0.2em] text-[var(--muted-foreground)]'>Misaeng NYC</p>
-      <p className='mt-1 text-lg font-bold tracking-tight text-[var(--foreground)]'>Building a life in New York, together</p>
-      <div className='mt-3 flex flex-wrap gap-1.5'>
-        {chips.map((c) => (
-          <span key={c} className='rounded-full border border-[var(--border)] px-2.5 py-1 text-[11px] font-medium text-[var(--foreground)]'>
-            {c}
-          </span>
-        ))}
-      </div>
-      <div className='mt-3 rounded-2xl bg-[var(--foreground)] p-4 text-[var(--background)]'>
-        <p className='text-[10px] font-semibold uppercase tracking-wider opacity-70'>Housing · Roommates</p>
-        <p className='mt-1 text-sm font-bold'>Never look for a place alone again.</p>
-      </div>
-      <ul className='mt-3 space-y-2'>
-        {today.map((r) => (
-          <li key={r.k} className='flex items-center justify-between gap-2 rounded-2xl border border-[var(--border)] px-3 py-2.5'>
-            <div className='min-w-0'>
-              <p className='text-[10px] font-semibold uppercase tracking-wider text-brand'>{r.k}</p>
-              <p className='truncate text-sm font-semibold text-[var(--foreground)]'>{r.t}</p>
-            </div>
-            <Badge tone='emerald'>{r.tag}</Badge>
-          </li>
-        ))}
-      </ul>
-    </MockCard>
-  )
-}
 
 /* ───────────────────────── 예시 1: 첫 주 질문 (내 언어로) ───────────────────────── */
 function FirstWeekMock() {
@@ -292,44 +256,11 @@ const EXPANSION = [
 export function AboutScreen({ members }: { members: AboutTeamMember[] }) {
   return (
     <div className='flex min-h-screen min-w-0 flex-col overflow-x-hidden bg-[var(--background)]'>
-      {/* Hero */}
-      <header className='relative overflow-hidden bg-[var(--background)]'>
-        <div
-          aria-hidden
-          className='pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_60%_70%_at_85%_10%,rgb(var(--brand-rgb)/0.14),transparent)]'
-        />
-        <div className='relative mx-auto grid max-w-7xl items-center gap-10 px-4 py-12 sm:px-6 sm:py-16 md:grid-cols-[1.15fr_1fr] md:gap-14 md:py-20 lg:px-8'>
-          <div className='text-center md:text-left'>
-            <span className={EYEBROW}>About Misaeng</span>
-            <h1 className='mt-3 text-[2rem] font-bold leading-[1.1] tracking-tight text-[var(--foreground)] sm:mt-4 sm:text-5xl lg:text-6xl'>
-              Far from home,
-              <br />
-              <span className='text-brand'>never on your own.</span>
-            </h1>
-            <p className='mx-auto mt-4 max-w-xl text-sm leading-relaxed text-[var(--muted-foreground)] sm:mt-6 sm:text-lg md:mx-0'>
-              Misaeng is the all-in-one app for international students and young professionals in the U.S.—jobs,
-              visas, housing and a community that speaks your language, in one place.
-            </p>
-            <div className='mt-6 flex flex-wrap items-center justify-center gap-2 md:justify-start'>
-              {['Misaeng LLC · New York City', '7 languages', '7 communities', 'iOS & Android'].map((chip) => (
-                <span
-                  key={chip}
-                  className='inline-flex items-center gap-1.5 rounded-full border border-[var(--border)] bg-[var(--surface-elevated)] px-3 py-1.5 text-xs font-semibold text-[var(--foreground)]'
-                >
-                  <span className='h-1.5 w-1.5 rounded-full bg-brand' aria-hidden />
-                  {chip}
-                </span>
-              ))}
-            </div>
-          </div>
-          <div className='relative'>
-            <div aria-hidden className='absolute -inset-4 rounded-[2.5rem] bg-brand/[0.06] sm:-inset-6' />
-            <div className='relative'>
-              <AppHomeMock />
-            </div>
-          </div>
-        </div>
-      </header>
+      <PageHeader
+        eyebrow='About'
+        title='About Misaeng'
+        description='The all-in-one app for international students and young professionals in the U.S., built in New York City.'
+      />
 
       {/* Story */}
       <section

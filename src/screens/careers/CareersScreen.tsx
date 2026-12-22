@@ -1,5 +1,6 @@
 'use client'
 
+import { PageHeader } from '@widgets/PageHeader'
 import Link from 'next/link'
 import { Fragment, useState, useEffect } from 'react'
 
@@ -16,7 +17,6 @@ import {
  * misaeng.com/careers (2026-12-21 redesign): hero → mission → why Misaeng → how we work → where we're going →
  * open roles (ERP) → hiring process → closing CTA. Page text + positions still come from the ERP (Admin → Hiring).
  */
-
 
 function RichText({ value }: { value: string }) {
   return (
@@ -41,16 +41,7 @@ function RichText({ value }: { value: string }) {
 
 /* ── Content (facts only) ───────────────────────────────────────────────────────────────────────────────────────── */
 
-const VALUES = [
-  { n: '01', title: 'Users first', body: 'We talk to students and young professionals every week and build from what they tell us.' },
-  { n: '02', title: 'Ownership', body: 'Pick it up, see it through, and say so early when something is off.' },
-  { n: '03', title: 'Speed with care', body: 'Ship small and often, but never at the cost of trust: housing, visas and jobs matter.' },
-  { n: '04', title: 'Clear and kind', body: 'Write it down, say it plainly, and assume good intent across languages and cultures.' },
-] as const
-
 /* ── Pieces ─────────────────────────────────────────────────────────────────────────────────────────────────────── */
-
-
 
 function DetailList({ title, items }: { title: string; items: string[] }) {
   if (items.length === 0) return null
@@ -160,70 +151,11 @@ export function CareersScreen({ data }: { data: CareersData }) {
 
   return (
     <div className='min-h-screen min-w-0 overflow-x-hidden bg-[var(--background)]'>
-      {/* Hero: left-aligned, quiet */}
-      <header className='border-b border-[var(--border)] bg-[var(--background)]'>
-        <div className='mx-auto max-w-6xl px-4 pt-16 pb-14 sm:px-6 sm:pt-24 sm:pb-20 lg:px-8'>
-          <p className='text-sm font-medium text-[var(--muted-foreground)]'>{page.heroEyebrow}</p>
-          <h1 className='mt-3 max-w-3xl text-4xl font-semibold tracking-tight text-[var(--foreground)] sm:text-5xl md:text-6xl md:leading-[1.05]'>
-            {page.heroTitle}
-          </h1>
-          <p className='mt-6 max-w-2xl text-base leading-relaxed text-[var(--muted-foreground)] sm:text-lg'>
-            <RichText value={page.heroSubtitle} />
-          </p>
-          <div className='mt-10 flex flex-col gap-6 sm:flex-row sm:items-center sm:gap-10'>
-            <a
-              href='#roles'
-              className='inline-flex min-h-[44px] w-fit items-center gap-2 rounded-lg bg-[var(--foreground)] px-5 py-2.5 text-sm font-semibold text-[var(--background)] transition hover:opacity-90'
-            >
-              View open positions
-              <span aria-hidden>→</span>
-            </a>
-            <dl className='flex flex-wrap gap-x-10 gap-y-3 text-sm'>
-              <div>
-                <dt className='text-[var(--muted-foreground)]'>Headquarters</dt>
-                <dd className='mt-0.5 font-medium text-[var(--foreground)]'>New York, NY</dd>
-              </div>
-              <div>
-                <dt className='text-[var(--muted-foreground)]'>Company</dt>
-                <dd className='mt-0.5 font-medium text-[var(--foreground)]'>Misaeng LLC</dd>
-              </div>
-              <div>
-                <dt className='text-[var(--muted-foreground)]'>Open positions</dt>
-                <dd className='mt-0.5 font-medium text-[var(--foreground)]'>{positions.length}</dd>
-              </div>
-            </dl>
-          </div>
-        </div>
-      </header>
-
-      {/* Values */}
-      <section className='border-b border-[var(--border)] bg-[var(--background)] py-16 sm:py-24' aria-labelledby='values-heading'>
-        <div className='mx-auto grid max-w-6xl gap-10 px-4 sm:px-6 lg:grid-cols-3 lg:gap-16 lg:px-8'>
-          <div>
-            <h2 id='values-heading' className='text-2xl font-semibold tracking-tight text-[var(--foreground)] sm:text-3xl'>
-              Our values
-            </h2>
-            <p className='mt-3 text-sm leading-relaxed text-[var(--muted-foreground)] sm:text-base'>
-              The principles that guide how we build Misaeng and how we work together.
-            </p>
-          </div>
-          <dl className='grid gap-px overflow-hidden rounded-xl border border-[var(--border)] bg-[var(--border)] sm:grid-cols-2 lg:col-span-2'>
-            {VALUES.map((value) => (
-              <div key={value.n} className='bg-[var(--background)] p-6 sm:p-7'>
-                <dt className='flex items-baseline gap-3'>
-                  <span className='font-mono text-xs text-brand'>{value.n}</span>
-                  <span className='text-base font-semibold text-[var(--foreground)]'>{value.title}</span>
-                </dt>
-                <dd className='mt-2 text-sm leading-relaxed text-[var(--muted-foreground)]'>{value.body}</dd>
-              </div>
-            ))}
-          </dl>
-        </div>
-      </section>
+      <PageHeader eyebrow={page.heroEyebrow} title={page.heroTitle} description={<RichText value={page.heroSubtitle} />} />
 
       {/* Open positions: list rows */}
-      <section id='roles' className='scroll-mt-20 bg-[var(--background)] py-16 sm:py-24' aria-labelledby='openings-heading'>
-        <div className='mx-auto max-w-6xl px-4 sm:px-6 lg:px-8'>
+      <section id='roles' className='scroll-mt-20 bg-[var(--background)] py-10 sm:py-14' aria-labelledby='openings-heading'>
+        <div className='mx-auto max-w-7xl px-4 sm:px-6 lg:px-8'>
           <div className='flex items-end justify-between gap-4'>
             <h2 id='openings-heading' className='text-2xl font-semibold tracking-tight text-[var(--foreground)] sm:text-3xl'>
               {page.openingsTitle}

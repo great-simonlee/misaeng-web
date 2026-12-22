@@ -1,9 +1,8 @@
+import { PageHeader } from '@widgets/PageHeader'
 import Image from 'next/image'
 import Link from 'next/link'
-import { AppStoreBadge, GooglePlayBadge } from '@components/StoreBadges'
-import { MISAENG_APP_STORE_URL, MISAENG_PLAY_STORE_URL } from '@widgets/nyc/MisaengStoreButtons'
 import { FinalCta } from '@screens/home/HomeShowcase'
-import { FeedMock, HeroCollage, HousingMock, JobsMock, ProgramsMock, TrustMock, VisaMock } from './ServiceMocks'
+import { FeedMock, HousingMock, JobsMock, ProgramsMock, TrustMock, VisaMock } from './ServiceMocks'
 
 /**
  * Our Service (misaeng.com/our-service) — 2026-12-21 리디자인
@@ -44,53 +43,14 @@ const QUICK_LINKS = [
 
 function HeroSection() {
   return (
-    <header className='relative overflow-hidden bg-[var(--background)]'>
-      <div
-        className='absolute inset-0 bg-[radial-gradient(ellipse_60%_70%_at_85%_30%,rgb(var(--brand-rgb)/0.12),transparent_70%)]'
-        aria-hidden
+    <>
+      <PageHeader
+        eyebrow='Our Service'
+        title='What Misaeng does'
+        description='Jobs, visas, housing and community for international students in the U.S.—in one app, in 7 languages.'
       />
-      <div className='relative mx-auto grid max-w-7xl grid-cols-1 items-center gap-6 px-4 pt-8 pb-10 sm:px-6 sm:pt-12 lg:grid-cols-[1.05fr_1fr] lg:gap-12 lg:px-8 lg:pt-16 lg:pb-16'>
-        <div className='min-w-0 text-center lg:text-left'>
-          <Eyebrow>Our Service</Eyebrow>
-          <h1 className='mt-3 text-[1.75rem] leading-[1.2] font-bold tracking-tight text-[var(--foreground)] sm:text-4xl lg:text-5xl lg:leading-[1.12]'>
-            <span className='inline-flex items-baseline gap-2'>
-              <Image
-                src='/img/app_icon.png'
-                alt=''
-                width={44}
-                height={44}
-                className='h-8 w-8 shrink-0 self-center rounded-lg sm:h-10 sm:w-10 lg:h-11 lg:w-11'
-                aria-hidden
-              />
-              <span className='text-brand'>Misaeng:</span>
-            </span>{' '}
-            The All-in-One App for International Students in the U.S.
-          </h1>
-          <p className='mx-auto mt-4 max-w-xl text-sm leading-[1.7] text-[var(--muted-foreground)] sm:text-lg lg:mx-0'>
-            Land, find a place, find your people, get hired. Misaeng covers every step of life as an international
-            student in the U.S.—from your first apartment to your first offer and your H-1B—in your language.
-          </p>
-          <div className='mt-5 flex flex-wrap items-center justify-center gap-2 lg:justify-start'>
-            {['7 languages', 'iOS & Android', 'Free to start', 'Verified members'].map((t) => (
-              <span
-                key={t}
-                className='inline-flex items-center gap-1.5 rounded-full bg-[var(--surface)] px-3 py-1.5 text-xs font-semibold text-[var(--foreground)]'
-              >
-                <span className='h-1.5 w-1.5 rounded-full bg-brand' aria-hidden />
-                {t}
-              </span>
-            ))}
-          </div>
-          <div className='mt-6 flex flex-wrap items-center justify-center gap-3 lg:justify-start'>
-            <AppStoreBadge href={MISAENG_APP_STORE_URL} label='Download Misaeng on the App Store' />
-            <GooglePlayBadge href={MISAENG_PLAY_STORE_URL} label='Get Misaeng on Google Play' />
-          </div>
-        </div>
-        <HeroCollage />
-      </div>
-
       {/* 빠른 이동 */}
-      <nav aria-label='Features on this page' className='relative border-y border-[var(--border)] bg-[var(--surface)]'>
+      <nav aria-label='Features on this page' className='relative border-b border-[var(--border)] bg-[var(--background)]'>
         <ul className='mx-auto flex max-w-7xl flex-wrap items-center justify-center gap-1.5 px-4 py-3 sm:gap-2 sm:px-6 lg:justify-start lg:px-8'>
           {QUICK_LINKS.map(([label, href]) => (
             <li key={href}>
@@ -104,7 +64,7 @@ function HeroSection() {
           ))}
         </ul>
       </nav>
-    </header>
+    </>
   )
 }
 
