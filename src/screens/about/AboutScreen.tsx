@@ -20,8 +20,8 @@ const TODAY = [
     tag: 'Community',
     title: '7 communities',
     subtitle: 'Korean · Vietnamese · Chinese · Taiwanese · Japanese · Thai · Global',
-    image: '/img/roadmap/community.jpg',
-    alt: 'Group of students sitting together outdoors',
+    image: '/img/about-community.jpg',
+    alt: 'Students gathered around a table, looking at a tablet together',
     description:
       'Ask anything in your own language, tap to translate, and hear from verified students and professionals who have been there.',
   },
@@ -38,11 +38,19 @@ const TODAY = [
     tag: 'Mentors',
     title: 'Coffee chats and reviews',
     subtitle: 'Verified people · Interview reviews',
-    image: '/img/roadmap/coffee.jpg',
-    alt: 'Two people talking over coffee',
+    image: '/img/about-coffee-chat.jpg',
+    alt: 'A student smiling during a coffee chat',
     description:
       'Read real interview reviews and book a coffee chat with verified people already working at the companies you want to join.',
   },
+] as const
+
+const TRUST = [
+  { icon: '🎓', title: 'School verification', body: 'Members confirm their school email.' },
+  { icon: '💼', title: 'Workplace verification', body: 'Mentors confirm where they work.' },
+  { icon: '🛡️', title: 'Report & block', body: 'One tap to report or block anyone.' },
+  { icon: '📋', title: 'Clear safety rules', body: 'Community rules on every board.' },
+  { icon: '👨‍👩‍👧', title: 'Parent accounts', body: 'Parents can link to their student.' },
 ] as const
 
 export function AboutScreen({ members }: { members: AboutTeamMember[] }) {
@@ -107,8 +115,8 @@ export function AboutScreen({ members }: { members: AboutTeamMember[] }) {
           <article className='flex flex-col overflow-hidden rounded-2xl bg-[var(--surface)] shadow-sm md:flex-row-reverse md:gap-8'>
             <div className='relative h-44 w-full shrink-0 sm:h-52 md:h-auto md:min-h-[240px] md:w-[36%]'>
               <Image
-                src='/img/twicethestory.jpeg'
-                alt='Two roommates laughing together in a New York City kitchen'
+                src='/img/about-campus-walk.jpg'
+                alt='Students walking and talking together on a university campus'
                 fill
                 className='object-cover object-center'
                 sizes='(max-width: 768px) 100vw, 36vw'
@@ -145,7 +153,7 @@ export function AboutScreen({ members }: { members: AboutTeamMember[] }) {
               key={item.title}
               className='flex flex-col overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--surface-elevated)] shadow-lg'
             >
-              <div className='relative aspect-[4/5] w-full overflow-hidden'>
+              <div className='relative aspect-[5/4.4] w-full overflow-hidden'>
                 <Image
                   src={item.image}
                   alt={item.alt}
@@ -170,65 +178,28 @@ export function AboutScreen({ members }: { members: AboutTeamMember[] }) {
         </ul>
       </section>
 
-      {/* SECTION 2 — How we help */}
+      {/* Built on trust */}
       <section className='mx-auto max-w-7xl border-t border-[var(--border)] px-4 pt-8 pb-8 text-center sm:px-6 sm:pt-12 sm:pb-14 sm:text-left lg:px-8'>
         <h2 className='text-2xl font-bold tracking-tight text-[var(--foreground)] sm:text-3xl'>
-          How We Help
+          Built on Trust
         </h2>
-        <p className='mt-3 text-base text-[var(--muted-foreground)]'>
-          Reliable information and verified people for every step of life in the U.S.
+        <p className='mt-3 max-w-2xl text-base text-[var(--muted-foreground)] sm:mx-0'>
+          Answers come from real people who have walked the same path, so we make sure they are real.
         </p>
-        <div className='mt-6 grid grid-cols-1 gap-4 text-left sm:mt-8 sm:gap-6 lg:grid-cols-2'>
-          <div className='rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-5 shadow-sm sm:p-8'>
-            <h3 className='text-xs font-bold uppercase tracking-wider text-brand sm:text-sm'>
-              What we bring
-            </h3>
-            <ul className='mt-3 space-y-2 sm:mt-4 sm:space-y-2.5'>
-              {[
-                'Daily job postings and an internship tracker with reminders',
-                'Visa news, Visa Bulletin updates and sponsorship data',
-                'Interview reviews and coffee chats with verified mentors',
-                'Rentals with New York–licensed agents, roommates and sublets',
-                'Communities and the app in 7 languages',
-              ].map((item, i) => (
-                <li
-                  key={i}
-                  className='flex items-start gap-2 text-sm leading-relaxed text-[var(--muted-foreground)] sm:gap-2.5'
-                >
-                  <span className='mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-brand' />
-                  {item}
-                </li>
-              ))}
-            </ul>
-          </div>
-          <div className='rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-5 shadow-sm sm:p-8'>
-            <h3 className='text-xs font-bold uppercase tracking-wider text-brand sm:text-sm'>
-              Built on trust
-            </h3>
-            <ul className='mt-3 space-y-2 sm:mt-4 sm:space-y-2.5'>
-              {[
-                'School email verification',
-                'Workplace verification',
-                'Reporting and blocking',
-                'Clear safety rules',
-                'Parent accounts linked to students',
-              ].map((item, i) => (
-                <li
-                  key={i}
-                  className='flex items-start gap-2 text-sm leading-relaxed text-[var(--muted-foreground)] sm:gap-2.5'
-                >
-                  <span className='mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-brand' />
-                  {item}
-                </li>
-              ))}
-            </ul>
-          </div>
-        </div>
-        <p className='mt-4 max-w-2xl text-sm leading-relaxed text-[var(--muted-foreground)] sm:mt-6'>
-          We build for people—not just algorithms. Answers come from members who have walked the
-          same path, and points reward the contributions that help others most—wherever you study
-          and work in the U.S.
-        </p>
+        <ul className='mt-6 grid grid-cols-2 gap-3 text-left sm:mt-8 sm:gap-4 lg:grid-cols-5'>
+          {TRUST.map((t) => (
+            <li
+              key={t.title}
+              className='rounded-2xl border border-[var(--border)] bg-[var(--surface-elevated)] p-4 shadow-sm sm:p-5'
+            >
+              <span className='flex h-10 w-10 items-center justify-center rounded-xl bg-brand/10 text-xl' aria-hidden>
+                {t.icon}
+              </span>
+              <h3 className='mt-3 text-sm font-bold text-[var(--foreground)] sm:text-base'>{t.title}</h3>
+              <p className='mt-1 text-xs leading-relaxed text-[var(--muted-foreground)] sm:text-sm'>{t.body}</p>
+            </li>
+          ))}
+        </ul>
       </section>
 
       <AboutTeamSection members={members} />
