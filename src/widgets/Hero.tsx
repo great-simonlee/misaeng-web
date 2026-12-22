@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import Image from 'next/image';
+import { LanguageStrip } from '@screens/home/HomeShowcase';
 
 export function Hero() {
   return (
@@ -81,6 +82,8 @@ export function Hero() {
             Housing & roommates
           </span>
         </div>
+
+        <LanguageStrip />
       </div>
     </section>
   );
