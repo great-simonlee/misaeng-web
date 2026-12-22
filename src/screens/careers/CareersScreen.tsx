@@ -83,10 +83,10 @@ const VALUES = [
 ] as const
 
 const EXPANSION: { region: string; status: string; note?: string }[] = [
-  { region: 'New York', status: 'Home base' },
-  { region: 'NJ · CT · RI', status: 'Next' },
-  { region: 'Boston / MA · NH · ME', status: 'Then', note: 'DC · VA · MD in progress' },
-  { region: 'NC · SC · GA · FL', status: 'Later' },
+  { region: 'New York · NJ · CT · RI', status: 'Live in New York' },
+  { region: 'Boston · MA · NH · ME', status: 'Next' },
+  { region: 'DC · VA · MD', status: 'In progress', note: 'Now expanding' },
+  { region: 'NC · SC · GA · FL', status: 'Planned' },
 ]
 
 const PROCESS = [
