@@ -181,7 +181,7 @@ export function RoadmapScreen() {
                   phase.n === CURRENT_PHASE ? 'border-brand/60 ring-2 ring-brand/20' : 'border-[var(--border)]'
                 }`}
               >
-                <div className="relative aspect-[4/5] w-full overflow-hidden">
+                <div className="relative aspect-[5/5.5] w-full overflow-hidden">
                   {'shiftDown' in phase && phase.image && (
                     <Image
                       src={phase.image}
