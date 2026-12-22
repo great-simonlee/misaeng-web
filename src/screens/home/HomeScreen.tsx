@@ -323,7 +323,7 @@ export function HomeScreen() {
       {/* Partners — light CTA */}
       <section
         id='partners'
-        className='relative bg-[var(--surface)] pt-10 pb-6 sm:pt-14 sm:pb-8 md:pt-16 md:pb-10'
+        className='relative bg-[var(--surface)] pt-10 pb-16 sm:pt-14 sm:pb-20 md:pt-16 md:pb-24'
         aria-labelledby='partners-heading'
       >
         <div className='mx-auto max-w-7xl px-4 text-center sm:px-6 lg:px-8'>
