@@ -36,6 +36,7 @@ const EXPANSION = [
     status: 'Next',
     image: '/img/cities/boston.jpg',
     alt: 'Old State House in downtown Boston',
+    position: 'object-[center_70%]',
     description: 'Boston and its campuses next, then up through New Hampshire and Maine.',
   },
   {
@@ -221,9 +222,6 @@ export function RoadmapScreen() {
                     <p className="mt-1 text-sm font-semibold text-white/85">{phase.states}</p>
                   </div>
                 </div>
-                <p className="flex-1 p-4 text-sm leading-relaxed text-[var(--muted-foreground)] sm:p-5">
-                  <Hl text={phase.description} />
-                </p>
               </li>
             ))}
           </ol>
