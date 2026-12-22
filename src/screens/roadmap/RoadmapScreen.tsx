@@ -1,629 +1,512 @@
-import Image from 'next/image'
 import Link from 'next/link'
+import { AppStoreBadge, GooglePlayBadge } from '@components/StoreBadges'
+import { MISAENG_APP_STORE_URL, MISAENG_PLAY_STORE_URL } from '@widgets/nyc/MisaengStoreButtons'
 
-/* ─── Single source of truth: roadmap data (update here for future edits) ─── */
-const ROADMAP = {
-  launchCity: { city: 'New York City · Boston', year: 'Live now' },
-  nextMarkets: ['Chicago', 'LA', 'More campuses'],
-  trustSystem:
-    'school email verification, workplace verification, New York–licensed agents for housing, and reporting, blocking and clear safety rules.',
-  cityPhases: [
-    {
-      year: '2026',
-      label: 'Live today',
-      title: 'One app for life in the U.S.',
-      description:
-        'Community, careers, visa, housing and Premium are live on iOS and Android in 7 languages. Housing and city content are live in New York City and Boston.',
-      microLine: 'Arrive. Settle in. Get hired.',
-    },
-    {
-      year: '2027',
-      label: 'Planned',
-      title: 'Chicago · LA',
-      description:
-        'Next, we plan to bring local housing and city content to Chicago and LA, with the same verified approach we use in New York.',
-    },
-    {
-      year: '2028',
-      label: 'Planned',
-      title: 'More campuses',
-      description:
-        'We plan to partner with more universities, so students find Misaeng in their first week on campus — not their last semester.',
-    },
-    {
-      year: '2029+',
-      label: 'Planned',
-      title: 'Deeper career tools',
-      description:
-        'We plan to go deeper on careers, helping members move from their first internship to a full-time offer and a long-term future in the U.S.',
-    },
-  ],
-  cityTimeline: [
-    { year: 2026, cities: ['New York City', 'Boston'] },
-    { year: 2027, cities: ['New York City', 'Boston', 'Chicago', 'LA'] },
-    { year: '2029+', cities: ['New York City', 'Boston', 'Chicago', 'LA', 'More cities'] },
-  ],
-  productMilestones: [
-    {
-      label: 'Community',
-      time: 'Live',
-      details: '7 communities: feed, Q&A, boards, daily question.',
-    },
-    {
-      label: 'Careers',
-      time: 'Live',
-      details: 'Daily postings, internship tracker, reviews, coffee chats.',
-    },
-    {
-      label: 'Visa',
-      time: 'Live',
-      details: 'USCIS news, Visa Bulletin, H-1B and PERM sponsor data.',
-    },
-    {
-      label: 'Housing & life',
-      time: 'Live',
-      details: 'NYC and Boston housing, marketplace, food reviews.',
-    },
-    {
-      label: 'More cities & campuses',
-      time: 'Next',
-      details: 'Chicago, LA, university partnerships, career tools.',
-    },
-  ],
-  kpis: [
-    { label: 'App languages', value: '7', sub: 'English, Korean, Vietnamese, Chinese (Simplified & Traditional), Japanese, Thai', targetLabel: 'Live now' },
-    { label: 'Communities', value: '7', sub: 'Korean, Vietnamese, Chinese, Taiwanese, Japanese, Thai, Global', targetLabel: 'Live now' },
-    { label: 'Job postings', value: 'Daily', sub: 'From company career sites and job boards', targetLabel: 'Live now' },
-    { label: 'Visa news', value: 'Weekdays', sub: 'USCIS digests + monthly Visa Bulletin', targetLabel: 'Live now' },
-    { label: 'Housing cities', value: '2', sub: 'New York City · Boston', targetLabel: 'Chicago and LA next' },
-    { label: 'Platforms', value: 'iOS · Android', sub: 'Live on both stores', targetLabel: 'Live now' },
-  ],
-  growthPillars: [
-    {
-      title: 'Trusted information',
-      subheadline: 'Official sources and first-hand answers.',
-      description:
-        'Postings come from company career sites and job boards. Sponsorship history comes from U.S. Department of Labor data. Rentals go through New York–licensed agents.',
-      microLine: 'Accuracy before scale.',
-      icon: 'building',
-    },
-    {
-      title: 'Community',
-      subheadline: 'Your language, your people.',
-      description:
-        'Seven communities, seven languages. School email and workplace verification keep members real, and points reward the answers that help most.',
-      icon: 'users',
-    },
-    {
-      title: 'Career intelligence',
-      subheadline: 'Postings, alerts, and sponsor data.',
-      description:
-        'Postings summarized in your language, a daily new-postings alert, internship opening reminders, and each company\'s H-1B and PERM history help you apply smarter.',
-      icon: 'sparkles',
-    },
-    {
-      title: 'Life in the U.S.',
-      subheadline: 'Housing, marketplace, and local tips.',
-      description:
-        'Licensed-agent rentals in New York City, roommates and sublets, a used-goods marketplace, restaurant reviews, and local tips help you settle in faster.',
-      icon: 'handshake',
-    },
-  ],
-  growthLoop:
-    'Verified Members → Helpful Answers → Better Decisions → Stronger Community',
-  buildingInPublic: [
-    {
-      label: 'Live',
-      value: 'Careers',
-      details: 'Daily postings, internship tracker, reviews, coffee chats',
-    },
-    {
-      label: 'Live',
-      value: 'Visa',
-      details: 'USCIS news, Visa Bulletin, sponsorship history',
-    },
-    {
-      label: 'Live',
-      value: 'Housing',
-      details: 'New York City and Boston, licensed agents, roommates',
-    },
-    {
-      label: 'Next',
-      value: 'Chicago · LA',
-      details: 'Plus more campus partnerships and deeper career tools',
-    },
-  ],
-} as const
+/**
+ * 로드맵 페이지 (misaeng.com/roadmap) — 2026-12-21 리디자인
+ * - Hero → 동부 확장 지도(타일맵) + 4단계 카드 → 지금 되는 것 → 제품 계획 → CTA
+ * - 확장 순서(오너 확정): 뉴욕 → NJ·CT·RI / 보스턴·NH·ME / DC·VA·MD / NC·SC·GA·FL
+ * - 날짜·연도 없이 상태만 표기 (오너 지정 4개 지역 외 다른 도시 언급 금지).
+ */
 
-function PhaseIcon({ icon }: { icon: string }) {
-  const className = 'h-5 w-5 sm:h-6 sm:w-6'
-  switch (icon) {
-    case 'building':
+type Status = 'live' | 'in-progress' | 'next' | 'planned'
+
+type Phase = {
+  n: 1 | 2 | 3 | 4
+  region: string
+  states: readonly string[]
+  status: Status
+  statusLabel: string
+  body: string
+}
+
+const PHASES: readonly Phase[] = [
+  {
+    n: 1,
+    region: 'New York & neighboring states',
+    states: ['New York', 'New Jersey', 'Connecticut', 'Rhode Island'],
+    status: 'live',
+    statusLabel: 'Live in New York',
+    body: 'Where Misaeng started. Housing with New York–licensed agents is live today, and local content is expanding into New Jersey, Connecticut and Rhode Island.',
+  },
+  {
+    n: 2,
+    region: 'Boston & northern New England',
+    states: ['Massachusetts', 'New Hampshire', 'Maine'],
+    status: 'next',
+    statusLabel: 'Next',
+    body: 'Boston’s campuses, then up the coast through New Hampshire and Maine.',
+  },
+  {
+    n: 3,
+    region: 'Washington DC area',
+    states: ['Washington DC', 'Virginia', 'Maryland'],
+    status: 'in-progress',
+    statusLabel: 'In progress',
+    body: 'Local housing, roommates and city content for the capital region are being built now.',
+  },
+  {
+    n: 4,
+    region: 'The Southeast',
+    states: ['North Carolina', 'South Carolina', 'Georgia', 'Florida'],
+    status: 'planned',
+    statusLabel: 'Planned',
+    body: 'From the Research Triangle down to Florida — the same verified approach, one city at a time.',
+  },
+]
+
+/* ─── Tile map: [code, col, row, phase | 0 (shape only)] ─── */
+const TILES: readonly [string, number, number, 0 | 1 | 2 | 3 | 4][] = [
+  ['ME', 4, 0, 2],
+  ['VT', 3, 1, 0],
+  ['NH', 4, 1, 2],
+  ['NY', 2, 2, 1],
+  ['MA', 3, 2, 2],
+  ['PA', 1, 3, 0],
+  ['NJ', 2, 3, 1],
+  ['CT', 3, 3, 1],
+  ['RI', 4, 3, 1],
+  ['WV', 0, 4, 0],
+  ['VA', 1, 4, 3],
+  ['MD', 2, 4, 3],
+  ['DE', 3, 4, 0],
+  ['TN', 0, 5, 0],
+  ['NC', 1, 5, 4],
+  ['DC', 2, 5, 3],
+  ['GA', 0, 6, 4],
+  ['SC', 1, 6, 4],
+  ['FL', 1, 7, 4],
+]
+
+/** 단계별 타일 색 (브랜드 농도로 순서 표현) */
+const PHASE_TILE: Record<0 | 1 | 2 | 3 | 4, string> = {
+  1: 'bg-brand text-white shadow-[0_10px_24px_-10px_rgb(var(--brand-rgb)/0.7)]',
+  2: 'bg-brand/60 text-white',
+  3: 'bg-brand/35 text-[var(--foreground)] ring-2 ring-brand ring-offset-2 ring-offset-[var(--surface-elevated)]',
+  4: 'border border-brand/40 bg-brand/10 text-brand',
+  0: 'border border-[var(--border)] bg-[var(--surface)] text-[var(--muted-foreground)] opacity-60',
+}
+
+/** 범례·카드 번호에 쓰는 작은 색 견본 */
+const PHASE_SWATCH: Record<1 | 2 | 3 | 4, string> = {
+  1: 'bg-brand',
+  2: 'bg-brand/60',
+  3: 'bg-brand/35 ring-2 ring-brand ring-offset-1 ring-offset-[var(--surface-elevated)]',
+  4: 'border border-brand/40 bg-brand/10',
+}
+
+function StatusBadge({ status, label }: { status: Status; label: string }) {
+  const base = 'inline-flex shrink-0 items-center gap-1.5 rounded-full px-2.5 py-1 text-[11px] font-semibold'
+  switch (status) {
+    case 'live':
       return (
-        <svg className={className} fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-          <path strokeLinecap="round" strokeLinejoin="round" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" />
-        </svg>
+        <span className={`${base} bg-emerald-500/10 text-emerald-600 dark:text-emerald-400`}>
+          <span className='relative flex h-1.5 w-1.5' aria-hidden>
+            <span className='absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-500 opacity-60' />
+            <span className='relative inline-flex h-1.5 w-1.5 rounded-full bg-emerald-500' />
+          </span>
+          {label}
+        </span>
       )
-    case 'users':
+    case 'in-progress':
       return (
-        <svg className={className} fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-          <path strokeLinecap="round" strokeLinejoin="round" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z" />
-        </svg>
+        <span className={`${base} bg-brand text-white`}>
+          <span className='h-1.5 w-1.5 animate-pulse rounded-full bg-white' aria-hidden />
+          {label}
+        </span>
       )
-    case 'sparkles':
-      return (
-        <svg className={className} fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-          <path strokeLinecap="round" strokeLinejoin="round" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z" />
-        </svg>
-      )
-    case 'handshake':
-      return (
-        <svg className={className} fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-          <path strokeLinecap="round" strokeLinejoin="round" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1" />
-        </svg>
-      )
+    case 'next':
+      return <span className={`${base} border border-brand/50 text-brand`}>{label}</span>
     default:
       return (
-        <svg className={className} fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-          <path strokeLinecap="round" strokeLinejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
-        </svg>
+        <span className={`${base} border border-dashed border-[var(--border)] text-[var(--muted-foreground)]`}>
+          {label}
+        </span>
       )
   }
 }
 
+function Eyebrow({ children }: { children: React.ReactNode }) {
+  return (
+    <span className='inline-block text-[10px] font-semibold uppercase tracking-[0.28em] text-brand'>{children}</span>
+  )
+}
+
+const MAP_LABEL =
+  'Misaeng East Coast expansion map. Phase 1: New York, live, expanding to New Jersey, Connecticut and Rhode Island. ' +
+  'Phase 2, next: Massachusetts (Boston), New Hampshire and Maine. ' +
+  'Phase 3, in progress: Washington DC, Virginia and Maryland. ' +
+  'Phase 4, planned: North Carolina, South Carolina, Georgia and Florida.'
+
+function EastCoastMap() {
+  return (
+    <div className='rounded-3xl border border-[var(--border)] bg-[var(--surface-elevated)] p-5 shadow-[0_30px_60px_-28px_rgba(15,23,42,0.35)] sm:p-7'>
+      <div className='flex items-center justify-between gap-3'>
+        <p className='text-xs font-semibold uppercase tracking-wider text-[var(--muted-foreground)]'>East Coast</p>
+        <span className='text-[10px] font-medium uppercase tracking-wider text-[var(--muted-foreground)]'>
+          Local housing &amp; city content
+        </span>
+      </div>
+
+      <div
+        role='img'
+        aria-label={MAP_LABEL}
+        className='mx-auto mt-5 grid w-full max-w-[300px] grid-cols-5 gap-1.5 sm:max-w-[340px] sm:gap-2'
+      >
+        {TILES.map(([code, col, row, phase]) => (
+          <div
+            key={code}
+            aria-hidden
+            style={{ gridColumn: col + 1, gridRow: row + 1 }}
+            className={`relative flex aspect-square items-center justify-center rounded-xl text-[11px] font-bold tracking-wide sm:rounded-2xl sm:text-xs ${PHASE_TILE[phase]}`}
+          >
+            {code}
+            {code === 'NY' && (
+              <span className='absolute -top-1 -right-1 flex h-3 w-3'>
+                <span className='absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-70' />
+                <span className='relative inline-flex h-3 w-3 rounded-full border-2 border-[var(--surface-elevated)] bg-emerald-500' />
+              </span>
+            )}
+          </div>
+        ))}
+      </div>
+
+      <ul className='mt-6 grid grid-cols-2 gap-x-3 gap-y-2.5 border-t border-[var(--border)] pt-4 text-xs text-[var(--muted-foreground)]'>
+        {PHASES.map((p) => (
+          <li key={p.n} className='flex items-center gap-2'>
+            <span className={`h-3.5 w-3.5 shrink-0 rounded-[5px] ${PHASE_SWATCH[p.n]}`} aria-hidden />
+            <span>
+              <span className='font-semibold text-[var(--foreground)]'>{p.n}</span> · {p.status === 'live' ? 'Live' : p.statusLabel}
+            </span>
+          </li>
+        ))}
+      </ul>
+    </div>
+  )
+}
+
+function PhaseCard({ phase }: { phase: Phase }) {
+  const highlight = phase.status === 'live' || phase.status === 'in-progress'
+  return (
+    <li
+      className={`relative rounded-2xl border bg-[var(--surface-elevated)] p-5 transition hover:-translate-y-0.5 hover:shadow-[0_16px_40px_-20px_rgba(15,23,42,0.3)] ${
+        highlight ? 'border-brand/40' : 'border-[var(--border)]'
+      }`}
+    >
+      <div className='flex items-center justify-between gap-3'>
+        <span
+          className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-xl text-sm font-bold tabular-nums ${
+            phase.n === 1
+              ? 'bg-brand text-white'
+              : phase.n === 2
+                ? 'bg-brand/60 text-white'
+                : phase.n === 3
+                  ? 'bg-brand/35 text-[var(--foreground)]'
+                  : 'border border-brand/40 bg-brand/10 text-brand'
+          }`}
+          aria-hidden
+        >
+          {String(phase.n).padStart(2, '0')}
+        </span>
+        <StatusBadge status={phase.status} label={phase.statusLabel} />
+      </div>
+      <h3 className='mt-4 text-base font-bold leading-snug text-[var(--foreground)] sm:text-lg'>
+        <span className='sr-only'>Phase {phase.n}: </span>
+        {phase.region}
+      </h3>
+      <p className='mt-2 text-sm leading-relaxed text-[var(--muted-foreground)]'>{phase.body}</p>
+      <ul className='mt-3 flex flex-wrap gap-1.5' aria-label='States'>
+        {phase.states.map((s, i) => (
+          <li
+            key={s}
+            className={
+              phase.n === 1 && i === 0
+                ? 'rounded-full bg-[var(--foreground)] px-2.5 py-1 text-[11px] font-semibold text-[var(--background)]'
+                : 'rounded-full border border-[var(--border)] bg-[var(--surface)] px-2.5 py-1 text-[11px] font-medium text-[var(--foreground)]'
+            }
+          >
+            {s}
+          </li>
+        ))}
+        {phase.n === 1 && (
+          <li className='px-1 py-1 text-[11px] font-medium text-[var(--muted-foreground)]'>NJ · CT · RI expanding</li>
+        )}
+      </ul>
+    </li>
+  )
+}
+
+/* ─── 지금 앱에서 되는 것 ─── */
+const LIVE_FEATURES = [
+  {
+    title: 'Community in 7 languages',
+    body: 'Seven communities — Korean, Vietnamese, Chinese, Taiwanese, Japanese, Thai and Global — with tap-to-translate.',
+    where: 'Nationwide',
+  },
+  {
+    title: 'Daily job postings & alerts',
+    body: 'Internship, new-grad and experienced roles collected every day and summarized in your language.',
+    where: 'Nationwide',
+  },
+  {
+    title: 'Internship tracker',
+    body: 'Follow a program and get a reminder before applications open.',
+    where: 'Nationwide',
+  },
+  {
+    title: 'Visa news & Visa Bulletin',
+    body: 'USCIS news digests and the monthly Visa Bulletin, explained in plain language.',
+    where: 'Nationwide',
+  },
+  {
+    title: 'Sponsorship data',
+    body: 'H-1B, PERM and prevailing-wage history by company from U.S. Department of Labor data.',
+    where: 'Premium',
+  },
+  {
+    title: 'Coffee chats',
+    body: 'Talk with verified members already working at the company you want.',
+    where: 'Nationwide',
+  },
+  {
+    title: 'Housing with licensed agents',
+    body: 'Tour and lease with New York–licensed agents.',
+    where: 'New York',
+  },
+  {
+    title: 'Roommates & sublets',
+    body: 'Find a roommate or a short-term sublet from people in your community.',
+    where: 'Local',
+  },
+  {
+    title: 'Marketplace',
+    body: 'Buy and sell furniture and everyday things with neighbors.',
+    where: 'Local',
+  },
+] as const
+
+const LANGUAGES = ['English', '한국어', 'Tiếng Việt', '简体中文', '繁體中文', '日本語', 'ไทย'] as const
+
+const PLANS = [
+  {
+    title: 'More campuses',
+    body: 'University partnerships, so international students find Misaeng in their first week on campus — not their last semester.',
+  },
+  {
+    title: 'Deeper career tools',
+    body: 'More help on the way from a first internship to a full-time offer and a long-term future in the U.S.',
+  },
+  {
+    title: 'Every city on the map',
+    body: 'Local housing, roommates and city content for each region above, in the order shown.',
+  },
+] as const
+
 export function RoadmapScreen() {
   return (
-    <div className="min-h-screen min-w-0 overflow-x-hidden bg-[var(--background)]">
+    <div className='min-h-screen min-w-0 overflow-x-hidden bg-[var(--background)]'>
       {/* ─── Hero ─── */}
-      <header className="bg-[var(--background)]">
-        <div className="mx-auto max-w-7xl px-4 py-8 text-center sm:px-6 sm:py-8 sm:text-left lg:px-8 lg:py-10">
-          <p className="text-[10px] font-semibold uppercase tracking-[0.28em] text-[var(--muted)]">
-            Roadmap
-          </p>
-          <h1 className="mt-3 text-2xl font-bold tracking-tight text-[var(--foreground)] sm:text-4xl lg:text-[2.75rem] lg:leading-[1.15]">
-            Built for your whole journey.
-            <br className="sm:hidden" />
-            Growing with you.
-          </h1>
-          <p className="mt-2 text-sm font-medium text-brand sm:text-base">
-            Careers, visas, housing and community
-            <br className="sm:hidden" />
-            in one app, in 7 languages.
-            <br />
-            Live in New York City and Boston,
-            <br className="sm:hidden" />
-            with Chicago and LA next.
-          </p>
-          <p className="mt-3 max-w-xl text-sm leading-[1.65] text-[var(--muted-foreground)] sm:mt-4 sm:text-base sm:leading-[1.7]">
-            Jobs, visa and community features already work anywhere in the U.S. Local housing and city
-            content grow one city at a time, with the same verified approach. Our trust system includes{' '}
-            {ROADMAP.trustSystem}
-          </p>
+      <header className='relative overflow-hidden bg-[var(--background)]'>
+        <div
+          aria-hidden
+          className='pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_60%_70%_at_80%_0%,rgb(var(--brand-rgb)/0.12),transparent_70%)]'
+        />
+        <div className='relative mx-auto max-w-7xl px-4 pt-12 pb-10 sm:px-6 sm:pt-16 sm:pb-14 lg:px-8 lg:pt-20'>
+          <div className='max-w-3xl'>
+            <Eyebrow>Roadmap</Eyebrow>
+            <h1 className='mt-3 text-3xl font-bold tracking-tight text-[var(--foreground)] sm:mt-4 sm:text-5xl lg:text-[3.5rem] lg:leading-[1.08]'>
+              Built in New York.
+              <br />
+              <span className='text-brand'>Growing along the East Coast.</span>
+            </h1>
+            <p className='mt-4 max-w-2xl text-base leading-relaxed text-[var(--muted-foreground)] sm:mt-5 sm:text-lg'>
+              Jobs, visa info and the community already work anywhere in the U.S. City by city, we add what only
+              works locally: housing, roommates and city content.
+            </p>
+          </div>
+
+          <dl className='mt-8 grid max-w-3xl grid-cols-2 gap-3 sm:mt-10 sm:grid-cols-4'>
+            {[
+              ['Nationwide', 'Jobs · visa · community'],
+              ['New York', 'Housing live'],
+              ['7', 'App languages'],
+              ['iOS · Android', 'Free on both'],
+            ].map(([value, label]) => (
+              <div key={label} className='rounded-2xl border border-[var(--border)] bg-[var(--surface-elevated)] px-4 py-3'>
+                <dt className='text-[11px] font-medium text-[var(--muted-foreground)]'>{label}</dt>
+                <dd className='mt-0.5 text-base font-bold tracking-tight text-[var(--foreground)] sm:text-lg'>{value}</dd>
+              </div>
+            ))}
+          </dl>
         </div>
       </header>
 
-      {/* ─── Next markets card ─── */}
+      {/* ─── Expansion ─── */}
       <section
-        className="mx-auto max-w-7xl px-4 pt-6 pb-12 sm:px-6 sm:pt-8 sm:pb-16 lg:px-8"
-        aria-labelledby="nyc-first-heading"
+        id='expansion'
+        className='border-t border-[var(--border)] bg-[var(--surface)] py-14 sm:py-20 md:py-24'
+        aria-labelledby='expansion-heading'
       >
-        <h2 id="nyc-first-heading" className="sr-only">
-          Where Misaeng is live
-        </h2>
-        <div className="overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--surface-elevated)] shadow-lg md:grid md:grid-cols-[1.1fr_1fr]">
-          <div className="relative aspect-[16/10] w-full min-h-[180px] sm:min-h-[200px] md:aspect-auto md:min-h-[280px]">
-            <Image
-              src="/img/banner_1.png"
-              alt="New York City skyline, where Misaeng is based"
-              fill
-              className="object-cover object-center"
-              sizes="(max-width: 768px) 100vw, 55vw"
-              priority={false}
-            />
-            <div className="absolute inset-0 bg-gradient-to-r from-transparent via-transparent to-black/20 md:to-transparent" />
-            <span className="absolute bottom-3 left-3 rounded-full bg-brand px-2.5 py-1 text-xs font-semibold text-white shadow-md sm:bottom-4 sm:left-4 sm:px-3 sm:py-1.5">
-              {ROADMAP.launchCity.city} · {ROADMAP.launchCity.year}
-            </span>
-          </div>
-          <div className="flex min-w-0 flex-col justify-center p-4 sm:p-6 md:p-8">
-            <p className="text-[10px] font-semibold uppercase tracking-[0.22em] text-brand">
-              Next markets
-            </p>
-            <p className="mt-2 text-sm leading-relaxed text-[var(--muted-foreground)] sm:mt-3 sm:text-base">
-              Local housing and city content come to Chicago and LA next, followed by partnerships
-              with more campuses. Jobs, visa and community already work wherever you are.
-            </p>
-            <div className="mt-5 flex flex-wrap gap-2">
-              {ROADMAP.nextMarkets.map((city) => (
-                <span
-                  key={city}
-                  className="inline-flex items-center gap-1.5 rounded-full bg-[var(--surface)] px-3 py-1.5 text-xs font-semibold text-[var(--foreground)] sm:px-3.5 sm:py-2 sm:text-sm"
-                >
-                  <span className="h-1.5 w-1.5 rounded-full bg-brand" aria-hidden />
-                  {city}
-                </span>
-              ))}
-            </div>
-            <Link
-              href="/mobile-app"
-              className="mt-6 inline-flex min-h-[44px] w-full items-center justify-center rounded-xl bg-brand px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-brand-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 sm:w-auto"
+        <div className='mx-auto max-w-7xl px-4 sm:px-6 lg:px-8'>
+          <div className='max-w-3xl'>
+            <Eyebrow>U.S. expansion</Eyebrow>
+            <h2
+              id='expansion-heading'
+              className='mt-3 text-2xl font-bold tracking-tight text-[var(--foreground)] sm:mt-4 sm:text-4xl md:text-[2.75rem] md:leading-[1.15]'
             >
-              Download Misaeng
-            </Link>
+              New York first.
+              <br />
+              <span className='text-brand'>Then up and down the coast.</span>
+            </h2>
+            <p className='mt-3 text-sm leading-relaxed text-[var(--muted-foreground)] sm:mt-4 sm:text-lg'>
+              Four regions, in this order. Each one gets the same trust system we use in New York: verified members,
+              licensed agents for housing, and clear rules with reporting and blocking.
+            </p>
+          </div>
+
+          <div className='mt-10 grid items-start gap-6 sm:mt-14 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-10'>
+            <div className='lg:sticky lg:top-24'>
+              <EastCoastMap />
+            </div>
+            <ol className='grid gap-4 sm:grid-cols-2' aria-label='Expansion phases'>
+              {PHASES.map((p) => (
+                <PhaseCard key={p.n} phase={p} />
+              ))}
+              <li className='rounded-2xl border border-dashed border-brand/40 bg-brand/[0.05] p-5 sm:col-span-2'>
+                <p className='text-sm font-bold text-[var(--foreground)]'>Not on the map yet? You can still use Misaeng.</p>
+                <p className='mt-1.5 text-sm leading-relaxed text-[var(--muted-foreground)]'>
+                  Job postings and alerts, the internship tracker, visa news and the community work in every state.
+                  The map shows where local housing, roommates and city content are coming.
+                </p>
+              </li>
+            </ol>
           </div>
         </div>
       </section>
 
-      {/* ─── From one city to many: phases + city bar + product milestones ─── */}
+      {/* ─── Live today ─── */}
       <section
-        className="relative overflow-hidden border-t border-[var(--border)] bg-[var(--surface)] py-14 sm:py-20 lg:py-24"
-        aria-labelledby="phases-heading"
+        id='live'
+        className='border-t border-[var(--border)] bg-[var(--background)] py-14 sm:py-20 md:py-24'
+        aria-labelledby='live-heading'
       >
-        <div
-          className="absolute inset-0 bg-[linear-gradient(to_right,var(--border)_1px,transparent_1px),linear-gradient(to_bottom,var(--border)_1px,transparent_1px)] bg-[size:3rem_3rem] opacity-30"
-          aria-hidden
-        />
-        <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="text-center sm:text-left">
-            <p className="text-[10px] font-semibold uppercase tracking-[0.28em] text-brand">
-              Future growth
-            </p>
-            <h2 id="phases-heading" className="mt-2 text-2xl font-bold tracking-tight text-[var(--foreground)] sm:text-3xl lg:text-4xl">
-              What&apos;s live, and what&apos;s next
-            </h2>
-            <p className="mt-3 max-w-2xl text-sm leading-relaxed text-[var(--muted-foreground)] sm:text-base">
-              The core app is live across the U.S. today. Next, we plan to bring local housing to more cities, partner with more universities, and build deeper career tools. Future items are plans, not promises.
-            </p>
-          </div>
-
-          {/* Phase timeline: 2026 live, then plans ─── */}
-          <div className="mt-10 text-center sm:mt-14 sm:text-left lg:mt-16">
-            <div className="flex flex-col gap-0 lg:grid lg:grid-cols-4 lg:gap-8">
-              {ROADMAP.cityPhases.map((phase) => (
-                <div
-                  key={phase.year}
-                  className="relative flex flex-col gap-4 pb-12 last:pb-0 sm:gap-6 lg:flex-col lg:gap-4 lg:pb-0"
-                >
-                  <div className="relative z-10 flex shrink-0 items-center justify-center gap-4 sm:justify-start lg:flex-col lg:items-start lg:gap-3">
-                    <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border-2 border-brand bg-[var(--background)] text-brand lg:h-16 lg:w-16 lg:border-[3px]">
-                      <span className="text-xs font-bold sm:text-sm lg:text-base">{phase.year}</span>
-                    </div>
-                    <div className="min-w-0 flex-none sm:flex-1 lg:flex-none">
-                      <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-[var(--muted)]">
-                        {phase.label}
-                      </p>
-                      <h3 className="mt-0.5 text-lg font-bold tracking-tight text-[var(--foreground)] sm:text-xl lg:text-2xl">
-                        {phase.title}
-                      </h3>
-                    </div>
-                  </div>
-                  <p className="mt-0 text-sm leading-[1.65] text-[var(--muted-foreground)] sm:mt-0 lg:mt-2">
-                    {phase.description}
-                  </p>
-                  {'microLine' in phase && phase.microLine && (
-                    <p className="mt-2 text-xs font-semibold text-brand">
-                      {phase.microLine}
-                    </p>
-                  )}
-                </div>
-              ))}
-            </div>
-          </div>
-
-          {/* City expansion + Product milestones: two rows ─── */}
-          <div className="mt-14 flex flex-col gap-8 sm:mt-16 lg:gap-10">
-            {/* Row 1: City expansion timeline (모바일에서 숨김) */}
-            <div className="hidden rounded-2xl border border-[var(--border)] bg-[var(--surface-elevated)] p-6 sm:block sm:p-8">
-              <p className="text-center text-xs font-semibold uppercase tracking-wider text-[var(--muted)] sm:text-left">
-                City expansion timeline
+        <div className='mx-auto max-w-7xl px-4 sm:px-6 lg:px-8'>
+          <div className='grid gap-6 lg:grid-cols-12 lg:gap-16'>
+            <div className='lg:col-span-4'>
+              <Eyebrow>Live today</Eyebrow>
+              <h2
+                id='live-heading'
+                className='mt-3 text-2xl font-bold tracking-tight text-[var(--foreground)] sm:mt-4 sm:text-4xl md:leading-[1.15]'
+              >
+                Already in the app.
+              </h2>
+              <p className='mt-3 text-sm leading-relaxed text-[var(--muted-foreground)] sm:mt-4 sm:text-lg'>
+                One app for community, careers, visa and housing — free on iOS and Android.
               </p>
-              <p className="mt-1 text-center text-sm text-[var(--muted-foreground)] sm:text-left">
-                Local housing and city content, one city at a time. Jobs, visa and community work everywhere.
-              </p>
-              <div className="mt-6 flex flex-col gap-3 sm:mt-8">
-                {ROADMAP.cityTimeline.map((row) => {
-                  const cities = row.cities
-                  const placeholders = 5 - cities.length
-                  return (
-                    <div
-                      key={row.year}
-                      className="flex flex-col items-center gap-2 sm:flex-row sm:items-center sm:gap-3 sm:items-start"
-                    >
-                      <span className="w-full text-center text-xs font-medium text-[var(--foreground)] sm:w-20 sm:text-left sm:text-sm">
-                        {row.year}
-                      </span>
-                      <div className="grid w-full grid-cols-5 gap-1 sm:flex-1">
-                        {cities.map((city) => (
-                          <span
-                            key={city}
-                            className="min-w-0 truncate rounded-lg bg-brand px-2 py-2 text-center text-xs font-semibold text-white sm:px-3 sm:text-sm"
-                          >
-                            {city}
-                          </span>
-                        ))}
-                        {placeholders > 0 &&
-                          Array.from({ length: placeholders }).map((_, i) => (
-                            <span
-                              key={`ph-${i}`}
-                              className="rounded-lg bg-[var(--border)] px-2 py-2 text-center text-xs text-[var(--muted-foreground)] sm:px-3 sm:text-sm"
-                            >
-                              —
-                            </span>
-                          ))}
-                      </div>
-                    </div>
-                  )
-                })}
-              </div>
-            </div>
-
-            {/* Row 2: Product milestones */}
-            <div className="rounded-2xl border border-[var(--border)] bg-[var(--surface-elevated)] p-6 sm:p-8">
-              <p className="text-xs font-semibold uppercase tracking-wider text-[var(--muted)]">
-                Product milestones
-              </p>
-              <p className="mt-1 text-sm text-[var(--muted-foreground)]">
-                What&apos;s live today, and what we&apos;re building next.
-              </p>
-              <div className="mt-6 flex flex-col gap-2 overflow-x-auto sm:mt-8 sm:flex-row sm:flex-wrap sm:gap-3">
-                {ROADMAP.productMilestones.map((m) => (
-                  <div
-                    key={m.label}
-                    className="flex min-w-0 shrink-0 items-center gap-3 rounded-xl border border-[var(--border)] bg-[var(--background)] px-4 py-3 sm:flex-1 sm:min-w-[140px]"
+              <div className='mt-5 flex flex-wrap gap-1.5'>
+                {LANGUAGES.map((lang) => (
+                  <span
+                    key={lang}
+                    className='rounded-full border border-[var(--border)] bg-[var(--surface)] px-2.5 py-1 text-[11px] font-medium text-[var(--foreground)]'
                   >
-                    <span className="text-xs font-bold tabular-nums text-brand sm:text-sm">
-                      {m.time}
-                    </span>
-                    <div className="min-w-0 flex-1">
-                      <p className="truncate text-sm font-semibold text-[var(--foreground)]">
-                        {m.label}
-                      </p>
-                      <p className="truncate text-xs text-[var(--muted-foreground)]">{m.details}</p>
-                    </div>
-                  </div>
+                    {lang}
+                  </span>
                 ))}
               </div>
             </div>
-          </div>
-        </div>
-      </section>
-
-      {/* ─── Key metrics at a glance ─── */}
-      <section
-        className="border-t border-[var(--border)] bg-[var(--background)] pt-10 pb-6 sm:pt-14 sm:pb-8 lg:pt-16 lg:pb-10"
-        aria-labelledby="key-numbers-heading"
-      >
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="text-center sm:text-left">
-            <p className="text-[10px] font-semibold uppercase tracking-[0.28em] text-brand">
-              By the numbers
-            </p>
-            <h2 id="key-numbers-heading" className="mt-1.5 text-xl font-bold tracking-tight text-[var(--foreground)] sm:text-2xl lg:text-3xl">
-              Misaeng at a glance
-            </h2>
-            <p className="mx-auto mt-2 max-w-xl text-xs leading-relaxed text-[var(--muted-foreground)] sm:mx-0 sm:text-sm">
-              What you get in the app today.
-              <br className="sm:hidden" />
-              Updated as we grow.
-            </p>
-          </div>
-          <div className="mt-4 grid grid-cols-1 gap-2 sm:mt-8 sm:grid-cols-2 sm:gap-4 lg:grid-cols-3 lg:gap-5">
-            {ROADMAP.kpis.map((item) => (
-              <div
-                key={item.label}
-                className="relative min-w-0 overflow-hidden rounded-xl border border-[var(--border)] bg-[var(--surface-elevated)] p-3 text-center shadow-sm sm:p-5 sm:text-left"
-              >
-                <p className="hidden text-[10px] font-semibold uppercase tracking-wider text-[var(--muted)] break-words sm:block">
-                  {item.targetLabel}
-                </p>
-                <p className="mt-0 flex flex-wrap items-baseline justify-center gap-1 text-2xl font-bold tabular-nums tracking-tight text-[var(--foreground)] sm:mt-1.5 sm:justify-start sm:text-3xl lg:text-4xl">
-                  {item.value}
-                </p>
-                <p className="mt-1 text-sm font-semibold text-[var(--foreground)] sm:mt-0.5 sm:text-xs">
-                  {item.label}
-                </p>
-                <p className="mt-0.5 text-xs font-medium text-[var(--muted-foreground)] sm:text-[11px] sm:font-normal">
-                  {item.sub}
-                </p>
-                <div className="absolute bottom-0 left-0 right-0 h-1 bg-[var(--border)]" aria-hidden>
-                  <div className="h-full w-full rounded-r-full bg-brand" />
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* ─── How we grow: 4 pillars (no top border, flows from Key metrics) ─── */}
-      <section
-        className="bg-[var(--background)] pb-10 pt-8 sm:pb-14 sm:pt-10 lg:pb-16 lg:pt-12"
-        aria-labelledby="pillars-heading"
-      >
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="text-center sm:text-left">
-            <p className="text-[10px] font-semibold uppercase tracking-[0.28em] text-brand">
-              Four pillars
-            </p>
-            <h2 id="pillars-heading" className="mt-1.5 text-xl font-bold tracking-tight text-[var(--foreground)] sm:text-2xl lg:text-3xl">
-              How we grow
-            </h2>
-            <p className="mx-auto mt-2 max-w-xl text-xs leading-relaxed text-[var(--muted-foreground)] sm:mx-0 sm:text-sm">
-              Every feature answers one question:
-              <br className="sm:hidden" />
-              does it help you build a life in the U.S.?
-            </p>
-            <p className="mt-2 text-sm font-semibold text-[var(--foreground)] sm:text-base">
-              Trust is our foundation.
-              <br className="sm:hidden" />
-              Community is our engine.
-            </p>
-          </div>
-
-          {/* Growth loop: hero strip ─── */}
-          <div
-            className="relative mt-6 overflow-hidden rounded-xl bg-[var(--foreground)] py-4 px-5 sm:mt-8 sm:py-5 sm:px-6"
-            aria-hidden
-          >
-            <div className="absolute inset-0 bg-[radial-gradient(ellipse_80%_50%_at_50%_50%,rgb(var(--brand-rgb)/0.15),transparent_60%)]" />
-            <p className="relative flex flex-wrap items-center justify-center gap-x-1.5 gap-y-1 text-center text-xs font-medium tracking-wide text-white sm:gap-x-2 sm:text-sm">
-              {ROADMAP.growthLoop.split(/\s*→\s*/).map((part, i) => (
-                <span key={i}>
-                  {i > 0 && <span className="text-brand" aria-hidden> → </span>}
-                  <span>{part}</span>
-                </span>
-              ))}
-            </p>
-          </div>
-
-          {/* 4 pillars: 테이블형 레이아웃 (데스크톱 4열×3행 / 모바일 카드 스택) ─── */}
-          <div className="mt-6 sm:mt-8">
-            {/* 모바일: 필러별 카드 스택 */}
-            <div className="flex flex-col gap-3 lg:hidden">
-              {ROADMAP.growthPillars.map((pillar) => (
-                <div
-                  key={pillar.title}
-                  className="rounded-xl border border-[var(--border)] bg-[var(--surface-elevated)] p-4"
+            <ul className='grid gap-3 sm:grid-cols-2 lg:col-span-8 xl:grid-cols-3'>
+              {LIVE_FEATURES.map((f) => (
+                <li
+                  key={f.title}
+                  className='rounded-2xl border border-[var(--border)] bg-[var(--surface-elevated)] p-4 transition hover:border-brand/40'
                 >
-                  <div className="flex items-center gap-2.5">
-                    <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-brand/10 text-brand">
-                      <PhaseIcon icon={pillar.icon} />
-                    </div>
-                    <h3 className="text-sm font-bold text-[var(--foreground)]">{pillar.title}</h3>
-                  </div>
-                  <p className="mt-1.5 text-xs font-medium text-[var(--foreground)]">
-                    {pillar.subheadline}
-                  </p>
-                  <p className="mt-1 text-xs leading-[1.6] text-[var(--muted-foreground)]">
-                    {pillar.description}
-                  </p>
-                  {'microLine' in pillar && pillar.microLine && (
-                    <p className="mt-2 text-[11px] font-semibold text-brand">{pillar.microLine}</p>
-                  )}
-                </div>
-              ))}
-            </div>
-
-            {/* 데스크톱: 4열 × 3행 테이블 */}
-            <div className="hidden overflow-hidden rounded-xl border border-[var(--border)] bg-[var(--surface-elevated)] lg:block">
-              <div className="grid grid-cols-4">
-                {/* Row 1: 헤더 (아이콘 + 제목) */}
-                {ROADMAP.growthPillars.map((pillar, i) => (
-                  <div
-                    key={`${pillar.title}-head`}
-                    className={`flex flex-col items-center border-b border-[var(--border)] bg-[var(--surface)] px-4 py-4 text-center ${i < 3 ? 'border-r border-[var(--border)]' : ''}`}
-                  >
-                    <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-brand/10 text-brand">
-                      <PhaseIcon icon={pillar.icon} />
-                    </div>
-                    <h3 className="mt-2 text-sm font-bold tracking-tight text-[var(--foreground)]">
-                      {pillar.title}
+                  <div className='flex items-start justify-between gap-2'>
+                    <h3 className='flex items-center gap-2 text-sm font-bold text-[var(--foreground)] sm:text-base'>
+                      <span className='flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-brand/15 text-[11px] font-bold text-brand' aria-hidden>
+                        ✓
+                      </span>
+                      {f.title}
                     </h3>
                   </div>
-                ))}
-                {/* Row 2: 서브헤드라인 */}
-                {ROADMAP.growthPillars.map((pillar, i) => (
-                  <div
-                    key={`${pillar.title}-sub`}
-                    className={`border-b border-[var(--border)] px-4 py-3 ${i < 3 ? 'border-r border-[var(--border)]' : ''}`}
+                  <p className='mt-1.5 text-sm leading-relaxed text-[var(--muted-foreground)]'>{f.body}</p>
+                  <p
+                    className={`mt-3 inline-flex rounded-full px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider ${
+                      f.where === 'Premium'
+                        ? 'bg-brand/10 text-brand'
+                        : 'bg-[var(--surface)] text-[var(--muted-foreground)]'
+                    }`}
                   >
-                    <p className="text-xs font-medium text-[var(--foreground)]">
-                      {pillar.subheadline}
-                    </p>
-                  </div>
-                ))}
-                {/* Row 3: 본문 */}
-                {ROADMAP.growthPillars.map((pillar, i) => (
-                  <div
-                    key={`${pillar.title}-body`}
-                    className={`px-4 py-3.5 ${i < 3 ? 'border-r border-[var(--border)]' : ''}`}
-                  >
-                    <p className="text-xs leading-[1.6] text-[var(--muted-foreground)]">
-                      {pillar.description}
-                    </p>
-                    {'microLine' in pillar && pillar.microLine && (
-                      <p className="mt-2 text-[11px] font-semibold text-brand">
-                        {pillar.microLine}
-                      </p>
-                    )}
-                  </div>
-                ))}
-              </div>
-            </div>
+                    {f.where}
+                  </p>
+                </li>
+              ))}
+            </ul>
           </div>
         </div>
       </section>
 
-      {/* ─── Building in public: product milestone tracker ─── */}
+      {/* ─── Product plans ─── */}
       <section
-        className="relative overflow-hidden border-t border-[var(--border)] bg-[var(--foreground)] py-14 sm:py-20"
-        aria-labelledby="milestones-heading"
+        id='next'
+        className='border-t border-[var(--border)] bg-[var(--surface)] py-14 sm:py-20'
+        aria-labelledby='next-heading'
       >
-        <div
-          className="absolute inset-0 bg-[radial-gradient(ellipse_70%_60%_at_50%_50%,rgb(var(--brand-rgb)/0.12),transparent_60%)]"
-          aria-hidden
-        />
-        <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <h2
-            id="milestones-heading"
-            className="text-center text-2xl font-bold tracking-tight text-white sm:text-3xl lg:text-4xl"
-          >
-            Building in public
-          </h2>
-          <p className="mx-auto mt-3 max-w-xl text-center text-sm text-white/70 sm:text-base">
-            What&apos;s shipped, and what&apos;s next.
-            <br className="sm:hidden" />
-            Execution over promises.
-          </p>
-          <div className="mt-10 grid grid-cols-1 gap-4 sm:mt-14 sm:grid-cols-2 lg:grid-cols-4 lg:gap-6">
-            {ROADMAP.buildingInPublic.map((m) => (
-              <div
-                key={m.value}
-                className="rounded-2xl border border-white/10 bg-white/5 p-6 text-center backdrop-blur-sm sm:p-8 sm:text-left"
-              >
-                <p className="text-[10px] font-semibold uppercase tracking-wider text-white/60">
-                  {m.label}
-                </p>
-                <p className="mt-2 text-2xl font-bold tabular-nums tracking-tight text-white sm:text-3xl lg:text-4xl">
-                  {m.value}
-                </p>
-                <p className="mt-2 text-sm text-white/80">{m.details}</p>
-              </div>
-            ))}
+        <div className='mx-auto max-w-7xl px-4 sm:px-6 lg:px-8'>
+          <div className='max-w-3xl'>
+            <Eyebrow>What&apos;s next</Eyebrow>
+            <h2
+              id='next-heading'
+              className='mt-3 text-2xl font-bold tracking-tight text-[var(--foreground)] sm:mt-4 sm:text-4xl md:leading-[1.15]'
+            >
+              Where the product goes from here.
+            </h2>
+            <p className='mt-3 text-sm leading-relaxed text-[var(--muted-foreground)] sm:mt-4 sm:text-lg'>
+              These are plans, not launches. We&apos;ll mark them live when they ship.
+            </p>
           </div>
+          <ul className='mt-8 grid gap-4 sm:mt-10 md:grid-cols-3'>
+            {PLANS.map((p) => (
+              <li
+                key={p.title}
+                className='rounded-2xl border border-dashed border-[var(--border)] bg-[var(--surface-elevated)] p-5 sm:p-6'
+              >
+                <span className='inline-flex rounded-full border border-dashed border-[var(--border)] px-2.5 py-1 text-[11px] font-semibold text-[var(--muted-foreground)]'>
+                  Planned
+                </span>
+                <h3 className='mt-3 text-lg font-bold text-[var(--foreground)]'>{p.title}</h3>
+                <p className='mt-1.5 text-sm leading-relaxed text-[var(--muted-foreground)]'>{p.body}</p>
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
 
       {/* ─── Final CTA ─── */}
       <section
-        className="border-t border-[var(--border)] bg-[var(--surface)] py-14 sm:py-20"
-        aria-labelledby="roadmap-cta-heading"
+        className='relative overflow-hidden bg-[var(--foreground)] py-14 sm:py-20'
+        aria-labelledby='roadmap-cta-heading'
       >
-        <div className="mx-auto max-w-3xl px-4 text-left sm:px-6 sm:text-center lg:px-8">
-          <h2
-            id="roadmap-cta-heading"
-            className="text-2xl font-bold tracking-tight text-[var(--foreground)] sm:text-3xl"
-          >
-            Get Misaeng on your phone
+        <div
+          aria-hidden
+          className='absolute inset-0 bg-[radial-gradient(ellipse_70%_90%_at_50%_120%,rgb(var(--brand-rgb)/0.35),transparent)]'
+        />
+        <div className='relative mx-auto max-w-3xl px-4 text-center sm:px-6'>
+          <h2 id='roadmap-cta-heading' className='text-2xl font-bold tracking-tight text-white sm:text-4xl'>
+            Come along for the ride.
           </h2>
-          <p className="mt-3 text-sm leading-relaxed text-[var(--muted-foreground)] sm:text-base">
-            Internship alerts, visa updates, housing and a community that speaks your language —
-            free on iOS and Android.
+          <p className='mt-3 text-sm text-white/80 sm:text-lg'>
+            Get Misaeng free on iOS and Android — or partner with us to bring it to your campus or city.
           </p>
-          <div className="mt-8 flex flex-col items-stretch gap-4 sm:flex-row sm:items-center sm:justify-center">
-            <Link
-              href="/mobile-app"
-              className="inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-xl bg-brand px-8 py-3 text-sm font-semibold text-white shadow-lg shadow-brand/25 transition hover:bg-brand-hover hover:shadow-brand/35 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 sm:w-auto"
-            >
-              Download Misaeng
-              <span aria-hidden>→</span>
-            </Link>
-            <Link
-              href="/contact"
-              className="inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-xl border border-[var(--border)] bg-[var(--surface-elevated)] px-8 py-3 text-sm font-semibold text-[var(--foreground)] transition hover:bg-[var(--surface)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 sm:w-auto"
-            >
-              Partner Inquiry
-            </Link>
+          <div className='mt-7 flex flex-wrap items-center justify-center gap-3'>
+            <AppStoreBadge href={MISAENG_APP_STORE_URL} label='Download Misaeng on the App Store' />
+            <GooglePlayBadge href={MISAENG_PLAY_STORE_URL} label='Get Misaeng on Google Play' />
           </div>
+          <Link
+            href='/contact'
+            className='mt-5 inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-full border border-white/25 px-6 py-2.5 text-sm font-semibold text-white transition hover:bg-white/10'
+          >
+            Partner Inquiry <span aria-hidden>→</span>
+          </Link>
         </div>
       </section>
     </div>
