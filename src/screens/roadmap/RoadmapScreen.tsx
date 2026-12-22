@@ -414,10 +414,10 @@ export function RoadmapScreen() {
             {/* Photo on the right half; on phones it fills the banner behind the text */}
             <div className="absolute inset-y-0 right-0 w-full sm:w-[58%]">
               <Image
-                src="/img/roadmap/cta-grad-campus.jpg"
-                alt="A smiling graduate holding her diploma in front of a university building"
+                src="/img/roadmap/cta-grads-campus.jpg"
+                alt="Four smiling graduates in caps and gowns in front of a university building"
                 fill
-                className="object-cover object-[center_40%]"
+                className="object-cover object-[center_20%]"
                 sizes="(max-width: 640px) 100vw, 60vw"
               />
               <div
