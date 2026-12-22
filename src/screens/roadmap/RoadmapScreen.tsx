@@ -48,8 +48,8 @@ const PLAN = [
   {
     year: '2027',
     title: 'Build the East Coast base',
-    image: '/img/roadmap/campus.jpg',
-    alt: 'University building with a clock tower',
+    image: '/img/roadmap/plan-2027.jpg',
+    alt: 'Brick university buildings around a green lawn',
     items: [
       ['Expansion', 'New York region established; Boston, Massachusetts, New Hampshire and Maine launched'],
       ['Product', 'Campus partnerships with universities and student organizations'],
@@ -59,8 +59,8 @@ const PLAN = [
   {
     year: '2028',
     title: 'Grow with employers',
-    image: '/img/roadmap/coffee.jpg',
-    alt: 'Two people talking over coffee',
+    image: '/img/roadmap/plan-2028.jpg',
+    alt: 'Diverse team working together around a laptop',
     items: [
       ['Expansion', 'Washington DC, Virginia and Maryland launched'],
       ['Product', 'Deeper career tools: more verified mentors and interview prep'],
@@ -70,8 +70,8 @@ const PLAN = [
   {
     year: '2029',
     title: 'Every campus on the East Coast',
-    image: '/img/cities/southeast.jpg',
-    alt: 'Miami skyline at sunset',
+    image: '/img/roadmap/plan-2029.jpg',
+    alt: 'Graduates in caps at a commencement ceremony',
     items: [
       ['Expansion', 'North Carolina, South Carolina, Georgia and Florida launched'],
       ['Product', 'One app from first semester to full-time offer and visa'],
