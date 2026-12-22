@@ -219,35 +219,23 @@ export function HomeScreen() {
                 id='roadmap-heading'
                 className='mt-1.5 text-lg font-bold tracking-tight text-[var(--foreground)] sm:mt-2 sm:text-2xl md:text-3xl'
               >
-                New York City first—then every campus
+                New York first—then the East Coast
               </h2>
               <p className='mt-2 text-sm leading-relaxed text-[var(--muted-foreground)] sm:mt-3 sm:text-base'>
-                Misaeng&apos;s jobs, visa and community services work wherever you study in the U.S.{' '}
-                <br className='sm:hidden' /> Local housing and city guides start in
-                New York City and grow one city at a time—Boston, Chicago and LA next.
+                Jobs, visa and community already work wherever you study in the U.S.{' '}
+                <br className='sm:hidden' /> Local housing and city guides start in New York, then grow along the
+                East Coast—New England, the DC area and the Southeast.
               </p>
               <div className='mt-4 flex flex-wrap items-center gap-2 sm:mt-5'>
-                <span className='inline-flex items-center gap-1.5 rounded-full bg-[var(--surface)] px-3 py-1.5 text-xs font-semibold text-[var(--foreground)] sm:px-3.5 sm:py-2 sm:text-sm'>
+                {['NJ · CT · RI', 'MA · NH · ME', 'DC · VA · MD', 'NC · SC · GA · FL'].map((label) => (
                   <span
-                    className='h-1.5 w-1.5 rounded-full bg-brand'
-                    aria-hidden
-                  />
-                  Boston
-                </span>
-                <span className='inline-flex items-center gap-1.5 rounded-full bg-[var(--surface)] px-3 py-1.5 text-xs font-semibold text-[var(--foreground)] sm:px-3.5 sm:py-2 sm:text-sm'>
-                  <span
-                    className='h-1.5 w-1.5 rounded-full bg-brand'
-                    aria-hidden
-                  />
-                  Chicago
-                </span>
-                <span className='inline-flex items-center gap-1.5 rounded-full bg-[var(--surface)] px-3 py-1.5 text-xs font-semibold text-[var(--foreground)] sm:px-3.5 sm:py-2 sm:text-sm'>
-                  <span
-                    className='h-1.5 w-1.5 rounded-full bg-brand'
-                    aria-hidden
-                  />
-                  LA
-                </span>
+                    key={label}
+                    className='inline-flex items-center gap-1.5 rounded-full bg-[var(--surface)] px-3 py-1.5 text-xs font-semibold text-[var(--foreground)] sm:px-3.5 sm:py-2 sm:text-sm'
+                  >
+                    <span className='h-1.5 w-1.5 rounded-full bg-brand' aria-hidden />
+                    {label}
+                  </span>
+                ))}
                 <Link
                   href='/roadmap'
                   className='inline-flex items-center gap-1 text-xs font-semibold text-brand transition hover:text-brand-hover sm:text-sm'
