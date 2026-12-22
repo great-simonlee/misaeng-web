@@ -410,15 +410,15 @@ export function RoadmapScreen() {
       {/* ─── Closing: photo banner ─── */}
       <section className="bg-[var(--surface)] pb-10 sm:pb-12 lg:pb-14" aria-labelledby="roadmap-cta-heading">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          {/* Photo options (owner 12-21): A = /img/roadmap/cta-option-a.jpg (four grads, columned building), B = cta-option-b.jpg (domed building) */}
+          {/* Photo options (owner 12-21): A = /img/roadmap/cta-option-a.jpg (four grads, columned building), B = cta-option-b.jpg (domed building), C = cta-option-c2.jpg (three grads, candid) */}
           <div className="relative overflow-hidden rounded-2xl bg-[#1a1410] shadow-lg">
             {/* Photo on the right half; on phones it fills the banner behind the text */}
             <div className="absolute inset-y-0 right-0 w-full sm:w-[58%]">
               <Image
-                src="/img/roadmap/cta-option-b.jpg"
-                alt="Four graduates celebrating in front of a domed university building"
+                src="/img/roadmap/cta-option-c2.jpg"
+                alt="Three graduates laughing together with their diplomas on campus"
                 fill
-                className="object-cover object-[center_30%] brightness-115 saturate-110"
+                className="object-cover object-[center_35%]"
                 sizes="(max-width: 640px) 100vw, 60vw"
               />
               <div
