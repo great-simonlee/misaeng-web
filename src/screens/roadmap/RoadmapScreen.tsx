@@ -132,11 +132,11 @@ const GROWTH = [
  */
 const KPI_YEARS = ['2027', '2028', '2029'] as const
 const KPIS = [
-  { label: 'Revenue', unit: 'Target', values: ['$1M', '$3M', '$7.5M'] },
-  { label: 'Revenue growth', unit: 'Year over year', values: ['—', '3x', '2.5x'] },
-  { label: 'Members', unit: 'Total sign-ups', values: ['30K', '100K', '250K'] },
-  { label: 'Premium subscribers', unit: 'Paying', values: ['2K', '8K', '20K'] },
-  { label: 'Partner campuses', unit: 'Universities & student orgs', values: ['15', '40', '100'] },
+  { label: 'Revenue', unit: 'Target', values: ['$500K', '$1.2M', '$2.5M'] },
+  { label: 'Revenue growth', unit: 'Year over year', values: ['—', '2.4x', '2.1x'] },
+  { label: 'Members', unit: 'Total sign-ups', values: ['15K', '40K', '90K'] },
+  { label: 'Premium subscribers', unit: 'Paying', values: ['1K', '3K', '7K'] },
+  { label: 'Partner campuses', unit: 'Universities & student orgs', values: ['10', '25', '50'] },
   { label: 'Regions', unit: 'Live', values: ['2', '3', '4'] },
 ] as const
 
