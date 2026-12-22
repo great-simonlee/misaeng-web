@@ -23,27 +23,27 @@ const EXPANSION = [
     n: 1,
     region: 'New York',
     states: 'NY · NJ · CT · RI',
-    status: 'Live',
+    status: 'In progress',
     image: '/img/cities/nyc.jpg',
     alt: 'New York City',
     description:
       'Where Misaeng started. Housing with New York–licensed agents is live, and local content is expanding into New Jersey, Connecticut and Rhode Island.',
   },
   {
-    n: 2,
+    n: 1,
     region: 'Boston',
     states: 'MA · NH · ME',
-    status: 'Next',
+    status: 'In progress',
     image: '/img/cities/boston.jpg',
     alt: 'Old State House in downtown Boston',
     position: 'object-[center_70%]',
     description: 'Boston and its campuses next, then up through New Hampshire and Maine.',
   },
   {
-    n: 3,
+    n: 1,
     region: 'Washington DC',
     states: 'DC · VA · MD',
-    status: 'Planned',
+    status: 'In progress',
     image: '/img/cities/dc.jpg',
     alt: 'U.S. Capitol at dusk, Washington DC',
     position: 'object-top translate-y-[12%] [mask-image:linear-gradient(to_bottom,transparent,black_14%)]',
@@ -51,18 +51,18 @@ const EXPANSION = [
     description: 'Then the DC area, bringing housing and city content to students in DC, Virginia and Maryland.',
   },
   {
-    n: 4,
+    n: 2,
     region: 'The Southeast',
     states: 'NC · SC · GA · FL',
-    status: 'Planned',
-    image: '/img/cities/southeast.jpg',
-    alt: 'Miami skyline across Biscayne Bay at sunset',
+    status: 'Next',
+    image: '/img/cities/miami.jpg',
+    alt: 'Miami waterfront skyline on a sunny day',
     description: 'Then down the coast to North Carolina, South Carolina, Georgia and Florida.',
     // Phones show the Southeast as three city cards (owner 12-22)
     cities: [
-      { region: 'Charlotte', states: 'NC · SC', image: '/img/cities/charlotte.jpg', alt: 'Charlotte skyline at sunset' },
-      { region: 'Atlanta', states: 'GA', image: '/img/cities/atlanta.jpg', alt: 'Atlanta skyline at dusk' },
-      { region: 'Miami', states: 'FL', image: '/img/cities/southeast.jpg', alt: 'Miami skyline across Biscayne Bay at sunset' },
+      { region: 'Charlotte', states: 'NC · SC', image: '/img/cities/charlotte-day.jpg', alt: 'Charlotte skyline on a sunny day' },
+      { region: 'Atlanta', states: 'GA', image: '/img/cities/atlanta-day.jpg', alt: 'Atlanta skyline under a blue sky' },
+      { region: 'Miami', states: 'FL', image: '/img/cities/miami.jpg', alt: 'Miami waterfront skyline on a sunny day' },
     ],
   },
 ] as const
@@ -150,9 +150,8 @@ const KPIS = [
 const CURRENT_PHASE = 1
 
 const STATUS_STYLE: Record<(typeof EXPANSION)[number]['status'], string> = {
-  Live: 'inline-flex items-center gap-1.5 rounded-full bg-emerald-500 px-2.5 py-1 text-xs font-bold text-white',
+  'In progress': 'inline-flex items-center gap-1.5 rounded-full bg-emerald-500 px-2.5 py-1 text-xs font-bold text-white',
   Next: 'inline-flex items-center gap-1.5 rounded-full border border-white/70 bg-black/30 px-2.5 py-1 text-xs font-bold text-white backdrop-blur-sm',
-  Planned: 'inline-flex items-center gap-1.5 rounded-full border border-dashed border-white/70 bg-black/20 px-2.5 py-1 text-xs font-bold text-white',
 }
 
 type PhaseCardData = {
@@ -192,7 +191,7 @@ function PhaseCard({ phase, className }: { phase: PhaseCardData; className: stri
         <div className="absolute top-3 left-3 right-3 flex items-center justify-between">
           <span className="rounded-full bg-white/90 px-2.5 py-1 text-xs font-bold text-[var(--foreground)]">Phase {phase.n}</span>
           <span className={STATUS_STYLE[phase.status]}>
-            {phase.status === 'Live' && <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-white" aria-hidden />}
+            {phase.status === 'In progress' && <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-white" aria-hidden />}
             {phase.status}
           </span>
         </div>
@@ -230,7 +229,7 @@ export function RoadmapScreen() {
             {EXPANSION.map((phase) =>
               'cities' in phase ? (
                 [
-                  <PhaseCard key={phase.n} phase={phase} className="hidden sm:flex" />,
+                  <PhaseCard key={phase.region} phase={phase} className="hidden sm:flex" />,
                   ...phase.cities.map((city) => (
                     <PhaseCard
                       key={city.region}
@@ -240,7 +239,7 @@ export function RoadmapScreen() {
                   )),
                 ]
               ) : (
-                <PhaseCard key={phase.n} phase={phase} className="flex" />
+                <PhaseCard key={phase.region} phase={phase} className="flex" />
               )
             )}
           </ol>
