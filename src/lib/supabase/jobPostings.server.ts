@@ -447,14 +447,22 @@ export function forClientLevels<T extends { level: PostingLevel }>(postings: T[]
  * listPublicPostings 와 같은 기준이지만 요약·번역 없이 company_id, source_url, regions 열만 1000개씩 끝까지 읽는다.
  * 공고가 수천 개가 돼도 가볍고, 목록의 1000개 제한에 걸리지 않는다. 읽지 못하면 null.
  */
-export async function countOpenPostings(): Promise<{ companies: number; postings: number } | null> {
+/** Open postings + how many were first listed in the last 24 hours / 7 days (owner 12-21: About page live numbers). */
+export type OpenPostingCounts = {
+  companies: number
+  postings: number
+  new24h: { companies: number; postings: number }
+  new7d: number
+}
+
+export async function countOpenPostings(): Promise<OpenPostingCounts | null> {
   const url = getSupabaseUrl()
   const key = getSupabaseSecretKey()
   if (!url || !key) return null
   const today = todayInNewYork()
   const base = `&status=eq.approved&closed_at=is.null&level=in.(${LEVELS.join(',')})&summary_status=eq.ok&order=id.asc`
   const read = (filters: string, offset: number) =>
-    fetch(`${url}/rest/v1/job_postings?select=company_id,source_url,regions${filters}&limit=${PAGE_SIZE}&offset=${offset}`, {
+    fetch(`${url}/rest/v1/job_postings?select=company_id,source_url,regions,created_at${filters}&limit=${PAGE_SIZE}&offset=${offset}`, {
       headers: { apikey: key, Authorization: `Bearer ${key}` },
       cache: 'no-store',
       signal: AbortSignal.timeout(15000),
@@ -470,7 +478,11 @@ export async function countOpenPostings(): Promise<{ companies: number; postings
   }
   const active = new Set(companies.map((c) => c.id))
   const hiring = new Set<string>()
+  const hiring24h = new Set<string>()
   let postings = 0
+  let new24h = 0
+  let new7d = 0
+  const now = Date.now()
   for (let offset = 0; ; offset += PAGE_SIZE) {
     if (offset > 0) res = await read(filters, offset)
     if (!res?.ok) {
@@ -478,15 +490,23 @@ export async function countOpenPostings(): Promise<{ companies: number; postings
       return null
     }
     const rows =
-      ((await res.json().catch(() => null)) as { company_id: string; source_url: string; regions?: unknown }[] | null) ?? []
+      ((await res.json().catch(() => null)) as { company_id: string; source_url: string; regions?: unknown; created_at?: string }[] | null) ?? []
     for (const row of rows) {
       if (!active.has(row.company_id) || !isHttpsUrl(row.source_url)) continue
       // 다루지 않는 나라의 공고는 세지 않는다 (listPublicPostings 와 같은 기준)
       if (!isPostingCountryCovered(Array.isArray(row.regions) ? row.regions : null)) continue
       postings += 1
       hiring.add(row.company_id)
+      const age = now - (Date.parse(row.created_at || '') || 0)
+      if (age < 24 * 3_600_000) {
+        new24h += 1
+        hiring24h.add(row.company_id)
+      }
+      if (age < 7 * 24 * 3_600_000) new7d += 1
     }
-    if (rows.length < PAGE_SIZE) return { companies: hiring.size, postings }
+    if (rows.length < PAGE_SIZE) {
+      return { companies: hiring.size, postings, new24h: { companies: hiring24h.size, postings: new24h }, new7d }
+    }
   }
 }
 

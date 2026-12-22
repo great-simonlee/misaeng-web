@@ -9,7 +9,21 @@ export default async function AboutPage() {
   return (
     <AboutScreen
       members={members}
-      stats={stats ? { postings: stats.jobs.postings, companies: stats.companies.total, h1b: stats.companies.h1b, greenCard: stats.companies.greenCard } : null}
+      stats={
+        stats
+          ? {
+              members: stats.members,
+              postings: stats.jobs.postings,
+              hiringCompanies: stats.jobs.companies,
+              new24h: stats.jobs.new24h,
+              new7d: stats.jobs.new7d,
+              companies: stats.companies.total,
+              h1b: stats.companies.h1b,
+              greenCard: stats.companies.greenCard,
+              updatedAt: stats.updatedAt,
+            }
+          : null
+      }
     />
   )
 }

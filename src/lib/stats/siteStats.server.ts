@@ -4,7 +4,7 @@ import { getSupabaseAvatarBucket } from '@lib/supabase/server'
 import { listAllOpenCommunityPosts } from '@lib/supabase/community.server'
 import { listStoredHousingListings } from '@lib/supabase/housing.server'
 import { listActiveCompanies } from '@lib/supabase/companies.server'
-import { countOpenPostings } from '@lib/supabase/jobPostings.server'
+import { countOpenPostings, type OpenPostingCounts } from '@lib/supabase/jobPostings.server'
 import { getVisaSponsorCompanyIds } from '@lib/supabase/visaSponsors.server'
 import { getSupabaseProfile } from '@lib/supabase/profile.server'
 import { listProfileCache, TtlCache } from '@lib/supabase/listCache.server'
@@ -25,7 +25,7 @@ export type SiteStats = {
     anonymous: number
   }
   /** 지금 열려 있는 채용 공고 (앱 /jobs 와 같은 기준, 인턴·신입·경력) — 공고 수와 그 공고를 낸 회사 수 */
-  jobs: { companies: number; postings: number }
+  jobs: OpenPostingCounts
   /**
    * 등록된 회사 (사이트에 보이는 회사) 와 그중 H-1B / 영주권 스폰서 이력이 있는 회사 수 (owner 12-12, 앱 홈 스폰서 배너).
    * 스폰서 데이터가 아직 없으면 h1b / greenCard 는 null (앱은 배너를 뺀다).
@@ -54,7 +54,7 @@ async function loadSiteStats(): Promise<SiteStats> {
     listActiveCompanies().catch(() => []),
     getVisaSponsorCompanyIds().catch(() => null),
   ])
-  const jobs = openPostings ?? { companies: 0, postings: 0 }
+  const jobs = openPostings ?? { companies: 0, postings: 0, new24h: { companies: 0, postings: 0 }, new7d: 0 }
   const activeIds = new Set(activeCompanies.map((company) => String(company.id)))
   const sponsorCount = (ids: Set<string> | undefined) =>
     ids ? [...ids].filter((id) => activeIds.has(id)).length : null
