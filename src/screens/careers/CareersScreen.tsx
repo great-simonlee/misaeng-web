@@ -300,17 +300,17 @@ export function CareersScreen({ data }: { data: CareersData }) {
               <span className='ml-3 text-xs font-medium text-[var(--muted-foreground)]'>New message</span>
             </div>
             <dl className='divide-y divide-[var(--border)] text-sm'>
-              <div className='flex gap-3 px-4 py-3 sm:gap-4 sm:px-5 sm:py-3.5'>
+              <div className='flex items-center gap-3 px-5 py-4 sm:gap-4 sm:px-6'>
                 <dt className='w-14 shrink-0 text-[var(--muted-foreground)] sm:w-16'>To</dt>
                 <dd className='font-medium text-[var(--foreground)]'>{page.contactEmail}</dd>
               </div>
-              <div className='flex gap-3 px-4 py-3 sm:gap-4 sm:px-5 sm:py-3.5'>
+              <div className='flex items-center gap-3 px-5 py-4 sm:gap-4 sm:px-6'>
                 <dt className='w-14 shrink-0 text-[var(--muted-foreground)] sm:w-16'>Subject</dt>
                 <dd className='min-w-0 font-medium text-[var(--foreground)]'>
                   [Role] Your Name
                 </dd>
               </div>
-              <div className='flex gap-3 px-4 py-3 sm:gap-4 sm:px-5 sm:py-3.5'>
+              <div className='flex items-center gap-3 px-5 py-4 sm:gap-4 sm:px-6'>
                 <dt className='w-14 shrink-0 text-[var(--muted-foreground)] sm:w-16'>Attach</dt>
                 <dd className='flex flex-wrap gap-2'>
                   {['resume.pdf', 'cover-letter.pdf'].map((f) => (
@@ -324,7 +324,20 @@ export function CareersScreen({ data }: { data: CareersData }) {
                 </dd>
               </div>
             </dl>
-            <div className='flex flex-col gap-3 border-t border-[var(--border)] px-4 py-4 sm:flex-row sm:px-5 sm:items-center sm:justify-between'>
+            {/* Sample message body */}
+            <div className='border-t border-[var(--border)] px-5 py-5 text-sm leading-relaxed text-[var(--muted-foreground)] sm:px-6 sm:py-6'>
+              <p className='text-[var(--foreground)]'>Hi Misaeng team,</p>
+              <p className='mt-2'>
+                I&apos;m applying for the <span className='font-medium text-[var(--foreground)]'>[Role]</span> position. My resume and
+                cover letter are attached.
+              </p>
+              <p className='mt-2'>
+                Thank you,
+                <br />
+                Your Name
+              </p>
+            </div>
+            <div className='flex flex-col gap-3 border-t border-[var(--border)] px-5 py-4 sm:flex-row sm:px-6 sm:items-center sm:justify-between'>
               <p className='text-[11px] text-[var(--muted-foreground)] sm:text-xs'>Example: [{exampleRole}] Jane Doe</p>
               <a
                 href={`mailto:${page.contactEmail}`}
