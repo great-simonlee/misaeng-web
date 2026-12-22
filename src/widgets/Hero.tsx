@@ -43,12 +43,12 @@ export function Hero() {
           For international students in the U.S.
         </p>
         <h1 className='mt-4 text-balance text-xl font-bold leading-[1.4] tracking-tight text-white sm:mt-6 sm:leading-[1.25] sm:text-4xl md:text-[2.75rem]'>
-          Study, Work and Live in the U.S.—Together.
+          Your Whole U.S. Journey, in One App.
         </h1>
         <p className='mt-4 max-w-2xl text-sm leading-relaxed text-white/90 sm:mt-5 sm:text-base'>
-          <strong className='font-semibold text-white'>Misaeng</strong>{' '}is the all-in-one app for international students. <br />
-          Internships and jobs, visa updates, housing <br className='sm:hidden' />
-          and a community in your own language.
+          From your first apartment to your first offer and your H-1B—<br className='hidden sm:block' />
+          <strong className='font-semibold text-white'>Misaeng</strong>{' '}brings jobs, visa news, housing <br className='sm:hidden' />
+          and a community in your own language together.
         </p>
 
         <div className='mt-6 flex w-full max-w-sm flex-col items-center gap-3 sm:mt-8 sm:max-w-none sm:flex-row sm:items-center sm:justify-center'>

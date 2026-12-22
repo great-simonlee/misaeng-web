@@ -102,27 +102,27 @@ function IconChat() {
 const SERVICES = [
   {
     title: 'Internships & Jobs',
-    body: 'New internship and new-grad postings every day, summarized in your language, plus program open-date alerts so you never miss a season.',
+    body: 'Fresh internship and new-grad postings every morning, summarized in your language. Follow a program and get a reminder before applications open.',
     Icon: IconBriefcase,
   },
   {
     title: 'Visa & Careers',
-    body: 'USCIS and Visa Bulletin updates, H-1B and green-card sponsorship history by company, interview reviews and coffee chats with people already working here.',
+    body: 'See which companies sponsored H-1Bs and green cards, read real interview reviews, and book a coffee chat with someone already working there.',
     Icon: IconVerified,
   },
   {
     title: 'Housing & Roommates',
-    body: 'Rentals with New York–licensed agents, roommates and sublets, and local tips from students who already live here.',
+    body: 'Tour and lease with New York–licensed agents, find a roommate or sublet, and get honest neighborhood tips before you sign.',
     Icon: IconHome,
   },
   {
     title: 'Community in Your Language',
-    body: 'Korean, Vietnamese, Chinese, Taiwanese, Japanese, Thai and global communities—ask questions, share tips, and buy and sell with neighbors.',
+    body: 'Seven communities—Korean, Vietnamese, Chinese, Taiwanese, Japanese, Thai and Global—where you can ask anything, share what you learned and sell what you no longer need.',
     Icon: IconChat,
   },
   {
     title: 'Verified & Safe',
-    body: 'School and workplace verification, reporting and blocking, and safety rules built into every flow.',
+    body: 'Members verify their school or workplace, so advice comes from real people. Reporting, blocking and clear rules keep it that way.',
     Icon: IconRoommates,
   },
 ] as const;
@@ -195,7 +195,7 @@ export function HomeScreen() {
             </h2>
             <p className='mt-3 text-sm leading-relaxed text-[var(--muted-foreground)] sm:mt-4 sm:text-lg'>
               Misaeng LLC runs <strong className='font-semibold text-[var(--foreground)]'>Misaeng</strong> for
-              international students and young professionals in the U.S.—careers, visas, housing and community in one app.
+              international students and young professionals in the U.S. No more juggling ten group chats, three job boards and a spreadsheet of deadlines.
             </p>
           </div>
           <BrandAppCards className='mt-8 sm:mt-12' />
@@ -223,8 +223,8 @@ export function HomeScreen() {
                 <span className='text-brand'>to your first job.</span>
               </h2>
               <p className='mt-3 text-sm text-[var(--muted-foreground)] sm:mt-4 sm:text-lg'>
-                Everything an international student needs,
-                <br className='sm:hidden' /> from people who walked the same path.
+                Built with students who have done it before—
+                <br className='sm:hidden' /> so you don&apos;t have to figure it out alone.
               </p>
             </div>
             <div className='grid gap-6 sm:grid-cols-2 sm:gap-8 lg:col-span-7 lg:pt-2'>
