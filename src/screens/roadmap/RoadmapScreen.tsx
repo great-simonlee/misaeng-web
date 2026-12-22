@@ -110,6 +110,9 @@ const EXPANSION = [
   },
 ] as const
 
+/** The phase Misaeng is in now (highlighted card). */
+const CURRENT_PHASE = 1
+
 const STATUS_STYLE: Record<(typeof EXPANSION)[number]['status'], string> = {
   Live: 'inline-flex items-center gap-1.5 rounded-full bg-emerald-500 px-2.5 py-1 text-xs font-bold text-white',
   'In progress': 'inline-flex items-center gap-1.5 rounded-full bg-brand px-2.5 py-1 text-xs font-bold text-white',
@@ -180,7 +183,7 @@ export function RoadmapScreen() {
               <li
                 key={phase.n}
                 className={`flex flex-col overflow-hidden rounded-2xl border bg-[var(--surface-elevated)] shadow-lg ${
-                  phase.status === 'In progress' ? 'border-brand/60 ring-2 ring-brand/20' : 'border-[var(--border)]'
+                  phase.n === CURRENT_PHASE ? 'border-brand/60 ring-2 ring-brand/20' : 'border-[var(--border)]'
                 }`}
               >
                 <div className="relative aspect-[4/5] w-full overflow-hidden">
