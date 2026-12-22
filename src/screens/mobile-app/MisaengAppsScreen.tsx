@@ -3,7 +3,6 @@
 import Image from 'next/image'
 import { useEffect, useState } from 'react'
 
-import { AppStoreBadge, GooglePlayBadge } from '@components/StoreBadges'
 import { MISAENG_APP_STORE_URL, MISAENG_PLAY_STORE_URL } from '@widgets/nyc/MisaengStoreButtons'
 
 /** "Hello" in the app's 7 languages, cycled Apple-style */
@@ -90,27 +89,69 @@ export function MisaengAppsScreen() {
         </div>
         <p className='mt-3 h-5 text-sm font-medium text-white/55'>{GREETINGS[i].lang}</p>
 
-        <h1 className='mt-8 text-xl font-semibold tracking-tight text-white sm:text-3xl'>
-          Misaeng speaks your language.
+        <h1 className='mt-9 text-[1.75rem] font-semibold leading-tight tracking-[-0.02em] text-white sm:text-[2.6rem]'>
+          Misaeng speaks{' '}
+          <span className='bg-[linear-gradient(90deg,#ff9a5c,#f64310)] bg-clip-text text-transparent'>your language.</span>
         </h1>
-        <p className='mx-auto mt-3 max-w-md text-sm leading-relaxed text-white/60 sm:text-base'>
-          The all-in-one app for international students in the U.S. Free on iOS and Android.
+        <p className='mx-auto mt-3 max-w-xl text-[15px] leading-relaxed text-white/60 [text-wrap:balance] sm:text-lg'>
+          The all-in-one app for international students in the U.S.
+        </p>
+        <p className='mt-4 flex items-center justify-center gap-2.5 text-[11px] font-semibold uppercase tracking-[0.18em] text-white/40'>
+          <span>Free</span>
+          <span className='size-1 rounded-full bg-white/25' aria-hidden />
+          <span>iOS &amp; Android</span>
+          <span className='size-1 rounded-full bg-white/25' aria-hidden />
+          <span>7 languages</span>
         </p>
 
-        {/* Download: badges + QR grouped in one glass panel */}
-        <div className='mx-auto mt-8 inline-flex items-stretch gap-4 rounded-3xl bg-white/[0.06] p-4 ring-1 ring-white/10 backdrop-blur-md sm:mt-9'>
-          <div className='flex flex-row justify-center gap-3 lg:flex-col lg:[&>a]:w-full lg:[&>a]:justify-start'>
-            <AppStoreBadge href={MISAENG_APP_STORE_URL} className='ring-1 ring-white/15 gap-3 rounded-xl px-4 py-2.5 sm:px-5 sm:py-3 [&>svg]:!size-7 [&>span]:text-[15px] [&>span>span:first-child]:!text-[11px] [&>span>span:last-child]:!text-[18px]' />
-            <GooglePlayBadge href={MISAENG_PLAY_STORE_URL} className='ring-1 ring-white/15 gap-3 rounded-xl px-4 py-2.5 sm:px-5 sm:py-3 [&>svg]:!size-7 [&>span]:text-[15px] [&>span>span:first-child]:!text-[11px] [&>span>span:last-child]:!text-[18px]' />
+        {/* Download: store buttons + QR in one glass panel */}
+        <div className='relative mx-auto mt-10 inline-flex items-center gap-5 rounded-[1.75rem] bg-[linear-gradient(180deg,rgba(255,255,255,0.09),rgba(255,255,255,0.03))] p-3 shadow-[0_30px_80px_-30px_rgba(0,0,0,0.8)] ring-1 ring-white/[0.12] backdrop-blur-xl sm:p-4 lg:pr-5'>
+          <span className='pointer-events-none absolute inset-x-8 top-0 h-px bg-gradient-to-r from-transparent via-white/40 to-transparent' aria-hidden />
+          <div className='flex flex-col gap-2.5 sm:flex-row lg:flex-col'>
+            <a
+              href={MISAENG_APP_STORE_URL}
+              target='_blank'
+              rel='noopener noreferrer'
+              aria-label='Download on the App Store'
+              className='group flex min-w-[200px] items-center gap-3 rounded-2xl bg-white px-5 py-3 text-left text-[#0b1120] shadow-sm transition hover:-translate-y-0.5 hover:shadow-lg active:scale-[0.98]'
+            >
+              <svg viewBox='0 0 24 24' className='size-7 fill-current' aria-hidden>
+                <path d='M16.37 1.43c0 1.14-.42 2.2-1.25 3.04-.9.9-1.98 1.42-3.15 1.33-.15-1.1.42-2.27 1.22-3.07.9-.9 2.17-1.44 3.18-1.3zM20.5 17.2c-.55 1.27-.81 1.84-1.52 2.96-.99 1.56-2.38 3.5-4.1 3.51-1.53.02-1.93-1-4-.98-2.08.01-2.51 1-4.04.98-1.72-.02-3.04-1.77-4.03-3.33C.05 16.98-.25 11.85 1.6 9.06c1.3-1.98 3.36-3.14 5.3-3.14 1.97 0 3.21 1.08 4.84 1.08 1.58 0 2.54-1.08 4.82-1.08 1.72 0 3.55.94 4.85 2.56-4.26 2.33-3.57 8.42-.91 9.72z' />
+              </svg>
+              <span className='leading-none'>
+                <span className='block text-[11px] font-medium text-[#0b1120]/60'>Download on the</span>
+                <span className='mt-1 block text-lg font-semibold tracking-tight'>App Store</span>
+              </span>
+            </a>
+            <a
+              href={MISAENG_PLAY_STORE_URL}
+              target='_blank'
+              rel='noopener noreferrer'
+              aria-label='Get it on Google Play'
+              className='group flex min-w-[200px] items-center gap-3 rounded-2xl bg-white/[0.08] px-5 py-3 text-left text-white ring-1 ring-white/15 transition hover:-translate-y-0.5 hover:bg-white/[0.12] active:scale-[0.98]'
+            >
+              <svg viewBox='0 0 24 24' className='size-7' aria-hidden>
+                <path fill='#34A853' d='M3.6 1.8 13.8 12 3.6 22.2c-.4-.2-.6-.7-.6-1.2V3c0-.5.2-1 .6-1.2z' />
+                <path fill='#FBBC04' d='m17.2 15.4-3.4-3.4 3.4-3.4 3.9 2.2c1.1.6 1.1 1.8 0 2.4z' />
+                <path fill='#4285F4' d='M17.2 15.4 13.8 12 3.6 22.2c.4.2.9.2 1.4-.1z' />
+                <path fill='#EA4335' d='M17.2 8.6 5 1.9c-.5-.3-1-.3-1.4-.1L13.8 12z' />
+              </svg>
+              <span className='leading-none'>
+                <span className='block text-[11px] font-medium uppercase tracking-wide text-white/60'>Get it on</span>
+                <span className='mt-1 block text-lg font-semibold tracking-tight'>Google Play</span>
+              </span>
+            </a>
           </div>
           {qr && (
-            <>
-              <span className='hidden w-px bg-white/10 lg:block' aria-hidden />
-              <div className='hidden flex-col items-center justify-center gap-2 px-1 lg:flex'>
-                <img src={qr} alt='QR code to download the Misaeng app' className='size-[132px] rounded-xl bg-white p-1.5' />
-                <p className='text-xs font-medium tracking-wide text-white/55'>Scan to download</p>
+            <div className='hidden items-center gap-4 lg:flex'>
+              <span className='h-24 w-px bg-white/10' aria-hidden />
+              <div className='flex flex-col items-center gap-2'>
+                <div className='rounded-2xl bg-white p-2 shadow-[0_0_0_6px_rgba(255,255,255,0.04)]'>
+                  <img src={qr} alt='QR code to download the Misaeng app' className='size-[116px]' />
+                </div>
+                <p className='text-[11px] font-medium tracking-wide text-white/50'>Scan with your camera</p>
               </div>
-            </>
+            </div>
           )}
         </div>
       </div>
