@@ -61,7 +61,7 @@ const EXPANSION = [
     // Phones show the Southeast as three city cards (owner 12-22)
     cities: [
       { region: 'Charlotte', states: 'NC · SC', image: '/img/cities/charlotte-day.jpg', alt: 'Charlotte skyline on a sunny day' },
-      { region: 'Atlanta', states: 'GA', image: '/img/cities/atlanta-day.jpg', alt: 'Atlanta skyline under a blue sky' },
+      { region: 'Atlanta', states: 'GA', image: '/img/cities/atlanta-park.jpg', alt: 'Centennial Olympic Park and the Atlanta skyline' },
       { region: 'Miami', states: 'FL', image: '/img/cities/miami.jpg', alt: 'Miami waterfront skyline on a sunny day' },
     ],
   },
