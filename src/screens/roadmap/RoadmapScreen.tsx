@@ -55,15 +55,14 @@ const EXPANSION = [
     region: 'The Southeast',
     states: 'NC · SC · GA · FL',
     status: 'Next',
-    image: '/img/cities/miami-ocean-drive.jpg',
-    alt: 'Breakwater Hotel on Ocean Drive, Miami Beach',
-    position: 'object-[72%_center]',
+    image: '/img/cities/miami-beach.jpg',
+    alt: 'Lifeguard tower on South Beach, Miami Beach',
     description: 'Then down the coast to North Carolina, South Carolina, Georgia and Florida.',
     // Phones show the Southeast as three city cards (owner 12-22)
     cities: [
       { region: 'Charlotte', states: 'NC · SC', image: '/img/cities/charlotte-tryon.jpg', alt: '550 South Tryon and Bank of America Stadium, Charlotte' },
       { region: 'Atlanta', states: 'GA', image: '/img/cities/atlanta-capitol.jpg', alt: 'Georgia State Capitol, Atlanta' },
-      { region: 'Miami', states: 'FL', image: '/img/cities/miami-ocean-drive.jpg', alt: 'Breakwater Hotel on Ocean Drive, Miami Beach', position: 'object-[72%_center]' },
+      { region: 'Miami', states: 'FL', image: '/img/cities/miami-beach.jpg', alt: 'Lifeguard tower on South Beach, Miami Beach' },
     ],
   },
 ] as const
