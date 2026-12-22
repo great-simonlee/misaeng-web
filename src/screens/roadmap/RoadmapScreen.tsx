@@ -1,6 +1,23 @@
 import Image from 'next/image'
 import Link from 'next/link'
 
+/** Text with **keywords** marked by a soft brand highlight. */
+function Hl({ text }: { text: string }) {
+  return (
+    <>
+      {text.split(/(\*\*[^*]+\*\*)/).map((part, i) =>
+        part.startsWith('**') ? (
+          <mark key={i} className="bg-[linear-gradient(transparent_58%,rgb(var(--brand-rgb)/0.22)_58%)] bg-transparent font-medium text-[var(--foreground)]">
+            {part.slice(2, -2)}
+          </mark>
+        ) : (
+          part
+        ),
+      )}
+    </>
+  )
+}
+
 const EXPANSION = [
   {
     n: 1,
@@ -10,7 +27,7 @@ const EXPANSION = [
     image: '/img/cities/nyc.jpg',
     alt: 'New York City',
     description:
-      'Where Misaeng started. Housing with New York–licensed agents is live, and local content is expanding into New Jersey, Connecticut and Rhode Island.',
+      'Where Misaeng started. Housing with **New York–licensed agents** is live, and local content is expanding into **New Jersey, Connecticut and Rhode Island**.',
   },
   {
     n: 2,
@@ -19,7 +36,7 @@ const EXPANSION = [
     status: 'Next',
     image: '/img/cities/boston.jpg',
     alt: 'Old State House in downtown Boston',
-    description: 'Boston and its campuses next, then up through New Hampshire and Maine.',
+    description: '**Boston and its campuses** next, then up through **New Hampshire and Maine**.',
   },
   {
     n: 3,
@@ -30,7 +47,7 @@ const EXPANSION = [
     alt: 'U.S. Capitol at dusk, Washington DC',
     position: 'object-top translate-y-[12%] [mask-image:linear-gradient(to_bottom,transparent,black_14%)]',
     shiftDown: true,
-    description: 'Then the DC area, bringing housing and city content to students in DC, Virginia and Maryland.',
+    description: 'Then **the DC area**, bringing housing and city content to students in **DC, Virginia and Maryland**.',
   },
   {
     n: 4,
@@ -39,7 +56,7 @@ const EXPANSION = [
     status: 'Planned',
     image: '/img/cities/southeast.jpg',
     alt: 'Miami skyline across Biscayne Bay at sunset',
-    description: 'Then down the coast to North Carolina, South Carolina, Georgia and Florida.',
+    description: 'Then down the coast to **North Carolina, South Carolina, Georgia and Florida**.',
   },
 ] as const
 
@@ -51,9 +68,9 @@ const PLAN = [
     image: '/img/roadmap/plan-2027.jpg',
     alt: 'Brick university buildings around a green lawn',
     items: [
-      ['Expansion', 'New York region established; Boston, Massachusetts, New Hampshire and Maine launched'],
-      ['Product', 'Campus partnerships with universities and student organizations'],
-      ['Business', 'Grow Premium subscriptions and the licensed-agent network'],
+      ['Grow wide', 'New York region established; **Boston, Massachusetts, New Hampshire and Maine** launched, with **campus partnerships** at more universities'],
+      ['Grow deep', '**Smarter job matching** and alerts, and **Premium** visa and salary data for every member who wants it'],
+      ['Business', 'Grow **Premium subscriptions** and the **licensed-agent network**'],
     ],
   },
   {
@@ -62,9 +79,9 @@ const PLAN = [
     image: '/img/roadmap/plan-2028.jpg',
     alt: 'Diverse team working together around a laptop',
     items: [
-      ['Expansion', 'Washington DC, Virginia and Maryland launched'],
-      ['Product', 'Deeper career tools: more verified mentors and interview prep'],
-      ['Business', 'Partnerships with employers hiring international talent'],
+      ['Grow wide', '**Washington DC, Virginia and Maryland** launched, reaching more students and **young professionals**'],
+      ['Grow deep', 'Deeper career tools: **more verified mentors** and **interview prep**'],
+      ['Business', 'Partnerships with **employers hiring international talent**'],
     ],
   },
   {
@@ -73,27 +90,44 @@ const PLAN = [
     image: '/img/roadmap/plan-2029.jpg',
     alt: 'Graduates in caps at a commencement ceremony',
     items: [
-      ['Expansion', 'North Carolina, South Carolina, Georgia and Florida launched'],
-      ['Product', 'One app from first semester to full-time offer and visa'],
-      ['Business', 'The go-to platform for international students across the U.S.'],
+      ['Grow wide', '**North Carolina, South Carolina, Georgia and Florida** launched: **every campus on the East Coast**'],
+      ['Grow deep', 'One app from **first semester to full-time offer and visa**'],
+      ['Business', 'The **go-to platform** for international students across the U.S.'],
     ],
+  },
+] as const
+
+const GROWTH = [
+  {
+    key: 'wide',
+    label: 'Grow wide',
+    title: 'More students, more schools',
+    body: 'The **same service** for **more users and more campuses**: new regions along the East Coast, **university partnerships** and student organizations.',
+    points: ['New regions, one phase at a time', 'Campus and student-organization partnerships', 'More communities and languages'],
+  },
+  {
+    key: 'deep',
+    label: 'Grow deep',
+    title: 'A better service for every member',
+    body: '**Advancing the service** itself, so each member gets more out of Misaeng: **smarter career tools**, richer visa data and **verified mentors**.',
+    points: ['Smarter job matching and alerts', 'Richer visa and salary data', 'More mentors and interview prep'],
   },
 ] as const
 
 const REVENUE = [
   {
     title: 'Premium subscriptions',
-    body: 'Visa sponsorship data, salary data and more alerts for members who want to go further. The core app stays free.',
+    body: '**Visa sponsorship data**, salary data and more alerts for members who want to go further. **The core app stays free.**',
     status: 'Live',
   },
   {
     title: 'Housing brokerage',
-    body: 'Rentals through New York–licensed agents, and agents who list and promote their units on Misaeng.',
+    body: 'Rentals through **New York–licensed agents**, and agents who list and promote their units on Misaeng.',
     status: 'Live',
   },
   {
     title: 'Partnerships',
-    body: 'Universities, student organizations and employers that want to reach international students.',
+    body: '**Universities, student organizations and employers** that want to reach international students.',
     status: 'Next',
   },
 ] as const
@@ -124,8 +158,7 @@ export function RoadmapScreen() {
               From New York, along the East Coast
             </h1>
             <p className="mt-3 max-w-2xl text-sm leading-[1.65] text-[var(--muted-foreground)] sm:mt-4 sm:text-base sm:leading-[1.7]">
-              Jobs, visa and community already work anywhere in the U.S. Region by region, we add what only works
-              locally: housing with licensed agents, roommates and city content.
+              <Hl text="**Jobs, visa and community** already work anywhere in the U.S. Region by region, we add what only works locally: **housing with licensed agents, roommates and city content**." />
             </p>
           </div>
 
@@ -178,7 +211,7 @@ export function RoadmapScreen() {
                   </div>
                 </div>
                 <p className="flex-1 p-4 text-sm leading-relaxed text-[var(--muted-foreground)] sm:p-5">
-                  {phase.description}
+                  <Hl text={phase.description} />
                 </p>
               </li>
             ))}
@@ -200,16 +233,55 @@ export function RoadmapScreen() {
               2027 to 2029
             </h2>
             <p className="mt-3 max-w-2xl text-sm leading-[1.65] text-[var(--muted-foreground)] sm:mt-4 sm:text-base sm:leading-[1.7]">
-              Where we are taking Misaeng over the next three years. These are plans, and we will update them as we
-              go.
+              Misaeng grows in two directions: <Hl text="**wide**" />, the same service for more students and schools,
+              and <Hl text="**deep**" />, a better service for every member. These are plans, and we will update them as we go.
             </p>
           </div>
 
-          <ol className="mt-10 grid gap-5 sm:mt-12 lg:grid-cols-3">
+          {/* Two directions: wide and deep */}
+          <div className="mt-10 grid gap-5 sm:mt-12 md:grid-cols-2">
+            {GROWTH.map((g) => (
+              <div
+                key={g.key}
+                className="rounded-2xl border border-[var(--border)] bg-[var(--surface-elevated)] p-6 shadow-lg sm:p-7"
+              >
+                <div className="flex items-center gap-3">
+                  <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-brand/10 text-brand" aria-hidden>
+                    {g.key === 'wide' ? (
+                      <svg className="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.8}>
+                        <path strokeLinecap="round" strokeLinejoin="round" d="M3 12h18M3 12l4-4M3 12l4 4M21 12l-4-4M21 12l-4 4" />
+                      </svg>
+                    ) : (
+                      <svg className="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.8}>
+                        <path strokeLinecap="round" strokeLinejoin="round" d="M12 3v18M12 21l-4-4M12 21l4-4M6 7h12M8 11h8" />
+                      </svg>
+                    )}
+                  </span>
+                  <div>
+                    <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-brand">{g.label}</p>
+                    <h3 className="text-lg font-bold tracking-tight text-[var(--foreground)] sm:text-xl">{g.title}</h3>
+                  </div>
+                </div>
+                <p className="mt-4 text-sm leading-relaxed text-[var(--muted-foreground)] sm:text-base">
+                  <Hl text={g.body} />
+                </p>
+                <ul className="mt-4 space-y-2">
+                  {g.points.map((pt) => (
+                    <li key={pt} className="flex items-start gap-2 text-sm text-[var(--foreground)]">
+                      <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-brand" aria-hidden />
+                      {pt}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
+
+          <ol className="mt-8 grid gap-5 lg:grid-cols-3 lg:grid-rows-[auto_auto_auto_auto] lg:gap-y-0">
             {PLAN.map((year) => (
               <li
                 key={year.year}
-                className="flex flex-col overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--surface-elevated)] shadow-lg"
+                className="mb-5 flex flex-col overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--surface-elevated)] shadow-lg lg:row-span-4 lg:mb-0 lg:grid lg:grid-rows-subgrid"
               >
                 <div className="relative aspect-[16/10] w-full overflow-hidden">
                   <Image
@@ -225,14 +297,14 @@ export function RoadmapScreen() {
                     <h3 className="mt-1 text-lg font-semibold text-white/90">{year.title}</h3>
                   </div>
                 </div>
-                <dl className="flex-1 divide-y divide-[var(--border)] px-5">
-                  {year.items.map(([label, text]) => (
-                    <div key={label} className="py-4">
-                      <dt className="text-[10px] font-semibold uppercase tracking-[0.2em] text-brand">{label}</dt>
-                      <dd className="mt-1 text-sm leading-relaxed text-[var(--foreground)]">{text}</dd>
-                    </div>
-                  ))}
-                </dl>
+                {year.items.map(([label, text], i) => (
+                  <div key={label} className={`mx-5 py-4 ${i > 0 ? 'border-t border-[var(--border)]' : ''}`}>
+                    <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-brand">{label}</p>
+                    <p className="mt-1 text-sm leading-relaxed text-[var(--muted-foreground)]">
+                      <Hl text={text} />
+                    </p>
+                  </div>
+                ))}
               </li>
             ))}
           </ol>
@@ -268,7 +340,9 @@ export function RoadmapScreen() {
                     {r.status}
                   </span>
                 </div>
-                <p className="mt-3 text-sm leading-relaxed text-[var(--muted-foreground)]">{r.body}</p>
+                <p className="mt-3 text-sm leading-relaxed text-[var(--muted-foreground)]">
+                  <Hl text={r.body} />
+                </p>
               </li>
             ))}
           </ul>
