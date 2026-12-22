@@ -8,40 +8,40 @@ import type { AboutTeamMember } from '@lib/about/team'
 /** What Misaeng does today (moved from Roadmap, owner 12-21). Photos: Unsplash License. */
 const TODAY = [
   {
-    tag: 'Careers & visa',
-    title: 'Jobs and visa, in your language',
-    subtitle: 'Postings · Tracker · Sponsor data',
+    tag: 'Careers & Visa',
+    title: 'Land the job, keep the visa',
+    subtitle: 'Daily postings · Program tracker · Sponsor data',
     image: '/img/roadmap/careers.jpg',
     alt: 'Student working on a laptop',
     description:
-      'Daily internship and job postings summarized in your language, an internship program tracker, USCIS news and H-1B and green-card sponsorship history by company.',
+      'New internships and jobs every morning, summarized in your language. Know which companies sponsor H-1B and green cards before you apply.',
   },
   {
     tag: 'Community',
-    title: '7 communities',
-    subtitle: 'Korean · Vietnamese · Chinese · Taiwanese · Japanese · Thai · Global',
+    title: 'Your people, in your language',
+    subtitle: '7 language communities',
     image: '/img/about-community.jpg',
     alt: 'Students gathered around a table, looking at a tablet together',
     description:
-      'Ask anything in your own language, tap to translate, and hear from verified students and professionals who have been there.',
+      'Korean, Vietnamese, Chinese, Taiwanese, Japanese, Thai and Global communities. Ask anything and get answers from people who have been there.',
   },
   {
     tag: 'Housing',
-    title: 'Housing and roommates',
+    title: 'Find your first home',
     subtitle: 'Licensed agents · Roommates · Sublets',
     image: '/img/cities/nyc.jpg',
     alt: 'Brooklyn Bridge, New York City',
     description:
-      'Rent your first U.S. apartment with New York–licensed agents, or find a roommate or a sublet from the community.',
+      'Rent safely with New York–licensed agents, or find a roommate or sublet from students you can trust.',
   },
   {
     tag: 'Mentors',
-    title: 'Coffee chats and reviews',
-    subtitle: 'Verified people · Interview reviews',
+    title: 'Learn from people inside',
+    subtitle: 'Coffee chats · Interview reviews',
     image: '/img/about-coffee-chat.jpg',
     alt: 'A student smiling during a coffee chat',
     description:
-      'Read real interview reviews and book a coffee chat with verified people already working at the companies you want to join.',
+      'Read real interview reviews and book a coffee chat with verified people already working where you want to be.',
   },
 ] as const
 
@@ -142,10 +142,10 @@ export function AboutScreen({ members }: { members: AboutTeamMember[] }) {
       {/* What Misaeng does today — photo cards */}
       <section className='mx-auto max-w-7xl border-t border-[var(--border)] px-4 pt-8 pb-8 text-center sm:px-6 sm:pt-12 sm:pb-14 sm:text-left lg:px-8'>
         <h2 className='text-2xl font-bold tracking-tight text-[var(--foreground)] sm:text-3xl'>
-          What Misaeng Does Today
+          What You Can Do with Misaeng
         </h2>
         <p className='mt-3 text-base text-[var(--muted-foreground)]'>
-          Live on iOS and Android, for students anywhere in the U.S., in 7 languages.
+          Career, community, housing and mentors, live today on iOS and Android in 7 languages.
         </p>
         <ul className='mt-6 grid gap-5 text-left sm:mt-8 sm:grid-cols-2 lg:grid-cols-4'>
           {TODAY.map((item) => (
