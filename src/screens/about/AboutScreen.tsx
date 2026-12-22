@@ -89,8 +89,8 @@ export function AboutScreen({ members }: { members: AboutTeamMember[] }) {
           <article className='flex flex-col overflow-hidden rounded-2xl bg-[var(--surface)] shadow-sm md:flex-row md:gap-8'>
             <div className='relative h-44 w-full shrink-0 sm:h-52 md:h-auto md:min-h-[240px] md:w-[36%]'>
               <Image
-                src='/img/halftherent.jpeg'
-                alt='Two young people sharing breakfast in a New York City apartment'
+                src='/img/about-campus.jpg'
+                alt='Students walking and talking together on a university campus'
                 fill
                 className='object-cover object-center'
                 sizes='(max-width: 768px) 100vw, 36vw'
@@ -115,8 +115,8 @@ export function AboutScreen({ members }: { members: AboutTeamMember[] }) {
           <article className='flex flex-col overflow-hidden rounded-2xl bg-[var(--surface)] shadow-sm md:flex-row-reverse md:gap-8'>
             <div className='relative h-44 w-full shrink-0 sm:h-52 md:h-auto md:min-h-[240px] md:w-[36%]'>
               <Image
-                src='/img/about-belong.jpg'
-                alt='Two friends laughing together over dinner at home'
+                src='/img/halftherent.jpeg'
+                alt='Two friends laughing together in a New York City apartment'
                 fill
                 className='object-cover object-center'
                 sizes='(max-width: 768px) 100vw, 36vw'
