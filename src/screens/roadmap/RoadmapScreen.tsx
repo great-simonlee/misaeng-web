@@ -157,18 +157,18 @@ export function RoadmapScreen() {
     <div className="min-h-screen min-w-0 overflow-x-hidden bg-[var(--background)]">
       {/* ─── East Coast expansion: one photo card per phase ─── */}
       <section
-        className="relative overflow-hidden bg-[var(--background)] pt-10 pb-14 sm:pt-14 sm:pb-20 lg:pb-24"
+        className="relative overflow-hidden bg-[var(--background)] pt-8 pb-14 sm:pt-8 sm:pb-20 lg:pt-10 lg:pb-24"
         aria-labelledby="phases-heading"
       >
         <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="text-center sm:text-left">
-            <p className="text-[10px] font-semibold uppercase tracking-[0.28em] text-brand">
+            <p className="text-[10px] font-semibold uppercase tracking-[0.28em] text-[var(--muted)]">
               Roadmap
             </p>
-            <h1 id="phases-heading" className="mt-2 text-2xl font-bold tracking-tight text-[var(--foreground)] sm:text-3xl lg:text-4xl">
+            <h1 id="phases-heading" className="mt-3 text-2xl font-bold tracking-tight text-[var(--foreground)] sm:text-4xl lg:text-[2.75rem] lg:leading-[1.15]">
               From New York, along the East Coast
             </h1>
-            <p className="mt-3 max-w-2xl text-sm leading-relaxed text-[var(--muted-foreground)] sm:text-base">
+            <p className="mt-3 max-w-2xl text-sm leading-[1.65] text-[var(--muted-foreground)] sm:mt-4 sm:text-base sm:leading-[1.7]">
               Jobs, visa and community already work anywhere in the U.S. Region by region, we add what only works
               locally: housing with licensed agents, roommates and city content.
             </p>
