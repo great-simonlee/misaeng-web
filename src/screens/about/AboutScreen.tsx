@@ -29,8 +29,8 @@ const TODAY = [
     tag: 'Housing',
     title: 'Find your first home',
     subtitle: 'Licensed agents · Roommates · Sublets',
-    image: '/img/cities/nyc.jpg',
-    alt: 'Brooklyn Bridge, New York City',
+    image: '/img/about-housing.jpg',
+    alt: 'Two roommates high-fiving while unpacking boxes in their new apartment',
     description:
       'Rent safely with New York–licensed agents, or find a roommate or sublet from students you can trust.',
   },
