@@ -95,7 +95,8 @@ const EXPANSION = [
     status: 'In progress',
     image: '/img/cities/dc.jpg',
     alt: 'U.S. Capitol at dusk, Washington DC',
-    position: 'object-top',
+    position: 'object-top translate-y-[12%] [mask-image:linear-gradient(to_bottom,transparent,black_14%)]',
+    shiftDown: true,
     description: 'Now expanding into the DC area, bringing housing and city content to students in DC, Virginia and Maryland.',
   },
   {
@@ -183,6 +184,16 @@ export function RoadmapScreen() {
                 }`}
               >
                 <div className="relative aspect-[4/5] w-full overflow-hidden">
+                  {'shiftDown' in phase && phase.image && (
+                    <Image
+                      src={phase.image}
+                      alt=""
+                      aria-hidden
+                      fill
+                      className="scale-125 object-cover object-top blur-2xl"
+                      sizes="25vw"
+                    />
+                  )}
                   {phase.image ? (
                     <Image
                       src={phase.image}
