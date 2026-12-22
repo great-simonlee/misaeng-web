@@ -98,17 +98,17 @@ export function MisaengAppsScreen() {
         </p>
 
         {/* Download: badges + QR grouped in one glass panel */}
-        <div className='mx-auto mt-8 inline-flex items-stretch gap-4 rounded-2xl bg-white/[0.06] p-3 ring-1 ring-white/10 backdrop-blur-md sm:mt-9'>
-          <div className='flex flex-row justify-center gap-2.5 lg:flex-col lg:[&>a]:w-full lg:[&>a]:justify-start'>
-            <AppStoreBadge href={MISAENG_APP_STORE_URL} className='ring-1 ring-white/15' />
-            <GooglePlayBadge href={MISAENG_PLAY_STORE_URL} className='ring-1 ring-white/15' />
+        <div className='mx-auto mt-8 inline-flex items-stretch gap-4 rounded-3xl bg-white/[0.06] p-4 ring-1 ring-white/10 backdrop-blur-md sm:mt-9'>
+          <div className='flex flex-row justify-center gap-3 lg:flex-col lg:[&>a]:w-full lg:[&>a]:justify-start'>
+            <AppStoreBadge href={MISAENG_APP_STORE_URL} className='ring-1 ring-white/15 gap-3 rounded-xl px-4 py-2.5 sm:px-5 sm:py-3 [&>svg]:!size-7 [&>span]:text-[15px] [&>span>span:first-child]:!text-[11px] [&>span>span:last-child]:!text-[18px]' />
+            <GooglePlayBadge href={MISAENG_PLAY_STORE_URL} className='ring-1 ring-white/15 gap-3 rounded-xl px-4 py-2.5 sm:px-5 sm:py-3 [&>svg]:!size-7 [&>span]:text-[15px] [&>span>span:first-child]:!text-[11px] [&>span>span:last-child]:!text-[18px]' />
           </div>
           {qr && (
             <>
               <span className='hidden w-px bg-white/10 lg:block' aria-hidden />
-              <div className='hidden flex-col items-center justify-center gap-1.5 lg:flex'>
-                <img src={qr} alt='QR code to download the Misaeng app' className='size-[76px] rounded-lg bg-white p-1' />
-                <p className='text-[10px] font-medium tracking-wide text-white/50'>Scan to download</p>
+              <div className='hidden flex-col items-center justify-center gap-2 px-1 lg:flex'>
+                <img src={qr} alt='QR code to download the Misaeng app' className='size-[132px] rounded-xl bg-white p-1.5' />
+                <p className='text-xs font-medium tracking-wide text-white/55'>Scan to download</p>
               </div>
             </>
           )}
