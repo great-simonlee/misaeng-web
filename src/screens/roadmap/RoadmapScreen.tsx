@@ -58,6 +58,12 @@ const EXPANSION = [
     image: '/img/cities/southeast.jpg',
     alt: 'Miami skyline across Biscayne Bay at sunset',
     description: 'Then down the coast to North Carolina, South Carolina, Georgia and Florida.',
+    // Phones show the Southeast as three city cards (owner 12-22)
+    cities: [
+      { region: 'Charlotte', states: 'NC · SC', image: '/img/cities/charlotte.jpg', alt: 'Charlotte skyline at sunset' },
+      { region: 'Atlanta', states: 'GA', image: '/img/cities/atlanta.jpg', alt: 'Atlanta skyline at dusk' },
+      { region: 'Miami', states: 'FL', image: '/img/cities/southeast.jpg', alt: 'Miami skyline across Biscayne Bay at sunset' },
+    ],
   },
 ] as const
 
@@ -149,6 +155,56 @@ const STATUS_STYLE: Record<(typeof EXPANSION)[number]['status'], string> = {
   Planned: 'inline-flex items-center gap-1.5 rounded-full border border-dashed border-white/70 bg-black/20 px-2.5 py-1 text-xs font-bold text-white',
 }
 
+type PhaseCardData = {
+  n: number
+  region: string
+  states: string
+  status: (typeof EXPANSION)[number]['status']
+  image?: string
+  alt?: string
+  position?: string
+  shiftDown?: boolean
+}
+
+function PhaseCard({ phase, className }: { phase: PhaseCardData; className: string }) {
+  return (
+    <li
+      className={`${className} flex-col overflow-hidden rounded-2xl border bg-[var(--surface-elevated)] shadow-lg ${
+        phase.n === CURRENT_PHASE ? 'border-brand/60 ring-2 ring-brand/20' : 'border-[var(--border)]'
+      }`}
+    >
+      <div className="relative aspect-[4/3] w-full overflow-hidden sm:aspect-[5/4.4]">
+        {phase.shiftDown && phase.image && (
+          <Image src={phase.image} alt="" aria-hidden fill className="scale-125 object-cover object-top blur-2xl" sizes="25vw" />
+        )}
+        {phase.image ? (
+          <Image
+            src={phase.image}
+            alt={phase.alt || phase.region}
+            fill
+            className={`object-cover ${phase.position || 'object-center'}`}
+            sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
+          />
+        ) : (
+          <div aria-hidden className="absolute inset-0 bg-[linear-gradient(160deg,#ffb35c_0%,#f64310_45%,#7c1d3a_100%)]" />
+        )}
+        <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-black/10" aria-hidden />
+        <div className="absolute top-3 left-3 right-3 flex items-center justify-between">
+          <span className="rounded-full bg-white/90 px-2.5 py-1 text-xs font-bold text-[var(--foreground)]">Phase {phase.n}</span>
+          <span className={STATUS_STYLE[phase.status]}>
+            {phase.status === 'Live' && <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-white" aria-hidden />}
+            {phase.status}
+          </span>
+        </div>
+        <div className="absolute inset-x-0 bottom-0 p-4 sm:p-5">
+          <h3 className="text-xl font-bold tracking-tight text-white">{phase.region}</h3>
+          <p className="mt-1 text-sm font-semibold text-white/85">{phase.states}</p>
+        </div>
+      </div>
+    </li>
+  )
+}
+
 export function RoadmapScreen() {
   return (
     <div className="min-h-screen min-w-0 overflow-x-hidden bg-[var(--background)]">
@@ -171,55 +227,22 @@ export function RoadmapScreen() {
           </div>
 
           <ol className="mt-10 grid gap-5 sm:mt-12 sm:grid-cols-2 lg:grid-cols-4">
-            {EXPANSION.map((phase) => (
-              <li
-                key={phase.n}
-                className={`flex flex-col overflow-hidden rounded-2xl border bg-[var(--surface-elevated)] shadow-lg ${
-                  phase.n === CURRENT_PHASE ? 'border-brand/60 ring-2 ring-brand/20' : 'border-[var(--border)]'
-                }`}
-              >
-                <div className="relative aspect-[5/4.4] w-full overflow-hidden">
-                  {'shiftDown' in phase && phase.image && (
-                    <Image
-                      src={phase.image}
-                      alt=""
-                      aria-hidden
-                      fill
-                      className="scale-125 object-cover object-top blur-2xl"
-                      sizes="25vw"
+            {EXPANSION.map((phase) =>
+              'cities' in phase ? (
+                [
+                  <PhaseCard key={phase.n} phase={phase} className="hidden sm:flex" />,
+                  ...phase.cities.map((city) => (
+                    <PhaseCard
+                      key={city.region}
+                      phase={{ n: phase.n, status: phase.status, ...city }}
+                      className="flex sm:hidden"
                     />
-                  )}
-                  {phase.image ? (
-                    <Image
-                      src={phase.image}
-                      alt={phase.alt}
-                      fill
-                      className={`object-cover ${'position' in phase ? phase.position : 'object-center'}`}
-                      sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
-                    />
-                  ) : (
-                    <div
-                      aria-hidden
-                      className="absolute inset-0 bg-[linear-gradient(160deg,#ffb35c_0%,#f64310_45%,#7c1d3a_100%)]"
-                    />
-                  )}
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-black/10" aria-hidden />
-                  <div className="absolute top-3 left-3 right-3 flex items-center justify-between">
-                    <span className="rounded-full bg-white/90 px-2.5 py-1 text-xs font-bold text-[var(--foreground)]">
-                      Phase {phase.n}
-                    </span>
-                    <span className={STATUS_STYLE[phase.status]}>
-                      {phase.status === 'Live' && <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-white" aria-hidden />}
-                      {phase.status}
-                    </span>
-                  </div>
-                  <div className="absolute inset-x-0 bottom-0 p-4 sm:p-5">
-                    <h3 className="text-xl font-bold tracking-tight text-white">{phase.region}</h3>
-                    <p className="mt-1 text-sm font-semibold text-white/85">{phase.states}</p>
-                  </div>
-                </div>
-              </li>
-            ))}
+                  )),
+                ]
+              ) : (
+                <PhaseCard key={phase.n} phase={phase} className="flex" />
+              )
+            )}
           </ol>
         </div>
       </section>
