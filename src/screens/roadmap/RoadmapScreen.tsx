@@ -158,7 +158,7 @@ export function RoadmapScreen() {
     <div className="min-h-screen min-w-0 overflow-x-hidden bg-[var(--background)]">
       {/* ─── East Coast expansion: one photo card per phase ─── */}
       <section
-        className="relative overflow-hidden bg-[var(--background)] pt-8 pb-14 sm:pt-8 sm:pb-20 lg:pt-10 lg:pb-24"
+        className="relative overflow-hidden bg-[var(--background)] pt-8 pb-10 sm:pt-8 sm:pb-12 lg:pt-10 lg:pb-14"
         aria-labelledby="phases-heading"
       >
         <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
@@ -229,26 +229,26 @@ export function RoadmapScreen() {
       </section>
 
       {/* ─── 3-year plan ─── */}
+      {/* ─── Growth direction: wide and deep ─── */}
       <section
-        className="border-t border-[var(--border)] bg-[var(--surface)] py-14 sm:py-20 lg:py-24"
-        aria-labelledby="plan-heading"
+        className="border-t border-[var(--border)] bg-[var(--surface)] py-10 sm:py-12 lg:py-14"
+        aria-labelledby="growth-heading"
       >
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="text-center sm:text-left">
             <p className="text-[10px] font-semibold uppercase tracking-[0.28em] text-[var(--muted)]">
-              3-year plan
+              Growth direction
             </p>
-            <h2 id="plan-heading" className="mt-3 text-2xl font-bold tracking-tight text-[var(--foreground)] sm:text-3xl lg:text-4xl">
-              2027 to 2029
+            <h2 id="growth-heading" className="mt-3 text-2xl font-bold tracking-tight text-[var(--foreground)] sm:text-3xl lg:text-4xl">
+              Growing wide and deep
             </h2>
             <p className="mt-3 max-w-2xl text-sm leading-[1.65] text-[var(--muted-foreground)] sm:mt-4 sm:text-base sm:leading-[1.7]">
               Misaeng grows in two directions: <Hl text="**wide**" />, the same service for more students and schools,
-              and <Hl text="**deep**" />, a better service for every member. These are plans, and we will update them as we go.
+              and <Hl text="**deep**" />, a better service for every member.
             </p>
           </div>
 
-          {/* Two directions: wide and deep */}
-          <div className="mt-10 grid gap-5 sm:mt-12 md:grid-cols-2">
+          <div className="mt-8 grid gap-5 sm:mt-10 md:grid-cols-2">
             {GROWTH.map((g) => (
               <div
                 key={g.key}
@@ -288,7 +288,25 @@ export function RoadmapScreen() {
             ))}
           </div>
 
-          <ol className="mt-8 grid gap-5 lg:grid-cols-3 lg:grid-rows-[auto_auto_auto_auto] lg:gap-y-0">
+        </div>
+      </section>
+
+      {/* ─── 3-year plan ─── */}
+      <section className="bg-[var(--background)] py-10 sm:py-12 lg:py-14" aria-labelledby="plan-heading">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="text-center sm:text-left">
+            <p className="text-[10px] font-semibold uppercase tracking-[0.28em] text-[var(--muted)]">
+              3-year plan
+            </p>
+            <h2 id="plan-heading" className="mt-3 text-2xl font-bold tracking-tight text-[var(--foreground)] sm:text-3xl lg:text-4xl">
+              2027 to 2029
+            </h2>
+            <p className="mt-3 max-w-2xl text-sm leading-[1.65] text-[var(--muted-foreground)] sm:mt-4 sm:text-base sm:leading-[1.7]">
+              What we plan to do each year. These are plans, and we will update them as we go.
+            </p>
+          </div>
+
+          <ol className="mt-8 grid gap-5 sm:mt-10 lg:grid-cols-3 lg:grid-rows-[auto_auto_auto_auto] lg:gap-y-0">
             {PLAN.map((year) => (
               <li
                 key={year.year}
@@ -323,7 +341,7 @@ export function RoadmapScreen() {
       </section>
 
       {/* ─── Business model ─── */}
-      <section className="bg-[var(--background)] pt-14 sm:pt-20" aria-labelledby="revenue-heading">
+      <section className="border-t border-[var(--border)] bg-[var(--surface)] py-10 sm:py-12 lg:py-14" aria-labelledby="revenue-heading">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="text-center sm:text-left">
             <p className="text-[10px] font-semibold uppercase tracking-[0.28em] text-[var(--muted)]">
@@ -361,7 +379,7 @@ export function RoadmapScreen() {
       </section>
 
       {/* ─── Closing: photo banner ─── */}
-      <section className="bg-[var(--background)] py-14 sm:py-20" aria-labelledby="roadmap-cta-heading">
+      <section className="bg-[var(--background)] py-10 sm:py-12 lg:py-14" aria-labelledby="roadmap-cta-heading">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="relative overflow-hidden rounded-2xl shadow-lg">
             <Image
