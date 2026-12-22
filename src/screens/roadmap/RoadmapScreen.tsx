@@ -3,135 +3,134 @@ import Link from 'next/link'
 
 /* ─── Single source of truth: roadmap data (update here for future edits) ─── */
 const ROADMAP = {
-  launchCity: { city: 'New York City', year: 'Live now' },
-  nextMarkets: ['Boston', 'Chicago', 'LA'],
+  launchCity: { city: 'New York City · Boston', year: 'Live now' },
+  nextMarkets: ['Chicago', 'LA', 'More campuses'],
   trustSystem:
-    '.edu email verification, LinkedIn verification, and verified agents and licensed professional standards.',
+    'school email verification, workplace verification, New York–licensed agents for housing, and reporting, blocking and clear safety rules.',
   cityPhases: [
     {
       year: '2026',
-      label: 'Launch & Prove',
-      title: 'New York City',
+      label: 'Live today',
+      title: 'One app for life in the U.S.',
       description:
-        'Misaeng is live in New York City. We build density and trust first, then replicate our verified operations-first playbook in every new market.',
-      microLine: 'Density before geography.',
+        'Community, careers, visa, housing and Premium are live on iOS and Android in 7 languages. Housing and city content are live in New York City and Boston.',
+      microLine: 'Arrive. Settle in. Get hired.',
     },
     {
       year: '2027',
-      label: 'Expand',
-      title: 'Boston',
+      label: 'Planned',
+      title: 'Chicago · LA',
       description:
-        'Boston only. Same verified, operations-first model. Expansion only after New York City density and operational playbooks are proven.',
+        'Next, we plan to bring local housing and city content to Chicago and LA, with the same verified approach we use in New York.',
     },
     {
       year: '2028',
-      label: 'Scale',
-      title: 'Chicago · LA',
+      label: 'Planned',
+      title: 'More campuses',
       description:
-        'Expansion to Chicago and LA with the same verified operational model.',
+        'We plan to partner with more universities, so students find Misaeng in their first week on campus — not their last semester.',
     },
     {
       year: '2029+',
-      label: 'Nationwide',
-      title: 'Nationwide',
+      label: 'Planned',
+      title: 'Deeper career tools',
       description:
-        'Additional cities and product expansion. Misaeng becomes the go-to platform for verified shared housing across the US.',
+        'We plan to go deeper on careers, helping members move from their first internship to a full-time offer and a long-term future in the U.S.',
     },
   ],
   cityTimeline: [
-    { year: 2026, cities: ['New York City'] },
-    { year: 2027, cities: ['New York City', 'Boston'] },
-    { year: 2028, cities: ['New York City', 'Boston', 'Chicago', 'LA'] },
-    { year: '2029+', cities: ['New York City', 'Boston', 'Chicago', 'LA', 'Nationwide'] },
+    { year: 2026, cities: ['New York City', 'Boston'] },
+    { year: 2027, cities: ['New York City', 'Boston', 'Chicago', 'LA'] },
+    { year: '2029+', cities: ['New York City', 'Boston', 'Chicago', 'LA', 'More cities'] },
   ],
   productMilestones: [
     {
-      label: 'MVP Launch',
-      time: '2025 Q4',
-      details: 'Listing registration, .edu verification, LinkedIn verification.',
+      label: 'Community',
+      time: 'Live',
+      details: '7 communities: feed, Q&A, boards, daily question.',
     },
     {
-      label: 'Full Service v1',
-      time: '2026 Q1',
-      details: 'Agent license registration & verification, roommate status updates, profile photo required.',
+      label: 'Careers',
+      time: 'Live',
+      details: 'Daily postings, internship tracker, reviews, coffee chats.',
     },
     {
-      label: 'Full Service v2',
-      time: '2026 Q2',
-      details: 'User reviews, AI matching, behavioral compatibility insights.',
+      label: 'Visa',
+      time: 'Live',
+      details: 'USCIS news, Visa Bulletin, H-1B and PERM sponsor data.',
     },
     {
-      label: 'Maintenance',
-      time: '2026 Q3',
-      details: 'Ongoing improvements and maintenance.',
+      label: 'Housing & life',
+      time: 'Live',
+      details: 'NYC and Boston housing, marketplace, food reviews.',
     },
     {
-      label: 'Break-even target',
-      time: '2026 Q4',
-      details: 'Target profitability.',
+      label: 'More cities & campuses',
+      time: 'Next',
+      details: 'Chicago, LA, university partnerships, career tools.',
     },
   ],
   kpis: [
-    { label: 'Launch city', value: 'New York City', sub: 'Live now', targetLabel: 'Target' },
-    { label: 'Target cities', value: 'Nationwide', sub: 'By 2029+', targetLabel: 'New York City → Boston → Chicago, LA → Nationwide' },
-    { label: 'Misaeng professional agents', value: '20+', sub: 'By 2026', targetLabel: 'Target' },
-    { label: 'Gross Lease Value (GLV)', value: '$5M+', sub: 'Target', targetLabel: 'Target' },
-    { label: 'Revenue', value: '$500K+', sub: 'By 2026', targetLabel: 'Target' },
-    { label: 'Break-even', value: '2026 Q4', sub: 'Target', targetLabel: 'Target' },
+    { label: 'App languages', value: '7', sub: 'English, Korean, Vietnamese, Chinese (Simplified & Traditional), Japanese, Thai', targetLabel: 'Live now' },
+    { label: 'Communities', value: '7', sub: 'Korean, Vietnamese, Chinese, Taiwanese, Japanese, Thai, Global', targetLabel: 'Live now' },
+    { label: 'Job postings', value: 'Daily', sub: 'From company career sites and job boards', targetLabel: 'Live now' },
+    { label: 'Visa news', value: 'Weekdays', sub: 'USCIS digests + monthly Visa Bulletin', targetLabel: 'Live now' },
+    { label: 'Housing cities', value: '2', sub: 'New York City · Boston', targetLabel: 'Chicago and LA next' },
+    { label: 'Platforms', value: 'iOS · Android', sub: 'Live on both stores', targetLabel: 'Live now' },
   ],
   growthPillars: [
     {
-      title: 'Supply density',
-      subheadline: 'Verified agents and verified listings first.',
+      title: 'Trusted information',
+      subheadline: 'Official sources and first-hand answers.',
       description:
-        'We onboard verified agents and prioritize verified listings before expanding demand—building inventory depth and consistent quality in each neighborhood.',
-      microLine: 'Operations-first supply in every new city.',
+        'Postings come from company career sites and job boards. Sponsorship history comes from U.S. Department of Labor data. Rentals go through New York–licensed agents.',
+      microLine: 'Accuracy before scale.',
       icon: 'building',
     },
     {
-      title: 'Demand growth',
-      subheadline: 'Campus partnerships, ambassadors, and community.',
+      title: 'Community',
+      subheadline: 'Your language, your people.',
       description:
-        'We grow demand through university partnerships, ambassadors, and community. .edu and LinkedIn verification build trust and improve conversion from first click to tour.',
+        'Seven communities, seven languages. School email and workplace verification keep members real, and points reward the answers that help most.',
       icon: 'users',
     },
     {
-      title: 'Platform intelligence',
-      subheadline: 'Matching, fraud signals, and lease clarity.',
+      title: 'Career intelligence',
+      subheadline: 'Postings, alerts, and sponsor data.',
       description:
-        'Structured profiles and behavior signals improve compatibility and reduce mismatched leads. Fraud signals and standardized lease flows scale trust without sacrificing speed.',
+        'Postings summarized in your language, a daily new-postings alert, internship opening reminders, and each company\'s H-1B and PERM history help you apply smarter.',
       icon: 'sparkles',
     },
     {
-      title: 'Ecosystem partnerships',
-      subheadline: 'Brokerage, institutional, and brand partnerships.',
+      title: 'Life in the U.S.',
+      subheadline: 'Housing, marketplace, and local tips.',
       description:
-        'We partner with brokerages and local operators to strengthen supply and execution. Brands and institutions help users move faster from discovery to move-in.',
+        'Licensed-agent rentals in New York City, roommates and sublets, a used-goods marketplace, restaurant reviews, and local tips help you settle in faster.',
       icon: 'handshake',
     },
   ],
   growthLoop:
-    'Verified Supply → Trusted Demand → Recurring Transactions → Brokerage & Investment Expansion',
+    'Verified Members → Helpful Answers → Better Decisions → Stronger Community',
   buildingInPublic: [
     {
-      label: 'MVP Launch',
-      value: '2025 Q4',
-      details: 'Listing + .edu + LinkedIn verification',
+      label: 'Live',
+      value: 'Careers',
+      details: 'Daily postings, internship tracker, reviews, coffee chats',
     },
     {
-      label: 'Full Service v1',
-      value: '2026 Q1',
-      details: 'License verification, roommate status, photo required',
+      label: 'Live',
+      value: 'Visa',
+      details: 'USCIS news, Visa Bulletin, sponsorship history',
     },
     {
-      label: 'Full Service v2',
-      value: '2026 Q2',
-      details: 'Reviews, AI matching, behavioral compatibility insights',
+      label: 'Live',
+      value: 'Housing',
+      details: 'New York City and Boston, licensed agents, roommates',
     },
     {
-      label: 'Break-even target',
-      value: '2026 Q4',
-      details: 'Target profitability',
+      label: 'Next',
+      value: 'Chicago · LA',
+      details: 'Plus more campus partnerships and deeper career tools',
     },
   ],
 } as const
@@ -182,22 +181,22 @@ export function RoadmapScreen() {
             Roadmap
           </p>
           <h1 className="mt-3 text-2xl font-bold tracking-tight text-[var(--foreground)] sm:text-4xl lg:text-[2.75rem] lg:leading-[1.15]">
-            New York City first.
+            Built for your whole journey.
             <br className="sm:hidden" />
-            Then we scale.
+            Growing with you.
           </h1>
           <p className="mt-2 text-sm font-medium text-brand sm:text-base">
-            Rental is the backbone of real estate
+            Careers, visas, housing and community
             <br className="sm:hidden" />
-            cash flow and client relationships.
+            in one app, in 7 languages.
             <br />
-            New York is where we build density,
+            Live in New York City and Boston,
             <br className="sm:hidden" />
-            trust, and operational control.
+            with Chicago and LA next.
           </p>
           <p className="mt-3 max-w-xl text-sm leading-[1.65] text-[var(--muted-foreground)] sm:mt-4 sm:text-base sm:leading-[1.7]">
-            We prove density, trust, and operational playbooks in New York City before expanding to
-            Boston, Chicago, and LA—one verified city at a time. Our trust system includes{' '}
+            Jobs, visa and community features already work anywhere in the U.S. Local housing and city
+            content grow one city at a time, with the same verified approach. Our trust system includes{' '}
             {ROADMAP.trustSystem}
           </p>
         </div>
@@ -209,13 +208,13 @@ export function RoadmapScreen() {
         aria-labelledby="nyc-first-heading"
       >
         <h2 id="nyc-first-heading" className="sr-only">
-          New York City first
+          Where Misaeng is live
         </h2>
         <div className="overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--surface-elevated)] shadow-lg md:grid md:grid-cols-[1.1fr_1fr]">
           <div className="relative aspect-[16/10] w-full min-h-[180px] sm:min-h-[200px] md:aspect-auto md:min-h-[280px]">
             <Image
               src="/img/banner_1.png"
-              alt="New York City skyline"
+              alt="New York City skyline, where Misaeng is based"
               fill
               className="object-cover object-center"
               sizes="(max-width: 768px) 100vw, 55vw"
@@ -231,8 +230,8 @@ export function RoadmapScreen() {
               Next markets
             </p>
             <p className="mt-2 text-sm leading-relaxed text-[var(--muted-foreground)] sm:mt-3 sm:text-base">
-              Expansion to Boston, Chicago, and LA happens only after New York City density and
-              operating playbooks are proven. Same verified, operations-first approach in each city.
+              Local housing and city content come to Chicago and LA next, followed by partnerships
+              with more campuses. Jobs, visa and community already work wherever you are.
             </p>
             <div className="mt-5 flex flex-wrap gap-2">
               {ROADMAP.nextMarkets.map((city) => (
@@ -270,14 +269,14 @@ export function RoadmapScreen() {
               Future growth
             </p>
             <h2 id="phases-heading" className="mt-2 text-2xl font-bold tracking-tight text-[var(--foreground)] sm:text-3xl lg:text-4xl">
-              From one city to many
+              What&apos;s live, and what&apos;s next
             </h2>
             <p className="mt-3 max-w-2xl text-sm leading-relaxed text-[var(--muted-foreground)] sm:text-base">
-              Prove rental density and operational control in New York City (2025 Q4 MVP through 2026 full service), then replicate city by city. Product milestones and city expansion are aligned.
+              The core app is live across the U.S. today. Next, we plan to bring local housing to more cities, partner with more universities, and build deeper career tools. Future items are plans, not promises.
             </p>
           </div>
 
-          {/* Phase timeline: 2026, 2027, 2028+ ─── */}
+          {/* Phase timeline: 2026 live, then plans ─── */}
           <div className="mt-10 text-center sm:mt-14 sm:text-left lg:mt-16">
             <div className="flex flex-col gap-0 lg:grid lg:grid-cols-4 lg:gap-8">
               {ROADMAP.cityPhases.map((phase) => (
@@ -319,7 +318,7 @@ export function RoadmapScreen() {
                 City expansion timeline
               </p>
               <p className="mt-1 text-center text-sm text-[var(--muted-foreground)] sm:text-left">
-                One city at a time—verified operations before scale.
+                Local housing and city content, one city at a time. Jobs, visa and community work everywhere.
               </p>
               <div className="mt-6 flex flex-col gap-3 sm:mt-8">
                 {ROADMAP.cityTimeline.map((row) => {
@@ -364,12 +363,12 @@ export function RoadmapScreen() {
                 Product milestones
               </p>
               <p className="mt-1 text-sm text-[var(--muted-foreground)]">
-                2025 Q4 MVP through 2026 Q4 break-even target.
+                What&apos;s live today, and what we&apos;re building next.
               </p>
               <div className="mt-6 flex flex-col gap-2 overflow-x-auto sm:mt-8 sm:flex-row sm:flex-wrap sm:gap-3">
                 {ROADMAP.productMilestones.map((m) => (
                   <div
-                    key={m.time}
+                    key={m.label}
                     className="flex min-w-0 shrink-0 items-center gap-3 rounded-xl border border-[var(--border)] bg-[var(--background)] px-4 py-3 sm:flex-1 sm:min-w-[140px]"
                   >
                     <span className="text-xs font-bold tabular-nums text-brand sm:text-sm">
@@ -400,12 +399,12 @@ export function RoadmapScreen() {
               By the numbers
             </p>
             <h2 id="key-numbers-heading" className="mt-1.5 text-xl font-bold tracking-tight text-[var(--foreground)] sm:text-2xl lg:text-3xl">
-              Key metrics at a glance
+              Misaeng at a glance
             </h2>
             <p className="mx-auto mt-2 max-w-xl text-xs leading-relaxed text-[var(--muted-foreground)] sm:mx-0 sm:text-sm">
-              KPI targets from our business plan.
+              What you get in the app today.
               <br className="sm:hidden" />
-              Numbers update as we hit them.
+              Updated as we grow.
             </p>
           </div>
           <div className="mt-4 grid grid-cols-1 gap-2 sm:mt-8 sm:grid-cols-2 sm:gap-4 lg:grid-cols-3 lg:gap-5">
@@ -449,14 +448,14 @@ export function RoadmapScreen() {
               How we grow
             </h2>
             <p className="mx-auto mt-2 max-w-xl text-xs leading-relaxed text-[var(--muted-foreground)] sm:mx-0 sm:text-sm">
-              We scale city by city with an operations-first model
+              Every feature answers one question:
               <br className="sm:hidden" />
-              that builds trust, density, and repeatable playbooks.
+              does it help you build a life in the U.S.?
             </p>
             <p className="mt-2 text-sm font-semibold text-[var(--foreground)] sm:text-base">
-              Rental density is our engine.
+              Trust is our foundation.
               <br className="sm:hidden" />
-              Operational control is our moat.
+              Community is our engine.
             </p>
           </div>
 
@@ -571,7 +570,7 @@ export function RoadmapScreen() {
             Building in public
           </h2>
           <p className="mx-auto mt-3 max-w-xl text-center text-sm text-white/70 sm:text-base">
-            Milestones are tracked publicly.
+            What&apos;s shipped, and what&apos;s next.
             <br className="sm:hidden" />
             Execution over promises.
           </p>
@@ -607,8 +606,8 @@ export function RoadmapScreen() {
             Get Misaeng on your phone
           </h2>
           <p className="mt-3 text-sm leading-relaxed text-[var(--muted-foreground)] sm:text-base">
-            Download Misaeng on iOS and Android for verified listings and structured roommate
-            matching.
+            Internship alerts, visa updates, housing and a community that speaks your language —
+            free on iOS and Android.
           </p>
           <div className="mt-8 flex flex-col items-stretch gap-4 sm:flex-row sm:items-center sm:justify-center">
             <Link

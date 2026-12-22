@@ -23,44 +23,41 @@ function HeroSection() {
             />
             <span className='text-brand'>Misaeng:</span>
           </span>{' '}
-          Next-Gen Housing for New York City
+          The All-in-One App for International Students in the U.S.
         </h1>
         <p className='mt-3 max-w-xl text-sm leading-[1.65] text-[var(--muted-foreground)] sm:mt-4 sm:text-base sm:leading-[1.7]'>
-          New York&apos;s rental market operates at extreme speed. <br className='sm:hidden' /> We
-          turn shared housing into a structured, accountable process—Half the Rent means financial
-          efficiency; Twice the Story means better roommate alignment and a smoother move-in
-          experience.
+          Land, find a place, find your people, get hired. <br className='sm:hidden' /> Misaeng
+          covers every step of life as an international student in the U.S.—from your first
+          apartment to your first offer and your H-1B—in your language.
         </p>
       </div>
     </header>
   )
 }
 
-/* ─── How Misaeng Works: 사용자 유형별 플로우 + 공유 조정 레이어 ─── */
+/* ─── How Misaeng Works: Career & Visa | Life & Community + 공유 신뢰 레이어 ─── */
 const AGENT_STEPS = [
   {
     num: 1,
-    title: 'Property Intake & Structuring',
+    title: 'Daily Job Postings in Your Language',
     description:
-      "Agents or verified users upload a unit or available room. Required details include lease structure, availability date, room configuration, and pricing. Listings are standardized through Misaeng's structured submission workflow.",
+      'Internship, new-grad and experienced roles are collected every day from company career sites and job boards, then summarized in your language. Get a daily alert with what just opened — no more checking career pages one by one.',
   },
   {
     num: 2,
-    title: 'On-Site Media & Listing Verification',
+    title: 'Internship Tracker & Company Pages',
     description:
-      "Agents and verified listers capture on-site photos and videos and submit them through Misaeng's structured workflow. Media must reflect actual unit conditions — no digitally altered or outdated imagery. Misaeng applies submission standards to improve listing consistency and transparency.",
+      'Track the internship programs you care about and get a reminder the day applications open. Each company page puts postings, interview reviews and job reviews side by side, so you walk into every interview prepared.',
   },
   {
     num: 3,
-    title: 'Listing Activation & Visibility',
+    title: 'Visa Updates & Sponsorship Data',
     description: (
       <>
-        The verified listing is published with structured data tags, roommate compatibility
-        indicators, and real-time availability status. If a current resident is already living in
-        the unit, their roommate profile can be linked to the listing so future roommates can review{' '}
-        <strong className='text-[var(--foreground)]'>compatibility before touring</strong>. This
-        allows future roommates to assess alignment before touring — reducing uncertainty and
-        last-minute conflicts.
+        See which companies sponsored H-1B visas and PERM green cards — and at what wages — with{' '}
+        <strong className='text-[var(--foreground)]'>sponsorship history from official U.S. Department of Labor data</strong>{' '}
+        (Premium). Weekday USCIS news and monthly Visa Bulletin updates keep you current, and you
+        can ask a verified engineer at the company you&apos;re interviewing with for a coffee chat.
       </>
     ),
   },
@@ -69,34 +66,33 @@ const AGENT_STEPS = [
 const ROOM_SEEKER_STEPS = [
   {
     num: 1,
-    title: 'Profile Creation & Compatibility Setup',
+    title: 'Join Your Community',
     description:
-      'Users complete lifestyle preferences, lease timing readiness, and co-living behavior inputs.',
+      'Join the Korean, Vietnamese, Chinese, Taiwanese, Japanese, Thai or Global community and use the whole app in your language. Ask the questions you would never post on a public forum.',
   },
   {
     num: 2,
-    title: 'Browse Verified Units & Roommate Visibility',
+    title: 'Find Housing & Roommates',
     description: (
       <>
-        Users can see: verified listings; existing roommates waiting for matches; current residents
-        already in the unit; and{' '}
-        <strong className='text-[var(--foreground)]'>compatibility alignment indicators</strong>.
-        Visibility into current or waiting roommates reduces failed matches and improves shared
-        living alignment.
+        Rent your first U.S. apartment through{' '}
+        <strong className='text-[var(--foreground)]'>New York–licensed real estate agents</strong>,
+        find a roommate or a summer sublet, and read up on the building before you tour. Live in
+        New York City and Boston.
       </>
     ),
   },
   {
     num: 3,
-    title: 'Chat & Tour Request',
+    title: 'Marketplace, Food & Local Tips',
     description:
-      'Users initiate chat within the platform. They can request in-person tours, video tours, or virtual walkthroughs.',
+      'Furnish your room from the used-goods marketplace, find the restaurant that tastes like home, and pick up local tips from members who arrived a year before you.',
   },
   {
     num: 4,
-    title: 'Lease Guidance & Documentation',
+    title: 'Ask, Answer & Earn Points',
     description:
-      'Once alignment is confirmed, Misaeng guides users through required documentation, application submission, lease structure explanation, and approval coordination.',
+      'Post in the feed, Q&A and boards, answer the daily question, and earn points when your answer helps the next student who arrives.',
   },
 ]
 
@@ -122,14 +118,14 @@ function WorkflowSection() {
             How Misaeng Works
           </h2>
           <p className='mt-4 max-w-xl text-base leading-relaxed text-[var(--muted-foreground)]'>
-            From listing to move-in <br className='sm:hidden' /> — structured, verified, and
-            coordinated.
+            From arrival to offer letter <br className='sm:hidden' /> — one app for every
+            step.
           </p>
         </div>
 
-        {/* Two-column: Agent Flow | Room Seeker Flow */}
+        {/* Two-column: Career & Visa | Life & Community */}
         <div className='mt-8 grid grid-cols-1 gap-12 lg:grid-cols-2 lg:gap-16 lg:mt-10'>
-          {/* PART 1 — For Agents & Listers */}
+          {/* PART 1 — Career & Visa */}
           <div className='relative'>
             <div className='mb-8 flex items-center gap-3'>
               <span
@@ -152,10 +148,10 @@ function WorkflowSection() {
               </span>
               <div>
                 <span className='text-xs font-semibold uppercase tracking-widest text-[var(--muted)]'>
-                  Supply
+                  Career & Visa
                 </span>
                 <h3 className='mt-0.5 text-xl font-bold tracking-tight text-[var(--foreground)]'>
-                  For Agents & Verified Listers
+                  Build Your Career in the U.S.
                 </h3>
               </div>
             </div>
@@ -183,7 +179,7 @@ function WorkflowSection() {
             </div>
           </div>
 
-          {/* PART 2 — For Room Seekers */}
+          {/* PART 2 — Life & Community */}
           <div className='relative'>
             <div className='mb-8 flex items-center gap-3'>
               <span
@@ -206,10 +202,10 @@ function WorkflowSection() {
               </span>
               <div>
                 <span className='text-xs font-semibold uppercase tracking-widest text-[var(--muted)]'>
-                  Demand
+                  Life & Community
                 </span>
                 <h3 className='mt-0.5 text-xl font-bold tracking-tight text-[var(--foreground)]'>
-                  For Room Seekers
+                  Settle In and Belong
                 </h3>
               </div>
             </div>
@@ -256,7 +252,7 @@ function WorkflowSection() {
             <span className='h-px w-16 bg-gradient-to-l from-transparent to-brand/40' />
           </div>
           <span className='text-xs font-semibold uppercase tracking-widest text-[var(--muted)]'>
-            Convergence
+            One App
           </span>
           <svg
             className='h-6 w-6 text-brand/50'
@@ -269,7 +265,7 @@ function WorkflowSection() {
           </svg>
         </div>
 
-        {/* PART 3 — Shared Coordination Layer */}
+        {/* PART 3 — Shared trust layer */}
         <div className='mt-10 rounded-3xl border border-brand/15 bg-gradient-to-br from-white via-white to-brand/[0.03] p-8 shadow-[0_8px_30px_rgb(var(--brand-rgb)/0.08)] sm:mt-12 sm:p-10 lg:p-12'>
           <div className='flex flex-col gap-6 sm:flex-row sm:items-start sm:gap-8'>
             <span
@@ -292,25 +288,28 @@ function WorkflowSection() {
             </span>
             <div className='min-w-0 flex-1'>
               <h3 className='text-xl font-bold tracking-tight text-[var(--foreground)] sm:text-2xl'>
-                Smart Match & Move-In Coordination
+                One Verified Community
               </h3>
               <p className='mt-4 text-sm leading-[1.7] text-[var(--muted-foreground)] sm:text-base'>
                 Misaeng connects{' '}
-                <strong className='font-semibold text-[var(--foreground)]'>verified agents</strong>,{' '}
-                <strong className='font-semibold text-[var(--foreground)]'>room seekers</strong>,
-                and{' '}
                 <strong className='font-semibold text-[var(--foreground)]'>
-                  existing residents
+                  international students
                 </strong>
-                . If a unit already has residents or users waiting for roommates, new applicants can
-                view profiles and compatibility indicators before making decisions. This reduces
-                failed matches and avoids last-minute roommate conflicts. Misaeng functions as a
-                structured coordination layer between supply and demand — increasing transparency
-                across every stage of shared housing.
+                ,{' '}
+                <strong className='font-semibold text-[var(--foreground)]'>
+                  young professionals
+                </strong>
+                , and{' '}
+                <strong className='font-semibold text-[var(--foreground)]'>
+                  verified people working at companies
+                </strong>
+                . Members verify with a school email or their workplace, so the answers, reviews and
+                coffee chats you find come from real people who have walked the same path. Jobs,
+                visa and community features work anywhere in the U.S.
               </p>
               <p className='mt-4 text-sm leading-[1.7] text-[var(--muted-foreground)]'>
-                After approval: move-in logistics are coordinated, lease clarity is confirmed, and
-                all parties are aligned before occupancy.
+                Want more? Optional Premium adds visa sponsorship data, salary data and more alerts —
+                and parents can link to a student&apos;s account and pay for it.
               </p>
             </div>
           </div>
@@ -323,27 +322,32 @@ function WorkflowSection() {
 /* ─── Misaeng Verified Standard: 프레임워크 3개 카테고리 ─── */
 const VERIFIED_GROUPS = [
   {
-    title: 'Listing Integrity',
-    items: ['Physical Access Check', 'Room Condition Documentation', 'Utility & Amenity Audit'],
+    title: 'Trusted Sources',
+    items: [
+      'Postings from Company Career Sites & Job Boards',
+      'Visa Data from the U.S. Department of Labor',
+      'Rentals through New York–Licensed Agents',
+    ],
   },
   {
-    title: 'Lease Clarity',
-    items: ['Lease Term Confirmation', 'Application Process Oversight'],
+    title: 'Verified People',
+    items: ['School Email Verification', 'Workplace Verification'],
   },
   {
     title: 'Participant Transparency',
-    items: ['Identity Verification of Participants'],
+    items: ['Reporting, Blocking & Clear Safety Rules'],
     footer: (
       <>
         <p className='mt-4 text-sm leading-relaxed text-slate-400'>
-          For students, a verified school email address is required during onboarding. For working
-          professionals, professional identity transparency is supported through LinkedIn or
-          Instagram account verification during onboarding.
+          Students verify with their school email address. Working professionals verify their
+          workplace, and the mentors who offer coffee chats and answer career questions are
+          verified people working at their companies.
         </p>
         <p className='mt-3 text-sm leading-relaxed text-slate-400'>
-          Misaeng also provides built-in safety features, including user reporting tools and the
-          ability to block unwanted messages. These safeguards are designed to reduce fraud, prevent
-          harassment, and promote respectful communication within shared housing interactions.
+          Misaeng also provides built-in safety features, including reporting tools, the ability to
+          block unwanted messages, and clear community safety rules. Parents can link to a
+          student&apos;s account. These safeguards help prevent fraud and harassment and keep every
+          community respectful.
         </p>
       </>
     ),
@@ -365,14 +369,14 @@ function VerifiedStandardSection() {
             Misaeng Verified Standard
           </h2>
           <p className='mt-4 text-[var(--muted-foreground)] leading-relaxed'>
-            Misaeng&apos;s Verified Standard establishes structured accountability across listings,
-            participants, and lease processes. Rather than relying solely on digital postings, our
-            framework enforces documentation standards, participant transparency, and structured
-            coordination to reduce uncertainty in shared housing.
+            Misaeng&apos;s Verified Standard is how we keep information reliable and people real.
+            We draw on official and first-hand sources, verify members through their school or
+            workplace, and give everyone the tools to stay safe — so you can make big decisions
+            about your career, visa and home with confidence.
           </p>
         </div>
         <div className='mt-12 rounded-3xl border border-[var(--border)] bg-[var(--foreground)] p-4 shadow-2xl sm:p-10 lg:p-12'>
-          {/* 상단 2열: Listing Integrity, Lease Clarity */}
+          {/* 상단 2열: Trusted Sources, Verified People */}
           <div className='grid grid-cols-1 gap-10 sm:grid-cols-2'>
             {VERIFIED_GROUPS.filter((g) => g.title !== 'Participant Transparency').map((group) => (
               <div key={group.title} className='space-y-4'>
@@ -441,12 +445,11 @@ function VerifiedStandardSection() {
   )
 }
 
-/* ─── Operational Business Model + New York City: 다크 배경(How we do it 스타일) 안으로 통합 ─── */
+/* ─── Business Model + New York City: 다크 배경(How we do it 스타일) 안으로 통합 ─── */
 const REVENUE_ITEMS = [
-  'Subscription-based access tiers for room seekers seeking verified visibility and structured roommate alignment',
-  "Premium listing placements for agents and verified listers operating within New York City's competitive rental landscape",
-  'AI-enhanced compatibility insights tailored to urban co-living dynamics',
-  'Brokerage coordination partnerships aligned with New York City leasing practices',
+  'Misaeng Premium, an optional subscription with visa sponsorship data, salary data and more alerts',
+  "Premium paid by parents who link to their student's account",
+  'Rental brokerage in New York City through New York–licensed real estate agents',
 ]
 
 function BusinessModelSection() {
@@ -466,11 +469,11 @@ function BusinessModelSection() {
               id='business-heading'
               className='text-2xl font-bold tracking-tight text-white sm:text-3xl'
             >
-              Operational Business Model
+              Business Model
             </h2>
             <p className='mt-4 text-white leading-relaxed'>
-              Misaeng operates a hybrid, dual-sided revenue model designed for scalability within New
-              York City&apos;s structured shared housing market.
+              The core of Misaeng — communities, job postings, visa news, housing and the
+              marketplace — is free to use. We earn revenue in ways that add value for members.
             </p>
             <p className='mt-3 text-white'>Revenue streams include:</p>
             <ul className='mt-6 space-y-3'>
@@ -484,13 +487,12 @@ function BusinessModelSection() {
               ))}
             </ul>
             <p className='mt-8 text-sm leading-relaxed text-slate-400'>
-              By integrating technology infrastructure with real-world housing coordination in New
-              York City, Misaeng monetizes both supply and demand participation within a regulated
-              and high-density rental ecosystem.
+              Premium is optional: everyone gets the everyday tools, and members who want deeper
+              data for their job search and visa planning can upgrade.
             </p>
             <p className='mt-4 text-sm leading-relaxed text-slate-400'>
-              This dual-sided revenue structure supports sustainable growth while maintaining
-              structured operational oversight at the local level.
+              Points reward helpful contributions, so the community keeps getting more useful as it
+              grows.
             </p>
           </div>
           <div>
@@ -498,17 +500,15 @@ function BusinessModelSection() {
               id='presence-heading'
               className='text-2xl font-bold tracking-tight text-white sm:text-3xl'
             >
-              New York Operational Base
+              Based in New York
             </h2>
             <p className='mt-4 text-base leading-relaxed text-white'>
-              Misaeng maintains an active operational presence in New York City, coordinating listing
-              intake, structured documentation workflows, partnership development, and resident
-              support through local team members.
+              Misaeng LLC is based in New York City. Our local team supports members, works with
+              New York–licensed real estate agents, and keeps housing and city content up to date.
             </p>
             <p className='mt-4 text-base leading-relaxed text-white'>
-              Our New York City base supports platform integrity, agent coordination, and shared
-              housing oversight — ensuring that digital activity aligns with real-world housing
-              processes.
+              Local housing and city content are live in New York City and Boston, with Chicago and
+              LA next. Jobs, visa and community features work anywhere in the U.S.
             </p>
             <div
               className='relative mt-8 aspect-[2/1] max-w-md overflow-hidden rounded-2xl border border-white/10 bg-white/5'
@@ -516,7 +516,7 @@ function BusinessModelSection() {
             >
               <Image
                 src='/img/map_2.png'
-                alt='Map of New York City showing Misaeng operational base'
+                alt="Map of New York City, Misaeng's home base"
                 fill
                 className='object-cover'
                 sizes='(max-width: 768px) 100vw, 28rem'
@@ -542,10 +542,10 @@ function CTASection() {
       />
       <div className='relative mx-auto max-w-7xl px-4 text-left sm:px-6 sm:text-center lg:px-8'>
         <h2 id='cta-heading' className='text-2xl font-bold tracking-tight text-white sm:text-3xl'>
-          Purpose-built for New York City —
+          Built for international students in the U.S. —
         </h2>
         <p className='mt-3 text-slate-400'>
-          integrating verification, coordination, and structured shared housing operations.
+          careers, visas, housing and community in one app, in 7 languages.
         </p>
         <div className='mt-8 flex justify-start sm:justify-center'>
           <Link

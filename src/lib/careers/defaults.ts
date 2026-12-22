@@ -89,7 +89,7 @@ export const FALLBACK_POSITIONS: JobPosition[] = [
 export const FALLBACK_CAREERS_PAGE: CareersPage = {
   heroEyebrow: 'Careers',
   heroTitle: 'Join Misaeng',
-  heroSubtitle: 'We are building Misaeng—next-gen housing for New York City.\nWe’re looking for driven interns to help us grow from the ground up.',
+  heroSubtitle: 'We are building Misaeng—the all-in-one app for international students in the U.S.\nWe’re looking for driven interns to help us grow from the ground up.',
   openingsTitle: 'Open positions',
   openingsBody:
     '**Partnership & Operations Intern**—support partnership outreach and day-to-day execution.\n**Marketing & Content Strategy Intern**—shape our brand, content, and growth channels. Both roles are New York City-based and ideal for those eager to learn startup operations.',

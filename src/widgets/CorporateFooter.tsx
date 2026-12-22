@@ -42,8 +42,8 @@ export function CorporateFooter() {
               <span className='text-[15px] font-semibold tracking-tight text-white'>Misaeng</span>
             </Link>
             <p className='mt-2 max-w-sm text-[13px] leading-snug text-white/45'>
-              Misaeng LLC runs Misaeng (Korean · English), an everyday-life platform for
-              housing, roommates, jobs and community in the U.S.
+              Misaeng LLC runs Misaeng, the all-in-one app for international students and
+              young professionals in the U.S., in 7 languages.
             </p>
           </div>
 

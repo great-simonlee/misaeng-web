@@ -180,7 +180,7 @@ export function AboutTeamSection({ members }: { members: AboutTeamMember[] }) {
           Meet the Misaeng team
         </h2>
         <p className='mt-3 text-base leading-relaxed text-[var(--muted-foreground)]'>
-          The people you&apos;ll talk to — based in New York, here to help with tours, listings, and getting you settled.
+          The people behind Misaeng — based in New York, here to help with your questions, housing, and getting you settled.
         </p>
       </div>
 

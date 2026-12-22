@@ -1,6 +1,6 @@
 import { BrandAppCards } from '@widgets/BrandApps'
 
-/** misaeng.com/mobile-app — 미생(한국어·영어) 앱 다운로드 */
+/** misaeng.com/mobile-app — 미생 앱 다운로드 (7개 언어) */
 export function MisaengAppsScreen() {
   return (
     <div className='min-w-0 overflow-x-hidden bg-[var(--surface)]'>
@@ -18,7 +18,7 @@ export function MisaengAppsScreen() {
               <span className='text-brand'>in your language.</span>
             </h1>
             <p className='mt-4 text-sm leading-relaxed text-[var(--muted-foreground)] sm:text-lg'>
-              Rentals and real estate brokerage, roommate matching, jobs and community—on iOS and Android.
+              Internships and jobs, visa updates, housing and roommates, and community—in 7 languages, on iOS and Android.
             </p>
           </div>
           <BrandAppCards className='mt-8 sm:mt-12' headingLevel={2} />
