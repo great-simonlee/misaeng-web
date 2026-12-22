@@ -215,7 +215,7 @@ export function CareersScreen({ data }: { data: CareersData }) {
     <div className='min-h-screen min-w-0 overflow-x-hidden bg-[var(--background)]'>
       {/* Hero */}
       <header className='bg-[var(--background)]'>
-        <div className='mx-auto max-w-7xl px-4 py-8 sm:px-6 sm:py-8 lg:px-8 lg:py-10'>
+        <div className='mx-auto max-w-7xl px-6 py-8 sm:px-6 sm:py-8 lg:px-8 lg:py-10'>
           <div className='text-left'>
             <p className='text-[10px] font-semibold uppercase tracking-[0.28em] text-[var(--muted)]'>
               {page.heroEyebrow}
@@ -232,7 +232,7 @@ export function CareersScreen({ data }: { data: CareersData }) {
       </header>
 
       {/* Open positions */}
-      <section className='mx-auto max-w-7xl px-4 pb-14 sm:px-6 sm:pb-20 lg:px-8' aria-labelledby='openings-heading'>
+      <section className='mx-auto max-w-7xl px-6 pb-14 sm:px-6 sm:pb-20 lg:px-8' aria-labelledby='openings-heading'>
         <div className='flex items-end justify-between gap-4 border-b border-[var(--border)] pb-3 sm:pb-4'>
           <h2 id='openings-heading' className='flex items-center gap-2.5 text-lg font-bold tracking-tight text-[var(--foreground)] sm:text-2xl'>
             {page.openingsTitle}
@@ -263,7 +263,7 @@ export function CareersScreen({ data }: { data: CareersData }) {
 
       {/* How to apply */}
       <section id='apply' className='scroll-mt-20 border-t border-[var(--border)] bg-[var(--surface)]' aria-labelledby='apply-heading'>
-        <div className='mx-auto grid max-w-7xl gap-6 px-4 py-10 sm:gap-10 sm:px-6 sm:py-20 lg:grid-cols-[1fr_1.15fr] lg:items-center lg:gap-16 lg:px-8'>
+        <div className='mx-auto grid max-w-7xl gap-6 px-6 py-10 sm:gap-10 sm:px-6 sm:py-20 lg:grid-cols-[1fr_1.15fr] lg:items-center lg:gap-16 lg:px-8'>
           <div>
             <p className='text-[10px] font-semibold uppercase tracking-[0.28em] text-brand'>{page.applyTitle}</p>
             <h2 id='apply-heading' className='mt-2 text-2xl font-bold tracking-tight text-[var(--foreground)] sm:text-3xl'>
