@@ -7,70 +7,6 @@ const ROADMAP = {
   nextMarkets: ['NJ · CT · RI', 'MA · NH · ME', 'DC · VA · MD', 'NC · SC · GA · FL'],
   trustSystem:
     'school email verification, workplace verification, New York–licensed agents for housing, and reporting, blocking and clear safety rules.',
-  cityPhases: [
-    {
-      year: '2026',
-      label: 'Live today',
-      title: 'One app for life in the U.S.',
-      description:
-        'Community, careers, visa, housing and Premium are live on iOS and Android in 7 languages. Housing and city content start in New York, expanding into New Jersey, Connecticut and Rhode Island.',
-      microLine: 'Arrive. Settle in. Get hired.',
-    },
-    {
-      year: 'Phase 2',
-      label: 'Next',
-      title: 'Boston · Massachusetts · New Hampshire · Maine',
-      description:
-        'Next, we bring local housing and city content to Boston and northern New England, with the same verified approach we use in New York.',
-    },
-    {
-      year: 'Phase 3',
-      label: 'In progress',
-      title: 'Washington DC · Virginia · Maryland',
-      description:
-        'We are now expanding into the Washington DC area, bringing local housing and city content to students in DC, Virginia and Maryland.',
-    },
-    {
-      year: 'Phase 4',
-      label: 'Planned',
-      title: 'North Carolina · South Carolina · Georgia · Florida',
-      description:
-        'Then we continue down the East Coast to the Southeast, with partnerships with more universities along the way.',
-    },
-  ],
-  cityTimeline: [
-    { year: 'Phase 1', cities: ['New York', 'New Jersey', 'Connecticut', 'Rhode Island'] },
-    { year: 'Phase 2', cities: ['Boston', 'Massachusetts', 'New Hampshire', 'Maine'] },
-    { year: 'Phase 3', cities: ['Washington DC', 'Virginia', 'Maryland'] },
-    { year: 'Phase 4', cities: ['North Carolina', 'South Carolina', 'Georgia', 'Florida'] },
-  ],
-  productMilestones: [
-    {
-      label: 'Community',
-      time: 'Live',
-      details: '7 communities: feed, Q&A, boards, daily question.',
-    },
-    {
-      label: 'Careers',
-      time: 'Live',
-      details: 'Daily postings, internship tracker, reviews, coffee chats.',
-    },
-    {
-      label: 'Visa',
-      time: 'Live',
-      details: 'USCIS news, Visa Bulletin, H-1B and PERM sponsor data.',
-    },
-    {
-      label: 'Housing & life',
-      time: 'Live',
-      details: 'New York housing, marketplace, food reviews.',
-    },
-    {
-      label: 'East Coast expansion',
-      time: 'Next',
-      details: 'New England, the DC area, then the Southeast.',
-    },
-  ],
   kpis: [
     { label: 'App languages', value: '7', sub: 'English, Korean, Vietnamese, Chinese (Simplified & Traditional), Japanese, Thai', targetLabel: 'Live now' },
     { label: 'Communities', value: '7', sub: 'Korean, Vietnamese, Chinese, Taiwanese, Japanese, Thai, Global', targetLabel: 'Live now' },
@@ -135,6 +71,53 @@ const ROADMAP = {
     },
   ],
 } as const
+
+const EXPANSION = [
+  {
+    n: 1,
+    region: 'New York',
+    states: 'NY · NJ · CT · RI',
+    status: 'Live',
+    image: '/img/cities/nyc.jpg',
+    alt: 'New York City',
+    description:
+      'Where Misaeng started. Housing with New York–licensed agents is live, and local content is expanding into New Jersey, Connecticut and Rhode Island.',
+  },
+  {
+    n: 2,
+    region: 'Boston',
+    states: 'MA · NH · ME',
+    status: 'Next',
+    image: '/img/cities/boston.jpg',
+    alt: 'Old State House in downtown Boston',
+    description: 'Boston and its campuses next, then up through New Hampshire and Maine.',
+  },
+  {
+    n: 3,
+    region: 'Washington DC',
+    states: 'DC · VA · MD',
+    status: 'In progress',
+    image: '/img/cities/dc.jpg',
+    alt: 'U.S. Capitol at dusk, Washington DC',
+    description: 'Now expanding into the DC area, bringing housing and city content to students in DC, Virginia and Maryland.',
+  },
+  {
+    n: 4,
+    region: 'The Southeast',
+    states: 'NC · SC · GA · FL',
+    status: 'Planned',
+    image: null,
+    alt: '',
+    description: 'Then down the coast to North Carolina, South Carolina, Georgia and Florida.',
+  },
+] as const
+
+const STATUS_STYLE: Record<(typeof EXPANSION)[number]['status'], string> = {
+  Live: 'inline-flex items-center gap-1.5 rounded-full bg-emerald-500 px-2.5 py-1 text-xs font-bold text-white',
+  'In progress': 'inline-flex items-center gap-1.5 rounded-full bg-brand px-2.5 py-1 text-xs font-bold text-white',
+  Next: 'inline-flex items-center gap-1.5 rounded-full border border-white/70 bg-black/30 px-2.5 py-1 text-xs font-bold text-white backdrop-blur-sm',
+  Planned: 'inline-flex items-center gap-1.5 rounded-full border border-dashed border-white/70 bg-black/20 px-2.5 py-1 text-xs font-bold text-white',
+}
 
 function PhaseIcon({ icon }: { icon: string }) {
   const className = 'h-5 w-5 sm:h-6 sm:w-6'
@@ -255,137 +238,69 @@ export function RoadmapScreen() {
         </div>
       </section>
 
-      {/* ─── From one city to many: phases + city bar + product milestones ─── */}
+      {/* ─── East Coast expansion: one photo card per phase ─── */}
       <section
         className="relative overflow-hidden border-t border-[var(--border)] bg-[var(--surface)] py-14 sm:py-20 lg:py-24"
         aria-labelledby="phases-heading"
       >
-        <div
-          className="absolute inset-0 bg-[linear-gradient(to_right,var(--border)_1px,transparent_1px),linear-gradient(to_bottom,var(--border)_1px,transparent_1px)] bg-[size:3rem_3rem] opacity-30"
-          aria-hidden
-        />
         <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="text-center sm:text-left">
             <p className="text-[10px] font-semibold uppercase tracking-[0.28em] text-brand">
-              Future growth
+              Expansion plan
             </p>
             <h2 id="phases-heading" className="mt-2 text-2xl font-bold tracking-tight text-[var(--foreground)] sm:text-3xl lg:text-4xl">
-              What&apos;s live, and what&apos;s next
+              From New York, along the East Coast
             </h2>
             <p className="mt-3 max-w-2xl text-sm leading-relaxed text-[var(--muted-foreground)] sm:text-base">
-              The core app is live across the U.S. today. Next, we plan to bring local housing to more cities, partner with more universities, and build deeper career tools. Future items are plans, not promises.
+              Jobs, visa and community already work anywhere in the U.S. Region by region, we add what only works
+              locally: housing with licensed agents, roommates and city content.
             </p>
           </div>
 
-          {/* Phase timeline: 2026 live, then plans ─── */}
-          <div className="mt-10 text-center sm:mt-14 sm:text-left lg:mt-16">
-            <div className="flex flex-col gap-0 lg:grid lg:grid-cols-4 lg:gap-8">
-              {ROADMAP.cityPhases.map((phase) => (
-                <div
-                  key={phase.year}
-                  className="relative flex flex-col gap-4 pb-12 last:pb-0 sm:gap-6 lg:flex-col lg:gap-4 lg:pb-0"
-                >
-                  <div className="relative z-10 flex shrink-0 items-center justify-center gap-4 sm:justify-start lg:flex-col lg:items-start lg:gap-3">
-                    <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border-2 border-brand bg-[var(--background)] text-brand lg:h-16 lg:w-16 lg:border-[3px]">
-                      <span className="text-xs font-bold sm:text-sm lg:text-base">{phase.year}</span>
-                    </div>
-                    <div className="min-w-0 flex-none sm:flex-1 lg:flex-none">
-                      <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-[var(--muted)]">
-                        {phase.label}
-                      </p>
-                      <h3 className="mt-0.5 text-lg font-bold tracking-tight text-[var(--foreground)] sm:text-xl lg:text-2xl">
-                        {phase.title}
-                      </h3>
-                    </div>
-                  </div>
-                  <p className="mt-0 text-sm leading-[1.65] text-[var(--muted-foreground)] sm:mt-0 lg:mt-2">
-                    {phase.description}
-                  </p>
-                  {'microLine' in phase && phase.microLine && (
-                    <p className="mt-2 text-xs font-semibold text-brand">
-                      {phase.microLine}
-                    </p>
-                  )}
-                </div>
-              ))}
-            </div>
-          </div>
-
-          {/* City expansion + Product milestones: two rows ─── */}
-          <div className="mt-14 flex flex-col gap-8 sm:mt-16 lg:gap-10">
-            {/* Row 1: City expansion timeline (모바일에서 숨김) */}
-            <div className="hidden rounded-2xl border border-[var(--border)] bg-[var(--surface-elevated)] p-6 sm:block sm:p-8">
-              <p className="text-center text-xs font-semibold uppercase tracking-wider text-[var(--muted)] sm:text-left">
-                City expansion timeline
-              </p>
-              <p className="mt-1 text-center text-sm text-[var(--muted-foreground)] sm:text-left">
-                Local housing and city content, one city at a time. Jobs, visa and community work everywhere.
-              </p>
-              <div className="mt-6 flex flex-col gap-3 sm:mt-8">
-                {ROADMAP.cityTimeline.map((row) => {
-                  const cities = row.cities
-                  const placeholders = 5 - cities.length
-                  return (
+          <ol className="mt-10 grid gap-5 sm:mt-12 sm:grid-cols-2 lg:grid-cols-4">
+            {EXPANSION.map((phase) => (
+              <li
+                key={phase.n}
+                className={`flex flex-col overflow-hidden rounded-2xl border bg-[var(--surface-elevated)] shadow-lg ${
+                  phase.status === 'In progress' ? 'border-brand/60 ring-2 ring-brand/20' : 'border-[var(--border)]'
+                }`}
+              >
+                <div className="relative aspect-[4/5] w-full overflow-hidden">
+                  {phase.image ? (
+                    <Image
+                      src={phase.image}
+                      alt={phase.alt}
+                      fill
+                      className="object-cover object-center"
+                      sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
+                    />
+                  ) : (
                     <div
-                      key={row.year}
-                      className="flex flex-col items-center gap-2 sm:flex-row sm:items-center sm:gap-3 sm:items-start"
-                    >
-                      <span className="w-full text-center text-xs font-medium text-[var(--foreground)] sm:w-20 sm:text-left sm:text-sm">
-                        {row.year}
-                      </span>
-                      <div className="grid w-full grid-cols-5 gap-1 sm:flex-1">
-                        {cities.map((city) => (
-                          <span
-                            key={city}
-                            className="min-w-0 truncate rounded-lg bg-brand px-2 py-2 text-center text-xs font-semibold text-white sm:px-3 sm:text-sm"
-                          >
-                            {city}
-                          </span>
-                        ))}
-                        {placeholders > 0 &&
-                          Array.from({ length: placeholders }).map((_, i) => (
-                            <span
-                              key={`ph-${i}`}
-                              className="rounded-lg bg-[var(--border)] px-2 py-2 text-center text-xs text-[var(--muted-foreground)] sm:px-3 sm:text-sm"
-                            >
-                              —
-                            </span>
-                          ))}
-                      </div>
-                    </div>
-                  )
-                })}
-              </div>
-            </div>
-
-            {/* Row 2: Product milestones */}
-            <div className="rounded-2xl border border-[var(--border)] bg-[var(--surface-elevated)] p-6 sm:p-8">
-              <p className="text-xs font-semibold uppercase tracking-wider text-[var(--muted)]">
-                Product milestones
-              </p>
-              <p className="mt-1 text-sm text-[var(--muted-foreground)]">
-                What&apos;s live today, and what we&apos;re building next.
-              </p>
-              <div className="mt-6 flex flex-col gap-2 overflow-x-auto sm:mt-8 sm:flex-row sm:flex-wrap sm:gap-3">
-                {ROADMAP.productMilestones.map((m) => (
-                  <div
-                    key={m.label}
-                    className="flex min-w-0 shrink-0 items-center gap-3 rounded-xl border border-[var(--border)] bg-[var(--background)] px-4 py-3 sm:flex-1 sm:min-w-[140px]"
-                  >
-                    <span className="text-xs font-bold tabular-nums text-brand sm:text-sm">
-                      {m.time}
+                      aria-hidden
+                      className="absolute inset-0 bg-[linear-gradient(160deg,#ffb35c_0%,#f64310_45%,#7c1d3a_100%)]"
+                    />
+                  )}
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-black/10" aria-hidden />
+                  <div className="absolute top-3 left-3 right-3 flex items-center justify-between">
+                    <span className="rounded-full bg-white/90 px-2.5 py-1 text-xs font-bold text-[var(--foreground)]">
+                      Phase {phase.n}
                     </span>
-                    <div className="min-w-0 flex-1">
-                      <p className="truncate text-sm font-semibold text-[var(--foreground)]">
-                        {m.label}
-                      </p>
-                      <p className="truncate text-xs text-[var(--muted-foreground)]">{m.details}</p>
-                    </div>
+                    <span className={STATUS_STYLE[phase.status]}>
+                      {phase.status === 'Live' && <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-white" aria-hidden />}
+                      {phase.status}
+                    </span>
                   </div>
-                ))}
-              </div>
-            </div>
-          </div>
+                  <div className="absolute inset-x-0 bottom-0 p-4 sm:p-5">
+                    <h3 className="text-xl font-bold tracking-tight text-white">{phase.region}</h3>
+                    <p className="mt-1 text-sm font-semibold text-white/85">{phase.states}</p>
+                  </div>
+                </div>
+                <p className="flex-1 p-4 text-sm leading-relaxed text-[var(--muted-foreground)] sm:p-5">
+                  {phase.description}
+                </p>
+              </li>
+            ))}
+          </ol>
         </div>
       </section>
 
@@ -403,7 +318,7 @@ export function RoadmapScreen() {
               Misaeng at a glance
             </h2>
             <p className="mx-auto mt-2 max-w-xl text-xs leading-relaxed text-[var(--muted-foreground)] sm:mx-0 sm:text-sm">
-              What you get in the app today.
+              What you get in the app today.{' '}
               <br className="sm:hidden" />
               Updated as we grow.
             </p>
@@ -449,12 +364,12 @@ export function RoadmapScreen() {
               How we grow
             </h2>
             <p className="mx-auto mt-2 max-w-xl text-xs leading-relaxed text-[var(--muted-foreground)] sm:mx-0 sm:text-sm">
-              Every feature answers one question:
+              Every feature answers one question:{' '}
               <br className="sm:hidden" />
               does it help you build a life in the U.S.?
             </p>
             <p className="mt-2 text-sm font-semibold text-[var(--foreground)] sm:text-base">
-              Trust is our foundation.
+              Trust is our foundation.{' '}
               <br className="sm:hidden" />
               Community is our engine.
             </p>
@@ -571,7 +486,7 @@ export function RoadmapScreen() {
             Building in public
           </h2>
           <p className="mx-auto mt-3 max-w-xl text-center text-sm text-white/70 sm:text-base">
-            What&apos;s shipped, and what&apos;s next.
+            What&apos;s shipped, and what&apos;s next.{' '}
             <br className="sm:hidden" />
             Execution over promises.
           </p>
