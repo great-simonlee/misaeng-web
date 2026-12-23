@@ -11,6 +11,7 @@ import {
 } from 'react'
 import { createPortal } from 'react-dom'
 
+import { useGalleryWindow } from '@hooks/useGalleryWindow'
 import { cn } from '@lib'
 import { useT } from '@lib/i18n/client'
 
@@ -67,6 +68,10 @@ export function PhotoLightbox({
   const jumpingRef = useRef(false)
   const scrollingRef = useRef(false)
   const [activeIndex, setActiveIndex] = useState(safeIndex)
+  // Only the shown photo ± 1 (and ones already seen) load — opening a 20-photo lightbox no longer pulls all 20
+  const shouldLoadSlide = useGalleryWindow(open ? [safeIndex, activeIndex] : [], count, items.map((item) => item.id).join('|'), {
+    wrap: true,
+  })
 
   const rawFromLogical = useCallback(
     (logical: number) => (looping ? logical + 1 : logical),
@@ -328,13 +333,16 @@ export function PhotoLightbox({
               >
                 <div className='mx-auto flex w-full max-w-3xl flex-1 flex-col items-center px-3 pt-[min(14vh,6rem)] sm:px-10 sm:pt-[min(16vh,7rem)]'>
                   <div className='relative h-[min(42dvh,420px)] w-full shrink-0'>
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img
-                      src={item.imageUrl}
-                      alt={caption || ''}
-                      className='pointer-events-none absolute inset-0 m-auto max-h-full max-w-full object-contain select-none'
-                      draggable={false}
-                    />
+                    {shouldLoadSlide(logical) ? (
+                      // eslint-disable-next-line @next/next/no-img-element
+                      <img
+                        src={item.imageUrl}
+                        alt={caption || ''}
+                        decoding='async'
+                        className='pointer-events-none absolute inset-0 m-auto max-h-full max-w-full object-contain select-none'
+                        draggable={false}
+                      />
+                    ) : null}
                   </div>
                   {caption ? (
                     <p className='mt-4 max-w-lg px-2 pb-[max(1.5rem,env(safe-area-inset-bottom))] text-center text-[15px] leading-relaxed text-white sm:mt-5 sm:text-[16px]'>

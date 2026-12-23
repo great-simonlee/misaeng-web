@@ -632,10 +632,11 @@ export function HousingListScreen() {
               {summaryLabel}
             </p>
             <div className='grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-4 md:grid-cols-3 lg:gap-5'>
-              {filteredPosts.map((listing) => (
+              {filteredPosts.map((listing, index) => (
                 <HousingPostCard
                   key={listing.id}
                   listing={listing}
+                  priority={index < 3}
                   highlightRoomType={
                     listingKind === 'room' ? roomType : 'all'
                   }

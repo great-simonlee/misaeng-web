@@ -5,6 +5,7 @@ import Link from 'next/link'
 
 import { HousingPricePair, SchoolBadge } from '@components'
 import { hrefForHousingListing } from '@lib/constants/cities'
+import { useGalleryWindow } from '@hooks/useGalleryWindow'
 import { usePagedGallery } from '@hooks/usePagedGallery'
 import {
   formatHousingAvailableDate,
@@ -40,11 +41,14 @@ interface HousingPostCardProps {
   listing: HousingListing
   /** 룸 타입 필터 시 해당 옵션 강조 */
   highlightRoomType?: string | 'all'
+  /** Above-the-fold card (the first few in the grid): its first photo loads eagerly. Every other card stays lazy. */
+  priority?: boolean
 }
 
 export function HousingPostCard({
   listing,
   highlightRoomType = 'all',
+  priority = false,
 }: HousingPostCardProps) {
   const t = useT('housing')
   // 자기 사진이 없으면 같은 레이아웃 유닛 사진 (owner 12-09)
@@ -68,6 +72,8 @@ export function HousingPostCard({
     swipingRef,
     pointerHandlers,
   } = usePagedGallery(images.length, listing.id)
+  // Only the shown photo + the next one load (more as the card is swiped), not every photo of every card
+  const shouldLoadSlide = useGalleryWindow(activeIndex, images.length, listing.id)
 
   return (
     <article className='group flex flex-col overflow-hidden rounded-[1.375rem] bg-white shadow-[0_1px_2px_rgba(15,23,42,0.04)] ring-1 ring-[var(--card-ring)] transition duration-300 hover:-translate-y-0.5 hover:shadow-[0_12px_32px_rgba(15,23,42,0.08)]'>
@@ -94,16 +100,18 @@ export function HousingPostCard({
                   number: index + 1,
                 })}
               >
-                <Image
-                  src={src}
-                  alt=''
-                  fill
-                  draggable={false}
-                  unoptimized={shouldUnoptimizeHousingImage(src)}
-                  className='object-cover transition-transform duration-500 ease-out will-change-transform group-hover:scale-[1.05]'
-                  sizes='(max-width: 640px) 100vw, (max-width: 768px) 50vw, (max-width: 1024px) 33vw, 25vw'
-                  priority={index === 0}
-                />
+                {shouldLoadSlide(index) ? (
+                  <Image
+                    src={src}
+                    alt=''
+                    fill
+                    draggable={false}
+                    unoptimized={shouldUnoptimizeHousingImage(src)}
+                    className='object-cover transition-transform duration-500 ease-out will-change-transform group-hover:scale-[1.05]'
+                    sizes='(max-width: 640px) 100vw, (max-width: 768px) 50vw, (max-width: 1024px) 33vw, 25vw'
+                    priority={priority && index === 0}
+                  />
+                ) : null}
               </Link>
             ))}
           </div>

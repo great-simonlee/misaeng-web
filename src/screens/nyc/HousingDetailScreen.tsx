@@ -5,6 +5,8 @@ import Image from 'next/image'
 import { useSearchParams } from 'next/navigation'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 
+import { useGalleryWindow } from '@hooks/useGalleryWindow'
+import { useInView } from '@hooks/useInView'
 import { usePagedGallery } from '@hooks/usePagedGallery'
 import { useAuth } from '@hooks/useAuth'
 import { useCity, useCityPath } from '@hooks/useCity'
@@ -116,6 +118,8 @@ export function HousingDetailScreen({ postId }: HousingDetailScreenProps) {
     goTo: goToGallery,
     pointerHandlers: galleryPointerHandlers,
   } = usePagedGallery(images.length, postId)
+  // Only the current photo ± 1 (and ones already seen) load; the arrows wrap, so the last one counts as a neighbour
+  const shouldLoadSlide = useGalleryWindow(activeImage, images.length, postId, { wrap: true })
   const thumbScrollRef = useRef<HTMLDivElement>(null)
   const [thumbEdge, setThumbEdge] = useState({ left: false, right: false })
 
@@ -336,16 +340,18 @@ export function HousingDetailScreen({ postId }: HousingDetailScreenProps) {
                         !photoSet.has(src) && 'bg-white',
                       )}
                     >
-                      <Image
-                        src={src}
-                        alt=''
-                        fill
-                        priority={index === 0}
-                        draggable={false}
-                        unoptimized={shouldUnoptimizeHousingImage(src)}
-                        className={photoSet.has(src) ? 'object-cover' : 'object-contain p-4 sm:p-6'}
-                        sizes='(max-width: 1024px) 100vw, 55vw'
-                      />
+                      {shouldLoadSlide(index) ? (
+                        <Image
+                          src={src}
+                          alt=''
+                          fill
+                          priority={index === 0}
+                          draggable={false}
+                          unoptimized={shouldUnoptimizeHousingImage(src)}
+                          className={photoSet.has(src) ? 'object-cover' : 'object-contain p-4 sm:p-6'}
+                          sizes='(max-width: 1024px) 100vw, 55vw'
+                        />
+                      ) : null}
                       {watermark && photoSet.has(src) ? <MediaWatermark /> : null}
                     </div>
                   ))}
@@ -465,6 +471,7 @@ export function HousingDetailScreen({ postId }: HousingDetailScreenProps) {
                               src={src}
                               alt=''
                               fill
+                              loading='lazy'
                               unoptimized={shouldUnoptimizeHousingImage(src)}
                               className={photoSet.has(src) ? 'object-cover' : 'bg-white object-contain p-1'}
                               sizes='96px'
@@ -514,6 +521,7 @@ export function HousingDetailScreen({ postId }: HousingDetailScreenProps) {
 
             {unitVideo ? (
               <HousingVideoPlayer
+                key={unitVideo.video.url}
                 video={unitVideo.video}
                 playLabel={t('detail.playVideo')}
                 watermark={watermark}
@@ -911,8 +919,12 @@ function formatVideoDuration(seconds: number): string {
 }
 
 /**
- * 유닛 영상 (owner 12-23): 포스터 + 재생 버튼, 누르면 그 자리에서 재생. 자동 재생·미리 받기 없음
- * (preload='none' — 누르기 전엔 포스터만 받는다)
+ * 유닛 영상 (owner 12-23): 포스터 + 재생 버튼, 누르면 그 자리에서 재생. 자동 재생·미리 받기 없음.
+ * Egress guard (owner 2026-12-23): the <video> has no src until play is pressed (so nothing, not even metadata or a
+ * range probe, is fetched before), the poster loads only when the player comes near the screen, and scrolling it fully
+ * off screen pauses it and drops the source — the browser stops buffering instead of pulling the rest of the file in
+ * the background. Pressing play again resumes where it stopped. One <video> element for the player's lifetime (keyed by
+ * URL in the parent), so re-renders never start a second download; leaving the page aborts the download too.
  */
 function HousingVideoPlayer({
   video,
@@ -924,28 +936,77 @@ function HousingVideoPlayer({
   watermark: boolean
 }) {
   const videoRef = useRef<HTMLVideoElement>(null)
+  const boxRef = useRef<HTMLDivElement>(null)
+  const [setBox, nearScreen] = useInView(boxRef, { rootMargin: '400px' })
   const [started, setStarted] = useState(false)
+  // where playback stopped when the source was dropped (scrolled away); play resumes there
+  const resumeAtRef = useRef(0)
   const aspectRatio = video.width && video.height ? `${video.width} / ${video.height}` : '16 / 9'
   // 박스가 max-h에 걸리면 영상이 좌우로 레터박스 → 워터마크는 실제 영상 영역 기준. 크기 정보가 없으면 메타데이터에서
   const [metaAspect, setMetaAspect] = useState<number | null>(null)
   const videoAspect = video.width && video.height ? video.width / video.height : metaAspect
 
   const start = () => {
+    const el = videoRef.current
+    if (!el) return
     setStarted(true)
-    // 클릭 핸들러 안에서 바로 play() — iOS Safari는 사용자 제스처 밖의 재생을 막는다
-    void videoRef.current?.play().catch(() => {})
+    // Attach the source here, inside the click: iOS Safari blocks play() outside a user gesture. Repeated taps reuse
+    // the same element and source, so they never open a second download.
+    if (!el.getAttribute('src')) {
+      el.src = video.url
+      const resumeAt = resumeAtRef.current
+      if (resumeAt > 0) {
+        el.addEventListener(
+          'loadedmetadata',
+          () => {
+            el.currentTime = Math.min(resumeAt, Math.max(0, el.duration - 0.5) || resumeAt)
+          },
+          { once: true },
+        )
+      }
+    }
+    void el.play().catch(() => {})
   }
+
+  // Scrolled fully off screen → pause + drop the source (stops buffering); the play button comes back
+  useEffect(() => {
+    const box = boxRef.current
+    if (!started || !box || typeof IntersectionObserver === 'undefined') return
+    const observer = new IntersectionObserver((entries) => {
+      const el = videoRef.current
+      if (!el || entries.some((entry) => entry.isIntersecting)) return
+      if (document.fullscreenElement === el) return
+      resumeAtRef.current = el.currentTime || resumeAtRef.current
+      el.pause()
+      el.removeAttribute('src')
+      el.load()
+      setStarted(false)
+    })
+    observer.observe(box)
+    return () => observer.disconnect()
+  }, [started])
+
+  // Leaving the page (or a different video) aborts any download still running
+  useEffect(() => {
+    const el = videoRef.current
+    return () => {
+      if (!el) return
+      el.pause()
+      el.removeAttribute('src')
+      el.load()
+    }
+  }, [])
 
   return (
     <div id='unit-video' className='mt-4 scroll-mt-24'>
       <div
+        ref={setBox}
         className='relative mx-auto max-h-[min(70vh,640px)] w-full overflow-hidden rounded-[1.25rem] bg-black ring-1 ring-black/[0.03]'
         style={{ aspectRatio }}
       >
         <video
           ref={videoRef}
-          src={video.url}
-          poster={video.posterUrl ?? undefined}
+          poster={nearScreen ? video.posterUrl ?? undefined : undefined}
           controls={started}
           playsInline
           preload='none'

@@ -3,6 +3,7 @@
 import Link from 'next/link'
 import { useMemo } from 'react'
 
+import { useGalleryWindow } from '@hooks/useGalleryWindow'
 import { usePagedGallery } from '@hooks/usePagedGallery'
 import { cn } from '@lib'
 import { useT } from '@lib/i18n/client'
@@ -30,6 +31,8 @@ export function FoodDetailHeroCarousel({
     looping,
     pointerHandlers,
   } = usePagedGallery(count, undefined, { loop: true })
+  // Only the shown photo ± 1 (and ones already seen) load, not every photo of the post at once
+  const shouldLoadSlide = useGalleryWindow(activeIndex, count, slides.map((slide) => slide.id).join('|'), { wrap: true })
 
   // [마지막 클론, ...원본, 첫 클론] — 끝에서 더 넘기면 처음으로 이어짐
   const trackSlides = useMemo(() => {
@@ -86,13 +89,16 @@ export function FoodDetailHeroCarousel({
               className='relative aspect-[4/3] w-full min-w-full max-w-full shrink-0 grow-0 basis-full snap-start snap-always bg-[#e8eaee]'
               aria-hidden={logicalIndex !== activeIndex}
             >
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src={slide.imageUrl}
-                alt={slide.label || ''}
-                draggable={false}
-                className='pointer-events-none h-full w-full select-none object-cover'
-              />
+              {shouldLoadSlide(logicalIndex) ? (
+                // eslint-disable-next-line @next/next/no-img-element
+                <img
+                  src={slide.imageUrl}
+                  alt={slide.label || ''}
+                  draggable={false}
+                  decoding='async'
+                  className='pointer-events-none h-full w-full select-none object-cover'
+                />
+              ) : null}
             </div>
           )
         })}
