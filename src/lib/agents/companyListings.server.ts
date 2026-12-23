@@ -33,7 +33,8 @@ const isCompanyListing = (l: { listedBy?: { source?: string | null; email?: stri
 export async function listCompanyListings(uid: string): Promise<CompanyListing[]> {
   const email = await ownerEmail(uid)
   if (!email) return []
-  const mine = (await listAllStoredHousingListings()).filter((l) => isCompanyListing(l, email))
+  // fresh: the author sees their own edits / ERP changes at once, whichever server answers (the feed's cache is 5 min)
+  const mine = (await listAllStoredHousingListings({ fresh: true })).filter((l) => isCompanyListing(l, email))
   const disclosed = withMisaengDisclosure(mine, await getBrokerageSettings(), await agentPhotosForListings(mine))
   return disclosed.map((listing) => ({ status: listing.status === 'closed' ? 'closed' : 'open', listing }))
 }

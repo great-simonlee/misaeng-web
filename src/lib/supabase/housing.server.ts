@@ -78,11 +78,15 @@ async function fetchListingJson(bucket: string, objectPath: string) {
 /** Storage object list page size (its maximum) */
 const STORAGE_LIST_PAGE = 1000
 /**
- * Every listing file (open and closed), read once per 30 s per server: listings are written by the ERP (not here), so
- * a short cache keeps new ones showing up quickly without reading every listing file on each request. The housing
- * feed uses the open ones; the agents' building lookup (src/lib/agents/buildingLookup.server.ts) uses all of them.
+ * Every listing file (open and closed), read once per 5 min per server (owner 2026-12-23, egress guard: was 30 s, and
+ * each reload downloads every listing JSON with the service key — uncached Supabase egress that grows with the number of
+ * listings × reloads). Concurrent misses share one load (TtlCache keeps the in-flight promise), failures are not
+ * cached. Listings are written by the ERP (shows up here within 5 min; the detail page reads its file directly, so it
+ * is always current) and by writeRawHousingListing below (patches this server's copy at once). The housing feed uses
+ * the open ones; the agents' building lookup (src/lib/agents/buildingLookup.server.ts) uses all of them.
  */
-const housingCache = new TtlCache<HousingListing[]>(30_000, 1)
+export const HOUSING_LIST_TTL_MS = 5 * 60_000
+const housingCache = new TtlCache<HousingListing[]>(HOUSING_LIST_TTL_MS, 1)
 
 async function loadAllHousingListings(): Promise<HousingListing[]> {
   const bucket = await resolveBucket()
@@ -115,9 +119,14 @@ async function loadAllHousingListings(): Promise<HousingListing[]> {
   return listings.sort((a, b) => b.createdAt - a.createdAt)
 }
 
-/** Every stored listing, open and closed (newest first). [] when storage is not set up or the read fails. */
-export async function listAllStoredHousingListings(): Promise<HousingListing[]> {
+/**
+ * Every stored listing, open and closed (newest first). [] when storage is not set up or the read fails.
+ * `fresh`: skip this server's cached copy (and refresh it) — only for a listing's own author (agents' company listings,
+ * a handful of signed-in agents), so they see an ERP change at once; never for public feeds.
+ */
+export async function listAllStoredHousingListings({ fresh = false }: { fresh?: boolean } = {}): Promise<HousingListing[]> {
   if (!isHousingStorageConfigured()) return []
+  if (fresh) housingCache.delete('all')
   return housingCache.get('all', loadAllHousingListings).catch(() => [] as HousingListing[])
 }
 
@@ -154,7 +163,12 @@ export async function writeRawHousingListing(bucket: string, raw: Record<string,
     body: JSON.stringify(raw),
   })
   if (!res?.ok) throw new Error(`Could not save listing ${id}.`)
-  housingCache.clear()
+  // Put the saved listing into this server's cached list right away (no full reload of every file after each edit)
+  const saved = normalizeHousingListing(raw)
+  housingCache.patch('all', (list) => {
+    const rest = list.filter((listing) => listing.id !== id)
+    return saved ? [saved, ...rest].sort((a, b) => b.createdAt - a.createdAt) : rest
+  })
 }
 
 export async function getStoredHousingListing(
