@@ -505,7 +505,6 @@ export function HousingDetailScreen({ postId }: HousingDetailScreenProps) {
             {unitVideo ? (
               <HousingVideoPlayer
                 video={unitVideo.video}
-                caption={unitVideo.shared ? t('card.sameLayoutVideo') : null}
                 playLabel={t('detail.playVideo')}
               />
             ) : null}
@@ -906,11 +905,9 @@ function formatVideoDuration(seconds: number): string {
  */
 function HousingVideoPlayer({
   video,
-  caption,
   playLabel,
 }: {
   video: HousingUnitVideo
-  caption: string | null
   playLabel: string
 }) {
   const videoRef = useRef<HTMLVideoElement>(null)
@@ -925,9 +922,6 @@ function HousingVideoPlayer({
 
   return (
     <div id='unit-video' className='mt-4 scroll-mt-24'>
-      {caption ? (
-        <p className='mb-2 text-[12px] font-medium text-[var(--muted)]'>{caption}</p>
-      ) : null}
       <div
         className='relative mx-auto max-h-[min(70vh,640px)] w-full overflow-hidden rounded-[1.25rem] bg-black ring-1 ring-black/[0.03]'
         style={{ aspectRatio }}
