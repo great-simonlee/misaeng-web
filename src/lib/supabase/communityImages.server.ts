@@ -81,6 +81,8 @@ export async function uploadCommunityImageToSupabase(args: {
         Authorization: `Bearer ${secretKey}`,
         'Content-Type': contentType,
         'x-upsert': 'true',
+        // 타임스탬프 + 랜덤 이름이라 덮어쓰지 않음 → 1년 캐시 (CDN/브라우저/앱이 매번 다시 받지 않게, owner 2026-12-23)
+        'cache-control': 'public, max-age=31536000, immutable',
       },
       body: buffer,
       signal: AbortSignal.timeout(45000),
