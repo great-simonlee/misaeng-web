@@ -5,6 +5,7 @@ import type {
   HousingPartWall,
   HousingRoomType,
   HousingUnitFeatures,
+  HousingUnitVideo,
 } from '@/types/nyc'
 import { resolveCityId } from '@lib/constants/cities'
 import { normalizeErpRoomType } from './listing'
@@ -177,6 +178,26 @@ function asStringArray(value: unknown): string[] {
     .filter(Boolean)
 }
 
+function asPositiveNumber(value: unknown): number | null {
+  const n = typeof value === 'number' ? value : Number(value)
+  return Number.isFinite(n) && n > 0 ? n : null
+}
+
+/** ERP unit video ({ url, posterUrl, width, height, duration }); no url = no video */
+export function normalizeUnitVideo(value: unknown): HousingUnitVideo | null {
+  if (!value || typeof value !== 'object' || Array.isArray(value)) return null
+  const raw = value as Record<string, unknown>
+  const url = String(raw.url || '').trim()
+  if (!url) return null
+  return {
+    url,
+    posterUrl: String(raw.posterUrl || '').trim() || null,
+    width: asPositiveNumber(raw.width),
+    height: asPositiveNumber(raw.height),
+    duration: asPositiveNumber(raw.duration),
+  }
+}
+
 export function normalizeHousingListing(raw: unknown): HousingListing | null {
   if (!raw || typeof raw !== 'object') return null
   const data = raw as Record<string, unknown>
@@ -301,6 +322,7 @@ export function normalizeHousingListing(raw: unknown): HousingListing | null {
         return out
       })(),
       youtubeUrl: String(unitRaw.youtubeUrl || '').trim() || null,
+      video: normalizeUnitVideo(unitRaw.video),
       sharedMedia: (() => {
         // Same-layout unit's photos (ERP, owner 12-09): only for a listing with no photos of its own; the source unit
         // (top-level sharedMediaFrom) stays in the ERP
@@ -309,7 +331,8 @@ export function normalizeHousingListing(raw: unknown): HousingListing | null {
         const shared = raw as Record<string, unknown>
         const images = asStringArray(shared.images)
         const youtubeUrl = String(shared.youtubeUrl || '').trim() || null
-        return images.length > 0 || youtubeUrl ? { images, youtubeUrl } : null
+        const video = normalizeUnitVideo(shared.video)
+        return images.length > 0 || youtubeUrl || video ? { images, youtubeUrl, video } : null
       })(),
       listingUrl: String(unitRaw.listingUrl || '').trim() || null,
       unitType: UNIT_TYPES.has(unitType)

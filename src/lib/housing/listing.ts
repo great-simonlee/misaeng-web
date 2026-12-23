@@ -9,6 +9,7 @@ import type {
   HousingUnitFeatures,
   HousingUnitPromotion,
   HousingUnitType,
+  HousingUnitVideo,
 } from '@/types/nyc'
 
 /** ERP 룸 타입 라벨 → 내부 enum */
@@ -138,6 +139,18 @@ export function getListingYoutubeUrl(listing: HousingListing): string | null {
 export function getListingSharedYoutubeUrl(listing: HousingListing): string | null {
   if (listing.unit.youtubeUrl || listingHasOwnPhotos(listing)) return null
   return listing.unit.sharedMedia?.youtubeUrl ?? null
+}
+
+/**
+ * 유닛 영상 (owner 12-23): 자기 영상, 없으면 같은 레이아웃 유닛 영상 — 공유 규칙은 유튜브와 같다
+ * (자기 유튜브·사진이 있으면 빌려 오지 않는다). 있으면 유튜브 대신 보여준다
+ */
+export function getListingVideo(listing: HousingListing): { video: HousingUnitVideo; shared: boolean } | null {
+  const own = listing.unit.video
+  if (own?.url) return { video: own, shared: false }
+  if (listing.unit.youtubeUrl || listingHasOwnPhotos(listing)) return null
+  const shared = listing.unit.sharedMedia?.video
+  return shared?.url ? { video: shared, shared: true } : null
 }
 
 export function getListingLayoutImage(listing: HousingListing): string | null {

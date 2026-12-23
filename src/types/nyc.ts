@@ -139,6 +139,8 @@ export interface HousingUnit {
   /** 룸 타입별 레이아웃 이미지 URL */
   roomLayouts?: Partial<Record<HousingRoomType, string>>
   youtubeUrl?: string | null
+  /** 우리 스토리지(Supabase)의 유닛 영상 (ERP, owner 12-23). 있으면 유튜브보다 먼저 보여준다 */
+  video?: HousingUnitVideo | null
   /**
    * 같은 레이아웃 그룹의 다른 유닛 사진·영상 (ERP, owner 12-09). 자기 사진이 없을 때만 있다.
    * 앱·웹은 "같은 레이아웃 유닛 사진"으로만 표시하고 어느 유닛인지는 보여주지 않는다
@@ -155,6 +157,17 @@ export interface HousingUnit {
 export interface HousingSharedMedia {
   images: string[]
   youtubeUrl: string | null
+  video?: HousingUnitVideo | null
+}
+
+/** 유닛 영상 — MP4 (H.264/AAC, 긴 변 1280) + 첫 프레임 포스터 JPEG */
+export interface HousingUnitVideo {
+  url: string
+  posterUrl: string | null
+  width: number | null
+  height: number | null
+  /** 초 */
+  duration: number | null
 }
 
 /** ERP units.rooms[] 원소 */

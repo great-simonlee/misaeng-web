@@ -43,6 +43,7 @@ import {
 import { BRAND_CONFIG } from '@lib/brand'
 import {
   getUnitLaundry,
+  getListingVideo,
   listingHasOwnPhotos,
   listingUsesSharedPhotos,
   translateHousingFeatureLabels,
@@ -53,7 +54,7 @@ import { fetchHousingListing, shouldUnoptimizeHousingImage } from '@lib/housing/
 import { TranslationNotice, useTranslatedContent } from '@widgets/TranslationNotice'
 import { KAKAO_INQUIRY_URL } from '@lib/constants/nyc'
 import { cn } from '@lib'
-import type { HousingListing } from '@/types/nyc'
+import type { HousingListing, HousingUnitVideo } from '@/types/nyc'
 import { EmptyState } from '@widgets/nyc/EmptyState'
 import { PerkBadge } from '@widgets/nyc/HousingPostCard'
 import { HousingRoommateIntro } from '@widgets/nyc/HousingRoommateIntro'
@@ -267,7 +268,9 @@ export function HousingDetailScreen({ postId }: HousingDetailScreenProps) {
   const unitRent = getListingUnitRent(listing)
   const unitNet = getListingUnitNet(listing)
   const availableDate = getListingAvailableDate(listing)
-  const youtubeUrl = getListingYoutubeUrl(listing)
+  // 우리 스토리지 영상이 유튜브보다 먼저 (owner 12-23). 유튜브는 영상이 없을 때만
+  const unitVideo = getListingVideo(listing)
+  const youtubeUrl = unitVideo ? null : getListingYoutubeUrl(listing)
   const layoutIndex = getListingLayoutImageIndex(listing)
   // 평면도·룸 레이아웃은 잘리지 않게 흰 배경에 contain. 사진이 없으면 갤러리 아래 안내 문구
   const photoSet = new Set(getListingDisplayPhotos(listing))
@@ -394,7 +397,16 @@ export function HousingDetailScreen({ postId }: HousingDetailScreenProps) {
                     {t('detail.layout')}
                   </button>
                 ) : null}
-                {youtubeUrl ? (
+                {unitVideo ? (
+                  <button
+                    type='button'
+                    onClick={() => document.getElementById('unit-video')?.scrollIntoView({ behavior: 'smooth', block: 'center' })}
+                    className='inline-flex items-center gap-1 rounded-full bg-black/55 px-2.5 py-1 text-[11px] font-medium text-white touch-manipulation transition hover:bg-black/70'
+                  >
+                    <PlayIcon className='size-3 shrink-0' />
+                    {t('detail.watchVideo')}
+                  </button>
+                ) : youtubeUrl ? (
                   <a
                     href={youtubeUrl}
                     target='_blank'
@@ -489,6 +501,14 @@ export function HousingDetailScreen({ postId }: HousingDetailScreenProps) {
                 )}
               </div>
             )}
+
+            {unitVideo ? (
+              <HousingVideoPlayer
+                video={unitVideo.video}
+                caption={unitVideo.shared ? t('card.sameLayoutVideo') : null}
+                playLabel={t('detail.playVideo')}
+              />
+            ) : null}
 
             {!hasOwnPhotos && !sharedPhotos ? (
               <p className='mt-3 flex items-start gap-1.5 rounded-xl bg-[#f4f5f7] px-3.5 py-2.5 text-[13px] leading-relaxed text-[var(--muted)]'>
@@ -871,6 +891,82 @@ function ChevronIcon({ className }: { className?: string }) {
       aria-hidden
     >
       <path strokeLinecap='round' strokeLinejoin='round' d='M9 5l7 7-7 7' />
+    </svg>
+  )
+}
+
+function formatVideoDuration(seconds: number): string {
+  const total = Math.max(1, Math.round(seconds))
+  return `${Math.floor(total / 60)}:${String(total % 60).padStart(2, '0')}`
+}
+
+/**
+ * 유닛 영상 (owner 12-23): 포스터 + 재생 버튼, 누르면 그 자리에서 재생. 자동 재생·미리 받기 없음
+ * (preload='none' — 누르기 전엔 포스터만 받는다)
+ */
+function HousingVideoPlayer({
+  video,
+  caption,
+  playLabel,
+}: {
+  video: HousingUnitVideo
+  caption: string | null
+  playLabel: string
+}) {
+  const videoRef = useRef<HTMLVideoElement>(null)
+  const [started, setStarted] = useState(false)
+  const aspectRatio = video.width && video.height ? `${video.width} / ${video.height}` : '16 / 9'
+
+  const start = () => {
+    setStarted(true)
+    // 클릭 핸들러 안에서 바로 play() — iOS Safari는 사용자 제스처 밖의 재생을 막는다
+    void videoRef.current?.play().catch(() => {})
+  }
+
+  return (
+    <div id='unit-video' className='mt-4 scroll-mt-24'>
+      {caption ? (
+        <p className='mb-2 text-[12px] font-medium text-[var(--muted)]'>{caption}</p>
+      ) : null}
+      <div
+        className='relative mx-auto max-h-[min(70vh,640px)] w-full overflow-hidden rounded-[1.25rem] bg-black ring-1 ring-black/[0.03]'
+        style={{ aspectRatio }}
+      >
+        <video
+          ref={videoRef}
+          src={video.url}
+          poster={video.posterUrl ?? undefined}
+          controls={started}
+          playsInline
+          preload='none'
+          className='h-full w-full object-contain'
+        />
+        {!started ? (
+          <button
+            type='button'
+            onClick={start}
+            aria-label={playLabel}
+            className='absolute inset-0 flex items-center justify-center touch-manipulation'
+          >
+            <span className='inline-flex size-14 items-center justify-center rounded-full bg-black/55 text-white shadow-md transition hover:bg-black/70 sm:size-16'>
+              <PlayIcon className='ml-0.5 size-6 sm:size-7' />
+            </span>
+            {video.duration ? (
+              <span className='absolute bottom-3 right-3 rounded-full bg-black/55 px-2.5 py-1 text-[11px] font-medium tabular-nums text-white sm:bottom-4 sm:right-4'>
+                {formatVideoDuration(video.duration)}
+              </span>
+            ) : null}
+          </button>
+        ) : null}
+      </div>
+    </div>
+  )
+}
+
+function PlayIcon({ className }: { className?: string }) {
+  return (
+    <svg viewBox='0 0 24 24' fill='currentColor' className={className} aria-hidden>
+      <path d='M8 5.5v13a1 1 0 0 0 1.52.85l10.4-6.5a1 1 0 0 0 0-1.7L9.52 4.65A1 1 0 0 0 8 5.5z' />
     </svg>
   )
 }
