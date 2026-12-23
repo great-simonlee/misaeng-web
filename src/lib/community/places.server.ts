@@ -577,29 +577,3 @@ async function detailsNominatim(
 export function googleMapsEmbedSrc(lat: number, lng: number) {
   return `https://maps.google.com/maps?q=${encodeURIComponent(`${lat},${lng}`)}&z=16&hl=ko&output=embed&iwloc=near`
 }
-
-/** 상호작용 없는 정적 지도 이미지 URL (서버에서 키 포함 가능) */
-export function buildStaticMapUrl(
-  lat: number,
-  lng: number,
-  width = 640,
-  height = 360,
-) {
-  const key = getGoogleMapsApiKey()
-  if (key) {
-    recordUsage(USAGE_METRICS.staticMap)
-    const url = new URL('https://maps.googleapis.com/maps/api/staticmap')
-    url.searchParams.set('center', `${lat},${lng}`)
-    url.searchParams.set('zoom', '16')
-    url.searchParams.set('size', `${width}x${height}`)
-    url.searchParams.set('scale', '2')
-    url.searchParams.set('maptype', 'roadmap')
-    url.searchParams.set('markers', `color:0xF64310|${lat},${lng}`)
-    url.searchParams.set('key', key)
-    return { type: 'google' as const, url: url.toString() }
-  }
-  return {
-    type: 'osm' as const,
-    url: `https://staticmap.openstreetmap.de/staticmap.php?center=${lat},${lng}&zoom=15&size=${width}x${height}&maptype=mapnik&markers=${lat},${lng},red-pushpin`,
-  }
-}
