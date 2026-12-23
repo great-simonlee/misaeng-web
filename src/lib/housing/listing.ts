@@ -798,3 +798,14 @@ export function translateListingCardBadges(
     return { key: badge.key, label: t(`perks.${badge.key}`) }
   })
 }
+
+/**
+ * Misaeng 로고 워터마크 (owner 2026-12-23): Misaeng 자체(ERP·스태프가 올린) 매물만. 라이센스 에이전트 매물
+ * (misaeng_listings → agentListing, listedBy.source 'agent', id 'agent-…')은 에이전트 사진이라 찍지 않는다.
+ * 회원이 올린 룸메이트 글은 다른 보드(roommates)라 여기 오지 않는다. 사내 에이전트가 손보는 "회사 매물"은 ERP 매물이라 찍는다.
+ */
+export function listingGetsMisaengWatermark(listing: Pick<HousingListing, 'id' | 'agentListing' | 'listedBy'>): boolean {
+  if (listing.agentListing) return false
+  if (listing.listedBy?.source === 'agent') return false
+  return !String(listing.id || '').startsWith('agent-')
+}

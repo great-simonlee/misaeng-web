@@ -44,6 +44,7 @@ import { BRAND_CONFIG } from '@lib/brand'
 import {
   getUnitLaundry,
   getListingVideo,
+  listingGetsMisaengWatermark,
   listingHasOwnPhotos,
   listingUsesSharedPhotos,
   translateHousingFeatureLabels,
@@ -78,7 +79,7 @@ import {
   BoardPageShell,
   BoardSurface,
 } from '@widgets/nyc/BoardPageShell'
-import { HousingPricePair, LoadingState, PullToRefresh, SchoolBadge } from '@components'
+import { HousingPricePair, LoadingState, MediaWatermark, PullToRefresh, SchoolBadge } from '@components'
 import { useTrackView } from '@lib/analytics/useTrackView'
 
 interface HousingDetailScreenProps {
@@ -277,6 +278,8 @@ export function HousingDetailScreen({ postId }: HousingDetailScreenProps) {
   const hasOwnPhotos = listingHasOwnPhotos(listing)
   // 같은 레이아웃 유닛 사진·영상 (owner 12-09): 어느 유닛인지는 보여주지 않는다
   const sharedPhotos = listingUsesSharedPhotos(listing)
+  // Misaeng 로고 워터마크 (owner 12-23): 자체(ERP) 매물의 사진·영상만, 화면에만 얹는다 — 에이전트 매물은 없음
+  const watermark = listingGetsMisaengWatermark(listing)
   const amenityLabels = translateHousingFeatureLabels(
     listing.property.amenities,
     HOUSING_AMENITY_LABELS,
@@ -343,6 +346,7 @@ export function HousingDetailScreen({ postId }: HousingDetailScreenProps) {
                         className={photoSet.has(src) ? 'object-cover' : 'object-contain p-4 sm:p-6'}
                         sizes='(max-width: 1024px) 100vw, 55vw'
                       />
+                      {watermark && photoSet.has(src) ? <MediaWatermark /> : null}
                     </div>
                   ))}
                 </div>
@@ -381,7 +385,13 @@ export function HousingDetailScreen({ postId }: HousingDetailScreenProps) {
                 </>
               )}
 
-              <div className='absolute bottom-3 right-3 z-10 flex max-w-[calc(100%-1.5rem)] flex-wrap items-center justify-end gap-1.5 sm:bottom-4 sm:right-4'>
+              {/* 워터마크가 오른쪽 아래를 쓰는 매물은 칩을 왼쪽 아래로 */}
+              <div
+                className={cn(
+                  'absolute bottom-3 z-10 flex max-w-[calc(100%-1.5rem)] flex-wrap items-center gap-1.5 sm:bottom-4',
+                  watermark ? 'left-3 justify-start sm:left-4' : 'right-3 justify-end sm:right-4',
+                )}
+              >
                 {layoutIndex != null ? (
                   <button
                     type='button'
@@ -506,6 +516,7 @@ export function HousingDetailScreen({ postId }: HousingDetailScreenProps) {
               <HousingVideoPlayer
                 video={unitVideo.video}
                 playLabel={t('detail.playVideo')}
+                watermark={watermark}
               />
             ) : null}
 
@@ -906,13 +917,18 @@ function formatVideoDuration(seconds: number): string {
 function HousingVideoPlayer({
   video,
   playLabel,
+  watermark,
 }: {
   video: HousingUnitVideo
   playLabel: string
+  watermark: boolean
 }) {
   const videoRef = useRef<HTMLVideoElement>(null)
   const [started, setStarted] = useState(false)
   const aspectRatio = video.width && video.height ? `${video.width} / ${video.height}` : '16 / 9'
+  // 박스가 max-h에 걸리면 영상이 좌우로 레터박스 → 워터마크는 실제 영상 영역 기준. 크기 정보가 없으면 메타데이터에서
+  const [metaAspect, setMetaAspect] = useState<number | null>(null)
+  const videoAspect = video.width && video.height ? video.width / video.height : metaAspect
 
   const start = () => {
     setStarted(true)
@@ -933,8 +949,14 @@ function HousingVideoPlayer({
           controls={started}
           playsInline
           preload='none'
+          onLoadedMetadata={(e) => {
+            const el = e.currentTarget
+            if (el.videoWidth && el.videoHeight) setMetaAspect(el.videoWidth / el.videoHeight)
+          }}
           className='h-full w-full object-contain'
         />
+        {/* 재생 중엔 네이티브 컨트롤 바 위로 올린다. 네이티브 전체 화면에는 얹을 수 없다 (브라우저 한계) */}
+        {watermark ? <MediaWatermark aspect={videoAspect} lift={started ? 44 : 0} /> : null}
         {!started ? (
           <button
             type='button'
@@ -946,7 +968,12 @@ function HousingVideoPlayer({
               <PlayIcon className='ml-0.5 size-6 sm:size-7' />
             </span>
             {video.duration ? (
-              <span className='absolute bottom-3 right-3 rounded-full bg-black/55 px-2.5 py-1 text-[11px] font-medium tabular-nums text-white sm:bottom-4 sm:right-4'>
+              <span
+                className={cn(
+                  'absolute bottom-3 rounded-full bg-black/55 px-2.5 py-1 text-[11px] font-medium tabular-nums text-white sm:bottom-4',
+                  watermark ? 'left-3 sm:left-4' : 'right-3 sm:right-4',
+                )}
+              >
                 {formatVideoDuration(video.duration)}
               </span>
             ) : null}
