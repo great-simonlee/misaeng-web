@@ -81,11 +81,16 @@ export async function emailUserOfUnreadReply(row: ConversationRow) {
   return true
 }
 
-/** New housing lead / 문의 / 건의 → mail to info@ (spec §14). */
-export async function notifyTeamOfNewConversation(row: ConversationRow, firstMessage: string) {
+/**
+ * New housing lead / 문의 / 건의 → mail to info@ (spec §14).
+ * `extra.roommate`: the member wants to live with a waiting roommate on the listing (owner 2026-12-23) — a line in
+ * the mail, and the subject says so (also for an open chat that continued with a newly picked roommate).
+ */
+export async function notifyTeamOfNewConversation(row: ConversationRow, firstMessage: string, extra?: { roommate?: string | null }) {
   if (!isEmailConfigured()) return
-  const kind = row.kind === 'housing' ? 'Housing lead' : row.kind === 'suggestion' ? 'Suggestion' : 'Inquiry'
-  const lines = teamMailLines(row, kind)
+  const kind =
+    row.kind === 'housing' ? (extra?.roommate ? 'Roommate lead' : 'Housing lead') : row.kind === 'suggestion' ? 'Suggestion' : 'Inquiry'
+  const lines = [...teamMailLines(row, kind), ...(extra?.roommate ? [extra.roommate] : [])]
   const mail = noticeEmail({
     title: `[Misaeng] New ${kind.toLowerCase()}`,
     lines,

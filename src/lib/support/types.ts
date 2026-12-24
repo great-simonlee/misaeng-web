@@ -1,3 +1,5 @@
+import type { WaitingRoommateRef } from './roommateInquiry'
+
 export type SupportKind = 'housing' | 'question' | 'suggestion'
 export type SupportStatus = 'open' | 'waiting_user' | 'closed'
 export type SupportSender = 'user' | 'staff' | 'system'
@@ -71,6 +73,8 @@ export type ListingSnapshot = {
   unitId?: string | null
   /** The waiting roommate the member asked about (opaque ERP client hash, owner 2026-12-23) */
   waitingRoommateId?: string | null
+  /** That roommate's public profile + English summary for staff, resolved on the server (support/roommateInquiry.ts) */
+  waitingRoommate?: WaitingRoommateRef | null
 }
 
 /** Housing first-inquiry form (spec §4.1 + §15). Option values are keys; texts live in i18n. */

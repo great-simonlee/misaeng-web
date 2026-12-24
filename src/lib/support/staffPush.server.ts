@@ -173,6 +173,8 @@ export function housingLeadPush(input: {
   listingTitle?: string | null
   profile?: HousingProfile | null
   message: string
+  /** "Waiting roommate: 🇰🇷 Korea · Female · Student · NYU …" — the member picked one on the listing (owner 2026-12-23) */
+  roommate?: string | null
 }): Pick<StaffPush, 'title' | 'subtitle' | 'body'> {
   const p = input.profile ?? {}
   const who = p.occupation === 'student' ? `Student${p.school ? ` (${p.school})` : ''}` : p.occupation === 'worker' ? 'Worker' : ''
@@ -185,8 +187,8 @@ export function housingLeadPush(input: {
   const facts = [budget, room, people].filter(Boolean).join(' · ')
   const quote = pushPreview(input.message, 120)
   return {
-    title: `🏠 New lead${input.listingTitle ? ` · ${input.listingTitle}` : ''}`,
+    title: `${input.roommate ? '🧑‍🤝‍🧑 New roommate lead' : '🏠 New lead'}${input.listingTitle ? ` · ${input.listingTitle}` : ''}`,
     subtitle: [input.userName || 'A user', who, moveIn ? `Move-in ${moveIn}` : ''].filter(Boolean).join(' · '),
-    body: [facts, quote ? `“${quote}”` : ''].filter(Boolean).join(' — '),
+    body: [input.roommate ?? '', facts, quote ? `“${quote}”` : ''].filter(Boolean).join(' — '),
   }
 }

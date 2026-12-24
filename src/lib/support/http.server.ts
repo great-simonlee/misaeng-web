@@ -59,6 +59,11 @@ export function toUserConversation(row: ConversationRow, staffCards?: Map<string
   }
 }
 
+/** What the member sees of a thread: `system` lines are staff-only notes (e.g. the waiting roommate info line). */
+export function memberMessages<T extends Pick<MessageRow, 'sender_type'>>(messages: T[]): T[] {
+  return messages.filter((m) => m.sender_type !== 'system')
+}
+
 export function toUserMessage(m: MessageRow, avatars?: Map<string, string>) {
   return {
     id: m.id,

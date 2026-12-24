@@ -3,7 +3,7 @@ import { accountSuspendedResponse } from '@lib/supabase/profile.server'
 import { isSupportBrandRow } from '@lib/support/brand'
 import { staffAvatars } from '@lib/support/staffAvatars.server'
 import { staffCardsFor } from '@lib/support/staffCard.server'
-import { supportErrorResponse, supportJson, toUserConversation, toUserMessage } from '@lib/support/http.server'
+import { memberMessages, supportErrorResponse, supportJson, toUserConversation, toUserMessage } from '@lib/support/http.server'
 import { addUserMessage, getConversation, listMessages, markUserRead } from '@lib/support/service.server'
 import { getSupportSettings, supportFeatureOn } from '@lib/support/settings.server'
 import { webChatRefusal } from '@lib/auth/appOnly.server'
@@ -26,7 +26,7 @@ export async function GET(request: Request, context: Context) {
     if (!row || row.user_uid !== user.uid || !isSupportBrandRow(row.brand)) return supportJson({ error: t('support.notFound') }, 404)
     const [messages, avatars, cards] = await Promise.all([listMessages(row.id, new URL(request.url).searchParams.get('after')), staffAvatars(), staffCardsFor([row])])
     await markUserRead(row)
-    return supportJson({ conversation: { ...toUserConversation(row, cards), unread: 0 }, messages: messages.map((m) => toUserMessage(m, avatars)) })
+    return supportJson({ conversation: { ...toUserConversation(row, cards), unread: 0 }, messages: memberMessages(messages).map((m) => toUserMessage(m, avatars)) })
   } catch (error) {
     return supportErrorResponse(t, error)
   }

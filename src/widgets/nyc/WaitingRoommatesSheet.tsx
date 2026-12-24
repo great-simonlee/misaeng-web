@@ -216,11 +216,14 @@ function foldIntro(probe: HTMLElement, text: string, more: string): string | nul
   const fits = (body: string, suffix: boolean) => {
     probe.textContent = body
     if (suffix) {
-      probe.append('… ')
-      const strong = document.createElement('span')
-      strong.className = 'font-semibold'
-      strong.textContent = more
-      probe.append(strong)
+      // Same shape as what is drawn: "…" + no-break space + the "더보기" button (an inline-block, which can wrap on its
+      // own), so the measured cut is never one that pushes "더보기" onto a 3rd line
+      probe.append('…\u00A0')
+      const button = document.createElement('button')
+      button.type = 'button'
+      button.className = 'font-semibold'
+      button.textContent = more
+      probe.append(button)
     }
     return probe.getBoundingClientRect().height <= max
   }
@@ -316,7 +319,7 @@ function WaitingRoommateCard({
             </p>
           ) : cut !== null ? (
             <p className={introClass}>
-              {cut}…{' '}
+              {cut}…{'\u00A0'}
               <button type='button' onClick={toggle(true)} className='font-semibold text-[var(--brand)]'>
                 {more}
               </button>

@@ -2,12 +2,15 @@ import { after } from 'next/server'
 
 import { markThreadRead } from '@lib/push/inbox.server'
 import { getStoredHousingListing } from '@lib/supabase/housing.server'
+import { loadWaitingRoommates } from '@lib/housing/waitingRoommates.server'
+import { listingCanHaveWaitingRoommates } from '@lib/housing/waitingRoommates'
 import { profileCommunitySpace } from '@lib/community/space'
 import { getSupabaseProfile } from '@lib/supabase/profile.server'
 
 import { SUPPORT_BRAND } from './brand'
 import { broadcastSignals, staffTopic, userTopic, type SupportSignal } from './realtime.server'
 import { redactSensitive } from './redact'
+import { resolveRoommateRef, roommateInfoLine, roommatePushLine, type WaitingRoommateRef } from './roommateInquiry'
 import { spaceAssigneeFor } from './routing'
 import { eq, inList, supportRest } from './rest.server'
 import { getSupportSettings, normalizeEmail, supportFeatureOn } from './settings.server'
@@ -275,6 +278,29 @@ export async function getHousingProfile(uid: string) {
   return rows?.[0] ?? null
 }
 
+/**
+ * The waiting roommate the member picked (owner 2026-12-23), resolved against the listing's private roommates object.
+ * A storage hiccup never blocks the inquiry: the id is kept and staff resolve it in the ERP.
+ */
+async function waitingRoommateRef(listingId: string | null, roommateId: string | null | undefined): Promise<WaitingRoommateRef | null> {
+  if (!roommateId || !listingId) return null
+  const stored = listingCanHaveWaitingRoommates(listingId) ? await loadWaitingRoommates(listingId).catch(() => null) : null
+  return resolveRoommateRef(roommateId, stored?.roommates)
+}
+
+/**
+ * Staff-only info line in the chat ("Wants to live with a waiting roommate: …"). Inserted directly (not through
+ * support_add_message): it must not count as unread, move the preview or change the status; the member APIs drop
+ * `system` lines, the ERP shows them as a centred note.
+ */
+async function addRoommateInfoLine(conversationId: string, ref: WaitingRoommateRef) {
+  await supportRest('support_messages', {
+    method: 'POST',
+    prefer: 'return=minimal',
+    body: JSON.stringify({ conversation_id: conversationId, sender_type: 'system', sender_display: 'Misaeng', body: roommateInfoLine(ref) }),
+  }).catch((error) => console.error('Support roommate info line failed:', error))
+}
+
 /** Housing chat from a listing. An open chat about the same listing continues instead of starting a second one. */
 export async function startHousingConversation(input: {
   user: StartUser
@@ -300,21 +326,31 @@ export async function startHousingConversation(input: {
       `support_conversations?user_uid=${eq(input.user.uid)}&brand=${eq(SUPPORT_BRAND)}&kind=eq.housing&listing_id=${eq(input.listingId)}&status=neq.closed&select=*&order=created_at.desc&limit=1`,
     )
     if (existing?.[0]) {
-      if (input.roommateId) {
-        const snapshot = { ...(existing[0].listing_snapshot ?? {}), waitingRoommateId: input.roommateId }
-        await supportRest(`support_conversations?id=${eq(existing[0].id)}`, {
+      const row = existing[0]
+      // The chat continues: the newly picked roommate replaces the one on the snapshot, and staff get the info line,
+      // a lead-style alert and the team mail (a plain follow-up message would only reach the assignee as chat text).
+      const ref = await waitingRoommateRef(input.listingId, input.roommateId)
+      if (ref) {
+        const snapshot = { ...(row.listing_snapshot ?? {}), waitingRoommateId: ref.id, waitingRoommate: ref }
+        await supportRest(`support_conversations?id=${eq(row.id)}`, {
           method: 'PATCH',
           prefer: 'return=minimal',
           body: JSON.stringify({ listing_snapshot: snapshot }),
         }).catch((error) => console.error('Support roommate ref failed:', error))
-        await logEvent(existing[0].id, 'waiting_roommate', 'user', { roommateId: input.roommateId })
+        await logEvent(row.id, 'waiting_roommate', 'user', { roommateId: ref.id, summary: ref.summary, found: ref.found })
+        await addRoommateInfoLine(row.id, ref)
       }
-      await addUserMessage(input.user, existing[0], text, redactions, true)
-      return { conversation: (await getConversation(existing[0].id))!, created: false }
+      await addUserMessage(input.user, { ...row, listing_snapshot: ref ? { ...(row.listing_snapshot ?? {}), waitingRoommateId: ref.id, waitingRoommate: ref } : row.listing_snapshot }, text, redactions, true, ref
+        ? { settings, ref }
+        : undefined)
+      const conversation = (await getConversation(row.id))!
+      if (ref) runAfter(() => notifyTeamOfNewConversation(conversation, text, { roommate: roommatePushLine(ref) }))
+      return { conversation, created: false }
     }
   }
 
   const listing = input.listingId ? await getStoredHousingListing(input.listingId).catch(() => null) : null
+  const roommate = await waitingRoommateRef(input.listingId, input.roommateId)
   const assignee = await pickHousingAssignee(input.user.uid)
   const now = new Date().toISOString()
   const userName = input.profile.name?.trim() || (await displayNameFor(input.user.uid, input.user.displayName))
@@ -329,15 +365,14 @@ export async function startHousingConversation(input: {
       user_email: input.user.email,
       user_name: userName,
       listing_id: input.listingId,
-      listing_snapshot: (() => {
-        const snapshot = listingSnapshotFrom(listing)
-        return input.roommateId ? { ...(snapshot ?? {}), waitingRoommateId: input.roommateId } : snapshot
-      })(),
+      listing_snapshot: roommate ? { ...(listingSnapshotFrom(listing) ?? {}), waitingRoommateId: roommate.id, waitingRoommate: roommate } : listingSnapshotFrom(listing),
       housing_snapshot: input.profile,
       assignee_email: assignee.email,
       assigned_at: now,
     }),
   })
+  // The roommate line first: staff read "wants to live with …" above the member's own words
+  if (roommate) await addRoommateInfoLine(row.id, roommate)
   await addMessage({
     conversationId: row.id,
     senderType: 'user',
@@ -347,7 +382,7 @@ export async function startHousingConversation(input: {
     redactions,
   })
   await logEvent(row.id, 'assign', 'system', { to: assignee.email, reason: assignee.reason })
-  if (input.roommateId) await logEvent(row.id, 'waiting_roommate', 'user', { roommateId: input.roommateId })
+  if (roommate) await logEvent(row.id, 'waiting_roommate', 'user', { roommateId: roommate.id, summary: roommate.summary, found: roommate.found })
   const conversation = (await getConversation(row.id))!
   runAfter(async () => {
     await Promise.all([
@@ -359,12 +394,13 @@ export async function startHousingConversation(input: {
           listingTitle: input.consult ? 'Expert consult (Housing tab)' : conversation.listing_snapshot?.title,
           profile: input.profile,
           message: text,
+          roommate: roommate ? roommatePushLine(roommate) : null,
         }),
         data: { type: 'support', conversationId: conversation.id },
         threadId: `support-${conversation.id}`,
         sound: 'lead',
       }),
-      notifyTeamOfNewConversation(conversation, text),
+      notifyTeamOfNewConversation(conversation, text, roommate ? { roommate: roommatePushLine(roommate) } : undefined),
     ])
   })
   return { conversation, created: true }
@@ -419,7 +455,18 @@ export async function startInquiry(input: {
   return conversation
 }
 
-export async function addUserMessage(user: StartUser, row: ConversationRow, body: string, redactions?: number, preCleaned = false) {
+/**
+ * `roommate` (a reused housing chat where the member just picked a waiting roommate, owner 2026-12-23): the alert goes
+ * out like a new lead — assignee, support admins and the Super Admin — with the roommate in it.
+ */
+export async function addUserMessage(
+  user: StartUser,
+  row: ConversationRow,
+  body: string,
+  redactions?: number,
+  preCleaned = false,
+  roommate?: { settings: Awaited<ReturnType<typeof getSupportSettings>>; ref: WaitingRoommateRef },
+) {
   let text = body
   let masked = redactions ?? 0
   if (!preCleaned) {
@@ -441,15 +488,24 @@ export async function addUserMessage(user: StartUser, row: ConversationRow, body
     const photo = (await getSupabaseProfile(row.user_uid).catch(() => null))?.photoURL?.trim()
     await Promise.all([
       signalConversation(row, 'message'),
-      // A message in an open conversation: just who and what (KakaoTalk style, no listing)
-      sendStaffPush([row.assignee_email], {
-        title: row.user_name || 'User',
-        body: pushPreview(text),
-        data: { type: row.kind === 'housing' ? 'support' : 'inquiry', conversationId: row.id },
-        threadId: `support-${row.id}`,
-        sound: 'message',
-        sender: { id: row.user_uid, name: row.user_name || 'User', avatarUrl: photo && /^https?:\/\//i.test(photo) ? photo : null },
-      }),
+      roommate
+        ? sendStaffPush([row.assignee_email, ...(roommate.settings.admins ?? []), SUPER_ADMIN_EMAIL], {
+            title: `🧑‍🤝‍🧑 Roommate interest${row.listing_snapshot?.title ? ` · ${row.listing_snapshot.title}` : ''}`,
+            subtitle: row.user_name || 'A user',
+            body: [roommatePushLine(roommate.ref), `“${pushPreview(text, 120)}”`].join(' — '),
+            data: { type: 'support', conversationId: row.id },
+            threadId: `support-${row.id}`,
+            sound: 'lead',
+          })
+        : // A message in an open conversation: just who and what (KakaoTalk style, no listing)
+          sendStaffPush([row.assignee_email], {
+            title: row.user_name || 'User',
+            body: pushPreview(text),
+            data: { type: row.kind === 'housing' ? 'support' : 'inquiry', conversationId: row.id },
+            threadId: `support-${row.id}`,
+            sound: 'message',
+            sender: { id: row.user_uid, name: row.user_name || 'User', avatarUrl: photo && /^https?:\/\//i.test(photo) ? photo : null },
+          }),
     ])
   })
   return message
