@@ -36,6 +36,7 @@ import type {
   HousingRoommateComposition,
 } from '@/types/nyc'
 import { PostLikeButton } from '@widgets/nyc/PostLikeButton'
+import { PeopleIcon } from '@widgets/nyc/PeopleIcon'
 
 interface HousingPostCardProps {
   listing: HousingListing
@@ -62,12 +63,14 @@ export function HousingPostCard({
   const availableDate = getListingAvailableDate(listing)
   const roomRows = sortHousingRooms(getPricedRooms(listing))
   const showOptionRows = shouldShowListingRoomRows(listing)
-  const badgeLabels = [
+  // Waiting roommates (owner 2026-12-23): the card reads a little highlighted (≈4.5% brand under the text) = app
+  const hasWaitingRoommates = (listing.unit.waitingRoommateCount ?? 0) > 0
+  const badgeLabels: { key: string; label: string; roommates?: boolean }[] = [
     ...(floorPlan ? [{ key: 'floor-plan-only', label: t('card.floorPlanOnly') }] : []),
     ...translateListingCardBadges(listing, getListingCardBadges(listing), t),
     // 룸메이트 대기 n명 (owner 2026-12-23): ERP waiting clients shown on this unit; only the count is public
     ...((listing.unit.waitingRoommateCount ?? 0) > 0
-      ? [{ key: 'waiting-roommates', label: t('waitingRoommates.chip', { count: listing.unit.waitingRoommateCount ?? 0 }) }]
+      ? [{ key: 'waiting-roommates', label: t('waitingRoommates.chip', { count: listing.unit.waitingRoommateCount ?? 0 }), roommates: true }]
       : []),
   ]
   const {
@@ -155,7 +158,7 @@ export function HousingPostCard({
         <div className='absolute inset-x-3 top-3 z-10 flex items-start justify-between gap-2 sm:inset-x-2.5 sm:top-2.5'>
           <div className='pointer-events-none flex min-w-0 flex-1 flex-wrap content-start gap-1'>
             {badgeLabels.map((badge) => (
-              <CardBadge key={badge.key} label={badge.label} size='sm' />
+              <CardBadge key={badge.key} label={badge.label} size='sm' roommates={badge.roommates} />
             ))}
           </div>
           <PostLikeButton kind='housing' id={listing.id} variant='overlay' />
@@ -180,7 +183,13 @@ export function HousingPostCard({
         )}
       </div>
 
-      <div className='flex flex-1 flex-col px-3.5 py-3.5 sm:px-3.5 sm:py-3'>
+      <div
+        className={
+          hasWaitingRoommates
+            ? 'flex flex-1 flex-col bg-[rgb(var(--brand-rgb)/0.045)] px-3.5 py-3.5 sm:px-3.5 sm:py-3'
+            : 'flex flex-1 flex-col px-3.5 py-3.5 sm:px-3.5 sm:py-3'
+        }
+      >
         <Link
           href={hrefForHousingListing(listing)}
           className='flex flex-col gap-1 touch-manipulation sm:gap-1'
@@ -369,18 +378,22 @@ function FemaleIcon({ className }: { className?: string }) {
 function CardBadge({
   label,
   size = 'md',
+  roommates = false,
 }: {
   label: string
   size?: 'sm' | 'md'
+  /** 룸메이트 대기 n명 (owner 2026-12-23): people icon + a light brand tint, same pill */
+  roommates?: boolean
 }) {
   return (
     <span
       className={
         size === 'sm'
-          ? 'inline-flex items-center rounded-full bg-white/95 px-2.5 py-1 text-[12px] font-semibold tracking-tight text-[var(--foreground)] shadow-[0_1px_2px_rgba(15,23,42,0.08),0_4px_10px_rgba(15,23,42,0.1)] backdrop-blur-sm sm:px-2 sm:py-0.5 sm:text-[11px]'
+          ? `inline-flex items-center gap-1 rounded-full ${roommates ? 'bg-[var(--brand-subtle)]/95' : 'bg-white/95'} px-2.5 py-1 text-[12px] font-semibold tracking-tight text-[var(--foreground)] shadow-[0_1px_2px_rgba(15,23,42,0.08),0_4px_10px_rgba(15,23,42,0.1)] backdrop-blur-sm sm:px-2 sm:py-0.5 sm:text-[11px]`
           : 'inline-flex items-center rounded-full bg-white px-3 py-1.5 text-[13px] font-semibold tracking-tight text-[var(--foreground)] shadow-[0_1px_2px_rgba(15,23,42,0.06),0_4px_12px_rgba(15,23,42,0.08)] ring-1 ring-black/[0.04]'
       }
     >
+      {roommates ? <PeopleIcon className='size-3 shrink-0 text-[var(--brand)]' /> : null}
       {label}
     </span>
   )
