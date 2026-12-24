@@ -4,6 +4,8 @@ import { useRouter } from 'next/navigation'
 import type { FormEvent } from 'react'
 import { useEffect, useMemo, useState } from 'react'
 import { LoadingState, PhotoUploadZone, TipTapEditor } from '@components'
+import { MbtiPicker } from '@components/MbtiPicker'
+import { normalizeMbti } from '@lib/constants/mbti'
 import { useCity, useCityPath } from '@hooks/useCity'
 import { useRequireAuth } from '@hooks/useRequireAuth'
 import { getErrorMessage, useToast } from '@hooks/useToast'
@@ -73,6 +75,8 @@ type RoommateWriteDraft = {
   moveInDate: string
   moveOutDate: string
   photoUrls: string[]
+  /** MBTI picked in the composer ('' = 선택 안 함); missing/null = not touched → the profile MBTI */
+  mbti?: string | null
 }
 
 /** 입력 칸 id (`roommate-field-<name>`) — 검증 실패 시 그 칸으로 스크롤 */
@@ -98,7 +102,7 @@ export function RoommateWriteScreen({
   const loginNext = editPostId
     ? href(`/${boardId}/${editPostId}/edit`)
     : href(`/${boardId}/new`)
-  const { user, profile, loading, isAuthenticated } = useRequireAuth(loginNext)
+  const { user, profile, loading, isAuthenticated, mergeStoredProfile } = useRequireAuth(loginNext)
   const { error: toastError, success } = useToast()
   const router = useRouter()
 
@@ -115,6 +119,12 @@ export function RoommateWriteScreen({
   const [moveInDate, setMoveInDate] = useState('')
   const [moveOutDate, setMoveOutDate] = useState('')
   const [photoUrls, setPhotoUrls] = useState<string[]>([])
+  /**
+   * 글쓴이 MBTI (owner 12-23): null = not touched → the post's own (edit) or the profile MBTI; '' = 선택 안 함.
+   * Saved on the post and written back to the profile MBTI by the server.
+   */
+  const [mbtiChoice, setMbtiChoice] = useState<string | null>(null)
+  const [editPostMbti, setEditPostMbti] = useState<string | null>(null)
   const [draftHydrated, setDraftHydrated] = useState(isEdit)
   const [draftSavedAt, setDraftSavedAt] = useState<number | null>(null)
   const [fieldErrors, setFieldErrors] = useState<
@@ -148,6 +158,7 @@ export function RoommateWriteScreen({
           ? stored.data.photoUrls.filter(Boolean).slice(0, ROOMMATE_GALLERY_MAX)
           : [],
       )
+      setMbtiChoice(typeof stored.data.mbti === 'string' ? stored.data.mbti : null)
       setDraftSavedAt(stored.savedAt)
     }
     setDraftHydrated(true)
@@ -162,6 +173,8 @@ export function RoommateWriteScreen({
     [intent],
   )
   const stayLength = getRoommateStayLength(moveInDate, moveOutDate)
+  const mbti =
+    normalizeMbti(mbtiChoice ?? editPostMbti ?? profile?.mbti ?? '') ?? ''
   const [previewCreatedAt] = useState(() => Date.now())
   /** 목록 카드 미리보기 — 유형과 제목이 있으면 */
   const previewPost = useMemo<RoommateCardPost | null>(() => {
@@ -179,6 +192,7 @@ export function RoommateWriteScreen({
       roommateBudgetMax: budget != null && Number.isFinite(budget) ? budget : null,
       roommateMoveInDate: moveInDate || null,
       roommateMoveOutDate: moveOutDate || null,
+      roommateMbti: mbti || null,
       galleryPhotos: photoUrls.map((imageUrl, index) => ({
         id: `preview_${index}`,
         imageUrl,
@@ -202,6 +216,7 @@ export function RoommateWriteScreen({
     location,
     moveInDate,
     moveOutDate,
+    mbti,
     photoUrls,
     profile?.nickname,
     profile?.photoURL,
@@ -283,6 +298,7 @@ export function RoommateWriteScreen({
         )
         setMoveInDate(post.roommateMoveInDate?.trim() || '')
         setMoveOutDate(post.roommateMoveOutDate?.trim() || '')
+        setEditPostMbti(post.roommateMbti ?? null)
         const photos = [
           ...(post.galleryPhotos ?? [])
             .map((item) => item.imageUrl?.trim())
@@ -437,6 +453,7 @@ export function RoommateWriteScreen({
           budgetValue != null ? Math.floor(budgetValue) : null,
         roommateMoveInDate: start || null,
         roommateMoveOutDate: end || null,
+        roommateMbti: mbti || null,
         thumbnailUrl: photoUrls[0] ?? null,
         galleryPhotos,
       }
@@ -456,6 +473,10 @@ export function RoommateWriteScreen({
 
       if (!isEdit && user.uid) {
         clearWriteDraft('roommate', city, user.uid)
+      }
+      // The server wrote the same MBTI to the profile — keep the signed-in profile in step without a reload
+      if ((normalizeMbti(profile?.mbti ?? '') ?? '') !== mbti) {
+        mergeStoredProfile({ mbti: mbti || null })
       }
       success(isEdit ? t('roommate.write.updated') : t('roommate.write.created'))
       router.push(hrefForCommunityPost(post, city))
@@ -489,6 +510,7 @@ export function RoommateWriteScreen({
           moveInDate,
           moveOutDate,
           photoUrls: photoUrls.slice(0, ROOMMATE_GALLERY_MAX),
+          mbti: mbtiChoice,
         },
       )
       setDraftSavedAt(savedAt)
@@ -778,6 +800,30 @@ export function RoommateWriteScreen({
                   : t('roommate.write.pickIntentHint')}
               </p>
             )}
+
+            {/* 글쓴이 MBTI (owner 12-23): the profile MBTI pre-filled; change / 선택 안 함 also updates the profile */}
+            <div className='mt-4 text-[13px] font-medium text-[var(--foreground)]'>
+              <p>{t('roommate.write.mbti.label')}</p>
+              <MbtiPicker value={mbti} onChange={(next) => setMbtiChoice(next)} allowClear>
+                {({ open, displayLabel, selected }) => (
+                  <button
+                    type='button'
+                    onClick={open}
+                    className={cn(inputClass, 'flex items-center justify-between gap-3 text-left touch-manipulation')}
+                  >
+                    <span className={cn('truncate', selected ? 'font-medium text-[var(--foreground)]' : 'font-normal text-[var(--muted)]')}>
+                      {selected ? displayLabel : tCommon('ui.mbti.clear')}
+                    </span>
+                    <svg viewBox='0 0 24 24' fill='none' stroke='currentColor' strokeWidth='2' className='size-4 shrink-0 text-[#b0b6c0]' aria-hidden>
+                      <path strokeLinecap='round' strokeLinejoin='round' d='m6 9 6 6 6-6' />
+                    </svg>
+                  </button>
+                )}
+              </MbtiPicker>
+              <p className='mt-1.5 text-[12px] font-normal leading-relaxed text-[var(--muted)]'>
+                {t('roommate.write.mbti.hint')}
+              </p>
+            </div>
           </CreateSection>
 
           <CreateSection

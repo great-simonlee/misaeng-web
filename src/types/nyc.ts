@@ -556,6 +556,11 @@ export interface CommunityPost extends TranslationFields {
   roommateMoveInDate: string | null
   /** 룸메이트/서블렛: 입주·서블렛 종료일 (YYYY-MM-DD) */
   roommateMoveOutDate: string | null
+  /**
+   * 룸메이트/서블렛: 글쓴이 MBTI (owner 2026-12-23) — 글쓰기 화면에서 프로필 MBTI로 채워져 확인·변경·삭제.
+   * 글에 따로 저장 (나중에 프로필을 바꿔도 글을 수정하기 전까지 그대로). 이 기능 전의 글은 없음 → 아무것도 안 보임
+   */
+  roommateMbti?: string | null
   /** 룸메이트/서블렛: 포인트로 상단 노출 중이면 끝나는 시각 (ISO, 목록 응답에만 있음) */
   boostedUntil?: string | null
   /**

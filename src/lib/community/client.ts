@@ -255,6 +255,7 @@ export async function createCommunityPostRequest(input: {
   roommateBudgetMax?: CommunityPost['roommateBudgetMax'] | null
   roommateMoveInDate?: CommunityPost['roommateMoveInDate'] | null
   roommateMoveOutDate?: CommunityPost['roommateMoveOutDate'] | null
+  roommateMbti?: string | null
   /** 피드에도 공유 (맛집 / 중고거래 / 면접·취업 / 비자): also post it on the feed with this text */
   shareToFeed?: { text?: string }
 }): Promise<CommunityPost & { shareResult?: ShareToFeedResponse }> {
@@ -402,6 +403,7 @@ export async function updateCommunityPostRequest(
     roommateBudgetMax?: CommunityPost['roommateBudgetMax'] | null
     roommateMoveInDate?: CommunityPost['roommateMoveInDate'] | null
     roommateMoveOutDate?: CommunityPost['roommateMoveOutDate'] | null
+    roommateMbti?: string | null
     city?: CityId | null
   },
 ): Promise<CommunityPost> {

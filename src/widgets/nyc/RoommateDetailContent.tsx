@@ -22,7 +22,7 @@ import { BoardMetaChip, BoardSurface } from '@widgets/nyc/BoardPageShell'
 import { CommunityPostFooter } from '@widgets/nyc/CommunityPostFooter'
 import { CommunityRichBody } from '@widgets/nyc/CommunityRichBody'
 import { RoommateBoostPanel } from '@widgets/nyc/RoommateBoostPanel'
-import { getRoommatePhotoUrls, useRoommateDateLine } from '@widgets/nyc/RoommatePostCard'
+import { getRoommatePhotoUrls, RoommateMbtiChip, useRoommateDateLine } from '@widgets/nyc/RoommatePostCard'
 
 type RoommateDetailContentProps = {
   post: CommunityPost
@@ -118,6 +118,7 @@ export function RoommateDetailContent({
                 {typeLabel}
               </span>
             ) : null}
+            <RoommateMbtiChip mbti={post.roommateMbti} />
             {ended ? (
               <BoardMetaChip>{t('roommate.card.ended')}</BoardMetaChip>
             ) : availableNow ? (

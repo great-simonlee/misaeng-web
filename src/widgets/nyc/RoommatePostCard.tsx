@@ -18,6 +18,7 @@ import {
   isRoommateOffer,
   normalizeRoommateLookingFor,
 } from '@lib/community/roommate'
+import { normalizeMbti } from '@lib/constants/mbti'
 import { useFormat, useT } from '@lib/i18n/client'
 import { cn } from '@lib'
 import type { CommunityPost } from '@/types/nyc'
@@ -38,6 +39,7 @@ export type RoommateCardPost = Pick<
   | 'roommateBudgetMax'
   | 'roommateMoveInDate'
   | 'roommateMoveOutDate'
+  | 'roommateMbti'
   | 'galleryPhotos'
   | 'thumbnailUrl'
   | 'authorNickname'
@@ -103,6 +105,7 @@ export function RoommatePostCard({ post, preview = false }: RoommatePostCardProp
                   {typeLabel}
                 </span>
               ) : null}
+              <RoommateMbtiChip mbti={post.roommateMbti} />
               {location ? (
                 <span className='inline-flex max-w-full items-center truncate rounded-full bg-[#f4f5f7] px-2.5 py-1 text-[11px] font-semibold text-[var(--muted-foreground)] ring-1 ring-black/8'>
                   {location}
@@ -230,6 +233,27 @@ export function RoommatePostCard({ post, preview = false }: RoommatePostCardProp
         </Link>
       )}
     </BoardSurface>
+  )
+}
+
+/**
+ * 글쓴이 MBTI 칩 "INFP" (owner 2026-12-23) — 목록 카드와 상세. 글에 저장된 값만 (이 기능 전 글은 안 보임).
+ * 마우스를 올리면 유형 별칭 (common.ui.mbti.nicknames).
+ */
+export function RoommateMbtiChip({ mbti, className }: { mbti?: string | null; className?: string }) {
+  const tCommon = useT('common')
+  const type = mbti ? normalizeMbti(mbti) : null
+  if (!type) return null
+  return (
+    <span
+      title={tCommon(`ui.mbti.nicknames.${type}`)}
+      className={cn(
+        'inline-flex shrink-0 items-center rounded-full bg-[#f4f1ff] px-2.5 py-1 text-[11px] font-bold tracking-[0.06em] text-[#5b3fd0] ring-1 ring-[#5b3fd0]/15',
+        className,
+      )}
+    >
+      {type}
+    </span>
   )
 }
 

@@ -167,6 +167,7 @@ import { syncAutoMentor } from '@lib/points/coffeeChatMentors.server'
 import { COFFEE_CHAT_MENTOR_CONSENT_VERSION } from '@lib/points/defaults'
 import { notifyBoardPostCreated } from '@lib/erp/notifyBoardPost'
 import { guardContentRead } from '@lib/protect/readGuard.server'
+import { parseRoommateMbti, syncProfileMbtiFromRoommatePost } from '@lib/community/roommateMbti.server'
 import { personalInfoResponse, personalInfoScopeForBoard } from '@lib/protect/personalInfoGuard.server'
 import { isForcedPagedBoard, protectListItem, rankReviewsByFreshness } from '@lib/protect/reviewList'
 import type {
@@ -421,6 +422,8 @@ type CreateBody = {
   roommateBudgetMax?: number | null
   roommateMoveInDate?: string | null
   roommateMoveOutDate?: string | null
+  /** 룸메이트 · 서블렛 MBTI (12-23): one of the 16 types or null. Sent = also written to the profile MBTI */
+  roommateMbti?: string | null
   /** 피드 투표 (12-10): { options: string[], multi?: boolean, durationDays?: 1 | 3 | 7 } — 질문·자유 feed only */
   poll?: unknown
   /** 질문 (12-10): the feed post is a question whose author can adopt one answer — never together with a poll */
@@ -709,6 +712,9 @@ export async function POST(request: Request) {
         roommateMoveInDate,
       )
     : null
+  // MBTI (owner 12-23): clients before it don't send the key → the post has none and the profile is left alone
+  const sentRoommateMbti = isRoommate && body != null && 'roommateMbti' in body
+  const roommateMbti = sentRoommateMbti ? parseRoommateMbti(body?.roommateMbti) : null
 
   if (isRoommate) {
     const mine = await listStoredCommunityPostsByAuthor(user.uid)
@@ -1024,6 +1030,7 @@ export async function POST(request: Request) {
     roommateBudgetMax: isRoommate ? roommateBudgetMax : null,
     roommateMoveInDate: isRoommate ? roommateMoveInDate : null,
     roommateMoveOutDate: isRoommate ? roommateMoveOutDate : null,
+    ...(isRoommate && roommateMbti ? { roommateMbti } : {}),
     ...(isMarket
       ? {
           price: normalizeMarketPrice(body?.price),
@@ -1062,6 +1069,8 @@ export async function POST(request: Request) {
           }
         : undefined,
     )
+    // 룸메이트 MBTI → profile MBTI (the composer's pick is the member's MBTI too); awaited so a refresh sees it
+    if (sentRoommateMbti) await syncProfileMbtiFromRoommatePost(user.uid, roommateMbti)
     // 보류 글: 포인트·ERP 알림은 직장 인증이 승인되어 공개될 때 (src/lib/community/heldPosts.server.ts)
     // 투표: the author sees the (empty) results right away
     const [createdPolls, createdAttachments] = await Promise.all([

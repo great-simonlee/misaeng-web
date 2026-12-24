@@ -518,7 +518,11 @@
       "perMonth": "/mo",
       "stayLength": "Length: {length}",
       "photosNudge": "Posts with room photos get far more messages. Try adding at least one.",
-      "previewTitle": "How it looks in the list"
+      "previewTitle": "How it looks in the list",
+      "mbti": {
+        "label": "My MBTI (optional)",
+        "hint": "Shown on your post. Changing it here also updates the MBTI on your profile."
+      }
     },
     "areas": {
       "manhattan": "Manhattan",
@@ -634,6 +638,7 @@
     "female": "Female",
     "male": "Male",
     "wantsRoom": "Wants · {room}",
+    "wantedRoom": "Preferred room",
     "more": "More",
     "less": "Less",
     "translated": "Translated",

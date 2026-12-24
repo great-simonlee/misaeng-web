@@ -518,7 +518,11 @@
       "perMonth": "/tháng",
       "stayLength": "Thời hạn: {length}",
       "photosNudge": "Bài có ảnh phòng được nhắn tin nhiều hơn hẳn. Thêm ít nhất một ảnh nhé.",
-      "previewTitle": "Bài sẽ hiển thị trong danh sách như thế này"
+      "previewTitle": "Bài sẽ hiển thị trong danh sách như thế này",
+      "mbti": {
+        "label": "MBTI của bạn (không bắt buộc)",
+        "hint": "MBTI sẽ hiện trên bài đăng. Đổi ở đây thì MBTI trong hồ sơ của bạn cũng được cập nhật."
+      }
     },
     "areas": {
       "manhattan": "Manhattan",
@@ -632,6 +636,7 @@
     "female": "Nữ",
     "male": "Nam",
     "wantsRoom": "Muốn ở · {room}",
+    "wantedRoom": "Phòng mong muốn",
     "more": "Xem thêm",
     "less": "Thu gọn",
     "translated": "Đã dịch",

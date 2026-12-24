@@ -1,4 +1,5 @@
 import { normalizeStoredPoll } from '@lib/community/poll'
+import { normalizeMbti } from '@lib/constants/mbti'
 import { normalizeStoredAttachment } from '@lib/community/attachment'
 import { normalizeQuestionFields } from '@lib/community/answers'
 import { pickTranslationFields } from '@lib/translations/content'
@@ -270,6 +271,10 @@ function normalizeCommunityPost(raw: unknown): CommunityPost | null {
       data.roommateMoveOutDate,
       normalizeRoommateMoveInDate(data.roommateMoveInDate),
     ),
+    // 룸메이트 · 서블렛 MBTI (12-23): the post's own copy; posts before it have none
+    ...(categoryId === 'roommate' && typeof data.roommateMbti === 'string' && normalizeMbti(data.roommateMbti)
+      ? { roommateMbti: normalizeMbti(data.roommateMbti) }
+      : {}),
     guestAuthor: normalizeCommunityGuestAuthor(data.guestAuthor),
     proxyAuthor: normalizeProxyAuthor(data.proxyAuthor),
     city: isStatusCommunityBoard(categoryId)

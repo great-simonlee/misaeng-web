@@ -1,5 +1,6 @@
 import { isStatusEmployerCategoryLabel } from '@lib/constants/statusEmployer'
 import { withCompanyLogos } from '@lib/supabase/companies.server'
+import { parseRoommateMbti, syncProfileMbtiFromRoommatePost } from '@lib/community/roommateMbti.server'
 import { after, NextResponse } from 'next/server'
 import { finalizePost, localizePost } from '@lib/translations/localize.server'
 import { autoTranslateAfterSave } from '@lib/translations/autoTranslate.server'
@@ -158,6 +159,8 @@ type UpdateBody = {
   roommateBudgetMax?: number | null
   roommateMoveInDate?: string | null
   roommateMoveOutDate?: string | null
+  /** 룸메이트 · 서블렛 MBTI (12-23): one of the 16 types or null. Not sent = the post keeps its own */
+  roommateMbti?: string | null
   city?: string | null
 }
 
@@ -529,6 +532,13 @@ export async function PATCH(request: Request, context: RouteContext) {
         roommateMoveInDate,
       )
     : null
+  // MBTI (owner 12-23): sent → the post's new copy (and the profile's); not sent (older clients) → kept
+  const sentRoommateMbti = isRoommate && 'roommateMbti' in body
+  const roommateMbti = !isRoommate
+    ? null
+    : sentRoommateMbti
+      ? parseRoommateMbti(body.roommateMbti)
+      : parseRoommateMbti(existing.roommateMbti)
 
   if (isRoommate && !roommateLookingFor) {
     return NextResponse.json(
@@ -789,6 +799,7 @@ export async function PATCH(request: Request, context: RouteContext) {
     roommateBudgetMax: isRoommate ? roommateBudgetMax : null,
     roommateMoveInDate: isRoommate ? roommateMoveInDate : null,
     roommateMoveOutDate: isRoommate ? roommateMoveOutDate : null,
+    ...(roommateMbti ? { roommateMbti } : {}),
     // 중고거래: price, category and trade status (판매중 / 예약중 / 판매완료) — each kept unless sent
     ...(isMarket
       ? {
@@ -815,6 +826,8 @@ export async function PATCH(request: Request, context: RouteContext) {
           }
         : undefined,
     )
+    // 룸메이트 MBTI → profile MBTI (the composer's pick is the member's MBTI too); awaited so a refresh sees it
+    if (sentRoommateMbti) await syncProfileMbtiFromRoommatePost(user.uid, roommateMbti)
     try {
       // 포인트: 전환 전 = 기존 크레딧 타임라인 추가 적립, 후 = 대기 중인 claim 갱신 (src/lib/points/WIRING.md)
       // 보류 글(직장 인증 대기)은 공개될 때 포인트를 준다

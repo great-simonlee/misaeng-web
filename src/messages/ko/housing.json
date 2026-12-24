@@ -506,7 +506,11 @@
       "perMonth": "/월",
       "stayLength": "기간 {length}",
       "photosNudge": "방 사진이 있는 글이 훨씬 많이 연락받아요. 한 장이라도 올려 보세요.",
-      "previewTitle": "목록에서 이렇게 보여요"
+      "previewTitle": "목록에서 이렇게 보여요",
+      "mbti": {
+        "label": "내 MBTI (선택)",
+        "hint": "글에 MBTI가 함께 보여요. 여기서 바꾸면 내 프로필 MBTI도 같이 바뀌어요."
+      }
     },
     "areas": {
       "manhattan": "맨해튼",
@@ -620,6 +624,7 @@
     "female": "여성",
     "male": "남성",
     "wantsRoom": "희망 룸 · {room}",
+    "wantedRoom": "희망 룸",
     "more": "더보기",
     "less": "접기",
     "translated": "번역됨",
