@@ -395,7 +395,7 @@ export function HousingDetailScreen({ postId }: HousingDetailScreenProps) {
               <div
                 className={cn(
                   'absolute bottom-3 z-10 flex max-w-[calc(100%-1.5rem)] flex-wrap items-center gap-1.5 sm:bottom-4',
-                  watermark ? 'left-3 justify-start sm:left-4' : 'right-3 justify-end sm:right-4',
+                  'right-3 justify-end sm:right-4',
                 )}
               >
                 {layoutIndex != null ? (
@@ -1032,7 +1032,7 @@ function HousingVideoPlayer({
               <span
                 className={cn(
                   'absolute bottom-3 rounded-full bg-black/55 px-2.5 py-1 text-[11px] font-medium tabular-nums text-white sm:bottom-4',
-                  watermark ? 'left-3 sm:left-4' : 'right-3 sm:right-4',
+                  'right-3 sm:right-4',
                 )}
               >
                 {formatVideoDuration(video.duration)}

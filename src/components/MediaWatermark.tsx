@@ -2,8 +2,8 @@ import type { CSSProperties } from 'react'
 
 /**
  * Misaeng logo watermark drawn ON TOP of a listing photo / video (owner 2026-12-23) — display only, the files are untouched.
- * Bottom-right of the picture itself, inset ≈4% of its shorter side; logo ≈15% of the shorter side (28–112px); white at 75%
- * with a soft shadow so it reads on light walls and dark floors. Not clickable, not selectable, hidden from screen readers.
+ * Centered on the picture itself (owner 2026-12-23: moved from the bottom-right corner, more transparent); logo ≈30% of the
+ * shorter side (72–220px), white at 35% with a faint shadow. Not clickable, not selectable, hidden from screen readers.
  *
  * Place it inside the (position: relative) box that holds the media. `aspect` = the media's width / height when it is drawn
  * object-contain (letterboxed): the logo then sits on the rendered picture rect, not the box corner. Pure CSS — container
@@ -15,7 +15,7 @@ export function MediaWatermark({
   className,
 }: {
   aspect?: number | null
-  /** extra px above the inset (e.g. to clear a native video control bar) */
+  /** extra px the logo moves up (e.g. to clear a native video control bar) */
   lift?: number
   className?: string
 }) {
@@ -27,13 +27,14 @@ export function MediaWatermark({
     : { containerType: 'size', position: 'absolute', inset: 0 }
   const logo: CSSProperties = {
     position: 'absolute',
-    right: '4cqmin',
-    bottom: lift ? `calc(4cqmin + ${lift}px)` : '4cqmin',
-    width: 'clamp(28px, 15cqmin, 112px)',
+    left: '50%',
+    top: '50%',
+    transform: lift ? `translate(-50%, calc(-50% - ${lift / 2}px))` : 'translate(-50%, -50%)',
+    width: 'clamp(72px, 30cqmin, 220px)',
     height: 'auto',
-    opacity: 0.75,
-    // orange mark → white, then a soft dark shadow (the shadow colour is set after the invert, so it stays dark)
-    filter: 'brightness(0) invert(1) drop-shadow(0 1px 2px rgba(0,0,0,0.35)) drop-shadow(0 0 6px rgba(0,0,0,0.18))',
+    opacity: 0.35,
+    // orange mark → white, then a faint dark shadow (the shadow colour is set after the invert, so it stays dark)
+    filter: 'brightness(0) invert(1) drop-shadow(0 1px 2px rgba(0,0,0,0.2))',
   }
   return (
     <div
