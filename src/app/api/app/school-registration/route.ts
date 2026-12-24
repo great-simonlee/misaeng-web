@@ -4,6 +4,7 @@ import { getRequestT } from '@lib/i18n/server'
 import { isValidSchoolDomain, normalizeSchoolDomain } from '@lib/utils/schoolDomain'
 import { saveSchoolRegistrationRequest } from '@lib/supabase/schoolRegistry.server'
 import { resolveAuthenticatedUser } from '../../agent-auth/lib/authHelpers'
+import { SUPER_ADMIN_EMAIL, sendStaffPush } from '@lib/support/staffPush.server'
 
 export const runtime = 'nodejs'
 export const dynamic = 'force-dynamic'
@@ -40,6 +41,17 @@ export async function POST(request: Request) {
       console.error('School registration request save error:', error)
       return false
     })
+
+  // Misaeng ERP app alert to the Super Admin only (owner 2026-12-24); a failed push never fails the request
+  if (stored) {
+    await sendStaffPush([SUPER_ADMIN_EMAIL], {
+      title: '🏫 New school request',
+      body: `${schoolName} · @${emailDomain} — ${requesterEmail}`,
+      data: { type: 'school_request' },
+      threadId: 'school-request',
+      sound: 'lead',
+    }).catch((error) => console.error('School request staff push:', error?.message || error))
+  }
 
   const publicKey = process.env.NEXT_PUBLIC_EMAILJS_PUBLIC_KEY
   if (!publicKey) {

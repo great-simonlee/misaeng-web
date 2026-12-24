@@ -336,6 +336,12 @@
           "title": "Xác minh Instagram chưa được duyệt",
           "body": "Xem lý do ở Hồ sơ rồi gửi lại yêu cầu nhé."
         }
+      },
+      "school": {
+        "added": {
+          "title": "Đã thêm trường {school}",
+          "body": "Trường bạn yêu cầu đã có trên Misaeng. Hãy xác minh bằng email trường ngay nhé."
+        }
       }
     },
     "reviewDocs": {

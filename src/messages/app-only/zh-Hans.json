@@ -30,6 +30,12 @@
             "title": "Instagram 认证未通过",
             "body": "请在“我的”页面查看原因后重新申请。"
           }
+        },
+        "school": {
+          "added": {
+            "title": "已添加 {school}",
+            "body": "你申请的学校已加入 Misaeng，现在就用学校邮箱完成认证吧。"
+          }
         }
       },
       "reviewDocs": {

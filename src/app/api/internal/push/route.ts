@@ -21,6 +21,8 @@ export const dynamic = 'force-dynamic'
  * { type: 'posting', postingId }                         — a posting was approved → followers of its company
  * { type: 'credit', uid, amount, balance, reason?, label? } — credits awarded by an admin
  * { type: 'verification', uid, kind: 'instagram', result: 'approved' | 'rejected' } — a verification was reviewed
+ * { type: 'verification', uid, kind: 'school', result: 'added', schoolName } — the school this member requested was
+ *   added in the ERP → that member only, in their app language
  * { type: 'job_review_test', email, source, orgId, target, post: { id, title, createdAt } } — admin test of the
  *   new-job-review push in the Misaeng ERP app, to that admin's own devices only (answers { devices, sent })
  * { type: 'postings_digest' | 'visa_news_digest' | 'visa_bulletin', title: {ko,en,vi,zh-Hans,zh-Hant,ja,th}, body: {…same},
@@ -205,6 +207,22 @@ export async function POST(request: Request) {
   if (body.type === 'verification') {
     const uid = String(body.uid || '').trim()
     const kind = String(body.kind || '').trim()
+    // school: the school a member asked for was added in the ERP (owner 2026-12-24) — only that member is told
+    if (uid && kind === 'school' && body.result === 'added') {
+      const school = String(body.schoolName || '').replace(/\s+/g, ' ').trim().slice(0, 80)
+      if (!school) return NextResponse.json({ error: 'schoolName is required.' }, { status: 400 })
+      notifyUsers({
+        type: 'account',
+        userIds: [uid],
+        build: (t) => ({
+          title: t('api.push.verification.school.added.title', { school }),
+          body: t('api.push.verification.school.added.body', { school }),
+          data: { type: 'verification', kind },
+          threadId: 'verification',
+        }),
+      })
+      return NextResponse.json({ sent: true })
+    }
     const result = body.result === 'approved' ? 'approved' : body.result === 'rejected' ? 'rejected' : null
     if (!uid || kind !== 'instagram' || !result) {
       return NextResponse.json({ error: 'uid, kind and result are required.' }, { status: 400 })

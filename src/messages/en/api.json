@@ -355,6 +355,12 @@
           "title": "Instagram verification wasn’t approved",
           "body": "See why in Profile and try again."
         }
+      },
+      "school": {
+        "added": {
+          "title": "{school} has been added",
+          "body": "The school you asked for is now on Misaeng. Verify with your school email now."
+        }
       }
     },
     "reviewDocs": {
