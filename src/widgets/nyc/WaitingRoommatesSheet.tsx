@@ -42,9 +42,10 @@ export function waitingRoommateAffiliation(roommate: WaitingRoommate, t: Transla
   return ''
 }
 
-/** "🇰🇷 한국 · 여성" */
-export function waitingRoommateHeadline(roommate: WaitingRoommate, t: Translate, locale: string): string {
-  const country = roommate.country ? `${countryFlag(roommate.country)} ${countryName(roommate.country, locale)}` : ''
+/** "🇰🇷 한국 · 여성" (the card leaves the flag out: it is already in the avatar circle) */
+export function waitingRoommateHeadline(roommate: WaitingRoommate, t: Translate, locale: string, withFlag = true): string {
+  const name = roommate.country ? countryName(roommate.country, locale) : ''
+  const country = name && withFlag ? `${countryFlag(roommate.country)} ${name}` : name
   const gender = roommate.gender ? t(`waitingRoommates.${roommate.gender}`) : ''
   return [country, gender].filter(Boolean).join(' · ')
 }
@@ -190,7 +191,7 @@ function WaitingRoommateCard({
   t: Translate
   locale: string
 }) {
-  const headline = waitingRoommateHeadline(roommate, t, locale)
+  const headline = waitingRoommateHeadline(roommate, t, locale, false)
   const affiliation = waitingRoommateAffiliation(roommate, t)
   const room = roomLabel(roommate.roomType, t)
   const introRef = useRef<HTMLParagraphElement>(null)
