@@ -193,7 +193,7 @@ export function SchoolEmailVerifyModal({
             type='text'
             value={schoolNameDraft}
             onChange={(e) => setSchoolNameDraft(e.target.value)}
-            placeholder='Monroe University'
+            placeholder='Maple Hill University'
             className={verifyInputClass}
           />
         </label>
@@ -208,7 +208,7 @@ export function SchoolEmailVerifyModal({
             onChange={(e) =>
               setEmailDomainDraft(normalizeSchoolDomain(e.target.value))
             }
-            placeholder='monroeu.com'
+            placeholder='maplehill.edu'
             className={verifyInputClass}
             autoCapitalize='none'
             autoCorrect='off'
