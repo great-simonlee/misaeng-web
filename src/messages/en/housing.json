@@ -283,9 +283,12 @@
       "benefits": "Perks",
       "amenities": "Amenities",
       "area": "Neighborhood",
-      "photos": "Photos"
+      "photos": "Photos",
+      "roommates": "Roommates"
     },
-    "photosOnly": "With photos only"
+    "photosOnly": "With photos only",
+    "roommatesChip": "Roommates waiting",
+    "roommatesOnly": "Only places with roommates waiting"
   },
   "new": {
     "errors": {

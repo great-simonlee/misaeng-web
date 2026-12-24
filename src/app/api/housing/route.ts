@@ -9,6 +9,7 @@ import { pageAfter, pageLimit } from '@lib/community/listPage'
 import { getListingArea } from '@lib/constants/housingMock'
 import { matchesHousingFilter, readHousingFilter } from '@lib/housing/listFilter'
 import { normalizeHousingListing } from '@lib/housing/normalize'
+import { waitingRoommateCounts } from '@lib/housing/roommateFilter'
 import { getListingMediaRank, partitionListingsByMedia } from '@lib/housing/listing'
 import type { HousingListing } from '@/types/nyc'
 import { agentHousingListings } from '@lib/agents/listings.server'
@@ -51,8 +52,13 @@ export async function GET(request: Request) {
       for (const { listing } of open) areaCounts[getListingArea(listing)] = (areaCounts[getListingArea(listing)] ?? 0) + 1
       const filter = readHousingFilter(params)
       const matching = open.filter(({ listing }) => matchesHousingFilter(listing, filter)).map(({ raw, listing }) => ({ id: listing.id, raw }))
+      // 룸메이트 대기 chip (owner 2026-12-23): shown only when the city has such listings; its number = what it would leave
+      const waitingRoommates = waitingRoommateCounts(
+        open.map(({ listing }) => listing),
+        (listing) => matchesHousingFilter(listing, { ...filter, roommates: false }),
+      )
       const { page, nextCursor } = pageAfter(matching, params.get('cursor'), limit)
-      return NextResponse.json({ listings: page.map((item) => item.raw), nextCursor, total: matching.length, areaCounts })
+      return NextResponse.json({ listings: page.map((item) => item.raw), nextCursor, total: matching.length, areaCounts, waitingRoommates })
     }
     return NextResponse.json({ listings })
   } catch (error) {

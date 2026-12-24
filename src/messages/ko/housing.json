@@ -277,9 +277,12 @@
       "benefits": "혜택",
       "amenities": "어메니티",
       "area": "지역",
-      "photos": "사진"
+      "photos": "사진",
+      "roommates": "룸메이트"
     },
-    "photosOnly": "사진 있는 매물만"
+    "photosOnly": "사진 있는 매물만",
+    "roommatesChip": "룸메이트 대기",
+    "roommatesOnly": "룸메이트 대기 중인 방만"
   },
   "new": {
     "errors": {

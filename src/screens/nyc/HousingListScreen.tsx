@@ -60,6 +60,7 @@ import {
   SheetChip,
   FiltersIcon,
   ChevronIcon,
+  PeopleIcon,
 } from './housing-list/parts'
 
 type UnitTypeFilter = 'all' | HousingUnitType
@@ -69,6 +70,18 @@ type RoomTypeFilter = 'all' | HousingRoomType
 type NeighborhoodFilter = 'all' | string
 
 type ListingKindFilter = 'all' | HousingListingKind
+
+/** First-page extras from GET /api/housing?limit= (area chip counts, 룸메이트 대기 chip counts) */
+type HousingPageMeta = {
+  areaCounts: Record<string, number>
+  waitingRoommates: { total: number; matching: number }
+}
+
+/**
+ * Perk chips for the quick row / rail. The old "룸메이트 대기중" perk (owner-posted roommate profiles) is left out:
+ * the 룸메이트 대기 chip (ERP waiting roommates, owner 2026-12-23) leads the row instead.
+ */
+const QUICK_PERKS = HOUSING_PERKS.filter((perk) => perk.id !== 'roommate-waiting')
 
 /** Listings per page (owner 11-23 infinite scroll) */
 const HOUSING_PAGE_SIZE = 24
@@ -113,6 +126,8 @@ export function HousingListScreen() {
   const [perks, setPerks] = useState<HousingPerkId[]>([])
   // 사진 있는 매물만 (owner 12-07: 평면도만 있는 매물 숨기기). 기본 꺼짐
   const [photosOnly, setPhotosOnly] = useState(false)
+  // 룸메이트 대기 중인 방만 (owner 2026-12-23): unit.waitingRoommateCount > 0, filtered by the API (`roommates=1`)
+  const [roommatesOnly, setRoommatesOnly] = useState(false)
   const [priceMin, setPriceMin] = useState<number>(
     getHousingPriceBounds('unit').min,
   )
@@ -129,6 +144,7 @@ export function HousingListScreen() {
     useState<NeighborhoodFilter>('all')
   const [draftPerks, setDraftPerks] = useState<HousingPerkId[]>([])
   const [draftPhotosOnly, setDraftPhotosOnly] = useState(false)
+  const [draftRoommatesOnly, setDraftRoommatesOnly] = useState(false)
   const [draftPriceMin, setDraftPriceMin] = useState<number>(
     getHousingPriceBounds('unit').min,
   )
@@ -198,15 +214,25 @@ export function HousingListScreen() {
    * and sends 24 listings at a time; the next page loads when the bottom of the grid comes near.
    */
   const listFilter = useMemo(
-    () => ({ kind: listingKind, unit: unitType, room: roomType, area: neighborhood, perks, min: priceMin, max: priceMax, photos: photosOnly }),
-    [listingKind, unitType, roomType, neighborhood, perks, priceMin, priceMax, photosOnly],
+    () => ({
+      kind: listingKind,
+      unit: unitType,
+      room: roomType,
+      area: neighborhood,
+      perks,
+      min: priceMin,
+      max: priceMax,
+      photos: photosOnly,
+      roommates: roommatesOnly,
+    }),
+    [listingKind, unitType, roomType, neighborhood, perks, priceMin, priceMax, photosOnly, roommatesOnly],
   )
   const paged = usePagedList<HousingListing>(JSON.stringify([city, listFilter]), (cursor, signal) =>
     fetchHousingPage({ city, limit: HOUSING_PAGE_SIZE, cursor, filter: housingFilterToParams(listFilter), signal }).then((page) => ({
       items: page.listings,
       nextCursor: page.nextCursor,
       total: page.total,
-      meta: page.areaCounts,
+      meta: { areaCounts: page.areaCounts, waitingRoommates: page.waitingRoommates } satisfies HousingPageMeta,
     })),
   )
   const filteredPosts = paged.items
@@ -224,6 +250,7 @@ export function HousingListScreen() {
     if (isHousingPriceFilterActive(listingKind, priceMin, priceMax)) count += 1
     count += perks.length
     if (photosOnly) count += 1
+    if (roommatesOnly) count += 1
     return count
   }, [
     listingKind,
@@ -234,12 +261,17 @@ export function HousingListScreen() {
     priceMin,
     priceMax,
     photosOnly,
+    roommatesOnly,
   ])
 
+  const pageMeta = paged.meta as HousingPageMeta | undefined
   const neighborhoodOptions = useMemo(() => {
-    const counts = (paged.meta as Record<string, number> | undefined) ?? {}
+    const counts = pageMeta?.areaCounts ?? {}
     return { ordered: orderHousingAreas(city, counts), counts }
-  }, [paged.meta, city])
+  }, [pageMeta, city])
+  // 룸메이트 대기 chip: only when this city has such listings (stays while on so it can be turned off)
+  const roommateCounts = pageMeta?.waitingRoommates ?? { total: 0, matching: 0 }
+  const showRoommatesChip = roommatesOnly || roommateCounts.total > 0
 
   const summaryLabel = useMemo(() => {
     const parts: string[] = []
@@ -265,6 +297,7 @@ export function HousingListScreen() {
       }
     }
     if (photosOnly) parts.push(t('list.photosOnly'))
+    if (roommatesOnly) parts.push(t('list.roommatesChip'))
     if (parts.length === 0) {
       return t('list.summaryAll', { count: paged.total })
     }
@@ -282,6 +315,7 @@ export function HousingListScreen() {
     priceMin,
     priceMax,
     photosOnly,
+    roommatesOnly,
     paged.total,
   ])
 
@@ -312,6 +346,7 @@ export function HousingListScreen() {
     setDraftNeighborhood(neighborhood)
     setDraftPerks(perks)
     setDraftPhotosOnly(photosOnly)
+    setDraftRoommatesOnly(roommatesOnly)
     setDraftPriceMin(priceMin)
     setDraftPriceMax(priceMax)
     setFiltersOpen(true)
@@ -324,6 +359,7 @@ export function HousingListScreen() {
     setNeighborhood(draftNeighborhood)
     setPerks(draftPerks)
     setPhotosOnly(draftPhotosOnly)
+    setRoommatesOnly(draftRoommatesOnly)
     setPriceMin(draftPriceMin)
     setPriceMax(draftPriceMax)
     setFiltersOpen(false)
@@ -337,6 +373,7 @@ export function HousingListScreen() {
     setNeighborhood('all')
     setPerks([])
     setPhotosOnly(false)
+    setRoommatesOnly(false)
     setPriceMin(range.min)
     setPriceMax(range.max)
     setDraftListingKind('all')
@@ -345,6 +382,7 @@ export function HousingListScreen() {
     setDraftNeighborhood('all')
     setDraftPerks([])
     setDraftPhotosOnly(false)
+    setDraftRoommatesOnly(false)
     setDraftPriceMin(range.min)
     setDraftPriceMax(range.max)
   }
@@ -383,6 +421,7 @@ export function HousingListScreen() {
         min: draftPriceMin,
         max: draftPriceMax,
         photos: draftPhotosOnly,
+        roommates: draftRoommatesOnly,
       }
       void fetchHousingPage({ city, limit: 1, filter: housingFilterToParams(draft), signal: abort.signal })
         .then((page) => setDraftResultCount(page.total))
@@ -403,6 +442,7 @@ export function HousingListScreen() {
     draftPriceMin,
     draftPriceMax,
     draftPhotosOnly,
+    draftRoommatesOnly,
   ])
 
   const pricePresets =
@@ -465,10 +505,19 @@ export function HousingListScreen() {
               </RailChipGroup>
               ) : null}
               <RailChipGroup label={tCommunity('rail.perks')}>
+                {showRoommatesChip ? (
+                  <RailChip active={roommatesOnly} onClick={() => setRoommatesOnly((prev) => !prev)}>
+                    <span className='inline-flex items-center gap-1'>
+                      <PeopleIcon className='size-3.5' />
+                      {t('list.roommatesChip')}
+                      {roommateCounts.matching > 0 ? ` ${roommateCounts.matching}` : ''}
+                    </span>
+                  </RailChip>
+                ) : null}
                 <RailChip active={photosOnly} onClick={() => setPhotosOnly((prev) => !prev)}>
                   {t('list.photosOnly')}
                 </RailChip>
-                {HOUSING_PERKS.map((perk) => (
+                {QUICK_PERKS.map((perk) => (
                   <RailChip key={perk.id} active={perks.includes(perk.id)} onClick={() => toggleQuickPerk(perk.id)}>
                     {t(`perks.${perk.id}`)}
                   </RailChip>
@@ -529,6 +578,15 @@ export function HousingListScreen() {
                 role='listbox'
                 aria-label={t('list.quickFilters')}
               >
+                {showRoommatesChip ? (
+                  <QuickChip
+                    label={t('list.roommatesChip')}
+                    icon={<PeopleIcon className='size-3.5' />}
+                    count={roommateCounts.matching > 0 ? roommateCounts.matching : undefined}
+                    active={roommatesOnly}
+                    onClick={() => setRoommatesOnly((prev) => !prev)}
+                  />
+                ) : null}
                 {pricePresets.map((preset) => (
                   <QuickChip
                     key={preset.id}
@@ -551,7 +609,7 @@ export function HousingListScreen() {
                   active={photosOnly}
                   onClick={() => setPhotosOnly((prev) => !prev)}
                 />
-                {HOUSING_PERKS.map((perk) => (
+                {QUICK_PERKS.map((perk) => (
                   <QuickChip
                     key={perk.id}
                     label={t(`perks.${perk.id}`)}
@@ -672,6 +730,7 @@ export function HousingListScreen() {
                 setDraftNeighborhood('all')
                 setDraftPerks([])
                 setDraftPhotosOnly(false)
+                setDraftRoommatesOnly(false)
                 setDraftPriceMin(getHousingPriceBounds('unit').min)
                 setDraftPriceMax(getHousingPriceBounds('unit').max)
               }}
@@ -874,6 +933,21 @@ export function HousingListScreen() {
               </>
             )}
 
+            {showRoommatesChip || draftRoommatesOnly ? (
+              <section>
+                <h4 className='text-[15px] font-semibold text-[var(--foreground)]'>
+                  {t('list.sheet.roommates')}
+                </h4>
+                <div className='mt-3 flex flex-wrap gap-2'>
+                  <SheetChip
+                    label={t('list.roommatesOnly')}
+                    active={draftRoommatesOnly}
+                    onClick={() => setDraftRoommatesOnly((prev) => !prev)}
+                  />
+                </div>
+              </section>
+            ) : null}
+
             <section>
               <h4 className='text-[15px] font-semibold text-[var(--foreground)]'>
                 {t('list.sheet.photos')}
@@ -892,7 +966,7 @@ export function HousingListScreen() {
                 {t('list.sheet.benefits')}
               </h4>
               <div className='mt-3 flex flex-wrap gap-2'>
-                {HOUSING_BENEFIT_PERKS.map((perkId) => {
+                {HOUSING_BENEFIT_PERKS.filter((perkId) => perkId !== 'roommate-waiting').map((perkId) => {
                   const perk = HOUSING_PERKS.find((item) => item.id === perkId)
                   if (!perk) return null
                   return (

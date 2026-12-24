@@ -281,11 +281,14 @@
       "amenities": "Tiện ích",
       "area": "Khu vực",
       "showResults_one": "Xem {count} tin đăng",
-      "photos": "Ảnh"
+      "photos": "Ảnh",
+      "roommates": "Bạn cùng phòng"
     },
     "summaryAll_one": "{count} tin đăng",
     "summaryFiltered_one": "{filters} · {count} tin đăng",
-    "photosOnly": "Chỉ tin có ảnh"
+    "photosOnly": "Chỉ tin có ảnh",
+    "roommatesChip": "Có bạn cùng phòng chờ",
+    "roommatesOnly": "Chỉ phòng có bạn cùng phòng đang chờ"
   },
   "new": {
     "errors": {

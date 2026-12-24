@@ -49,15 +49,34 @@ export async function fetchHousingPage(input: {
   cursor?: string | null
   filter: Record<string, string>
   signal?: AbortSignal
-}): Promise<{ listings: HousingListing[]; nextCursor: string | null; total: number; areaCounts: Record<string, number> }> {
+}): Promise<{
+  listings: HousingListing[]
+  nextCursor: string | null
+  total: number
+  areaCounts: Record<string, number>
+  /** 룸메이트 대기 chip: city total (0 = hide the chip) and how many it would leave with the other filters */
+  waitingRoommates: { total: number; matching: number }
+}> {
   const params = new URLSearchParams({ limit: String(input.limit), ...input.filter })
   if (input.city) params.set('city', input.city)
   if (input.cursor) params.set('cursor', input.cursor)
   const res = await fetch(`/api/housing?${params.toString()}`, { cache: 'no-store', signal: input.signal })
   if (!res.ok) throw new Error('housing page failed')
-  const data = (await res.json()) as { listings?: unknown; nextCursor?: string | null; total?: number; areaCounts?: Record<string, number> }
+  const data = (await res.json()) as {
+    listings?: unknown
+    nextCursor?: string | null
+    total?: number
+    areaCounts?: Record<string, number>
+    waitingRoommates?: { total?: number; matching?: number }
+  }
   const listings = (Array.isArray(data.listings) ? data.listings : [])
     .map((item) => normalizeHousingListing(item))
     .filter((item): item is HousingListing => Boolean(item))
-  return { listings, nextCursor: data.nextCursor ?? null, total: data.total ?? listings.length, areaCounts: data.areaCounts ?? {} }
+  return {
+    listings,
+    nextCursor: data.nextCursor ?? null,
+    total: data.total ?? listings.length,
+    areaCounts: data.areaCounts ?? {},
+    waitingRoommates: { total: data.waitingRoommates?.total ?? 0, matching: data.waitingRoommates?.matching ?? 0 },
+  }
 }

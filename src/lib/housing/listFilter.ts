@@ -8,6 +8,7 @@ import {
   type HousingListingKind,
 } from '@lib/constants/housingMock'
 import { listingHasPhotos } from '@lib/housing/listing'
+import { hasWaitingRoommates, readRoommatesParam, roommatesParam } from '@lib/housing/roommateFilter'
 
 /**
  * 하우징 목록 필터 — one rule for the web list screen and GET /api/housing?limit= (owner 11-23 paging: the server
@@ -23,6 +24,8 @@ export type HousingListFilter = {
   max: number
   /** 사진 있는 매물만 (평면도만 있는 매물 제외). `photos=1` */
   photos: boolean
+  /** 룸메이트 대기 중인 방만 (owner 2026-12-23): `unit.waitingRoommateCount` > 0. `roommates=1` */
+  roommates: boolean
 }
 
 export function matchesHousingFilter(listing: HousingListing, f: HousingListFilter): boolean {
@@ -32,7 +35,8 @@ export function matchesHousingFilter(listing: HousingListing, f: HousingListFilt
   const matchPerks = f.perks.length === 0 || f.perks.every((perk) => housingMatchesPerk(listing, perk))
   const matchPrice = housingMatchesPrice(listing, f.kind, f.min, f.max, f.room)
   const matchPhotos = !f.photos || listingHasPhotos(listing)
-  return matchUnit && matchRoom && matchArea && matchPerks && matchPrice && matchPhotos
+  const matchRoommates = !f.roommates || hasWaitingRoommates(listing)
+  return matchUnit && matchRoom && matchArea && matchPerks && matchPrice && matchPhotos && matchRoommates
 }
 
 export function housingFilterToParams(f: HousingListFilter): Record<string, string> {
@@ -45,6 +49,7 @@ export function housingFilterToParams(f: HousingListFilter): Record<string, stri
     min: String(f.min),
     max: String(f.max),
     ...(f.photos ? { photos: '1' } : {}),
+    ...roommatesParam(f.roommates),
   }
 }
 
@@ -62,5 +67,6 @@ export function readHousingFilter(params: URLSearchParams): HousingListFilter {
     min: num('min', 0),
     max: num('max', Number.MAX_SAFE_INTEGER),
     photos: params.get('photos') === '1',
+    roommates: readRoommatesParam(params),
   }
 }
