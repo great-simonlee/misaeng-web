@@ -339,6 +339,7 @@ export function normalizeHousingListing(raw: unknown): HousingListing | null {
         ? (unitType as HousingListing['unit']['unitType'])
         : null,
       features: normalizeUnitFeatures(unitRaw.features),
+      waitingRoommateCount: Math.max(0, Math.floor(asNumber(unitRaw.waitingRoommateCount, 0))),
     },
     description: String(data.description || '').trim(),
     roommateWaiting:

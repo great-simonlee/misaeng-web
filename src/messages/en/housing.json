@@ -621,5 +621,41 @@
       "fee": "Fee not shown correctly",
       "other": "Other"
     }
+  },
+  "waitingRoommates": {
+    "chip_one": "{count} roommate waiting",
+    "chip_other": "{count} roommates waiting",
+    "row_one": "{count} roommate waiting",
+    "row_other": "{count} roommates waiting",
+    "title": "Waiting roommates",
+    "subtitle": "They are looking for someone to share this place with.",
+    "student": "Student",
+    "professional": "Professional",
+    "female": "Female",
+    "male": "Male",
+    "wantsRoom": "Wants · {room}",
+    "more": "More",
+    "less": "Less",
+    "translated": "Translated",
+    "noIntro": "No intro yet.",
+    "loginTitle": "Log in to see the roommates",
+    "loginBody": "School, field, home country and intros are shown to Misaeng members only.",
+    "login": "Log in to see",
+    "cta": "I want to live with this roommate",
+    "empty": "No roommates are waiting right now.",
+    "loadFailed": "Couldn’t load the roommates.",
+    "retry": "Try again",
+    "message": "Hi! I’d like to live with the waiting roommate ({roommate}) at {address}.",
+    "fields": {
+      "tech": "Tech",
+      "finance": "Finance",
+      "consulting": "Consulting",
+      "healthcare": "Healthcare",
+      "design": "Design",
+      "marketing": "Marketing",
+      "engineering": "Engineering",
+      "education": "Education",
+      "other": "Other"
+    }
   }
 }

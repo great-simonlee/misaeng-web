@@ -621,5 +621,39 @@
       "fee": "Phí ghi không đúng",
       "other": "Khác"
     }
+  },
+  "waitingRoommates": {
+    "chip_other": "{count} bạn cùng phòng đang chờ",
+    "row_other": "{count} bạn cùng phòng đang chờ",
+    "title": "Bạn cùng phòng đang chờ",
+    "subtitle": "Những bạn này đang tìm người ở chung căn này.",
+    "student": "Sinh viên",
+    "professional": "Người đi làm",
+    "female": "Nữ",
+    "male": "Nam",
+    "wantsRoom": "Muốn ở · {room}",
+    "more": "Xem thêm",
+    "less": "Thu gọn",
+    "translated": "Đã dịch",
+    "noIntro": "Chưa có lời giới thiệu.",
+    "loginTitle": "Đăng nhập để xem bạn cùng phòng",
+    "loginBody": "Trường, ngành, quê quán và lời giới thiệu chỉ hiển thị cho thành viên Misaeng.",
+    "login": "Đăng nhập để xem",
+    "cta": "Mình muốn ở cùng bạn này",
+    "empty": "Hiện chưa có bạn cùng phòng nào đang chờ.",
+    "loadFailed": "Không tải được thông tin bạn cùng phòng.",
+    "retry": "Thử lại",
+    "message": "Chào bạn! Mình muốn ở cùng bạn cùng phòng đang chờ ({roommate}) ở căn {address}.",
+    "fields": {
+      "tech": "Công nghệ",
+      "finance": "Tài chính",
+      "consulting": "Tư vấn",
+      "healthcare": "Y tế",
+      "design": "Thiết kế",
+      "marketing": "Marketing",
+      "engineering": "Kỹ thuật",
+      "education": "Giáo dục",
+      "other": "Khác"
+    }
   }
 }

@@ -284,6 +284,11 @@ export async function startHousingConversation(input: {
   city?: string | null
   /** 전문가 상담 from the Housing tab (owner 12-14): no listing; the staff push says so. */
   consult?: boolean
+  /**
+   * "이 룸메이트와 함께 살고 싶어요" (owner 2026-12-23): the waiting roommate's opaque id (ERP client hash) the member picked.
+   * Kept on the chat's listing snapshot (`waitingRoommateId`) and in the event log, so staff know which roommate it was.
+   */
+  roommateId?: string | null
 }) {
   const settings = await getSupportSettings()
   if (!supportFeatureOn(settings, 'support.enabled', input.user.email)) throw new SupportError('support.disabled', 403, 'SUPPORT_DISABLED')
@@ -295,6 +300,15 @@ export async function startHousingConversation(input: {
       `support_conversations?user_uid=${eq(input.user.uid)}&brand=${eq(SUPPORT_BRAND)}&kind=eq.housing&listing_id=${eq(input.listingId)}&status=neq.closed&select=*&order=created_at.desc&limit=1`,
     )
     if (existing?.[0]) {
+      if (input.roommateId) {
+        const snapshot = { ...(existing[0].listing_snapshot ?? {}), waitingRoommateId: input.roommateId }
+        await supportRest(`support_conversations?id=${eq(existing[0].id)}`, {
+          method: 'PATCH',
+          prefer: 'return=minimal',
+          body: JSON.stringify({ listing_snapshot: snapshot }),
+        }).catch((error) => console.error('Support roommate ref failed:', error))
+        await logEvent(existing[0].id, 'waiting_roommate', 'user', { roommateId: input.roommateId })
+      }
       await addUserMessage(input.user, existing[0], text, redactions, true)
       return { conversation: (await getConversation(existing[0].id))!, created: false }
     }
@@ -315,7 +329,10 @@ export async function startHousingConversation(input: {
       user_email: input.user.email,
       user_name: userName,
       listing_id: input.listingId,
-      listing_snapshot: listingSnapshotFrom(listing),
+      listing_snapshot: (() => {
+        const snapshot = listingSnapshotFrom(listing)
+        return input.roommateId ? { ...(snapshot ?? {}), waitingRoommateId: input.roommateId } : snapshot
+      })(),
       housing_snapshot: input.profile,
       assignee_email: assignee.email,
       assigned_at: now,
@@ -330,6 +347,7 @@ export async function startHousingConversation(input: {
     redactions,
   })
   await logEvent(row.id, 'assign', 'system', { to: assignee.email, reason: assignee.reason })
+  if (input.roommateId) await logEvent(row.id, 'waiting_roommate', 'user', { roommateId: input.roommateId })
   const conversation = (await getConversation(row.id))!
   runAfter(async () => {
     await Promise.all([

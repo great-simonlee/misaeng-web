@@ -609,5 +609,39 @@
       "fee": "수수료 표시 문제",
       "other": "기타"
     }
+  },
+  "waitingRoommates": {
+    "chip_other": "룸메이트 대기 {count}명",
+    "row_other": "대기 중인 룸메이트 {count}명",
+    "title": "대기 중인 룸메이트",
+    "subtitle": "이 매물에서 함께 살 룸메이트를 기다리는 분들이에요.",
+    "student": "학생",
+    "professional": "직장인",
+    "female": "여성",
+    "male": "남성",
+    "wantsRoom": "희망 룸 · {room}",
+    "more": "더보기",
+    "less": "접기",
+    "translated": "번역됨",
+    "noIntro": "아직 자기소개가 없어요.",
+    "loginTitle": "로그인하면 룸메이트 소개를 볼 수 있어요",
+    "loginBody": "학교 · 직업 · 출신 국가 · 자기소개는 Misaeng 회원에게만 보여요.",
+    "login": "로그인하고 보기",
+    "cta": "이 룸메이트와 함께 살고 싶어요",
+    "empty": "지금은 대기 중인 룸메이트가 없어요.",
+    "loadFailed": "룸메이트 정보를 불러오지 못했어요.",
+    "retry": "다시 시도",
+    "message": "안녕하세요! {address} 매물에서 대기 중인 룸메이트({roommate})와 함께 살고 싶어요.",
+    "fields": {
+      "tech": "테크",
+      "finance": "금융",
+      "consulting": "컨설팅",
+      "healthcare": "헬스케어",
+      "design": "디자인",
+      "marketing": "마케팅",
+      "engineering": "엔지니어링",
+      "education": "교육",
+      "other": "기타"
+    }
   }
 }

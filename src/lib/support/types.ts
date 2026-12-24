@@ -69,6 +69,8 @@ export type ListingSnapshot = {
   photo?: string | null
   propertyId?: string | null
   unitId?: string | null
+  /** The waiting roommate the member asked about (opaque ERP client hash, owner 2026-12-23) */
+  waitingRoommateId?: string | null
 }
 
 /** Housing first-inquiry form (spec §4.1 + §15). Option values are keys; texts live in i18n. */

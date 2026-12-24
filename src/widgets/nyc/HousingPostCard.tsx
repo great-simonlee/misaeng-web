@@ -65,6 +65,10 @@ export function HousingPostCard({
   const badgeLabels = [
     ...(floorPlan ? [{ key: 'floor-plan-only', label: t('card.floorPlanOnly') }] : []),
     ...translateListingCardBadges(listing, getListingCardBadges(listing), t),
+    // 룸메이트 대기 n명 (owner 2026-12-23): ERP waiting clients shown on this unit; only the count is public
+    ...((listing.unit.waitingRoommateCount ?? 0) > 0
+      ? [{ key: 'waiting-roommates', label: t('waitingRoommates.chip', { count: listing.unit.waitingRoommateCount ?? 0 }) }]
+      : []),
   ]
   const {
     ref: galleryRef,

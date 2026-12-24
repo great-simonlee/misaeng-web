@@ -52,7 +52,7 @@ import {
   translateHousingFeatureLabels,
   translateListingCardBadges,
 } from '@lib/housing/listing'
-import { useT } from '@lib/i18n/client'
+import { useLocale, useT } from '@lib/i18n/client'
 import { fetchHousingListing, shouldUnoptimizeHousingImage } from '@lib/housing/fetchListings'
 import { TranslationNotice, useTranslatedContent } from '@widgets/TranslationNotice'
 import { KAKAO_INQUIRY_URL } from '@lib/constants/nyc'
@@ -63,6 +63,8 @@ import { PerkBadge } from '@widgets/nyc/HousingPostCard'
 import { HousingRoommateIntro } from '@widgets/nyc/HousingRoommateIntro'
 import { HousingListedBy } from '@widgets/nyc/HousingListedBy'
 import { PostLikeButton } from '@widgets/nyc/PostLikeButton'
+import { WaitingRoommatesSheet, waitingRoommateAffiliation, waitingRoommateHeadline } from '@widgets/nyc/WaitingRoommatesSheet'
+import type { WaitingRoommate } from '@lib/housing/waitingRoommates'
 
 const HousingLocationMap = dynamic(
   () =>
@@ -92,7 +94,10 @@ export function HousingDetailScreen({ postId }: HousingDetailScreenProps) {
   // 문의하기 → app download modal when the housing chat is on (it lives in the app)
   const supportConfig = useSupportConfig()
   const [appInquiryOpen, setAppInquiryOpen] = useState(false)
+  // 대기 중인 룸메이트 sheet (owner 2026-12-23)
+  const [waitingOpen, setWaitingOpen] = useState(false)
   const t = useT('housing')
+  const locale = useLocale()
   const city = useCity()
   const href = useCityPath()
   const { user } = useAuth()
@@ -312,6 +317,23 @@ export function HousingDetailScreen({ postId }: HousingDetailScreenProps) {
     t('detail.mailSubject', { brand: BRAND_CONFIG.name, address: displayAddress }),
   )
   const mailHref = `mailto:${listing.contactEmail}?subject=${mailSubject}`
+  const waitingCount = listing.unit.waitingRoommateCount ?? 0
+
+  // "이 룸메이트와 함께 살고 싶어요": the same 문의하기 as the button below (app chat hand-off, or mail naming the roommate)
+  function inquireAboutRoommate(roommate: WaitingRoommate) {
+    setWaitingOpen(false)
+    if (supportConfig?.housingChat) {
+      setAppInquiryOpen(true)
+      return
+    }
+    if (!listing?.contactEmail) {
+      handleKakaoInquiry()
+      return
+    }
+    const who = [waitingRoommateHeadline(roommate, t, locale), waitingRoommateAffiliation(roommate, t)].filter(Boolean).join(' · ')
+    const body = encodeURIComponent(`${t('waitingRoommates.message', { address: displayAddress, roommate: who })}\n\nRef: ${roommate.id}`)
+    window.location.href = `${mailHref}&body=${body}`
+  }
 
   return (
     <PullToRefresh onRefresh={refreshListing}>
@@ -589,6 +611,24 @@ export function HousingDetailScreen({ postId }: HousingDetailScreenProps) {
               </div>
             )}
 
+            {waitingCount > 0 && (
+              <button
+                type='button'
+                onClick={() => setWaitingOpen(true)}
+                className='mt-5 flex w-full items-center justify-between gap-3 rounded-xl bg-[rgb(var(--brand-rgb)/0.06)] px-3.5 py-3 text-left ring-1 ring-[rgb(var(--brand-rgb)/0.12)] touch-manipulation transition hover:ring-[rgb(var(--brand-rgb)/0.3)]'
+              >
+                <span className='flex min-w-0 items-center gap-2 text-[14px] font-semibold text-[var(--brand)]'>
+                  <svg aria-hidden viewBox='0 0 24 24' className='size-[18px] shrink-0' fill='none' stroke='currentColor' strokeWidth='2' strokeLinecap='round' strokeLinejoin='round'>
+                    <path d='M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2' />
+                    <circle cx='9' cy='7' r='4' />
+                    <path d='M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75' />
+                  </svg>
+                  <span className='truncate'>{t('waitingRoommates.row', { count: waitingCount })}</span>
+                </span>
+                <span aria-hidden className='text-[18px] leading-none text-[var(--brand)]'>›</span>
+              </button>
+            )}
+
             {showRoomRows && (
               <div className='mt-5'>
                 <p className='text-[11px] font-semibold uppercase tracking-[0.08em] text-[var(--muted)]'>
@@ -716,6 +756,15 @@ export function HousingDetailScreen({ postId }: HousingDetailScreenProps) {
               </button>
             </div>
 
+            {waitingCount > 0 && (
+              <WaitingRoommatesSheet
+                open={waitingOpen}
+                onClose={() => setWaitingOpen(false)}
+                listingId={listing.id}
+                count={waitingCount}
+                onInquire={inquireAboutRoommate}
+              />
+            )}
             <AppInquiryModal
               open={appInquiryOpen}
               onClose={() => setAppInquiryOpen(false)}

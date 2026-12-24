@@ -44,15 +44,23 @@ type StartBody = {
   city?: string | null
   /** housing: 전문가 상담 (Housing tab, owner 12-14) — no listing, only a few basics (move-in, budget, room), details optional */
   consult?: boolean
+  /** housing: "이 룸메이트와 함께 살고 싶어요" (owner 2026-12-23) — the waiting roommate's opaque id from the listing */
+  roommateId?: string | null
 }
 
 /**
- * POST { kind: 'housing', listingId, message, profile, skipConfirm? } → 201 { conversation } (200 when an open chat about
+ * POST { kind: 'housing', listingId, message, profile, skipConfirm?, roommateId? } → 201 { conversation } (200 when an open chat about
  * the same listing continued) · POST { kind: 'housing', consult: true, message, profile } → 201 (전문가 상담 from the
  * Housing tab: no listing, partial profile allowed, the saved profile is left alone; staff push says "Expert consult") · POST { kind: 'question' | 'suggestion', title, message } → 201 { conversation }.
  * Housing needs school or work email verification (spec §3.2); 문의/건의 only needs a login.
  * Misaeng housing chat is app only (owner 12-14): a web cookie session gets 403 APP_ONLY. 문의/건의 stay on the web.
  */
+/** Opaque waiting-roommate id (ERP hash): short, letters / digits / `_` / `-` only; anything else is ignored. */
+function parseRoommateRef(value: unknown): string | null {
+  const raw = typeof value === 'string' ? value.trim() : ''
+  return /^[A-Za-z0-9_-]{1,80}$/.test(raw) ? raw : null
+}
+
 export async function POST(request: Request) {
   const t = await getRequestT(request, 'api')
   try {
@@ -95,6 +103,7 @@ export async function POST(request: Request) {
         profile,
         city: body.city,
         consult,
+        roommateId: consult ? null : parseRoommateRef(body.roommateId),
       })
       // A consult's partial basics never overwrite the full app housing profile
       if (!consult) await saveHousingProfile(user.uid, profile, body.skipConfirm ? 7 : 0)

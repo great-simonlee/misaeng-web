@@ -151,6 +151,11 @@ export interface HousingUnit {
   unitType?: HousingUnitType | null
   /** Unit options from the ERP; filters use these first when present */
   features?: HousingUnitFeatures | null
+  /**
+   * ERP clients "Waiting for Roommate" on this unit who agreed to be shown (owner 2026-12-23). Only the count is public;
+   * their profiles come from GET /api/housing/{id}/waiting-roommates (signed-in members, private storage).
+   */
+  waitingRoommateCount?: number
 }
 
 /** 같은 레이아웃 유닛에서 빌려 온 사진·영상 */
