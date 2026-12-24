@@ -8,13 +8,13 @@ const RAW = {
   updatedAt: '2026-12-23T10:00:00Z',
   roommates: [
     {
-      id: 'r_9f2c', type: 'student', school: 'NYU', gender: 'female', country: 'kr', roomType: 'master-w-bath',
+      id: 'r_9f2c', type: 'student', school: 'NYU', gender: 'female', country: 'kr', roomType: 'master-w-bath', mbti: 'infp',
       since: '2026-12-01', intro: '안녕하세요, 조용한 편이에요.',
       introTranslations: { en: 'Hi, I am quiet.', vi: 'Chào, mình khá yên tĩnh.', 'zh-CN': '你好，我很安静。' },
       // never published, must never come out
       name: 'Jane Kim', phone: '6465550123', email: 'jane@x.com', notes: 'VIP',
     },
-    { id: 'r_77aa', type: 'professional', field: 'Tech', gender: 'male', country: 'Vietnam', intro: 'Software engineer.' },
+    { id: 'r_77aa', type: 'professional', field: 'Tech', gender: 'male', country: 'Vietnam', mbti: 'XYZW', intro: 'Software engineer.' },
     { id: 'r_77aa', type: 'student', intro: 'duplicate id dropped' },
     { type: 'student', intro: 'no id dropped' },
   ],
@@ -41,6 +41,8 @@ test('signed in → roommates in the member language, private fields never inclu
   assert.equal(second.country, null) // not an ISO code
   assert.equal(second.field, 'Tech')
   assert.equal(second.type, 'professional')
+  assert.equal(first.mbti, 'INFP') // upper-cased
+  assert.equal(second.mbti, null) // not one of the 16 types
   for (const key of ['name', 'phone', 'email', 'notes', 'introTranslations']) assert.equal(key in first, false, key)
 })
 

@@ -7,7 +7,7 @@ import { BottomSheet, LoadingSpinner } from '@components'
 import { useAuth } from '@hooks/useAuth'
 import { useCity, useCityPath } from '@hooks/useCity'
 import { cityLoginPath } from '@lib/constants/cities'
-import { useLocale, useT } from '@lib/i18n/client'
+import { useT } from '@lib/i18n/client'
 import type { Translate } from '@lib/i18n/translate'
 import type { WaitingRoommate } from '@lib/housing/waitingRoommates'
 import { cn } from '@lib'
@@ -42,7 +42,7 @@ export function waitingRoommateAffiliation(roommate: WaitingRoommate, t: Transla
   return ''
 }
 
-/** "🇰🇷 한국 · 여성" (the card leaves the flag out: it is already in the avatar circle) */
+/** "🇰🇷 한국 · 여성" (the 문의하기 message) */
 export function waitingRoommateHeadline(roommate: WaitingRoommate, t: Translate, locale: string, withFlag = true): string {
   const name = roommate.country ? countryName(roommate.country, locale) : ''
   const country = name && withFlag ? `${countryFlag(roommate.country)} ${name}` : name
@@ -73,7 +73,6 @@ export function WaitingRoommatesSheet({
   onInquire: (roommate: WaitingRoommate) => void
 }) {
   const t = useT('housing')
-  const locale = useLocale()
   const { user } = useAuth()
   const city = useCity()
   const href = useCityPath()
@@ -110,16 +109,21 @@ export function WaitingRoommatesSheet({
       open={open}
       onClose={onClose}
       title={t('waitingRoommates.title')}
-      maxHeightClassName='max-h-[min(86dvh,720px)]'
+      subtitle={user && roommates.length > 0 ? t('waitingRoommates.subtitle') : undefined}
+      // Hugs its content up to ≈78% of the screen; longer lists scroll between the title and the CTA
+      maxHeightClassName='max-h-[78dvh]'
+      footerEdge='fade'
       footer={
         user && selected ? (
-          <button
-            type='button'
-            onClick={() => onInquire(selected)}
-            className='inline-flex min-h-[50px] w-full items-center justify-center rounded-full bg-[var(--brand)] px-5 text-[15px] font-semibold text-white shadow-[0_8px_20px_rgb(var(--brand-rgb)/0.22)] touch-manipulation transition hover:bg-[var(--brand-hover)]'
-          >
-            {t('waitingRoommates.cta')}
-          </button>
+          <div className='px-5 pt-2.5'>
+            <button
+              type='button'
+              onClick={() => onInquire(selected)}
+              className='inline-flex min-h-[50px] w-full items-center justify-center rounded-full bg-[var(--brand)] px-5 text-[15px] font-semibold text-white shadow-[0_8px_20px_rgb(var(--brand-rgb)/0.22)] touch-manipulation transition hover:bg-[var(--brand-hover)]'
+            >
+              {t('waitingRoommates.cta')}
+            </button>
+          </div>
         ) : null
       }
     >
@@ -155,9 +159,8 @@ export function WaitingRoommatesSheet({
       ) : roommates.length === 0 ? (
         <p className='py-10 text-center text-[14px] text-[var(--muted)]'>{t('waitingRoommates.empty')}</p>
       ) : (
-        <div className='pb-1'>
-          <p className='mb-3 text-[13px] text-[var(--muted)]'>{t('waitingRoommates.subtitle')}</p>
-          <div className='space-y-2.5'>
+        <div className='-mb-3 px-3'>
+          <div className='divide-y divide-[#eceef1]'>
             {roommates.map((roommate) => (
               <WaitingRoommateCard
                 key={roommate.id}
@@ -166,7 +169,6 @@ export function WaitingRoommatesSheet({
                 selectable={roommates.length > 1}
                 onSelect={() => setSelectedId(roommate.id)}
                 t={t}
-                locale={locale}
               />
             ))}
           </div>
@@ -176,34 +178,102 @@ export function WaitingRoommatesSheet({
   )
 }
 
+/** Students: the school; professionals: the field (localized when known) */
+function roommateTitle(roommate: WaitingRoommate, t: Translate): string {
+  if (roommate.type === 'student') return roommate.school ?? ''
+  if (roommate.type === 'professional') {
+    const key = roommate.field?.trim().toLowerCase() ?? ''
+    return (KNOWN_FIELDS.has(key) ? t(`waitingRoommates.fields.${key}`) : roommate.field) ?? ''
+  }
+  return ''
+}
+
+/** Row lines (owner 2026-12-23): "🇰🇷 학생 · 여성 · INFP" / "New York University · 희망 룸 Master w/ Bath" */
+function roommateLines(roommate: WaitingRoommate, t: Translate): { heading: string; details: string } {
+  const title = roommateTitle(roommate, t)
+  const facts = [
+    roommate.type ? t(`waitingRoommates.${roommate.type}`) : '',
+    roommate.gender ? t(`waitingRoommates.${roommate.gender}`) : '',
+    roommate.mbti ?? '',
+  ].filter(Boolean).join(' · ')
+  const room = roomLabel(roommate.roomType, t)
+  return {
+    heading: [countryFlag(roommate.country), facts || title].filter(Boolean).join(' '),
+    details: [facts ? title : '', room ? `${t('waitingRoommates.wantedRoom')} ${room}` : ''].filter(Boolean).join(' · '),
+  }
+}
+
+const graphemes = (text: string): string[] =>
+  typeof Intl.Segmenter === 'function' ? [...new Intl.Segmenter().segment(text)].map((part) => part.segment) : [...text]
+
+/**
+ * The longest start of `text` that, followed by "… 더보기", fits in 2 lines of `probe` (a hidden copy of the intro);
+ * null when the whole text fits.
+ */
+function foldIntro(probe: HTMLElement, text: string, more: string): string | null {
+  const lineHeight = parseFloat(getComputedStyle(probe).lineHeight) || 22.5
+  const max = lineHeight * 2 + 1
+  const fits = (body: string, suffix: boolean) => {
+    probe.textContent = body
+    if (suffix) {
+      probe.append('… ')
+      const strong = document.createElement('span')
+      strong.className = 'font-semibold'
+      strong.textContent = more
+      probe.append(strong)
+    }
+    return probe.getBoundingClientRect().height <= max
+  }
+  if (fits(text, false)) return null
+  const parts = graphemes(text)
+  let low = 0
+  let high = parts.length
+  while (low < high) {
+    const mid = Math.ceil((low + high) / 2)
+    if (fits(parts.slice(0, mid).join(''), true)) low = mid
+    else high = mid - 1
+  }
+  return parts.slice(0, low).join('').trimEnd()
+}
+
+/** One roommate in the sheet's list (owner 2026-12-23: no avatar, no card box — rows split by hairlines). */
 function WaitingRoommateCard({
   roommate,
   selected,
   selectable,
   onSelect,
   t,
-  locale,
 }: {
   roommate: WaitingRoommate
   selected: boolean
   selectable: boolean
   onSelect: () => void
   t: Translate
-  locale: string
 }) {
-  const headline = waitingRoommateHeadline(roommate, t, locale, false)
-  const affiliation = waitingRoommateAffiliation(roommate, t)
-  const room = roomLabel(roommate.roomType, t)
-  const introRef = useRef<HTMLParagraphElement>(null)
+  const { heading, details } = roommateLines(roommate, t)
+  const probeRef = useRef<HTMLParagraphElement>(null)
   const [expanded, setExpanded] = useState(false)
-  const [clamped, setClamped] = useState(false)
+  const [cut, setCut] = useState<string | null>(null)
+  const more = t('waitingRoommates.more')
+  // Folded: line breaks become spaces so the 2 lines end mid-sentence with one "…" (not "해요.…")
+  const flat = roommate.intro.replace(/\s*\n+\s*/g, ' ')
 
-  // 긴 소개는 5줄에서 접고 "더보기" (owner 2026-12-23)
+  // 2줄이 넘으면 글자 단위로 잘라 둘째 줄 끝에 "… 더보기" (owner 2026-12-23)
   useLayoutEffect(() => {
-    const el = introRef.current
-    if (!el || expanded) return
-    setClamped(el.scrollHeight > el.clientHeight + 1)
-  }, [roommate.intro, expanded])
+    const probe = probeRef.current
+    if (!probe || !flat) return
+    const measure = () => setCut(foldIntro(probe, flat, more))
+    measure()
+    const observer = new ResizeObserver(measure)
+    observer.observe(probe.parentElement ?? probe)
+    return () => observer.disconnect()
+  }, [flat, more])
+
+  const toggle = (open: boolean) => (event: React.MouseEvent) => {
+    event.stopPropagation()
+    setExpanded(open)
+  }
+  const introClass = 'text-[15px] leading-[1.5] text-[rgb(15_23_42/0.85)]'
 
   return (
     <div
@@ -212,52 +282,52 @@ function WaitingRoommateCard({
       tabIndex={selectable ? 0 : undefined}
       onClick={selectable ? onSelect : undefined}
       onKeyDown={selectable ? (event) => (event.key === 'Enter' || event.key === ' ') && onSelect() : undefined}
-      className={cn(
-        'rounded-2xl bg-[#fafbfc] px-4 py-3.5 ring-1 transition',
-        selectable && 'cursor-pointer',
-        selectable && selected ? 'ring-[1.5px] ring-[var(--brand)]' : 'ring-black/[0.05]',
-      )}
+      className={cn('py-4 outline-none', selectable && 'cursor-pointer')}
     >
-      <div className='flex items-start gap-3'>
-        <span className='mt-0.5 flex size-10 shrink-0 items-center justify-center rounded-full bg-[rgb(var(--brand-rgb)/0.1)] text-[20px]' aria-hidden>
-          {countryFlag(roommate.country) || '🙂'}
-        </span>
-        <div className='min-w-0 flex-1'>
-          {headline ? <p className='text-[15px] font-semibold tracking-tight text-[var(--foreground)]'>{headline}</p> : null}
-          {affiliation ? <p className='mt-0.5 text-[13px] font-medium text-[var(--muted-foreground)]'>{affiliation}</p> : null}
-          {room ? (
-            <span className='mt-2 inline-flex items-center rounded-full bg-white px-2.5 py-1 text-[12px] font-semibold text-[var(--foreground)] ring-1 ring-black/[0.06]'>
-              {t('waitingRoommates.wantsRoom', { room })}
-            </span>
-          ) : null}
-        </div>
-      </div>
-      {roommate.intro ? (
-        <div className='mt-3'>
-          <p
-            ref={introRef}
-            className={cn('whitespace-pre-line text-[14px] leading-relaxed text-[var(--foreground)]', !expanded && 'line-clamp-5')}
+      <div className='flex items-center gap-2'>
+        <p className='min-w-0 flex-1 truncate text-[17px] font-semibold tracking-tight text-[var(--foreground)]'>{heading}</p>
+        {selectable ? (
+          <span
+            aria-hidden
+            className={cn(
+              'flex size-5 shrink-0 items-center justify-center rounded-full transition',
+              selected ? 'bg-[var(--brand)]' : 'ring-[1.5px] ring-inset ring-[#e2e8f0]',
+            )}
           >
-            {roommate.intro}
-          </p>
-          <div className='mt-1 flex items-center gap-2'>
-            {clamped || expanded ? (
-              <button
-                type='button'
-                onClick={(event) => {
-                  event.stopPropagation()
-                  setExpanded((value) => !value)
-                }}
-                className='text-[13px] font-semibold text-[var(--muted-foreground)] underline-offset-2 hover:underline'
-              >
-                {expanded ? t('waitingRoommates.less') : t('waitingRoommates.more')}
-              </button>
+            {selected ? (
+              <svg viewBox='0 0 12 12' className='size-3 text-white' fill='none' stroke='currentColor' strokeWidth={2} strokeLinecap='round' strokeLinejoin='round'>
+                <path d='M2.5 6.2 5 8.5l4.5-5' />
+              </svg>
             ) : null}
-            {roommate.translated ? <span className='text-[11px] text-[var(--muted)]'>{t('waitingRoommates.translated')}</span> : null}
-          </div>
+          </span>
+        ) : null}
+      </div>
+      {details ? <p className='mt-1 text-[13px] text-[var(--muted)]'>{details}</p> : null}
+      {roommate.intro ? (
+        <div className='relative mt-2.5'>
+          {/* hidden copy at the same width, for measuring the 2-line cut */}
+          <p ref={probeRef} aria-hidden className={cn(introClass, 'pointer-events-none invisible absolute inset-x-0 top-0')} />
+          {expanded ? (
+            <p className={cn('whitespace-pre-line', introClass)}>
+              {roommate.intro}{' '}
+              <button type='button' onClick={toggle(false)} className='ml-1 font-semibold text-[var(--brand)]'>
+                {t('waitingRoommates.less')}
+              </button>
+            </p>
+          ) : cut !== null ? (
+            <p className={introClass}>
+              {cut}…{' '}
+              <button type='button' onClick={toggle(true)} className='font-semibold text-[var(--brand)]'>
+                {more}
+              </button>
+            </p>
+          ) : (
+            <p className={introClass}>{flat}</p>
+          )}
+          {roommate.translated ? <p className='mt-1.5 text-[11px] text-[var(--muted)]'>{t('waitingRoommates.translated')}</p> : null}
         </div>
       ) : (
-        <p className='mt-3 text-[13px] text-[var(--muted)]'>{t('waitingRoommates.noIntro')}</p>
+        <p className='mt-2.5 text-[14px] text-[var(--muted)]'>{t('waitingRoommates.noIntro')}</p>
       )}
     </div>
   )

@@ -26,6 +26,8 @@ export interface StoredWaitingRoommate {
   introTranslations: Record<string, string>
   roomType: string | null
   since: string | null
+  /** "INFP" — optional (owner 2026-12-23); anything but the 16 types → null */
+  mbti: string | null
 }
 
 export interface StoredWaitingRoommates {
@@ -48,6 +50,8 @@ export interface WaitingRoommate {
   translated: boolean
   roomType: string | null
   since: string | null
+  /** "INFP" — optional (owner 2026-12-23); anything but the 16 types → null */
+  mbti: string | null
 }
 
 /** Listing ids are storage object names: letters, digits, `-`, `_` only (no `/`, `..`, `%`). */
@@ -80,6 +84,11 @@ function parseGender(value: unknown): WaitingRoommateGender | null {
 function parseCountry(value: unknown): string | null {
   const raw = text(value).toUpperCase()
   return /^[A-Z]{2}$/.test(raw) ? raw : null
+}
+
+function parseMbti(value: unknown): string | null {
+  const raw = text(value, 8).toUpperCase()
+  return /^[EI][NS][TF][JP]$/.test(raw) ? raw : null
 }
 
 function parseTranslations(value: unknown): Record<string, string> {
@@ -116,6 +125,7 @@ export function parseStoredWaitingRoommates(raw: unknown, listingId: string): St
       introTranslations: parseTranslations(entry.introTranslations),
       roomType: orNull(text(entry.roomType, 60)),
       since: orNull(text(entry.since, 40)),
+      mbti: parseMbti(entry.mbti),
     })
   }
   return { listingId: text(doc.listingId, 120) || listingId, updatedAt: orNull(text(doc.updatedAt, 40)), roommates }

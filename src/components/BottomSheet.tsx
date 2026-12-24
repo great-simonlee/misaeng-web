@@ -11,9 +11,13 @@ type BottomSheetProps = {
   open: boolean
   onClose: () => void
   title: string
+  /** 제목 바로 아래 작은 회색 한 줄 */
+  subtitle?: ReactNode
   children: ReactNode
   /** 스크롤 영역 밖에 고정되는 하단 액션 영역 */
   footer?: ReactNode
+  /** 'fade': 구분선 대신 본문이 부드러운 흰색 그라데이션 아래로 사라짐 (대기 중인 룸메이트) */
+  footerEdge?: 'divider' | 'fade'
   /** 시트 본문 최대 높이 (기본: 70dvh) */
   maxHeightClassName?: string
   /** 중첩 시트 등 z-index 조정 (기본: 헤더·푸터보다 위) */
@@ -28,8 +32,10 @@ export function BottomSheet({
   open,
   onClose,
   title,
+  subtitle,
   children,
   footer,
+  footerEdge = 'divider',
   maxHeightClassName = 'max-h-[min(70dvh,560px)]',
   overlayClassName = 'z-[10050]',
   scrollable = true,
@@ -81,9 +87,10 @@ export function BottomSheet({
             aria-hidden
           />
           <div className='flex w-full items-center justify-between gap-3 px-5 pb-3 pt-3'>
-            <h3 className='min-w-0 flex-1 text-[15px] font-semibold leading-tight tracking-tight text-[var(--foreground)]'>
-              {title}
-            </h3>
+            <div className='min-w-0 flex-1'>
+              <h3 className='text-[15px] font-semibold leading-tight tracking-tight text-[var(--foreground)]'>{title}</h3>
+              {subtitle ? <p className='mt-1 text-[12px] leading-snug text-[var(--muted)]'>{subtitle}</p> : null}
+            </div>
             <button
               type='button'
               onClick={onClose}
@@ -105,7 +112,15 @@ export function BottomSheet({
           {children}
         </div>
         {footer ? (
-          <div className='shrink-0 border-t border-[#ebebeb] bg-white pb-[max(0.75rem,env(safe-area-inset-bottom))]'>
+          <div
+            className={cn(
+              'relative shrink-0 bg-white pb-[max(0.75rem,env(safe-area-inset-bottom))]',
+              footerEdge === 'divider' && 'border-t border-[#ebebeb]',
+            )}
+          >
+            {footerEdge === 'fade' ? (
+              <span aria-hidden className='pointer-events-none absolute inset-x-0 -top-6 h-6 bg-gradient-to-b from-white/0 to-white' />
+            ) : null}
             {footer}
           </div>
         ) : null}
