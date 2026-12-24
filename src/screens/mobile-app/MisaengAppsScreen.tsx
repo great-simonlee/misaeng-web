@@ -16,7 +16,7 @@ const GREETINGS = [
   { word: 'สวัสดี', lang: 'ไทย', code: 'th' },
 ]
 
-const CYCLE_MS = 2400
+const CYCLE_MS = 1900
 
 /** misaeng.com/mobile-app — one full-screen dark page: greetings in 7 languages, store badges, QR (owner 12-22) */
 export function MisaengAppsScreen() {
