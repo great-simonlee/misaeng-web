@@ -89,6 +89,7 @@ export function moderateComments<T extends CommunityComment>(
       authorPhotoURL: null,
       authorSchoolId: null,
       authorWorkplaceVerified: false,
+      authorWorkplaceUnverified: false,
       authorInstagramVerified: false,
       authorParent: false,
       anonBadgeKind: null,

@@ -52,7 +52,7 @@ export function ReviewAuthorRow({
           <AuthorBadges
             schoolId={post.authorSchoolId}
             schoolName={post.authorSchoolName}
-            workplaceVerified={post.authorWorkplaceVerified}
+            workplaceVerified={post.authorWorkplaceVerified} workplaceUnverified={post.authorWorkplaceUnverified}
             instagramVerified={post.authorInstagramVerified}
             parent={post.authorParent}
             size='author'

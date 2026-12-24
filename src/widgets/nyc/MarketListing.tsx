@@ -205,7 +205,7 @@ export function MarketDetailContent({
         <aside className='lg:sticky lg:top-[5.5rem]'>
           <BoardSurface className='p-5 sm:p-6'>
             <div className='flex flex-wrap items-center gap-2'>
-              <AuthorBadges schoolId={post.authorSchoolId} workplaceVerified={post.authorWorkplaceVerified} instagramVerified={post.authorInstagramVerified} parent={post.authorParent} />
+              <AuthorBadges schoolId={post.authorSchoolId} workplaceVerified={post.authorWorkplaceVerified} workplaceUnverified={post.authorWorkplaceUnverified} instagramVerified={post.authorInstagramVerified} parent={post.authorParent} />
               <span className='text-[12px] text-[var(--muted)]'>{format.relativeTime(post.createdAt)}</span>
               <span className='text-[12px] text-[var(--muted)]'>{t('detail.views', { n: format.count(post.viewCount) })}</span>
             </div>

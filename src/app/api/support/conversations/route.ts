@@ -1,4 +1,4 @@
-import { isIdentityVerified, isParentAccount } from '@lib/community/schoolGate'
+import { canActAsMember, isParentAccount } from '@lib/community/schoolGate'
 import { accountSuspendedResponse, getSupabaseProfile } from '@lib/supabase/profile.server'
 import { parseHousingProfile, supportErrorResponse, supportJson, toUserConversation } from '@lib/support/http.server'
 import { staffCardsFor } from '@lib/support/staffCard.server'
@@ -80,10 +80,11 @@ export async function POST(request: Request) {
       // 인증 게이트 (owner 12-11): on → the one verified-member rule (parent with a child link, licensed agent count)
       const gate = await requireVerifiedMember(user, t, { profile: profileRecord })
       if (gate) return gate
-      // Parents (학부모 accounts) may ask about housing for their child without school/workplace verification
+      // Parents (학부모 accounts) may ask about housing for their child without school/workplace verification;
+      // 직장인 accounts without workplace verification too (owner 12-24, canActAsMember)
       if (
         !(await isVerificationGateOn()) &&
-        !isIdentityVerified(profileRecord ?? undefined) &&
+        !canActAsMember(profileRecord ?? undefined) &&
         !isParentAccount(profileRecord ?? undefined)
       ) {
         return supportJson({ error: t('support.verifyRequired'), code: 'VERIFICATION_REQUIRED' }, 403)

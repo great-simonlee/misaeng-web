@@ -55,6 +55,10 @@ export function FeedAuthorLine({ post, compact = false }: { post: FeedPost; comp
             {author ? author.nickname : t('feed.anonymous')}
           </span>
           {!author && post.anonBadgeKind ? <AuthorBadges anonKind={post.anonBadgeKind} /> : null}
+          {/* 직장인 (owner 12-24): 직장 인증 = 진한 체크 배지, 인증 전 = 회색 "직장 미인증" */}
+          {author && (post.authorWorkplaceVerified || post.authorWorkplaceUnverified) ? (
+            <AuthorBadges workplaceVerified={post.authorWorkplaceVerified} workplaceUnverified={post.authorWorkplaceUnverified} />
+          ) : null}
           {topic ? <FeedTopicLabel value={topic} compact={compact} /> : null}
         </div>
         <time className={cn('block text-[var(--muted)]', compact ? 'text-[11px]' : 'text-[12px]')}>

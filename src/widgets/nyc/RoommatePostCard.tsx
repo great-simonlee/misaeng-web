@@ -3,7 +3,7 @@
 import Link from 'next/link'
 import type { ReactNode } from 'react'
 
-import { SchoolBadge, UserAvatar } from '@components'
+import { AuthorBadges, SchoolBadge, UserAvatar } from '@components'
 import { useCity } from '@hooks/useCity'
 import { hrefForCommunityPost } from '@lib/constants/cities'
 import { getCommunityAuthorDisplayName, sanitizeCommunityNickname } from '@lib/community/author'
@@ -45,6 +45,8 @@ export type RoommateCardPost = Pick<
   | 'authorNickname'
   | 'authorPhotoURL'
   | 'authorSchoolId'
+  | 'authorWorkplaceVerified'
+  | 'authorWorkplaceUnverified'
   | 'authorDeleted'
   | 'viewCount'
   | 'createdAt'
@@ -196,6 +198,9 @@ export function RoommatePostCard({ post, preview = false }: RoommatePostCardProp
             {authorName}
           </span>
           <SchoolBadge schoolId={post.authorSchoolId} size='author' />
+          {post.authorWorkplaceVerified || post.authorWorkplaceUnverified ? (
+            <AuthorBadges workplaceVerified={post.authorWorkplaceVerified} workplaceUnverified={post.authorWorkplaceUnverified} size='author' />
+          ) : null}
         </div>
         <p className='flex shrink-0 items-center gap-1.5 text-[11px] font-medium text-[var(--muted)]'>
           <EyeIcon className='size-3.5 shrink-0' />

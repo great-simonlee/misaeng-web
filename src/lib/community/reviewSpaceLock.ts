@@ -118,6 +118,7 @@ export function hiddenAuthorPatch() {
     authorSchoolId: null,
     authorSchoolName: null,
     authorWorkplaceVerified: false,
+    authorWorkplaceUnverified: false,
     authorInstagramVerified: false,
     authorParent: false,
     authorDeleted: undefined,

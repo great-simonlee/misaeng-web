@@ -3,11 +3,13 @@ import { NextResponse } from 'next/server'
 import { BRAND_CONFIG } from '@lib/brand'
 import { countHeldPosts } from '@lib/community/heldPosts.server'
 import {
+  canActAsMember,
   canComment,
   canWritePosts,
   HELD_POST_LIMIT,
-  isIdentityVerified,
   isParentAccount,
+  isProfessionalAccount,
+  isWorkplaceUnverifiedProfessional,
   isWriteHeldForApproval,
   PARENT_WRITE_BOARD,
 } from '@lib/community/schoolGate'
@@ -83,6 +85,7 @@ export async function GET(request: Request) {
   const gate = await verificationGateState(user.uid, { email: user.email, profile }).catch(() => ({
     verificationGate: false,
     verified: false,
+    canAct: false,
     verificationPending: false,
     verifiedVia: null,
   }))
@@ -148,19 +151,19 @@ export async function GET(request: Request) {
       accountType: isParent ? 'parent' : 'member',
       /** parent accounts: the student who invited them */
       parent: parentLink,
-      // What the account may do now (same rules as the server gates in src/lib/community/schoolGate.ts)
-      // Gate on: every action below needs `verified` (no held posts any more)
+      // What the account may do now (same rules as the server gates in src/lib/community/writeGateRules.ts)
+      // Gate on: every action below needs `canAct` = verified or a 직장인 account (no held posts any more)
       writeGate: {
-        canWrite: gated ? gate.verified : canWritePosts(profile),
+        canWrite: gated ? gate.canAct : canWritePosts(profile),
         /** new posts are held until the workplace approval (only the author sees them) */
         held: gated ? false : isWriteHeldForApproval(profile),
         heldLimit: HELD_POST_LIMIT,
-        canComment: gated ? gate.verified : canComment(profile),
+        canComment: gated ? gate.canAct : canComment(profile),
         /** parents: only this board (질문·자유) */
         onlyBoard: isParent ? PARENT_WRITE_BOARD : null,
-        canSell: (gated ? gate.verified : canWritePosts(profile)) && !isParent,
-        canCoffeeChat: !isParent && (gated ? gate.verified : isIdentityVerified(profile)),
-        canAskCareerQuestions: !isParent && (gated ? gate.verified : isIdentityVerified(profile)),
+        canSell: (gated ? gate.canAct : canWritePosts(profile)) && !isParent,
+        canCoffeeChat: !isParent && (gated ? gate.canAct : canActAsMember(profile)),
+        canAskCareerQuestions: !isParent && (gated ? gate.canAct : canActAsMember(profile)),
       },
       /**
        * Verification gate (owner 12-11). verificationGate false = off (the app behaves as before). On: only `verified`
@@ -171,11 +174,19 @@ export async function GET(request: Request) {
        */
       verificationGate: gated,
       verified: gate.verified,
+      /**
+       * Owner 12-24: 직장인 accounts act without workplace verification. The app's gate uses this (missing on older
+       * servers → `verified`). Reading locked reviews and posting alerts still need `verified`.
+       */
+      canAct: gate.canAct,
       verificationPending: gate.verificationPending,
-      // Badges shown on the user's own posts: school name, 직장인 인증 (no company), 학부모
+      /** 직장인 account (occupationType 'professional') — My page shows the 직장 인증 state with a CTA */
+      professional: isProfessionalAccount(profile),
+      // Badges shown on the user's own posts: school name, 직장인 인증 (no company), 학부모, 직장 미인증 (12-24)
       badges: {
         schoolName: schoolName,
         workplace: workplaceStatus === 'approved',
+        workplaceUnverified: isWorkplaceUnverifiedProfessional(profile),
         parent: isParent,
       },
       /** null for parents or before supabase/release_1_0_7.sql ran */

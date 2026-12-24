@@ -224,7 +224,15 @@
     "resendIn": "Gửi lại sau {seconds}s",
     "resendCode": "Gửi lại mã",
     "confirmButton": "Xác minh",
-    "digitAria": "Chữ số thứ {position} của mã xác minh"
+    "digitAria": "Chữ số thứ {position} của mã xác minh",
+    "professional": {
+      "title": "Tài khoản người đi làm",
+      "unverifiedBody": "Bài viết và bình luận của bạn hiện “Chưa xác minh nơi làm việc”. Xác minh nơi làm việc để hiện “Đã xác minh nơi làm việc”.",
+      "pendingBody": "Chúng mình đang xem xét xác minh nơi làm việc của bạn. Khi được duyệt, bài viết sẽ hiện “Đã xác minh nơi làm việc”.",
+      "verifiedBody": "Bài viết và bình luận của bạn hiện “Đã xác minh nơi làm việc”.",
+      "cta": "Xác minh nơi làm",
+      "done": "Đã xác minh"
+    }
   },
   "toasts": {
     "loggedOut": "Bạn đã đăng xuất",

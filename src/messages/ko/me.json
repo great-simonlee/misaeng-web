@@ -224,7 +224,15 @@
     "resendIn": "재전송 {seconds}s",
     "resendCode": "코드 다시 받기",
     "confirmButton": "인증 완료",
-    "digitAria": "{position}번째 인증 숫자"
+    "digitAria": "{position}번째 인증 숫자",
+    "professional": {
+      "title": "직장인 계정",
+      "unverifiedBody": "내 글과 댓글에 ‘직장 미인증’이 표시돼요. 직장을 인증하면 ‘직장인 인증’으로 바뀌어요.",
+      "pendingBody": "직장 인증을 검토하고 있어요. 승인되면 ‘직장인 인증’으로 바뀌어요.",
+      "verifiedBody": "내 글과 댓글에 ‘직장인 인증’이 표시돼요.",
+      "cta": "직장 인증하기",
+      "done": "인증 완료"
+    }
   },
   "toasts": {
     "loggedOut": "로그아웃했어요",

@@ -553,12 +553,14 @@
   },
   "badges": {
     "workplace": "Workplace verified",
+    "workplaceUnverified": "Workplace not verified",
     "instagram": "Instagram verified",
     "parent": "Parent",
     "anon": {
       "student": "Student",
       "workplace": "Workplace verified",
-      "parent": "Parent"
+      "parent": "Parent",
+      "professional": "Workplace not verified"
     }
   },
   "blocks": {

@@ -6,11 +6,16 @@ import type { AnonBadgeKind } from '@/types/nyc'
 
 import { SchoolBadge } from './SchoolBadge'
 
+/** 직장 미인증: 조용한 회색 테두리 (빨강·경고색 없이) */
+const UNVERIFIED_CHIP = 'bg-transparent text-[#6b7280] ring-1 ring-[#d1d5db] dark:text-[#9ca3af] dark:ring-[#4b5563]'
+
 type AuthorBadgesProps = {
   schoolId?: string | null
   /** The stored school name when the post has no school id (shown short, e.g. NYU) */
   schoolName?: string | null
   workplaceVerified?: boolean
+  /** 직장인 계정, 직장 인증 전 (owner 12-24): 회색 테두리 "직장 미인증" — 직장 인증이 승인되면 사라진다 */
+  workplaceUnverified?: boolean
   instagramVerified?: boolean
   /** 학부모 계정 (1.0.7) */
   parent?: boolean
@@ -25,13 +30,14 @@ type AuthorBadgesProps = {
 }
 
 /**
- * 글·댓글 작성자의 인증 배지 묶음: 학교(대표 학교) · 직장인 · 인스타그램.
+ * 글·댓글 작성자의 인증 배지 묶음: 학교(대표 학교) · 직장인(인증 = 진한 체크 배지, 미인증 = 회색 테두리) · 인스타그램.
  * 인스타그램은 아이디 없이 "인증" 표시만 한다. 값은 서버가 작성자 프로필에서 바로 읽어 붙인다(인증 즉시 반영).
  */
 export function AuthorBadges({
   schoolId,
   schoolName,
   workplaceVerified,
+  workplaceUnverified,
   instagramVerified,
   parent,
   anonKind,
@@ -39,7 +45,8 @@ export function AuthorBadges({
   className,
 }: AuthorBadgesProps) {
   const t = useT('community')
-  if (!anonKind && !schoolId && !schoolName?.trim() && !workplaceVerified && !instagramVerified && !parent) return null
+  const showUnverified = Boolean(workplaceUnverified && !workplaceVerified)
+  if (!anonKind && !schoolId && !schoolName?.trim() && !workplaceVerified && !showUnverified && !instagramVerified && !parent) return null
 
   const chip = cn(
     'inline-flex shrink-0 items-center rounded-full font-semibold',
@@ -58,8 +65,11 @@ export function AuthorBadges({
             anonKind === 'parent'
               ? 'bg-[#7c3aed]/[0.08] text-[#6d28d9] ring-[#7c3aed]/15'
               : anonKind === 'workplace'
-                ? 'bg-[#0f766e]/[0.09] text-[#0f766e] ring-[#0f766e]/15'
-                : 'bg-[#2563eb]/[0.08] text-[#1d4ed8] ring-[#2563eb]/15',
+                ? 'bg-[#0f766e] text-white ring-[#0f766e]'
+                : anonKind === 'professional'
+                  ? UNVERIFIED_CHIP
+                  : 'bg-[#2563eb]/[0.08] text-[#1d4ed8] ring-[#2563eb]/15',
+            anonKind === 'professional' && 'font-semibold',
           )}
         >
           {t(`badges.anon.${anonKind}`)}
@@ -72,11 +82,17 @@ export function AuthorBadges({
     <span className={cn('inline-flex flex-wrap items-center gap-1', className)}>
       <SchoolBadge schoolId={schoolId} schoolName={schoolName} size={size} />
       {workplaceVerified ? (
-        <span className={cn(chip, 'bg-[#0f766e]/[0.09] text-[#0f766e] ring-[#0f766e]/15')}>
-          <svg viewBox='0 0 24 24' fill='none' stroke='currentColor' strokeWidth='2.2' className={icon} aria-hidden>
-            <path strokeLinecap='round' strokeLinejoin='round' d='M8 7V6a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v1M4.5 9.5h15v9a1.5 1.5 0 0 1-1.5 1.5h-12a1.5 1.5 0 0 1-1.5-1.5v-9Z' />
+        // 직장 인증 완료: 진한 청록 바탕 + 체크 실 (미인증 회색 테두리보다 확실히 눈에 띄게, owner 12-24)
+        <span className={cn(chip, 'bg-[#0f766e] text-white ring-[#0f766e]')}>
+          <svg viewBox='0 0 24 24' fill='currentColor' className={icon} aria-hidden>
+            <path d='M12 1.75l2.35 1.7 2.9-.1.9 2.76 2.4 1.64-.9 2.75.9 2.75-2.4 1.64-.9 2.76-2.9-.1L12 22.25l-2.35-1.7-2.9.1-.9-2.76-2.4-1.64.9-2.75-.9-2.75 2.4-1.64.9-2.76 2.9.1L12 1.75Z' />
+            <path d='M8.2 12.3l2.5 2.5 5.1-5.3' fill='none' stroke='#0f766e' strokeWidth='2.4' strokeLinecap='round' strokeLinejoin='round' />
           </svg>
           {t('badges.workplace')}
+        </span>
+      ) : showUnverified ? (
+        <span className={cn(chip, UNVERIFIED_CHIP, 'font-semibold')} title={t('badges.workplaceUnverified')}>
+          {t('badges.workplaceUnverified')}
         </span>
       ) : null}
       {parent ? (

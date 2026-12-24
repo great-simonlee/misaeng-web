@@ -224,7 +224,15 @@
     "resendIn": "Resend in {seconds}s",
     "resendCode": "Resend code",
     "confirmButton": "Verify",
-    "digitAria": "Digit {position} of verification code"
+    "digitAria": "Digit {position} of verification code",
+    "professional": {
+      "title": "Professional account",
+      "unverifiedBody": "Your posts and comments show “Workplace not verified”. Verify your workplace to show “Workplace verified” instead.",
+      "pendingBody": "We’re reviewing your workplace verification. Once approved, your posts show “Workplace verified”.",
+      "verifiedBody": "Your posts and comments show “Workplace verified”.",
+      "cta": "Verify workplace",
+      "done": "Verified"
+    }
   },
   "toasts": {
     "loggedOut": "You’re logged out",

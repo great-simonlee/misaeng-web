@@ -541,12 +541,14 @@
   },
   "badges": {
     "workplace": "직장인 인증",
+    "workplaceUnverified": "직장 미인증",
     "instagram": "인스타 인증",
     "parent": "학부모",
     "anon": {
       "student": "학생",
       "workplace": "직장인 인증",
-      "parent": "학부모"
+      "parent": "학부모",
+      "professional": "직장 미인증"
     }
   },
   "blocks": {

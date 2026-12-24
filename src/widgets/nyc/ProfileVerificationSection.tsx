@@ -1,7 +1,7 @@
 'use client'
 
 import { useCallback, useState } from 'react'
-import { SchoolBadge } from '@components'
+import { AuthorBadges, SchoolBadge } from '@components'
 import { useAuth } from '@hooks/useAuth'
 import { useToast } from '@hooks/useToast'
 import { WorkplaceDocumentsFlow } from '@widgets/nyc/reviewDocs/WorkplaceDocumentsFlow'
@@ -92,6 +92,8 @@ export function ProfileVerificationSection({
   const workplaceStatus = profile?.workplaceStatus ?? 'none'
   const workplaceApproved = workplaceStatus === 'approved'
   const workplacePending = workplaceStatus === 'pending'
+  /** 직장인 계정 (occupationType 'professional', not a parent) */
+  const professional = profile?.occupationType === 'professional' && profile?.accountType !== 'parent'
 
   const workplaceKindLabel =
     profile?.workplaceKind === 'former' ? t('verification.workplace.kindFormer') : null
@@ -157,6 +159,46 @@ export function ProfileVerificationSection({
       <p className='mb-3 px-0.5 text-[11px] leading-relaxed text-[var(--muted)]'>
         {t('verification.description')}
       </p>
+      {professional ? (
+        // 직장인 계정 (owner 12-24): 인증 없이도 글을 쓰고, 글·댓글에 "직장 미인증" / "직장인 인증"이 붙는다
+        <div
+          className='mb-3 flex items-center gap-3 rounded-[1.25rem] bg-white px-5 py-4 shadow-[0_1px_2px_rgba(15,23,42,0.04),0_8px_24px_rgba(15,23,42,0.04)] ring-1 ring-black/[0.04]'
+          data-testid='professional-workplace-state'
+        >
+          <div className='min-w-0 flex-1'>
+            <div className='flex min-w-0 flex-wrap items-center gap-1.5'>
+              <p className='text-[15px] font-medium tracking-tight text-[var(--foreground)]'>
+                {t('verification.professional.title')}
+              </p>
+              <AuthorBadges workplaceVerified={workplaceApproved} workplaceUnverified={!workplaceApproved} size='md' />
+            </div>
+            <p className='mt-1 text-[12px] leading-relaxed text-[var(--muted)]'>
+              {workplaceApproved
+                ? t('verification.professional.verifiedBody')
+                : workplacePending
+                  ? t('verification.professional.pendingBody')
+                  : t('verification.professional.unverifiedBody')}
+            </p>
+          </div>
+          {workplaceApproved ? (
+            <span className='shrink-0 text-[12px] font-semibold text-emerald-600'>
+              {t('verification.professional.done')}
+            </span>
+          ) : workplacePending ? (
+            <span className='shrink-0 text-[12px] font-medium text-amber-700'>
+              {t('verification.status.inReview')}
+            </span>
+          ) : (
+            <button
+              type='button'
+              onClick={() => setActive('chooser')}
+              className='shrink-0 rounded-full bg-[var(--brand)] px-3.5 py-2 text-[12px] font-semibold text-white touch-manipulation active:opacity-80'
+            >
+              {t('verification.professional.cta')}
+            </button>
+          )}
+        </div>
+      ) : null}
       <ul className='overflow-hidden rounded-[1.25rem] bg-white shadow-[0_1px_2px_rgba(15,23,42,0.04),0_8px_24px_rgba(15,23,42,0.04)] ring-1 ring-black/[0.04]'>
         {items.map((item, index) => {
           const isLast = index === items.length - 1

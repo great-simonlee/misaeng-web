@@ -54,6 +54,7 @@ import { isAnonymousBoard, isCommunityBoardId, isFeedBoard, isStatusCommunityBoa
 import { getSupabaseProfile, type SupabaseProfileRecord } from '@lib/supabase/profile.server'
 import { isModerationHidden, normalizeModeration } from '@lib/community/moderation'
 import { isAnonBadgeKind, isHeldPost } from '@lib/community/heldPosts'
+import { isWorkplaceUnverifiedProfessional } from '@lib/community/writeGateRules'
 import { sanitizeCommunityNickname } from '@lib/community/author'
 import { isCommunitySpace } from '@lib/community/space'
 import type { CommunityPost, JobReviewSourceId } from '@/types/nyc'
@@ -625,6 +626,7 @@ export const DELETED_AUTHOR_FIELDS = {
   authorSchoolId: null,
   authorSchoolName: null,
   authorWorkplaceVerified: false,
+  authorWorkplaceUnverified: false,
   authorInstagramVerified: false,
   authorParent: false,
 } as const
@@ -707,6 +709,8 @@ export function authorBadgeFields(
     authorSchoolId: school.id,
     authorSchoolName: school.name,
     authorWorkplaceVerified: profile?.workplaceStatus === 'approved',
+    // 직장인 계정, 직장 인증 전 (owner 12-24): 회색 "직장 미인증"
+    authorWorkplaceUnverified: isWorkplaceUnverifiedProfessional(profile ?? undefined),
     authorInstagramVerified: Boolean(profile?.instagramVerified),
     authorParent: profile?.accountType === 'parent',
   }

@@ -137,7 +137,7 @@ export function RoommateDetailContent({
           <div className='mt-2 flex flex-wrap items-center gap-x-2 gap-y-1 text-[12px] text-[var(--muted)]'>
             <AuthorBadges
               schoolId={post.authorSchoolId}
-              workplaceVerified={post.authorWorkplaceVerified}
+              workplaceVerified={post.authorWorkplaceVerified} workplaceUnverified={post.authorWorkplaceUnverified}
               instagramVerified={post.authorInstagramVerified} parent={post.authorParent} anonKind={post.anonBadgeKind}
             />
             <span>{format.relative(post.createdAt)}</span>

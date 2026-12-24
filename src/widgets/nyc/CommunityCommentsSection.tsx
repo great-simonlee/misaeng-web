@@ -821,7 +821,7 @@ function CommentItem({
               </span>
             ) : null}
             {shownAuthor ? null : !anonymousBoard ? (
-              <AuthorBadges schoolId={comment.authorSchoolId} workplaceVerified={comment.authorWorkplaceVerified} instagramVerified={comment.authorInstagramVerified} parent={comment.authorParent} />
+              <AuthorBadges schoolId={comment.authorSchoolId} workplaceVerified={comment.authorWorkplaceVerified} workplaceUnverified={comment.authorWorkplaceUnverified} instagramVerified={comment.authorInstagramVerified} parent={comment.authorParent} />
             ) : comment.anonBadgeKind ? (
               <AuthorBadges anonKind={comment.anonBadgeKind} />
             ) : null}

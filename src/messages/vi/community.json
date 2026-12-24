@@ -551,12 +551,14 @@
   },
   "badges": {
     "workplace": "Đã xác minh nơi làm việc",
+    "workplaceUnverified": "Chưa xác minh nơi làm việc",
     "instagram": "Đã xác minh Instagram",
     "parent": "Phụ huynh",
     "anon": {
       "student": "Sinh viên",
       "workplace": "Đã xác minh nơi làm việc",
-      "parent": "Phụ huynh"
+      "parent": "Phụ huynh",
+      "professional": "Chưa xác minh nơi làm việc"
     }
   },
   "blocks": {

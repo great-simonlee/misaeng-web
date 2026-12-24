@@ -2,7 +2,13 @@ import { headers } from 'next/headers'
 import { NextResponse } from 'next/server'
 
 import { agentLicenseStateSafe, licensedOwners } from '@lib/agents/agentLicense.server'
-import { isAccountSuspended, isParentAccount, isSchoolVerified, isWorkplaceApproved } from '@lib/community/schoolGate'
+import {
+  isAccountSuspended,
+  isParentAccount,
+  isProfessionalAccount,
+  isSchoolVerified,
+  isWorkplaceApproved,
+} from '@lib/community/schoolGate'
 import { enc, familyRest, linksOf } from '@lib/family/store.server'
 import type { Translate } from '@lib/i18n/translate'
 import { getSupabaseProfile, type SupabaseProfileRecord } from '@lib/supabase/profile.server'
@@ -22,6 +28,10 @@ import { getSupabaseProfile, type SupabaseProfileRecord } from '@lib/supabase/pr
  *   - licensed real-estate agent                  (misaeng_agent_licenses: approved and not expired)
  *   - the App Store review account / VERIFIED_MEMBER_EMAILS (comma-separated, server env)
  * PENDING (shown as "승인 대기 중" in the app) = workplace verification pending or agent license pending.
+ *
+ * 직장인 accounts (occupationType 'professional', owner 2026-12-24) are NOT verified but may still ACT: the write gate
+ * lets them through (`canAct`), their posts / comments show "직장 미인증" until the workplace is approved. Reading
+ * gated reviews and job posting alerts still follow `verified` (unchanged).
  *
  * Gate switch (read on every request, no restart needed for the override):
  *   VERIFICATION_GATE_START=2026-12-20 (YYYY-MM-DD = midnight New York, or an ISO time). Unset / invalid / in the
@@ -79,6 +89,8 @@ export function isAlwaysVerifiedEmail(email: string | null | undefined): boolean
 
 export type MemberVerification = {
   verified: boolean
+  /** may post / comment / act while the gate is on: verified, or a 직장인 account (owner 12-24) */
+  canAct: boolean
   /** not verified yet, but a workplace or agent license verification is waiting for approval */
   pending: boolean
   via: 'school' | 'workplace' | 'parent' | 'agent' | 'review' | null
@@ -112,17 +124,17 @@ export async function getMemberVerification(
   options: { email?: string | null; profile?: SupabaseProfileRecord | null } = {},
 ): Promise<MemberVerification> {
   const profile = options.profile !== undefined ? options.profile : await getSupabaseProfile(uid).catch(() => null)
-  if (isSchoolVerified(profile ?? undefined)) return { verified: true, pending: false, via: 'school' }
-  if (isWorkplaceApproved(profile ?? undefined)) return { verified: true, pending: false, via: 'workplace' }
+  if (isSchoolVerified(profile ?? undefined)) return { verified: true, canAct: true, pending: false, via: 'school' }
+  if (isWorkplaceApproved(profile ?? undefined)) return { verified: true, canAct: true, pending: false, via: 'workplace' }
   if (isAlwaysVerifiedEmail(options.email) || isAlwaysVerifiedEmail(profile?.email)) {
-    return { verified: true, pending: false, via: 'review' }
+    return { verified: true, canAct: true, pending: false, via: 'review' }
   }
   // agentLicenseStateSafe: approved and not expired = 'approved'; a missing table reads as 'none'
   const [childLink, license] = await Promise.all([hasActiveChildLink(uid, profile), agentLicenseStateSafe(uid)])
-  if (childLink) return { verified: true, pending: false, via: 'parent' }
-  if (license.status === 'approved') return { verified: true, pending: false, via: 'agent' }
+  if (childLink) return { verified: true, canAct: true, pending: false, via: 'parent' }
+  if (license.status === 'approved') return { verified: true, canAct: true, pending: false, via: 'agent' }
   const pending = profile?.workplaceStatus === 'pending' || license.status === 'pending'
-  return { verified: false, pending, via: null }
+  return { verified: false, canAct: isProfessionalAccount(profile ?? undefined), pending, via: null }
 }
 
 /** For /api/app/me: whether the gate is on and the member's state, so the app never copies these rules. */
@@ -131,7 +143,14 @@ export async function verificationGateState(
   options: { email?: string | null; profile?: SupabaseProfileRecord | null } = {},
 ) {
   const [gate, state] = await Promise.all([isVerificationGateOn(), getMemberVerification(uid, options)])
-  return { verificationGate: gate, verified: state.verified, verificationPending: !state.verified && state.pending, verifiedVia: state.via }
+  return {
+    verificationGate: gate,
+    verified: state.verified,
+    /** the app's gate lets the member act (verified, or a 직장인 account — owner 12-24) */
+    canAct: state.canAct,
+    verificationPending: !state.verified && state.pending,
+    verifiedVia: state.via,
+  }
 }
 
 export function verificationRequiredBody(t: Translate, input: { pending?: boolean; legacyCode?: string } = {}) {
@@ -144,7 +163,8 @@ export function verificationRequiredBody(t: Translate, input: { pending?: boolea
 }
 
 /**
- * The one server gate. → null when the action may go ahead (gate off, or a verified member), else the 403 response.
+ * The one server gate. → null when the action may go ahead (gate off, a verified member, or a 직장인 account —
+ * owner 12-24), else the 403 response.
  * `legacyCode`: the code older app builds already open their verification sheet for on that route
  * (SCHOOL_VERIFICATION_REQUIRED on post / comment writes). Suspended accounts are left to the routes' own checks.
  */
@@ -156,7 +176,7 @@ export async function requireVerifiedMember(
   if (!(await isVerificationGateOn())) return null
   if (!user?.uid) return null // the route answers 401 itself
   const state = await getMemberVerification(user.uid, { email: user.email, profile: options.profile })
-  if (state.verified) return null
+  if (state.canAct) return null
   return NextResponse.json(verificationRequiredBody(t, { pending: state.pending, legacyCode: options.legacyCode }), {
     status: 403,
     headers: { 'Cache-Control': 'no-store' },

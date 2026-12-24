@@ -2,7 +2,7 @@
 
 import type { ReactNode } from 'react'
 
-import { SchoolBadge, UserAvatar } from '@components'
+import { AuthorBadges, SchoolBadge, UserAvatar } from '@components'
 import { getCommunityAuthorDisplayName, sanitizeCommunityNickname } from '@lib/community/author'
 import { useT } from '@lib/i18n/client'
 import type { CommunityPost } from '@/types/nyc'
@@ -39,6 +39,9 @@ export function ListingAuthorMeta({
       </span>
       {showSchool ? (
         <SchoolBadge schoolId={post.authorSchoolId} size='author' />
+      ) : null}
+      {post.authorWorkplaceVerified || post.authorWorkplaceUnverified ? (
+        <AuthorBadges workplaceVerified={post.authorWorkplaceVerified} workplaceUnverified={post.authorWorkplaceUnverified} size='author' />
       ) : null}
       {children ? (
         <>

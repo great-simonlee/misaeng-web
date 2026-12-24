@@ -374,8 +374,8 @@ export type CommunityBoardId =
   | 'feed'
   | 'roommate'
 
-/** 익명 글·댓글에 보이는 배지 종류 (학생 = 학교 인증, 직장인 인증, 학부모) */
-export type AnonBadgeKind = 'student' | 'workplace' | 'parent'
+/** 익명 글·댓글에 보이는 배지 종류 (학생 = 학교 인증, 직장인 인증, 학부모, professional = 직장 미인증 직장인 — 12-24) */
+export type AnonBadgeKind = 'student' | 'workplace' | 'parent' | 'professional'
 
 export interface CommunityPost extends TranslationFields {
   id: string
@@ -440,6 +440,8 @@ export interface CommunityPost extends TranslationFields {
   authorSchoolName: string | null
   /** 작성자 직장인 인증 (응답에만 있음 — 프로필에서 바로 읽어 붙임) */
   authorWorkplaceVerified?: boolean
+  /** 작성자가 직장 인증 전인 직장인 계정 → 회색 "직장 미인증" (응답에만, owner 12-24) */
+  authorWorkplaceUnverified?: boolean
   /** 작성자 인스타그램 인증 (응답에만 있음, 아이디는 내보내지 않음) */
   authorInstagramVerified?: boolean
   /** 작성자 학부모 계정 (응답에만 있음 — 프로필에서 바로 읽어 붙임) */
@@ -704,6 +706,8 @@ export interface CommunityComment extends TranslationFields {
   authorSchoolId: string | null
   /** 작성자 인증 배지 (응답에만 있음) */
   authorWorkplaceVerified?: boolean
+  /** 직장 인증 전인 직장인 계정 → "직장 미인증" (응답에만, owner 12-24) */
+  authorWorkplaceUnverified?: boolean
   authorInstagramVerified?: boolean
   authorParent?: boolean
   /** 익명 게시판 댓글: 작성 시점 배지 종류 (1.0.7부터. 예전 댓글은 없음 = 완전 익명) */
