@@ -554,6 +554,7 @@
   "badges": {
     "workplace": "Workplace verified",
     "workplaceUnverified": "Workplace not verified",
+    "schoolUnverified": "School not verified",
     "instagram": "Instagram verified",
     "parent": "Parent",
     "anon": {

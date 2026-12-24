@@ -40,8 +40,8 @@ export function ListingAuthorMeta({
       {showSchool ? (
         <SchoolBadge schoolId={post.authorSchoolId} size='author' />
       ) : null}
-      {post.authorWorkplaceVerified || post.authorWorkplaceUnverified ? (
-        <AuthorBadges workplaceVerified={post.authorWorkplaceVerified} workplaceUnverified={post.authorWorkplaceUnverified} size='author' />
+      {post.authorWorkplaceVerified || post.authorWorkplaceUnverified || post.authorSchoolUnverified ? (
+        <AuthorBadges workplaceVerified={post.authorWorkplaceVerified} workplaceUnverified={post.authorWorkplaceUnverified} schoolUnverified={post.authorSchoolUnverified} size='author' />
       ) : null}
       {children ? (
         <>

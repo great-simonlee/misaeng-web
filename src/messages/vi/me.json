@@ -232,6 +232,13 @@
       "verifiedBody": "Bài viết và bình luận của bạn hiện “Đã xác minh nơi làm việc”.",
       "cta": "Xác minh nơi làm",
       "done": "Đã xác minh"
+    },
+    "student": {
+      "title": "Tài khoản sinh viên",
+      "unverifiedBody": "Bài viết và bình luận của bạn hiện “Chưa xác minh trường”. Xác minh email trường để hiện huy hiệu trường của bạn.",
+      "verifiedBody": "Bài viết và bình luận của bạn hiện huy hiệu trường đã xác minh.",
+      "cta": "Xác minh trường",
+      "done": "Đã xác minh"
     }
   },
   "toasts": {

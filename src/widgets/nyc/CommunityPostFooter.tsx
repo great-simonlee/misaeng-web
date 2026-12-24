@@ -78,7 +78,7 @@ export function CommunityPostFooter({
             {!anonymous ? (
               <AuthorBadges
                 schoolId={post.authorSchoolId}
-                workplaceVerified={post.authorWorkplaceVerified} workplaceUnverified={post.authorWorkplaceUnverified}
+                workplaceVerified={post.authorWorkplaceVerified} workplaceUnverified={post.authorWorkplaceUnverified} schoolUnverified={post.authorSchoolUnverified}
                 instagramVerified={post.authorInstagramVerified}
                 parent={post.authorParent}
                 size='author'

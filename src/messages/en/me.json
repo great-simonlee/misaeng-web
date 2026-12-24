@@ -232,6 +232,13 @@
       "verifiedBody": "Your posts and comments show “Workplace verified”.",
       "cta": "Verify workplace",
       "done": "Verified"
+    },
+    "student": {
+      "title": "Student account",
+      "unverifiedBody": "Your posts and comments show “School not verified”. Verify your school email to show your school badge instead.",
+      "verifiedBody": "Your posts and comments show your verified school badge.",
+      "cta": "Verify school",
+      "done": "Verified"
     }
   },
   "toasts": {

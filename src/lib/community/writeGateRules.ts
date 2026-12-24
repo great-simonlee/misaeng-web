@@ -56,6 +56,23 @@ export function isWorkplaceUnverifiedProfessional(
   return isProfessionalAccount(profile) && !isWorkplaceApproved(profile)
 }
 
+/** 학생 account (occupationType 'student', not a parent) */
+export function isStudentAccount(
+  profile: SchoolVerificationProfile | undefined,
+): boolean {
+  return profile?.occupationType === 'student' && !isParentAccount(profile)
+}
+
+/**
+ * 학생 account whose school email isn't verified → the gray "학교 미인증" mark (owner 2026-12-24). Badge only: the
+ * write rules for students are unchanged (an unverified student still can't post or comment).
+ */
+export function isSchoolUnverifiedStudent(
+  profile: SchoolVerificationProfile | undefined,
+): boolean {
+  return isStudentAccount(profile) && !isSchoolVerified(profile)
+}
+
 /**
  * The one "may act" rule outside the parent rules (gate off): school verified, workplace approved, or a 직장인
  * account (owner 12-24). Coffee chat, career questions, housing chat, comments use this.

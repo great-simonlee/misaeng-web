@@ -74,3 +74,16 @@ test('anonymous badge kind: unverified professional → professional (직장 미
   assert.equal(anonBadgeKindFor(studentPending), 'workplace')
   assert.equal(anonBadgeKindFor(student), null)
 })
+
+test('학교 미인증 mark (owner 12-24): student without a verified school — badge only, write rules unchanged', async () => {
+  const { isSchoolUnverifiedStudent, isStudentAccount } = await import('./writeGateRules.ts')
+  assert.equal(isSchoolUnverifiedStudent(student), true)
+  assert.equal(isSchoolUnverifiedStudent(studentPending), true)
+  assert.equal(isSchoolUnverifiedStudent(studentVerified), false)
+  assert.equal(isSchoolUnverifiedStudent(professional), false)
+  assert.equal(isSchoolUnverifiedStudent({ accountType: 'parent', occupationType: 'student' }), false)
+  assert.equal(isStudentAccount(studentVerified), true)
+  // still blocked from writing, as before
+  assert.equal(canWritePosts(student), false)
+  assert.equal(canComment(student), false)
+})

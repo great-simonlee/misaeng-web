@@ -16,6 +16,8 @@ type AuthorBadgesProps = {
   workplaceVerified?: boolean
   /** 직장인 계정, 직장 인증 전 (owner 12-24): 회색 테두리 "직장 미인증" — 직장 인증이 승인되면 사라진다 */
   workplaceUnverified?: boolean
+  /** 학생 계정, 학교 인증 전 (owner 12-24): 회색 테두리 "학교 미인증" (학교 배지가 있으면 안 보인다) */
+  schoolUnverified?: boolean
   instagramVerified?: boolean
   /** 학부모 계정 (1.0.7) */
   parent?: boolean
@@ -38,6 +40,7 @@ export function AuthorBadges({
   schoolName,
   workplaceVerified,
   workplaceUnverified,
+  schoolUnverified,
   instagramVerified,
   parent,
   anonKind,
@@ -46,7 +49,9 @@ export function AuthorBadges({
 }: AuthorBadgesProps) {
   const t = useT('community')
   const showUnverified = Boolean(workplaceUnverified && !workplaceVerified)
-  if (!anonKind && !schoolId && !schoolName?.trim() && !workplaceVerified && !showUnverified && !instagramVerified && !parent) return null
+  const hasSchool = Boolean(schoolId || schoolName?.trim())
+  const showSchoolUnverified = Boolean(schoolUnverified && !hasSchool)
+  if (!anonKind && !hasSchool && !showSchoolUnverified && !workplaceVerified && !showUnverified && !instagramVerified && !parent) return null
 
   const chip = cn(
     'inline-flex shrink-0 items-center rounded-full font-semibold',
@@ -81,6 +86,11 @@ export function AuthorBadges({
   return (
     <span className={cn('inline-flex flex-wrap items-center gap-1', className)}>
       <SchoolBadge schoolId={schoolId} schoolName={schoolName} size={size} />
+      {showSchoolUnverified ? (
+        <span className={cn(chip, UNVERIFIED_CHIP, 'font-semibold')} title={t('badges.schoolUnverified')}>
+          {t('badges.schoolUnverified')}
+        </span>
+      ) : null}
       {workplaceVerified ? (
         // 직장 인증 완료: 진한 청록 바탕 + 체크 실 (미인증 회색 테두리보다 확실히 눈에 띄게, owner 12-24)
         <span className={cn(chip, 'bg-[#0f766e] text-white ring-[#0f766e]')}>

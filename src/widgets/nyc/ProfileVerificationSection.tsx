@@ -94,6 +94,9 @@ export function ProfileVerificationSection({
   const workplacePending = workplaceStatus === 'pending'
   /** 직장인 계정 (occupationType 'professional', not a parent) */
   const professional = profile?.occupationType === 'professional' && profile?.accountType !== 'parent'
+  /** 학생 계정 (occupationType 'student', not a parent): the same card for the 학교 인증 state (owner 12-24) */
+  const student = profile?.occupationType === 'student' && profile?.accountType !== 'parent'
+  const schoolVerified = Boolean(profile?.schoolEmailVerified)
 
   const workplaceKindLabel =
     profile?.workplaceKind === 'former' ? t('verification.workplace.kindFormer') : null
@@ -195,6 +198,37 @@ export function ProfileVerificationSection({
               className='shrink-0 rounded-full bg-[var(--brand)] px-3.5 py-2 text-[12px] font-semibold text-white touch-manipulation active:opacity-80'
             >
               {t('verification.professional.cta')}
+            </button>
+          )}
+        </div>
+      ) : student ? (
+        // 학생 계정 (owner 12-24): 학교 인증 전에는 글·댓글에 "학교 미인증", 인증 뒤에는 학교 배지
+        <div
+          className='mb-3 flex items-center gap-3 rounded-[1.25rem] bg-white px-5 py-4 shadow-[0_1px_2px_rgba(15,23,42,0.04),0_8px_24px_rgba(15,23,42,0.04)] ring-1 ring-black/[0.04]'
+          data-testid='student-school-state'
+        >
+          <div className='min-w-0 flex-1'>
+            <div className='flex min-w-0 flex-wrap items-center gap-1.5'>
+              <p className='text-[15px] font-medium tracking-tight text-[var(--foreground)]'>
+                {t('verification.student.title')}
+              </p>
+              <AuthorBadges schoolId={schoolVerified ? profile?.verifiedSchoolId : null} schoolUnverified={!schoolVerified} size='md' />
+            </div>
+            <p className='mt-1 text-[12px] leading-relaxed text-[var(--muted)]'>
+              {t(schoolVerified ? 'verification.student.verifiedBody' : 'verification.student.unverifiedBody')}
+            </p>
+          </div>
+          {schoolVerified ? (
+            <span className='shrink-0 text-[12px] font-semibold text-emerald-600'>
+              {t('verification.student.done')}
+            </span>
+          ) : (
+            <button
+              type='button'
+              onClick={() => setActive('school')}
+              className='shrink-0 rounded-full bg-[var(--brand)] px-3.5 py-2 text-[12px] font-semibold text-white touch-manipulation active:opacity-80'
+            >
+              {t('verification.student.cta')}
             </button>
           )}
         </div>

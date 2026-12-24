@@ -324,7 +324,7 @@ function JobReviewListingCardMisaeng({
             <AuthorBadges
               schoolId={post.authorSchoolId}
               schoolName={post.authorSchoolName}
-              workplaceVerified={post.authorWorkplaceVerified} workplaceUnverified={post.authorWorkplaceUnverified}
+              workplaceVerified={post.authorWorkplaceVerified} workplaceUnverified={post.authorWorkplaceUnverified} schoolUnverified={post.authorSchoolUnverified}
               instagramVerified={post.authorInstagramVerified} parent={post.authorParent} anonKind={post.anonBadgeKind}
               size='md'
               className='flex-nowrap'
@@ -408,7 +408,7 @@ function CptOptListingCardMisaeng({ post }: { post: CommunityPost }) {
             <AuthorBadges
               schoolId={post.authorSchoolId}
               schoolName={post.authorSchoolName}
-              workplaceVerified={post.authorWorkplaceVerified} workplaceUnverified={post.authorWorkplaceUnverified}
+              workplaceVerified={post.authorWorkplaceVerified} workplaceUnverified={post.authorWorkplaceUnverified} schoolUnverified={post.authorSchoolUnverified}
               instagramVerified={post.authorInstagramVerified}
               parent={post.authorParent}
               anonKind={post.anonBadgeKind}
@@ -481,7 +481,7 @@ function TextListingCard({
                 {post.anonBadgeKind ? <AuthorBadges anonKind={post.anonBadgeKind} /> : null}
               </>
             ) : (
-              <AuthorBadges schoolId={post.authorSchoolId} workplaceVerified={post.authorWorkplaceVerified} workplaceUnverified={post.authorWorkplaceUnverified} instagramVerified={post.authorInstagramVerified} parent={post.authorParent} anonKind={post.anonBadgeKind} />
+              <AuthorBadges schoolId={post.authorSchoolId} workplaceVerified={post.authorWorkplaceVerified} workplaceUnverified={post.authorWorkplaceUnverified} schoolUnverified={post.authorSchoolUnverified} instagramVerified={post.authorInstagramVerified} parent={post.authorParent} anonKind={post.anonBadgeKind} />
             )}
             {roommateLabel ? (
               <span

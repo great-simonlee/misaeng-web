@@ -407,7 +407,7 @@ export function CommunityDetailScreen({
                         {post.anonBadgeKind ? <AuthorBadges anonKind={post.anonBadgeKind} /> : null}
                       </>
                     ) : (
-                      <AuthorBadges schoolId={post.authorSchoolId} workplaceVerified={post.authorWorkplaceVerified} workplaceUnverified={post.authorWorkplaceUnverified} instagramVerified={post.authorInstagramVerified} parent={post.authorParent} anonKind={post.anonBadgeKind} />
+                      <AuthorBadges schoolId={post.authorSchoolId} workplaceVerified={post.authorWorkplaceVerified} workplaceUnverified={post.authorWorkplaceUnverified} schoolUnverified={post.authorSchoolUnverified} instagramVerified={post.authorInstagramVerified} parent={post.authorParent} anonKind={post.anonBadgeKind} />
                     )}
                     <span className='text-[12px] text-[var(--muted)]'>
                       {format.relativeTime(post.createdAt)}

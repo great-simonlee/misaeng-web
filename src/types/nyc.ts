@@ -442,6 +442,8 @@ export interface CommunityPost extends TranslationFields {
   authorWorkplaceVerified?: boolean
   /** 작성자가 직장 인증 전인 직장인 계정 → 회색 "직장 미인증" (응답에만, owner 12-24) */
   authorWorkplaceUnverified?: boolean
+  /** 작성자가 학교 인증 전인 학생 계정 → 회색 "학교 미인증" (응답에만, owner 12-24) */
+  authorSchoolUnverified?: boolean
   /** 작성자 인스타그램 인증 (응답에만 있음, 아이디는 내보내지 않음) */
   authorInstagramVerified?: boolean
   /** 작성자 학부모 계정 (응답에만 있음 — 프로필에서 바로 읽어 붙임) */
@@ -708,6 +710,8 @@ export interface CommunityComment extends TranslationFields {
   authorWorkplaceVerified?: boolean
   /** 직장 인증 전인 직장인 계정 → "직장 미인증" (응답에만, owner 12-24) */
   authorWorkplaceUnverified?: boolean
+  /** 학교 인증 전인 학생 계정 → "학교 미인증" (응답에만, owner 12-24) */
+  authorSchoolUnverified?: boolean
   authorInstagramVerified?: boolean
   authorParent?: boolean
   /** 익명 게시판 댓글: 작성 시점 배지 종류 (1.0.7부터. 예전 댓글은 없음 = 완전 익명) */

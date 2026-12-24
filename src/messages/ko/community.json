@@ -542,6 +542,7 @@
   "badges": {
     "workplace": "직장인 인증",
     "workplaceUnverified": "직장 미인증",
+    "schoolUnverified": "학교 미인증",
     "instagram": "인스타 인증",
     "parent": "학부모",
     "anon": {

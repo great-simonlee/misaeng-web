@@ -28,28 +28,25 @@ export function SchoolBadge({
   if (!school) return null
 
   const label = variant === 'full' ? school.fullName : school.shortName
-  const showVerified = size === 'md' || size === 'author'
+  // Owner 12-24: verified school = a filled seal (same style as 직장인 인증), clearly stronger than 학교 미인증
+  const showVerified = true
 
   return (
     <span
       title={t('ui.schoolBadge.title', { school: school.fullName })}
       aria-label={t('ui.schoolBadge.aria', { school: school.fullName })}
       className={cn(
-        'inline-flex shrink-0 items-center justify-center rounded-full font-semibold text-[#57068c]',
-        size === 'author' &&
-          'h-5 gap-0.5 bg-[#57068c]/[0.09] pl-1 pr-1.5 text-[10px] font-bold leading-none tracking-wide ring-1 ring-[#57068c]/12',
-        size === 'md' &&
-          'gap-0.5 bg-[#57068c]/[0.08] px-2.5 py-1 text-[11px] font-semibold ring-1 ring-[#57068c]/15',
-        size === 'sm' &&
-          'bg-[#57068c]/10 px-1.5 py-0.5 text-[9px] font-bold tracking-wide',
+        'inline-flex shrink-0 items-center justify-center rounded-full bg-[#57068c] font-semibold text-white',
+        size === 'author' && 'h-5 gap-0.5 pl-1 pr-1.5 text-[10px] font-bold leading-none tracking-wide',
+        size === 'md' && 'gap-0.5 px-2.5 py-1 text-[11px] font-semibold',
+        size === 'sm' && 'gap-0.5 px-1.5 py-0.5 text-[9px] font-bold tracking-wide',
         className,
       )}
     >
       {showVerified ? (
         <VerifiedMark
           className={cn(
-            size === 'md' || size === 'author' ? 'size-2.5' : 'size-3',
-            'opacity-90',
+            size === 'sm' ? 'size-2' : 'size-2.5',
           )}
         />
       ) : null}

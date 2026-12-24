@@ -11,6 +11,7 @@ import {
 import {
   canComment,
   isWorkplacePending,
+  isSchoolUnverifiedStudent,
   isWorkplaceUnverifiedProfessional,
   SCHOOL_VERIFY_REQUIRED_CODE,
   WORKPLACE_PENDING_COMMENT_CODE,
@@ -213,6 +214,7 @@ async function attachCommentBadges(
         authorSchoolId: null,
         authorWorkplaceVerified: false,
         authorWorkplaceUnverified: false,
+        authorSchoolUnverified: false,
         authorInstagramVerified: false,
       }
     }
@@ -232,6 +234,8 @@ async function attachCommentBadges(
       authorWorkplaceVerified: profile.workplaceStatus === 'approved',
       // 직장인 계정, 직장 인증 전 (owner 12-24): "직장 미인증"
       authorWorkplaceUnverified: isWorkplaceUnverifiedProfessional(profile),
+      // 학생 계정, 학교 인증 전 (owner 12-24): "학교 미인증"
+      authorSchoolUnverified: !(schoolId ?? item.authorSchoolId) && isSchoolUnverifiedStudent(profile),
       authorInstagramVerified: Boolean(profile.instagramVerified),
       authorParent: profile.accountType === 'parent',
     }

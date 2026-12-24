@@ -9,6 +9,8 @@ import {
   HELD_POST_LIMIT,
   isParentAccount,
   isProfessionalAccount,
+  isSchoolUnverifiedStudent,
+  isStudentAccount,
   isWorkplaceUnverifiedProfessional,
   isWriteHeldForApproval,
   PARENT_WRITE_BOARD,
@@ -182,11 +184,14 @@ export async function GET(request: Request) {
       verificationPending: gate.verificationPending,
       /** 직장인 account (occupationType 'professional') — My page shows the 직장 인증 state with a CTA */
       professional: isProfessionalAccount(profile),
+      /** 학생 account (occupationType 'student') — My page shows the 학교 인증 state with a CTA (12-24) */
+      student: isStudentAccount(profile),
       // Badges shown on the user's own posts: school name, 직장인 인증 (no company), 학부모, 직장 미인증 (12-24)
       badges: {
         schoolName: schoolName,
         workplace: workplaceStatus === 'approved',
         workplaceUnverified: isWorkplaceUnverifiedProfessional(profile),
+        schoolUnverified: isSchoolUnverifiedStudent(profile),
         parent: isParent,
       },
       /** null for parents or before supabase/release_1_0_7.sql ran */

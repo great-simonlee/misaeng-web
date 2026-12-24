@@ -47,6 +47,7 @@ export type RoommateCardPost = Pick<
   | 'authorSchoolId'
   | 'authorWorkplaceVerified'
   | 'authorWorkplaceUnverified'
+  | 'authorSchoolUnverified'
   | 'authorDeleted'
   | 'viewCount'
   | 'createdAt'
@@ -198,8 +199,8 @@ export function RoommatePostCard({ post, preview = false }: RoommatePostCardProp
             {authorName}
           </span>
           <SchoolBadge schoolId={post.authorSchoolId} size='author' />
-          {post.authorWorkplaceVerified || post.authorWorkplaceUnverified ? (
-            <AuthorBadges workplaceVerified={post.authorWorkplaceVerified} workplaceUnverified={post.authorWorkplaceUnverified} size='author' />
+          {post.authorWorkplaceVerified || post.authorWorkplaceUnverified || post.authorSchoolUnverified ? (
+            <AuthorBadges workplaceVerified={post.authorWorkplaceVerified} workplaceUnverified={post.authorWorkplaceUnverified} schoolUnverified={post.authorSchoolUnverified} size='author' />
           ) : null}
         </div>
         <p className='flex shrink-0 items-center gap-1.5 text-[11px] font-medium text-[var(--muted)]'>
