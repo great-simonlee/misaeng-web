@@ -1,7 +1,7 @@
 'use client'
 
 import Link from 'next/link'
-import { useEffect, useState, type ReactNode } from 'react'
+import { useEffect, useState, useSyncExternalStore, type ReactNode } from 'react'
 
 import { useAuth } from '@hooks/useAuth'
 import { useCity, useCityPath } from '@hooks/useCity'
@@ -12,6 +12,7 @@ import { getHousingUnitRent, getListingArea, getListingDisplayAddress, getListin
 import { fetchPostings, type PublicPosting } from '@lib/company/postings'
 import { fetchHousingPage } from '@lib/housing/fetchListings'
 import { useT } from '@lib/i18n/client'
+import { launchOfferOpen } from '@lib/premium/launchGift'
 import type { CommunityPost, HousingListing } from '@/types/nyc'
 import { CompanyLogo } from '@widgets/nyc/CompanyLogo'
 import { useCommunityFormat } from '@widgets/nyc/CommunityPostCard'
@@ -265,9 +266,14 @@ function LockedReviews({ loginHref }: { loginHref: string }) {
   )
 }
 
+const noSubscribe = () => () => {}
+
+/** "Verify by Jan 31" banner: gone once the launch offer ends (client clock only, server snapshot false). */
 function LaunchStrip() {
   const t = useT('hub')
   const href = useCityPath()
+  const open = useSyncExternalStore(noSubscribe, () => launchOfferOpen(), () => false)
+  if (!open) return null
   return (
     <Link
       href={href('/premium')}

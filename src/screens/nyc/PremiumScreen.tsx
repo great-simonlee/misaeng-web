@@ -9,6 +9,7 @@ import { useCity, useCityPath } from '@hooks/useCity'
 import { cityLoginPath } from '@lib/constants/cities'
 import { useFormat, useLocale, useT } from '@lib/i18n/client'
 import { rich } from '@lib/i18n/rich'
+import { launchOfferOpen } from '@lib/premium/launchGift'
 import {
   PremiumRequestError,
   fetchPremiumMe,
@@ -326,14 +327,12 @@ const COMPARE_GROUPS: { id: string; tint: string; items: [id: string, free: Comp
   { id: 'reviews', tint: '#F59E12', items: [['otherReviews', 'listOnly', 'fullTranslated']] },
   { id: 'alerts', tint: '#7D3AED', items: [['jobAlerts', 'weekly', 'weekdays'], ['visaNews', 'verifiedOnly', 'noVerification']] },
 ]
-/** The school / workplace verification gift (free until 3-31-2027) runs until Dec 31, 2026 in New York. */
-const VERIFY_GIFT_ENDS = Date.parse('2027-01-01T05:00:00Z')
 const noSubscribe = () => () => {}
 
 function Compare() {
   const t = useT('premium')
   // Client clock only (server snapshot false, no hydration mismatch): the verification gift row shows while it runs
-  const verifyGift = useSyncExternalStore(noSubscribe, () => Date.now() < VERIFY_GIFT_ENDS, () => false)
+  const verifyGift = useSyncExternalStore(noSubscribe, () => launchOfferOpen(), () => false)
   const cell = (value: CompareCell, premium: boolean) => {
     if (value === 'yes')
       return (

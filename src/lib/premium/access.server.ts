@@ -8,6 +8,7 @@ import {
   type PremiumSource,
   type PremiumStatus,
 } from './entitlements.server'
+import { approvedWorkplaceByLaunchEnd, LAUNCH_FREE_SINCE, LAUNCH_FREE_UNTIL, LAUNCH_VERIFIED_UNTIL, LAUNCH_VERIFY_BY } from './launchGift'
 
 /**
  * Who sees Premium content: emails in PREMIUM_PREVIEW_EMAILS (comma-separated, staff checking the screens), or a
@@ -50,16 +51,14 @@ export type PremiumState = {
  * 2026-12-31 New York time, with no card or checkout. Shown to the apps as a pass (source 'code', the "N일 남음" bar).
  * Real subscriptions/codes still win when they exist. The App Store review account is left out so App Review can test
  * the in-app purchase (PREMIUM_LAUNCH_EXCLUDE_EMAILS adds more, comma-separated).
- */
-export const LAUNCH_FREE_SINCE = '2026-11-23T05:00:00.000Z'
-export const LAUNCH_FREE_UNTIL = '2027-01-01T04:59:59.000Z'
-/**
+ *
  * Verified bonus (owner 2026-12-07 school; 2026-12-15 also an approved workplace): members who verified a school, or
- * whose workplace was approved, by the end of 2026-12-31 New York time (verifying needs an account, so they also
- * joined by then) keep the launch gift until the end of 2027-03-31 New York time (EDT by then). Shown as soon as they
- * qualify, so the "N일 남음" bar already counts to Mar 31.
+ * sent the workplace request that was approved (owner 2026-12-26: the review may come later), by the end of 2027-01-31
+ * New York time (owner 2026-12-27; was 12-31; verifying needs an account, so they also joined by then) keep the launch
+ * gift until the end of 2027-03-31 New York time (EDT by then). From 2027-01-01 to then, only verified members have it. Shown as soon as they qualify, so the "N일 남음" bar already counts to Mar 31.
+ * Dates and the workplace rule: launchGift.ts.
  */
-export const LAUNCH_VERIFIED_UNTIL = '2027-04-01T03:59:59.000Z'
+export { approvedWorkplaceByLaunchEnd, LAUNCH_FREE_SINCE, LAUNCH_FREE_UNTIL, LAUNCH_VERIFIED_UNTIL }
 
 function launchExcluded(email: string | undefined) {
   const list = ['simon+appreview@misaeng.com', ...(process.env.PREMIUM_LAUNCH_EXCLUDE_EMAILS || '').split(',')]
@@ -68,16 +67,9 @@ function launchExcluded(email: string | undefined) {
   return Boolean(email && list.includes(email))
 }
 
-/** A school verified by the end of 2026 (old single-school profiles have no date: verified long before). */
+/** A school verified by LAUNCH_VERIFY_BY (old single-school profiles have no date: verified long before). */
 export function verifiedSchoolByLaunchEnd(schools: VerifiedSchoolEntry[]): boolean {
-  return schools.some((s) => s.verifiedAt === null || s.verifiedAt <= Date.parse(LAUNCH_FREE_UNTIL))
-}
-
-/** A workplace approved by the end of 2026 (approval time unknown on old profiles: counted while approved). */
-export function approvedWorkplaceByLaunchEnd(profile: { workplaceStatus?: string | null; workplaceReviewedAt?: number | null }): boolean {
-  if (profile.workplaceStatus !== 'approved') return false
-  const at = Number(profile.workplaceReviewedAt) || 0
-  return !at || at <= Date.parse(LAUNCH_FREE_UNTIL)
+  return schools.some((s) => s.verifiedAt === null || s.verifiedAt <= Date.parse(LAUNCH_VERIFY_BY))
 }
 
 // Once a member qualifies it never changes, so only "not yet" answers expire.
