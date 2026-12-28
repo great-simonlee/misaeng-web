@@ -2,9 +2,6 @@
 
 import Image from 'next/image'
 
-import { AboutTeamSection } from './AboutTeamSection'
-import type { AboutTeamMember } from '@lib/about/team'
-
 /** What Misaeng does today (moved from Roadmap, owner 12-21). Photos: Unsplash License. */
 const TODAY = [
   {
@@ -60,7 +57,7 @@ export type AboutStats = {
 
 const fmt = (n: number) => n.toLocaleString('en-US')
 
-export function AboutScreen({ members, stats }: { members: AboutTeamMember[]; stats: AboutStats | null }) {
+export function AboutScreen({ stats }: { stats: AboutStats | null }) {
   const updated = stats
     ? new Date(stats.updatedAt).toLocaleString('en-US', {
         timeZone: 'America/New_York',
@@ -255,8 +252,6 @@ export function AboutScreen({ members, stats }: { members: AboutTeamMember[]; st
 
         </section>
       )}
-
-      <AboutTeamSection members={members} />
 
       {/* Office & Contact */}
       <section className='mx-auto max-w-7xl border-t border-[var(--border)] px-4 pt-8 pb-12 sm:px-6 sm:pt-10 sm:pb-16 lg:px-8'>
