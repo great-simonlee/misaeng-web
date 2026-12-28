@@ -1,10 +1,11 @@
 'use client'
 
 import Link from 'next/link'
-import { useEffect, useState, useSyncExternalStore, type ReactNode } from 'react'
+import { useEffect, useState, type ReactNode } from 'react'
 
 import { useAuth } from '@hooks/useAuth'
 import { useCity, useCityPath } from '@hooks/useCity'
+import { usePromotions } from '@hooks/usePromotions'
 import { cn } from '@lib'
 import { fetchCommunityPage } from '@lib/community/client'
 import { cityLoginPath, hrefForCommunityPost, hrefForHousingListing } from '@lib/constants/cities'
@@ -12,7 +13,6 @@ import { getHousingUnitRent, getListingArea, getListingDisplayAddress, getListin
 import { fetchPostings, type PublicPosting } from '@lib/company/postings'
 import { fetchHousingPage } from '@lib/housing/fetchListings'
 import { useT } from '@lib/i18n/client'
-import { launchOfferOpen } from '@lib/premium/launchGift'
 import type { CommunityPost, HousingListing } from '@/types/nyc'
 import { CompanyLogo } from '@widgets/nyc/CompanyLogo'
 import { useCommunityFormat } from '@widgets/nyc/CommunityPostCard'
@@ -21,7 +21,7 @@ import { MarketPostCard } from '@widgets/nyc/MarketListing'
 
 /**
  * Hub home feed (owner 11-23 redesign): balanced sections at the navbar width —
- * 면접·취업 후기 + 새 채용 공고 as two equal list cards, a slim Premium launch strip, then photo rows for 하우징,
+ * 면접·취업 후기 + 새 채용 공고 as two equal list cards, a slim promotion strip, then photo rows for 하우징,
  * 중고거래 and 맛집. A section with no data is left out (no empty boxes). Misaeng hub only (NycHubScreen gates it).
  */
 
@@ -109,7 +109,7 @@ export function HubLiveSections() {
         </div>
       ) : null}
 
-      <LaunchStrip />
+      <PromotionStrip />
 
       {housing == null || housing.length > 0 ? (
         <Section kicker={t('live.kickerHousing')} title={t('live.housingTitle')} more={href('/housing')} moreLabel={t('live.seeAll')}>
@@ -266,17 +266,15 @@ function LockedReviews({ loginHref }: { loginHref: string }) {
   )
 }
 
-const noSubscribe = () => () => {}
-
-/** "Verify by Jan 31" banner: gone once the launch offer ends (client clock only, server snapshot false). */
-function LaunchStrip() {
-  const t = useT('hub')
+/** Promotion notice (ERP: Misaeng › Premium › Promotions): texts, dates and link come from the server; none running → nothing. */
+function PromotionStrip() {
   const href = useCityPath()
-  const open = useSyncExternalStore(noSubscribe, () => launchOfferOpen(), () => false)
-  if (!open) return null
+  const promotion = usePromotions('web_hub').find((item) => item.banner)
+  if (!promotion?.banner) return null
+  const { badge, title, body, button } = promotion.banner
   return (
     <Link
-      href={href('/premium')}
+      href={href(promotion.link)}
       className='group flex flex-col gap-4 overflow-hidden rounded-[1.5rem] bg-[linear-gradient(110deg,#F64310_0%,#FF7A3D_55%,#FFA06B_100%)] px-6 py-5 text-white shadow-[0_18px_40px_-24px_rgba(246,67,16,0.8)] transition hover:-translate-y-0.5 motion-reduce:hover:translate-y-0 sm:flex-row sm:items-center sm:px-8'
     >
       <div className='flex min-w-0 flex-1 items-center gap-4'>
@@ -286,13 +284,13 @@ function LaunchStrip() {
           </svg>
         </span>
         <div className='min-w-0'>
-          <span className='inline-flex rounded-full bg-white/25 px-2.5 py-0.5 text-[11.5px] font-extrabold tracking-wide'>{t('live.launchBadge')}</span>
-          <p className='mt-1.5 break-keep text-[18px] font-extrabold tracking-[-0.02em] sm:text-[20px]'>{t('live.launchTitle')}</p>
-          <p className='mt-0.5 break-keep text-[13.5px] text-white/85'>{t('live.launchBody')}</p>
+          <span className='inline-flex rounded-full bg-white/25 px-2.5 py-0.5 text-[11.5px] font-extrabold tracking-wide'>{badge}</span>
+          <p className='mt-1.5 break-keep text-[18px] font-extrabold tracking-[-0.02em] sm:text-[20px]'>{title}</p>
+          <p className='mt-0.5 break-keep text-[13.5px] text-white/85'>{body}</p>
         </div>
       </div>
       <span className='inline-flex h-11 shrink-0 items-center justify-center rounded-full bg-white px-6 text-[14px] font-bold text-[var(--brand)] transition group-hover:bg-[#FFF4EE]'>
-        {t('live.launchCta')}
+        {button}
       </span>
     </Link>
   )

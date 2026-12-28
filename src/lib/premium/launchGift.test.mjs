@@ -1,7 +1,7 @@
 // node --test src/lib/premium/launchGift.test.mjs
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { approvedWorkplaceByLaunchEnd, launchOfferOpen, workplaceSubmittedAt } from './launchGift.ts'
+import { approvedWorkplaceByLaunchEnd, workplaceSubmittedAt } from './launchGift.ts'
 
 const uid = '3f0c8a52-1111-4222-8333-944455566677'
 const jan31 = Date.parse('2027-01-31T23:30:00-05:00')
@@ -12,11 +12,6 @@ const approved = (sent, reviewed) => ({
   workplaceStatus: 'approved',
   workplaceRequestId: `${uid}-${sent}`,
   workplaceReviewedAt: reviewed,
-})
-
-test('the offer closes at midnight New York time', () => {
-  assert.equal(launchOfferOpen(jan31), true)
-  assert.equal(launchOfferOpen(feb1), false)
 })
 
 test('sent by Jan 31, approved in February: keeps the gift', () => {
