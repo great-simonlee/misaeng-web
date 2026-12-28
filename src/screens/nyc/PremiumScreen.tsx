@@ -2,14 +2,14 @@
 
 import Link from 'next/link'
 import { usePathname, useRouter } from 'next/navigation'
-import { useCallback, useEffect, useState, useSyncExternalStore, type ReactNode } from 'react'
+import { useCallback, useEffect, useState, type ReactNode } from 'react'
 
 import { LoadingState } from '@components'
 import { useCity, useCityPath } from '@hooks/useCity'
+import { usePromotions } from '@hooks/usePromotions'
 import { cityLoginPath } from '@lib/constants/cities'
 import { useFormat, useLocale, useT } from '@lib/i18n/client'
 import { rich } from '@lib/i18n/rich'
-import { launchOfferOpen } from '@lib/premium/launchGift'
 import {
   PremiumRequestError,
   fetchPremiumMe,
@@ -327,12 +327,11 @@ const COMPARE_GROUPS: { id: string; tint: string; items: [id: string, free: Comp
   { id: 'reviews', tint: '#F59E12', items: [['otherReviews', 'listOnly', 'fullTranslated']] },
   { id: 'alerts', tint: '#7D3AED', items: [['jobAlerts', 'weekly', 'weekdays'], ['visaNews', 'verifiedOnly', 'noVerification']] },
 ]
-const noSubscribe = () => () => {}
 
 function Compare() {
   const t = useT('premium')
-  // Client clock only (server snapshot false, no hydration mismatch): the verification gift row shows while it runs
-  const verifyGift = useSyncExternalStore(noSubscribe, () => launchOfferOpen(), () => false)
+  // Promotions running now come after the two fixed ways (ERP: Misaeng › Premium › Promotions)
+  const promotions = usePromotions('web_premium')
   const cell = (value: CompareCell, premium: boolean) => {
     if (value === 'yes')
       return (
@@ -359,7 +358,10 @@ function Compare() {
     )
   }
   const grid = 'grid grid-cols-[minmax(0,1fr)_76px_76px] items-center gap-2 sm:grid-cols-[minmax(0,1fr)_140px_140px]'
-  const ways = ['review', 'offer', ...(verifyGift ? ['verify'] : [])]
+  const ways = [
+    ...['review', 'offer'].map((key) => ({ key, text: t(`freeWays.${key}`), reward: t(`freeWays.${key}Reward`) })),
+    ...promotions.flatMap(({ id, line }) => (line ? [{ key: `promotion-${id}`, ...line }] : [])),
+  ]
   return (
     <section className='flex flex-col gap-4'>
       <h2 className='px-1 text-[22px] font-extrabold tracking-tight text-[var(--foreground)]'>{t('compare.title')}</h2>
@@ -409,10 +411,10 @@ function Compare() {
       <div className='flex flex-col gap-2.5 rounded-[20px] bg-white/70 px-4 py-3.5 ring-1 ring-[#FFD9C8]'>
         <p className='text-[13.5px] font-bold text-[var(--foreground)]'>🎁 {t('freeWays.title')}</p>
         <ul className='flex flex-col gap-2'>
-          {ways.map((key) => (
+          {ways.map(({ key, text, reward }) => (
             <li key={key} className='flex flex-wrap items-baseline gap-x-2 text-[13.5px] leading-snug'>
-              <span className='text-[var(--foreground)]'>{t(`freeWays.${key}`)}</span>
-              <span className='font-extrabold text-[var(--brand)]'>{t(`freeWays.${key}Reward`)}</span>
+              <span className='text-[var(--foreground)]'>{text}</span>
+              <span className='font-extrabold text-[var(--brand)]'>{reward}</span>
             </li>
           ))}
         </ul>

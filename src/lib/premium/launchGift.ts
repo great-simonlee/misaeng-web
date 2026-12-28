@@ -1,6 +1,6 @@
 /**
- * Launch gift dates and rules (owner 2026-11-23, 12-07, 12-15, 12-26, 12-27). No server imports: the hub banner reads
- * the end date too. Who gets the gift is decided in access.server.ts.
+ * Launch gift dates and rules (owner 2026-11-23, 12-07, 12-15, 12-26, 12-27). Who gets the gift is
+ * decided here and in access.server.ts; the notices about it (texts, dates shown) are lib/promotions, edited in the ERP.
  */
 export const LAUNCH_FREE_SINCE = '2026-11-23T05:00:00.000Z'
 /** Every member: free until the end of 2026-12-31 New York time. */
@@ -9,11 +9,6 @@ export const LAUNCH_FREE_UNTIL = '2027-01-01T04:59:59.000Z'
 export const LAUNCH_VERIFY_BY = '2027-02-01T04:59:59.000Z'
 /** Members verified in time: free until the end of 2027-03-31 New York time (EDT by then). */
 export const LAUNCH_VERIFIED_UNTIL = '2027-04-01T03:59:59.000Z'
-
-/** The "verify by Jan 31, free until Mar 31" offer is still running. */
-export function launchOfferOpen(now = Date.now()): boolean {
-  return now <= Date.parse(LAUNCH_VERIFY_BY)
-}
 
 type WorkplaceDecision = {
   uid?: string | null
